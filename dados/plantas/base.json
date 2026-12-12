@@ -1,0 +1,119 @@
+{
+	"lista": [
+		{
+			"id": "pinheiro",
+			"nome": "Pinheiro",
+			"forma": "pinheiro",
+			"ordem": 1,
+			"altura": [
+				4.5,
+				8.5
+			],
+			"solido": true,
+			"raio_tronco": 0.25,
+			"cores": {
+				"tronco": "5a3e2a",
+				"folhas": [
+					"2c5a34",
+					"23502d",
+					"335f38"
+				]
+			},
+			"densidade": 0.55,
+			"floresta": 1.0,
+			"regras": {
+				"altura_min": 4.0,
+				"altura_max": 120.0,
+				"inclinacao_max": 0.35,
+				"evita_terra": 0.5,
+				"evita_areia": 0.3
+			}
+		},
+		{
+			"id": "arvore_copa",
+			"nome": "Árvore de copa redonda",
+			"forma": "copa",
+			"ordem": 2,
+			"altura": [
+				2.8,
+				4.6
+			],
+			"solido": true,
+			"raio_tronco": 0.28,
+			"cores": {
+				"tronco": "5a3e2a",
+				"folhas": [
+					"4a7d38",
+					"5c9142",
+					"3c6a30"
+				]
+			},
+			"densidade": 0.45,
+			"floresta": 0.7,
+			"regras": {
+				"altura_min": 1.5,
+				"altura_max": 70.0,
+				"inclinacao_max": 0.3,
+				"evita_terra": 0.5,
+				"evita_areia": 0.3
+			}
+		},
+		{
+			"id": "arbusto",
+			"nome": "Arbusto",
+			"forma": "arbusto",
+			"ordem": 3,
+			"altura": [
+				0.45,
+				0.95
+			],
+			"solido": false,
+			"cores": {
+				"tronco": "4a3424",
+				"folhas": [
+					"3d6629",
+					"487433",
+					"345a26"
+				]
+			},
+			"densidade": 0.6,
+			"floresta": 0.3,
+			"regras": {
+				"altura_min": 1.0,
+				"altura_max": 90.0,
+				"inclinacao_max": 0.4,
+				"evita_terra": 0.7,
+				"evita_areia": 0.5
+			}
+		},
+		{
+			"id": "pedra",
+			"nome": "Pedra",
+			"forma": "pedra",
+			"ordem": 4,
+			"altura": [
+				0.4,
+				1.8
+			],
+			"solido": true,
+			"raio_tronco": 0.6,
+			"cores": {
+				"tronco": "8f8a80",
+				"folhas": [
+					"8f8a80",
+					"7f7b73",
+					"9b968c"
+				]
+			},
+			"densidade": 0.18,
+			"floresta": 0.0,
+			"regras": {
+				"altura_min": -5.0,
+				"altura_max": 400.0,
+				"inclinacao_max": 1.0,
+				"evita_terra": 0.0,
+				"evita_areia": 0.0
+			}
+		}
+	]
+}

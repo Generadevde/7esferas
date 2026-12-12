@@ -1,0 +1,163 @@
+# 7 Esferas — plano em 10 etapas
+
+Cada etapa termina jogável, com testes automáticos passando, fotos do jogo e o
+manual atualizado. Marque `[x]` só quando estiver feito **e testado** no jogo
+(verdade funcional, seção 01 da especificação). A seção da especificação
+(docs/ESPECIFICACAO.md) aparece entre parênteses. Documentos complementares do
+criador: docs/ITENS_OBJETOS_ANIMAIS_ECONOMIA.md (seções I-01 a I-19),
+docs/CULTURAS.md (culturas dos sete reinos; pode ser simples) e o banco de
+2.100 falas em importar/banco_falas_2100.json, docs/RENOME_FACCOES_EXERCITOS.md
+(seções R-01 a R-07) e docs/DIRETRIZ_MESTRA.md (como trabalhar: qualidade,
+autonomia, matriz de requisitos, duas revisões, entrega). Os nomes dos reinos
+são exemplos editáveis.
+
+Regras que valem para todas: um modo só por editor (simples e completo), magia
+por peças, NPC e jogador usam o mesmo executor, tudo em português, offline,
+salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
+(o catálogo da especificação já é conteúdo dele).
+
+## Etapa 1 — Fundação e primeiros passos (02, 03)
+
+- [ ] Projeto Godot 4.7 (renderizador Compatibility), autoloads, mapa de teclas remapeável
+- [ ] Registro de recursos por ID estável (definições em JSON; base em res://dados, projeto em user://)
+- [ ] Barramento de eventos com payload (origem, alvo, posição, instante, id de correlação)
+- [ ] Comandos reversíveis (desfazer/refazer) e transações
+- [ ] Projetos: mundo principal + criar mundos novos (nome, tamanho, semente); salvar atômico, autosave, backup
+- [ ] Terreno em pedaços (chunks) com altura gerada por semente + edições salvas por pedaço; LOD; colisão perto
+- [ ] Chão estilo B (grama, terra, pedra, areia, neve) misturado por pintura e inclinação
+- [ ] Natureza: árvores (pinheiro, copa redonda), pedras, capim de verdade perto do jogador, com vento
+- [ ] Água do mar (plano com shader) nas bordas
+- [ ] Pessoa (corpo Quaternius montado por peças) com animações; jogador anda, corre (Shift), pula, esquiva (Ctrl)
+- [ ] Câmera de ombro com mira; V troca para 1ª pessoa
+- [ ] Relógio do mundo: dia e noite, sol, lua, céu, névoa
+- [ ] HUD: retrato com nível e nome, barras de vida/energia/estamina, minimapa com o chão real e nome do lugar, barra de magias 1 2 3 4 Q E R, poções Z X
+- [ ] Menu principal: continuar, novo mundo, abrir, configurações (teclas, gráficos), sair
+- [ ] Testes automáticos (headless) e roteiro de fotos
+
+## Etapa 2 — Luta e atributos (Regras: Luta; 18 atributos; 20 combate)
+
+- [ ] Atributos com base + modificadores + atual (vida, energia, estamina, força, agilidade, resistência, percepção, velocidade, defesa, precisão, regeneração, domínio, fluxo, força funcional)
+- [ ] Soco (combo 3–4), chute (1–2, empurra, risco), empurrão, esquiva com quadros de invencibilidade, aparar (abre a guarda), defender
+- [ ] Estamina (bater, correr, esquivar), energia acaba → gasta vida, regeneração
+- [ ] Reação a golpe (hit, knockback, queda), hitstop leve, sons de golpe, partículas de impacto
+- [ ] Pontos de combate (soma de atributos), nível, experiência, evolução por lutar/treinar/meditar
+- [ ] Morte: deixar vivo ou ser cruel (personalidade); jogador morto → tela criar nova pessoa ou escolher entre 5 do mesmo nível; crônica da vida anterior, itens no lugar da morte
+- [ ] Criação de pessoa simples (nome, sexo, esfera de nascença, aparência básica) — o criador completo vem na etapa 7
+- [ ] IA de luta (distância, esquiva, aparar, combos, fuga) usando o mesmo corpo do jogador
+- [ ] Arena de teste (bonecos, inimigos, pausa, câmera lenta, reset)
+- [ ] Chute: animação própria (não existe na biblioteca; feita por código)
+
+## Etapa 3 — Magia e editor de funções (09, 10, 11 parte, 13, 14)
+
+- [ ] Esferas como dados (cor, nome, domínio, regras)
+- [ ] Peças (Condensar, Lançar, Explodir, Feixe, …) = fases com módulos: ativação, origem (mão, olho, arma, chão, céu…), forma, movimento, colisão, alvo/seleção, efeitos
+- [ ] Executor único (jogador e NPC), custo de energia → vida, recarga, cargas, conjuração, canalização
+- [ ] Efeitos básicos: vital (dano, cura, dreno…), físico (empurrar, puxar, levantar, gravidade), estados (queimadura, gelo, veneno, atordoar…)
+- [ ] Domínio (área), fluxo (quantidade), força funcional (choque: a mais forte vence com a diferença; em efeito direto na pessoa, contra a vontade do alvo)
+- [ ] Escala de poder desde já (pessoal, alvo, área, edifício, vila, cidade, região, reino, continente, planeta, dimensional) no executor (seção 24); crateras e fissuras de magia na superfície
+- [ ] Estúdio de efeitos: camadas (núcleo, superfície, aura, partículas, rastro, faíscas, fumaça, ondas, círculos, runas, distorção, luz, orbitais), materiais (emissão, fresnel, dissolve, ruído), rastros e feixes, impacto (clarão, onda, fragmentos, hitstop, tremor), círculos mágicos, presets
+- [ ] Linha do tempo (pistas, keyframes, scrub), sons por fase, animações de conjuração
+- [ ] Editor de magias: esferas no topo, biblioteca, prévia 3D com boneco, ficha, peças, grafo quando precisar, testar, arena integrada, balanceamento (DPS, consumo)
+- [ ] Barra de magias no jogo (1 2 3 4 Q E R) com recarga
+- [ ] Esfera Cinérgica e Olho da Marquesa caprichadas; poderes do catálogo que os módulos já permitem
+
+## Etapa 4 — Marcas, meditação e efeitos avançados (11, 12, 26)
+
+- [ ] Aba Marcas: passiva, condicional, reativa, acumulativa, aura, transformadora, vinculada, híbrida; slot, permanência, transferência, evolução, herança; modificadores por fonte
+- [ ] Marcas em si, em outros e em lugares; gastam energia do criador; somem quando ele morre
+- [ ] Marca de elite, Marca do dragão e os exemplos da seção 26
+- [ ] Meditação: tela, tentar ordens de peças, custo de tempo, dica com 2 peças certas no lugar (com mais percepção mostra quantas estão certas), descobrir; ensinar; tomos
+- [ ] Cancelar marca à distância pela tela de magias
+- [ ] Efeitos: temporal (relógios locais, congelar, acelerar, gravar/restaurar, ecos, ataques futuros, desfazer ataque), espacial (teleporte, portal, troca, gravidade, buraco negro), mental (medo, confusão, controle, ilusão por observador), invocação (criaturas, clones, armas, estruturas), atributos (fórmulas), sobre poderes (copiar, bloquear, roubar, refletir, absorver, cancelar), ambiente (clima, luz, névoa, temperatura)
+- [ ] Gatilhos e condições (E/OU/NÃO), encadeamento com limites, interações (barreira, absorção, fusão, reflexão, conversão)
+- [ ] Poderes do catálogo que esses módulos permitem
+
+## Etapa 5 — Editor de mundo: terra, água e céu (03, 04, 05, 07 parte, 08)
+
+- [ ] Editor de mundo (abas no topo, ferramentas à esquerda, 3D no meio, propriedades à direita), câmera livre e vista de cima
+- [ ] Pincéis: elevar, abaixar, nivelar, suavizar, terracear, erodir, ruído, achatar, carimbo; raio, força, queda, máscara, simetria
+- [ ] Seleção por área, copiar/colar, girar, zonas intocáveis
+- [ ] Gerador por semente (altitude, temperatura, umidade), regenerar só a seleção, preservar o manual
+- [ ] Biomas como recursos (clima, solo, vegetação, fauna, água, luz, sons, perigos), pintura de bioma, transições
+- [ ] Estúdio de chão: camadas de material, pintura, propriedades físicas (atrito, som de passo, pegadas)
+- [ ] Estradas, trilhas e rios por linha (spline), pontes
+- [ ] Água: mar, lagos, rios com corrente, cachoeiras; nadar; lava e fluidos mágicos
+- [ ] Biblioteca natural: criador de árvores, arbustos, flores, rochas, cristais; scatter com densidade e exclusões
+- [ ] Calendário, estações, clima por região (chuva, neve, tempestade, neblina, vento), luz por hora
+- [ ] Áudio ambiente por zona; espaços de música por lugar e por situação
+- [ ] Hierarquia mundo → regiões → pedaços → camadas; regiões e lugares com nome (à mão ou gerador); mapa topográfico
+- [ ] Mundos de tamanhos diferentes; dimensões e portais (base)
+- [ ] Streaming com orçamento, LOD, instâncias; relatório de vazios e rotas
+
+## Etapa 6 — Construções e destruição (06, 07, 23)
+
+- [ ] Arquivo de objetos do criador (cubos, outros polígonos, shaders) — conferir divergências
+- [ ] Oficina de peças (fundação, piso, parede, porta, janela, arco, pilar, escada, telhado…) com encaixe, sockets e colisão
+- [ ] Prefabs (casas, tavernas, castelos, ruínas…) com variantes e paletas
+- [ ] Cercas, muralhas e torres por linha, portões com estados
+- [ ] Interiores e móveis com funções (dormir, comer, trabalhar…) e reservas para NPC
+- [ ] Cavernas por peças (corredores e salas)
+- [ ] Objetos, obstáculos e armadilhas
+- [ ] Construir jogando (receitas, custos, fases, reparo)
+- [ ] Destruição por recurso (vida estrutural, dureza, suporte, propagação), destroços, crateras na superfície, árvores que caem e queimam, reconstrução, persistência sem duplicar loot
+- [ ] Navegação que se atualiza
+- [ ] Objetos funcionais (I-07): móveis, baús, portas, lanternas, estações de trabalho; mecanismos por conexões (alavanca abre portão, placa aciona armadilha…); estado persistente
+
+## Etapa 7 — Pessoas (18, 19, 20)
+
+- [ ] Criador de pessoas: Aparência, Identidade, Comportamento, Habilidades, Equipamentos, Marcas, Rotina; prévia frente/lado/costas
+- [ ] Roupas e armaduras por slots e camadas
+- [ ] Espécies como recurso (só humanos agora, pronto para outras)
+- [ ] IA por camadas: percepção, decisão por utilidade, ações reutilizáveis com falha e fallback
+- [ ] Necessidades, personalidade, objetivos, medos, memória episódica, relações, afinidade
+- [ ] Rotinas diárias, emergências, retomar
+- [ ] Ciclo de vida: nascer, crescer, envelhecer (jogador também pode ser criança); crianças lutam um pouco mais fracas; fome em todos
+- [ ] Esfera determina o reino (exceto fora da lei); reinos aceitam outras esferas conforme a relação entre eles
+- [ ] Companheiros (até 3), sincronia (pelo diálogo, NPCs também; acaba ao encerrar, a mais de 30 m por 5 s, desmaio ou morte; sobrevivente abalado 30 s)
+- [ ] Diálogos: frases prontas + coisas do mundo, árvore com 4 opções, boatos
+- [ ] Banco das 2.100 falas importado (IDs SOL, FER, VER, ANC, PEC, ESP, TEM; 5 vozes; 10 contextos), seleção por cultura, voz, contexto, requisitos, peso e histórico (cooldown 180 s); variáveis [npc.nome] etc.; nunca inventar fatos
+- [ ] Culturas (simples): identidade, povo e roupas, voz e linguagem, costumes, prévia com 5 perfis; gerador de habitantes com semente; cultura separada de reino, espécie e esfera
+- [ ] Testes e diagnóstico (objetivo atual, motivo, caminho)
+- [ ] Renome, reputação e poder separados; faixas de renome; feitos com testemunhas e notícias; títulos conquistados (R-02); áreas Renome e Legado no editor de Pessoas
+- [ ] Crônica automática (registro histórico por ID, data, participantes, local, ação, alcance) usada por diálogos e legado (R-06)
+
+## Etapa 8 — Sociedade e mundo vivo (Regras: Sociedade; 07, 16, 19, 27)
+
+- [ ] 7 reinos, facções, cargos, territórios, leis, reputação
+- [ ] Fundar facção (tipos), recrutar (NPC avalia), cargos e nomeações, grupos e exércitos separados dos 3 companheiros (R-03)
+- [ ] Tesouro da facção, salário diário em ouro sem cobrança duplicada, atrasos, lealdade e deserção, loot coletivo, tela de organização (R-04)
+- [ ] Ordens (seguir, mover, defender, patrulhar, atacar, saquear, conquistar, escoltar, recuar, treinar, voltar), posturas, estados da ordem (R-05)
+- [ ] NPCs fundam facções; diplomacia e território; sucessão e legado (R-06)
+- [ ] Simulação leve: tesouro, comida, exército, população, ânimo, relações (editáveis)
+- [ ] Profissões, economia real, comércio
+- [ ] Fora da lei que viram facção
+- [ ] Animais comuns
+- [ ] Povoamento: áreas de moradia/trabalho/comércio, gerar vilas por peças
+- [ ] Simulação por distância (perto, região, longe), milhares de pessoas, salvar só o que mudou
+- [ ] Editor de itens (I-01 a I-05): componentes opcionais, consumíveis, armas com editor de ataques, armaduras por slots, conjuntos, encantamentos, poderes em armas, substâncias fictícias
+- [ ] Inventário, equipamentos, loot, baús, tabelas de loot com prévia de probabilidade (I-06)
+- [ ] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06)
+- [ ] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes
+- [ ] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19)
+- [ ] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15)
+
+## Etapa 9 — Eventos, missões e poderes globais (15, 16, 17, 24, 25)
+
+- [ ] Editor de eventos: assistente (Quando? Onde? Com quem? Condições? O que acontece? O que muda depois?) + grafo
+- [ ] Tipos, gatilhos, escopo, prioridade, condições e ações; fila estável, idempotência
+- [ ] Diretor de acontecimentos, eventos emergentes, zonas
+- [ ] Missões (objetivos, etapas, falha, recompensas, diário), cenas, ondas e invasões
+- [ ] Objetivos do jogo: ameaça grande, ambição pessoal, legado, mestres das esferas, unir/dominar, missões dos reinos
+- [ ] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14
+- [ ] Dimensões e portais completos
+- [ ] Ferramentas de teste e log
+
+## Etapa 10 — Catálogo, revisão e acabamento (21, 22, 28)
+
+- [ ] Os 200 poderes como presets, matriz de situação por poder (não testado / parcial / aprovado / bloqueado)
+- [ ] Receitas de referência da seção 22
+- [ ] Revisão 1 (abrangência) e revisão 2 (qualidade) com testes integrados
+- [ ] Desempenho medido, qualidade baixa/média/alta
+- [ ] Acessibilidade (1366×768, flashes, tremor, fonte)
+- [ ] Tutoriais contextuais e manual em português
+- [ ] Relatório final do que funciona e dos limites

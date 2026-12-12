@@ -1,0 +1,11 @@
+{
+	"lista": [
+		{"id": "energia", "nome": "Energia", "cor": "E5484D", "ordem": 1, "controla": "Energias, luz, escuridão e afins"},
+		{"id": "materia", "nome": "Matéria", "cor": "E2862E", "ordem": 2, "controla": "Água, terra, pedra, fogo, gelo e afins"},
+		{"id": "vida", "nome": "Vida", "cor": "46A758", "ordem": 3, "controla": "Mutação, venenos, cura, morte e afins"},
+		{"id": "ancestralidade", "nome": "Ancestralidade", "cor": "9B6CD8", "ordem": 4, "controla": "Controle mental, alucinação, invocação de mortos-vivos e de seres"},
+		{"id": "peculiaridade", "nome": "Peculiaridade", "cor": "D6409F", "ordem": 5, "controla": "Funções e marcas específicas, ou funções de outra esfera com uma mudança híbrida e diferenciada"},
+		{"id": "espaco", "nome": "Espaço", "cor": "4C7BE8", "ordem": 6, "controla": "Teleporte, buracos negros, gravidade, dimensões"},
+		{"id": "tempo", "nome": "Tempo", "cor": "D4B13A", "ordem": 7, "controla": "Paralisar o tempo, criar cópias antigas de batalhas, avançar, invocar guerreiros do futuro, desfazer ataques, criar ataques futuros"}
+	]
+}

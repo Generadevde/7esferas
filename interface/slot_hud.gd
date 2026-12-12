@@ -1,0 +1,75 @@
+class_name SlotHud
+extends Control
+## Um espaço da barra de magias ou de poções no HUD.
+
+var tecla := ""
+var redondo := false
+var cor := Color(0.3, 0.3, 0.35)
+var icone: Texture2D
+var titulo := ""          # nome da magia/item (dica)
+var recarga := 0.0        # 0..1 (1 = acabou de usar)
+var quantidade := -1      # poções
+var vazio := true
+var desenho: Callable     # desenha o ícone (magias desenham o próprio símbolo)
+var _brilho := 0.0
+
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func piscar() -> void:
+	_brilho = 1.0
+
+
+func _process(delta: float) -> void:
+	if _brilho > 0.0:
+		_brilho = maxf(0.0, _brilho - delta * 3.0)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var r := Rect2(Vector2.ZERO, size)
+	var c := size * 0.5
+	if redondo:
+		draw_circle(c, size.x * 0.5, Color(0.04, 0.045, 0.06, 0.8))
+		draw_circle(c, size.x * 0.5 - 5, cor.darkened(0.55) if not vazio else Color(0.1, 0.1, 0.12))
+		draw_arc(c, size.x * 0.5 - 1, 0, TAU, 40, Config.DOURADO.darkened(0.2), 2.0, true)
+	else:
+		var s := StyleBoxFlat.new()
+		s.bg_color = Color(0.06, 0.065, 0.08, 0.9)
+		s.border_color = Config.DOURADO.darkened(0.3) if vazio else cor.lightened(0.15)
+		s.set_border_width_all(2)
+		s.set_corner_radius_all(6)
+		draw_style_box(s, r)
+		if not vazio:
+			var g := Gradient.new()
+			g.set_color(0, cor.darkened(0.2))
+			g.set_color(1, cor.darkened(0.75))
+			draw_rect(r.grow(-3), cor.darkened(0.6))
+			draw_circle(c, size.x * 0.28, cor.darkened(0.1))
+			draw_circle(c, size.x * 0.18, cor.lightened(0.25))
+			draw_circle(c, size.x * 0.08, Color(1, 1, 1, 0.85))
+	if icone:
+		draw_texture_rect(icone, r.grow(-6), false)
+	if desenho.is_valid():
+		desenho.call(self)
+	if recarga > 0.0:
+		var alto := size.y * recarga
+		draw_rect(Rect2(0, size.y - alto, size.x, alto), Color(0, 0, 0, 0.62))
+	if _brilho > 0.0:
+		draw_rect(r, Color(1, 1, 1, _brilho * 0.35))
+	var f := get_theme_default_font()
+	if tecla != "":
+		var tam := 12
+		var w := f.get_string_size(tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+		var caixa := Rect2(size.x * 0.5 - w * 0.5 - 5, size.y - 9, w + 10, 16)
+		var s2 := StyleBoxFlat.new()
+		s2.bg_color = Color(0.03, 0.03, 0.04, 0.95)
+		s2.border_color = Config.DOURADO.darkened(0.2)
+		s2.set_border_width_all(1)
+		s2.set_corner_radius_all(4)
+		draw_style_box(s2, caixa)
+		draw_string(f, Vector2(caixa.position.x + 5, caixa.position.y + 12), tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color("efe6cf"))
+	if quantidade >= 0:
+		draw_string(f, Vector2(size.x - 18, 14), str(quantidade), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)

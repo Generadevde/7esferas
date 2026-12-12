@@ -1,0 +1,191 @@
+# 7 Esferas — regras do jogo
+
+Cópia do documento de regras combinado com o criador (João) em 12/12/2026.
+O documento vivo fica em https://claude.ai/artifact/UoG1NHcKyQMd9JXkCdaSNh.
+Quando os dois divergirem, vale o documento vivo; atualize esta cópia.
+
+## O que já está decidido
+
+O jogo é feito em Godot, em 3D low poly com textura (o estilo B das provas: chão com grama, terra e pedra texturizados, capim de verdade, luz quente e um pouco de névoa), e o capricho vai para a magia e a luta.
+
+- **Nome**: 7 Esferas.
+- **Câmera**: terceira pessoa de ombro, com mira; uma tecla troca para primeira pessoa.
+- **Foco**: a magia e a luta são as partes mais importantes; o resto pode ser simples.
+- **Divisão do trabalho**: as regras, as técnicas e o conteúdo vêm do criador; o código vem do Claude.
+- **Ritmo**: devagar, uma parte por vez, cada parte terminando em algo que dá para testar.
+- **Efeitos**: são o charme do jogo; cada magia tem que impressionar.
+- **Mapa do editor**: mostra o chão de verdade visto de cima, com a textura do terreno.
+- **Terreno**: o chão só é moldado no editor; durante o jogo não dá para cavar.
+- **Poderes globais**: entram desde o começo; uma magia pode afetar um reino ou o planeta inteiro.
+- **Documento de referência**: o "New Begins — Quatro editores" (docs/ESPECIFICACAO.md) é a especificação completa e é seguido inteiro, com estas exceções: um modo só em cada editor (simples de entender e completo, com grafo no editor de magia quando precisar), a magia montada por peças, cavar só no editor e o nome 7 Esferas. As imagens dele são arte conceitual, só para pegar o estilo; o visual do jogo é o estilo B.
+- **Editores**: funções, marcas, mundo, pessoas e eventos do mundo. Um evento é um "e se" liberado para acontecer sozinho: um reino atacar outro, alguém criar uma superfunção, uma festa. Cada editor tem um modo só: simples de mexer e completo (simplicidade com abrangência).
+- **Projetos**: um mundo principal, com a capacidade de criar mundos novos, de tamanhos diferentes e personalizáveis. Os nomes dos lugares podem ser dados à mão ou sugeridos por um gerador, e o criador troca.
+- **Regra de trabalho**: o Claude não cria nada do jogo sozinho sem perguntar antes.
+- **Código**: fica no repositório Generadevde/7esferas.
+- **Construir jogando**: o jogador e os NPCs constroem durante o jogo, separado do que o criador constrói no editor.
+- **Cavernas**: feitas no editor com peças encaixadas (corredores e salas), porque o chão do jogo não é cavado.
+
+## Pessoas
+
+O player e os NPCs seguem as mesmas regras.
+
+- Cada pessoa nasce numa esfera só e fica nela a vida toda.
+- Cada NPC tem necessidades, objetivos, personalidade e evolução.
+- Todos podem equipar armas, armaduras, roupas e afins.
+- Os NPCs conseguem usar todas as funções e marcas que o criador fizer.
+- **Afinidade**: as pessoas têm relações entre si. A afinidade é o que permite a sincronia. Ela sobe quando as pessoas lutam juntas, conversam e se ajudam; cai com o tempo ou quando uma ataca a outra.
+- **Começo e morte**: o jogador cria a sua pessoa. Quando ela morre, aparece uma tela para criar outra ou escolher entre 5 pessoas do mesmo nível.
+- **Evolução**: lutar, treinar e meditar fazem os atributos subirem. A pessoa também tem nível, e subir de nível aumenta os atributos.
+- **Companheiros**: o jogador pode chamar até 3 companheiros para seguir ele.
+- **Espécies**: por enquanto só humanos. O jogo já fica pronto para receber outras espécies no futuro.
+- **Ciclo de vida**: as pessoas nascem, crescem e envelhecem com o tempo, inclusive o jogador, que pode começar criança. Crianças lutam e podem ser feridas; só são um pouco mais fracas.
+- **Fome**: toda pessoa tem pelo menos a necessidade de fome.
+- **Esfera e reino**: a esfera da pessoa determina o reino dela. A exceção são os fora da lei, que podem ser de qualquer esfera em qualquer lugar. Alguns reinos aceitam gente de outras esferas, dependendo da relação entre os dois reinos.
+
+## Diálogos
+
+As conversas usam frases prontas, que se juntam com coisas do mundo: pessoas, lugares e o que aconteceu. O jogador conversa por uma árvore de escolhas, com 4 opções de resposta por vez.
+
+## Luta
+
+A luta simula socos, chutes, empurrões e esquivas, junto com a magia. O ritmo fica no meio: corpo a corpo e magia misturados, rápido mas com peso. Shift corre e Ctrl esquiva. Tem aparar (bloquear na hora certa abre a guarda do outro) e estamina (cansa ao bater, correr e esquivar).
+
+- Cada batalha é pela vida.
+- A luta faz parte da evolução de quem luta.
+- Depois de vencer, alguns deixam o outro vivo e outros são cruéis. Se o player morre, ele continua o jogo com outro NPC.
+
+**Soco e chute**
+
+|            | Soco            | Chute                            |
+| ---------- | --------------- | -------------------------------- |
+| Velocidade | rápido          | mais lento                       |
+| Alcance    | curto           | mais longo                       |
+| Dano       | menor           | maior                            |
+| Empurrão   | quase nenhum    | joga o outro para trás           |
+| Combo      | 3 ou 4 seguidos | 1 ou 2, mais fortes              |
+| Risco      | pouco           | se errar, fica aberto um instante |
+
+## Sincronia
+
+Duas pessoas controlam a frequência das suas energias e lutam juntas.
+
+- Só sincronizam duas pessoas da mesma esfera que tenham uma relação entre elas (afinidade).
+- Os pontos de combate dos dois aumentam bastante. Pontos de combate são a soma de vários atributos.
+- Os ataques dos dois ficam sincronizados.
+- A sincronia começa pelo diálogo. Os NPCs também sincronizam sozinhos, entre eles.
+- Sincronizar não tem custo extra: cada um gasta a energia normal das magias que usa.
+
+## Animação, som e música
+
+Tudo tem animação e som: golpes, esquivas, magias, passos, o mundo.
+
+- **Música**: o jogo tem espaços onde o criador coloca músicas livres de direitos que ele mesmo baixa. Há espaços por lugar e por situação.
+
+## Magia
+
+A magia se divide em funções e marcas, e se cria ou se estuda meditando.
+
+- **Função**: uso direto. Exemplos: a Esfera Cinérgica e o Olho da Marquesa.
+- **Marca**: uso indireto. Pode ser posta na própria pessoa, em outras pessoas ou em lugares. Enquanto existe, vai gastando a energia de quem a criou.
+- Uma marca se desfaz quando quem a criou morre.
+
+**Como se aprende**
+
+- Cada magia é criada no editor juntando peças (como Condensar, Lançar, Explodir, Feixe), e a ordem das peças é a sua combinação secreta. Meditando, o player ou o NPC tenta combinações; quem acerta uma descobre aquela magia.
+- Algumas magias podem ser aprendidas e passadas para outras pessoas.
+- Outras só se desbloqueiam meditando.
+
+## Atributos mágicos
+
+Cada pessoa tem quatro números que dizem quanta magia ela aguenta e o quanto ela é forte.
+
+| Atributo        | O que é |
+| --------------- | ------- |
+| Energia         | Quanto de magia a pessoa tem para gastar. Quando acaba, ela começa a usar a própria vida. Volta com o tempo. |
+| Domínio         | A área em que a pessoa consegue usar uma magia. |
+| Fluxo           | A quantidade de magia que a pessoa solta. |
+| Força funcional | A força de uma função. Quando duas funções se chocam, a mais forte vence e sobra só a diferença. |
+
+## As 7 esferas
+
+São sete reinos, e cada um domina uma esfera só.
+
+| Esfera         | O que controla |
+| -------------- | -------------- |
+| Energia        | Energias, luz, escuridão e afins |
+| Matéria        | Água, terra, pedra, fogo, gelo e afins |
+| Vida           | Mutação, venenos, cura, morte e afins |
+| Ancestralidade | Controle mental, alucinação, invocação de mortos-vivos e de seres |
+| Peculiaridade  | Funções e marcas específicas, como a marca do dragão, ou funções de outra esfera com uma mudança híbrida e diferenciada |
+| Espaço         | Teleporte, buracos negros, gravidade, dimensões |
+| Tempo          | Paralisar o tempo, criar cópias antigas de batalhas, avançar, invocar guerreiros do futuro, desfazer ataques, criar ataques futuros |
+
+## Sociedade
+
+A sociedade é simulada de forma leve, só o bastante para as coisas acontecerem, como a economia de um reino. Sem aprofundar. Cada reino simula tesouro, comida, exército, população, ânimo e relações, e esses números são editáveis.
+
+**Gente e desempenho**
+
+O jogo roda no notebook do criador: Ryzen 7, 24 GB de RAM, placa de vídeo Radeon 680M.
+
+- Mais ou menos 50 pessoas por vila, 500 por capital e alguns milhares no mundo, talvez um pouco mais.
+- Sem limite fixo de gente: o limite é o que o PC aguenta, como no New Begins.
+- Perto do jogador (uns 100 m): simulação completa, com corpo, animação, física, luta e magia.
+- Na mesma região: as pessoas seguem vivas (necessidades, objetivos, trabalho), sem corpo; brigas se resolvem por conta.
+- Longe: só os números do reino, e eventos por sorteio; as pessoas importantes continuam acompanhadas uma por uma.
+- Salva só o que mudou.
+
+## Objetivos
+
+O jogo tem objetivos para não ser só uma caixa de areia. Entram todos estes:
+
+- **Ameaça grande**, com história em capítulos.
+- **Ambição pessoal** escolhida ao nascer: ser o mais forte, descobrir as funções lendárias, fundar uma ordem, chegar ao trono, vingança.
+- **Legado**: o que o personagem construiu continua depois que ele morre.
+- **Os mestres das esferas**: um campeão por reino, inimigo com peso e história.
+- **Unir ou dominar os reinos**.
+- **Missões dos reinos**: cada reino tem as suas, voltadas para expansão, domínio, economia e afins.
+
+A história do livro das 7 Esferas não entra no jogo. Depois, o criador pode pôr personagens dela como easter eggs ou como missões.
+
+## Mundo vivo
+
+As pessoas se movem porque querem alguma coisa: os objetivos e as necessidades de cada NPC empurram ele pelas estradas.
+
+- **Fora da lei**: surgem da personalidade somada à situação da pessoa; podem crescer até virar uma facção.
+- **Bichos**: no mundo, só animais comuns. O editor também cria bichos fantásticos (grifo, dragão, golem…), mas eles só aparecem quando o criador põe, ou como invocação de magia e como chefes.
+- **Lugares para explorar**: o criador faz, talvez com um semi-gerador para ajudar.
+
+## HUD e telas
+
+A base é a imagem de referência que o criador fez. Ela é arte conceitual: o jeito das telas vale, o visual segue o estilo B.
+
+- **No jogo**: retrato com nível e nome em cima à esquerda, com 3 barras (vida, energia e estamina); minimapa com o nome do lugar em cima à direita; barra de magias embaixo no meio, com as teclas 1, 2, 3, 4, Q, E e R (o S fica para andar para trás); poções embaixo à esquerda.
+- **Editores**: abas no topo (Mundo, Magias, Eventos, Pessoas, Itens, Sistema); ferramentas à esquerda, a vista 3D no meio e as propriedades à direita.
+- **Criador de pessoas**: abas Aparência, Identidade, Comportamento, Habilidades, Equipamentos, Marcas e Rotina; personalidade em etiquetas, motivações e relações em barras.
+
+## Decisões do Claude
+
+O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qualquer um.
+
+- **Pistas na meditação**: com 2 peças certas no lugar certo, a energia vibra. Quem tem mais percepção também vê quantas peças estão certas.
+- **Cancelar marca**: quem criou uma marca pode desfazê-la de qualquer distância, pela tela de magias. Aí ela para de gastar energia.
+- **Fim da sincronia**: acaba quando um dos dois encerra, quando eles ficam longe um do outro (mais de 30 m por 5 s) ou quando um desmaia ou morre. Se um morre, o outro fica abalado por 30 s (atributos 15% menores).
+- **História da vida anterior**: quando o jogador morre, a vida dele vai para uma crônica que a próxima pessoa pode ler. Os NPCs que conheciam o morto falam dele, os itens ficam no lugar da morte e o que ele construiu continua.
+- **Força funcional em poderes abstratos**: projéteis, feixes e barreiras se chocam pela força funcional. Quando o efeito age direto numa pessoa (mente, tempo, espaço), a força funcional de quem lança enfrenta a vontade do alvo (a força funcional dele mais a percepção). Se o alvo for mais forte, o efeito diminui ou falha.
+- **Crateras de magia**: magias podem abrir crateras e fissuras na superfície do chão (sem túneis). O jogador continua sem poder cavar à mão.
+- **Poderes globais desde o começo**: a escala de cada magia (pessoal, área, vila, região, reino, planeta) já entra na etapa 3, junto com o executor. A etapa 9 completa os cataclismos.
+- **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
+
+## As 10 etapas
+
+Ver docs/PLANO.md (com a lista detalhada do que entra em cada uma).
+
+## Exemplos de técnicas
+
+| Técnica          | Esfera        | Tipo            | Como é |
+| ---------------- | ------------- | --------------- | ------ |
+| Esfera Cinérgica | Energia       | Função          | Uma esfera vermelha que se condensa e depois dá a grande explosão |
+| Olho da Marquesa | Energia       | Função lendária | Lança uma grande quantidade de energia pelos olhos |
+| Marca de elite   | Vida          | Marca           | Quem tem a marca dobra os seus atributos |
+| Marca do dragão  | Peculiaridade | Marca           | Dá superforça |
