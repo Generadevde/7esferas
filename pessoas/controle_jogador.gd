@@ -9,8 +9,7 @@ var pessoa: Pessoa
 var camera: CameraOmbro
 var ativo := true
 ## Ações que só avisam (a luta e a magia escutam acao_pedida).
-const ACOES := ["magia_1", "magia_2", "magia_3", "magia_4",
-	"magia_q", "magia_e", "magia_r", "pocao_1", "pocao_2", "interagir", "meditar", "companheiros"]
+const ACOES := ["pocao_1", "pocao_2", "interagir", "meditar", "companheiros"]
 
 
 func _init() -> void:
@@ -40,6 +39,15 @@ func _unhandled_input(e: InputEvent) -> void:
 		pessoa.luta.pedir(a)
 		acao_pedida.emit(a)
 	else:
+		for i in SLOTS_MAGIA.size():
+			var am: String = SLOTS_MAGIA[i]
+			if e.is_action_pressed(am):
+				_usar_magia(i)
+				acao_pedida.emit(am)
+				return
+			if e.is_action_released(am):
+				pessoa.conjurador.soltar()
+				return
 		for a: String in ACOES:
 			if e.is_action_pressed(a):
 				if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and a in ["soco", "chute"]:
@@ -47,6 +55,23 @@ func _unhandled_input(e: InputEvent) -> void:
 					return
 				acao_pedida.emit(a)
 				return
+
+
+const SLOTS_MAGIA := ["magia_1", "magia_2", "magia_3", "magia_4", "magia_q", "magia_e", "magia_r"]
+
+
+func _usar_magia(slot: int) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not Fotografo.ativo:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
+	var c := pessoa.conjurador
+	var id := c.id_do_slot(slot)
+	var motivo := c.motivo(id)
+	if motivo != "":
+		Barramento.emitir("magia_negada", {"slot": slot, "motivo": motivo, "alvo": str(pessoa.ficha.get("id", ""))})
+		return
+	var cam := camera
+	c.usar(id, cam.ponto_mira(), cam.alvo_na_mira(), func() -> Vector3: return cam.ponto_mira())
 
 
 func _physics_process(_d: float) -> void:
@@ -67,7 +92,7 @@ func _physics_process(_d: float) -> void:
 	else:
 		pessoa.luta.parar_defesa()
 	pessoa.direcao_mira = camera.frente_plana()
-	if pessoa.mirando or pessoa.luta.defendendo:
+	if pessoa.mirando or pessoa.luta.defendendo or pessoa.conjurador.conjurando():
 		pessoa.querer_olhar = camera.frente_plana()
 	else:
 		pessoa.querer_olhar = Vector3.ZERO

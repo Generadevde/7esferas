@@ -103,6 +103,9 @@ func _ready() -> void:
 	carregando.terminar()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if not Fotografo.ativo else Input.MOUSE_MODE_VISIBLE
 	if modo == "arena":
+		# na arena a pessoa conhece todas as magias, para testar
+		for d: Dictionary in Registro.todos("magias"):
+			jogador.conjurador.aprender(str(d["id"]))
 		painel_arena = PainelArena.new()
 		painel_arena.set("jogo", self)
 		interface.add_child(painel_arena)
@@ -238,8 +241,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		abrir_tela("personagem")
 	elif e.is_action_pressed("inventario") and pronto:
 		hud.avisar("O inventário chega junto com os itens", 2.0)
-	elif e.is_action_pressed("grimorio") and pronto:
-		hud.avisar("O grimório chega junto com as magias", 2.0)
+	elif e.is_action_pressed("grimorio"):
+		abrir_tela("grimorio")
 	elif e.is_action_pressed("salvar_rapido") and modo == "jogo":
 		Projeto.salvar_jogo()
 	elif e.is_action_pressed("carregar_rapido") and modo == "jogo":
@@ -271,6 +274,11 @@ func abrir_tela(tipo: String) -> void:
 			var p := TelaPersonagem.new()
 			p.jogador = jogador
 			t = p
+		"grimorio":
+			var g := TelaGrimorio.new()
+			g.jogador = jogador
+			g.arena = modo == "arena"
+			t = g
 		_:
 			return
 	get_viewport().set_input_as_handled()

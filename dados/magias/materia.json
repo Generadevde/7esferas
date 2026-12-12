@@ -1,0 +1,149 @@
+{
+ "lista": [
+  {
+   "id": "bola_de_fogo",
+   "nome": "Bola de Fogo",
+   "esfera": "materia",
+   "tipo": "funcao",
+   "descricao": "Projétil flamejante explode ao colidir e aplica queimadura em área.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 20,
+   "recarga": 3.5,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mao",
+     "visual": "fogo",
+     "cor": "FF6A1A",
+     "cor2": "FFD27A",
+     "duracao": 0.5,
+     "tamanho": 0.45
+    },
+    {
+     "tipo": "lancar",
+     "visual": "fogo",
+     "cor": "FF6A1A",
+     "cor2": "FFD27A",
+     "velocidade": 30,
+     "alcance": 70,
+     "tamanho": 0.45,
+     "dano": 10,
+     "empurrao": 2
+    },
+    {
+     "tipo": "explodir",
+     "visual": "fogo",
+     "cor": "FF6A1A",
+     "cor2": "FFD27A",
+     "raio": 4,
+     "dano": 26,
+     "empurrao": 7,
+     "tremor": 0.6,
+     "estado": "queimadura"
+    }
+   ],
+   "fonte": "Catálogo 031"
+  },
+  {
+   "id": "chuva_de_meteoros",
+   "nome": "Chuva de Meteoros",
+   "esfera": "materia",
+   "tipo": "funcao",
+   "descricao": "Rochas incandescentes caem do céu em posições variadas e deixam crateras.",
+   "raridade": "rara",
+   "escala": "edificio",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 60,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "lancar",
+     "origem": "ceu",
+     "visual": "lava",
+     "cor": "FF5A1A",
+     "cor2": "FFC070",
+     "quantidade": 7,
+     "dispersao": 34,
+     "velocidade": 30,
+     "alcance": 60,
+     "tamanho": 0.9,
+     "dano": 8,
+     "empurrao": 3,
+     "potencia": 2.0
+    },
+    {
+     "tipo": "explodir",
+     "visual": "lava",
+     "cor": "FF5A1A",
+     "cor2": "FFC070",
+     "raio": 4.5,
+     "dano": 30,
+     "empurrao": 10,
+     "cratera": 1.0,
+     "tremor": 1.0,
+     "estado": "queimadura"
+    }
+   ],
+   "fonte": "Catálogo 032"
+  },
+  {
+   "id": "terremoto_local",
+   "nome": "Terremoto Local",
+   "esfera": "materia",
+   "tipo": "funcao",
+   "descricao": "Aplica impulsos radiais periódicos a partir do chão.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 35,
+   "recarga": 12,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "onda",
+     "origem": "chao",
+     "visual": "metal",
+     "cor": "B08A5A",
+     "cor2": "E8D2A8",
+     "raio": 10,
+     "velocidade": 14,
+     "dano": 10,
+     "empurrao": 8,
+     "altura": 0.8
+    },
+    {
+     "tipo": "onda",
+     "origem": "anterior",
+     "visual": "metal",
+     "cor": "B08A5A",
+     "cor2": "E8D2A8",
+     "raio": 12,
+     "velocidade": 14,
+     "dano": 10,
+     "empurrao": 8,
+     "altura": 0.8
+    },
+    {
+     "tipo": "onda",
+     "origem": "anterior",
+     "visual": "metal",
+     "cor": "B08A5A",
+     "cor2": "E8D2A8",
+     "raio": 14,
+     "velocidade": 14,
+     "dano": 10,
+     "empurrao": 8,
+     "altura": 0.8
+    }
+   ],
+   "fonte": "Catálogo 045 (sem abalar estruturas até a etapa 6)"
+  }
+ ]
+}

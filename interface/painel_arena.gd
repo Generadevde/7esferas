@@ -48,6 +48,7 @@ func _ready() -> void:
 	h.add_child(_nivel)
 	_botao(v, "Inimigo", func() -> void: _inimigo(1))
 	_botao(v, "Dois inimigos", func() -> void: _inimigo(2))
+	_botao(v, "Inimigo que usa magia", _inimigo_mago)
 	_botao(v, "Inimigo que defende muito", func() -> void: _inimigo(1, {"coragem": 0.9, "agressividade": 0.2, "crueldade": 0.1}))
 	_botao(v, "Inimigo cruel e agressivo", func() -> void: _inimigo(1, {"coragem": 0.9, "agressividade": 0.95, "crueldade": 0.95}))
 	_botao(v, "Tirar todos", _limpar)
@@ -55,6 +56,11 @@ func _ready() -> void:
 		_lento = not _lento
 		Engine.time_scale = 0.3 if _lento else 1.0)
 	_botao(v, "Vida infinita (liga/desliga)", func() -> void: _vida_inf = not _vida_inf)
+	_botao(v, "Magia sem custo (liga/desliga)", func() -> void:
+		var c := jogo.jogador.conjurador
+		c.livre = not c.livre
+		c.recargas.clear()
+		jogo.hud.avisar("Magia sem custo" if c.livre else "Magia com custo", 1.5))
 	_botao(v, "Recomeçar", _recomecar)
 	_botao(v, "Sair da arena", func() -> void: jogo.sair_para_menu())
 	_info = Label.new()
@@ -110,6 +116,26 @@ func _inimigo(qtd: int, pers := {}) -> void:
 		_criados.append(p)
 
 
+## Um inimigo que conhece as magias da esfera dele (as do editor), para testar
+## a IA de magia com o mesmo executor do jogador.
+func _inimigo_mago() -> void:
+	_semente += 1
+	var esferas: Array = []
+	for d: Dictionary in Registro.todos("magias"):
+		if not esferas.has(d.get("esfera")):
+			esferas.append(d.get("esfera"))
+	var esf: String = esferas[_semente % esferas.size()] if not esferas.is_empty() else "energia"
+	var f := GeradorPessoas.gerar(_semente, {"nivel": int(_nivel.value), "hostis": ["jogador"], "esfera": esf, "idade": randf_range(20.0, 50.0)})
+	var conhece: Array = []
+	for d2: Dictionary in Registro.todos("magias"):
+		if str(d2.get("esfera", "")) == esf:
+			conhece.append(str(d2["id"]))
+	f["magias"] = conhece
+	var p := jogo.criar_npc(f, _na_frente(10.0))
+	_criados.append(p)
+	jogo.hud.avisar("Mago da esfera %s" % Registro.obter("esferas", esf).get("nome", esf), 1.5)
+
+
 func _limpar() -> void:
 	for n: Node in _criados:
 		if is_instance_valid(n):
@@ -145,6 +171,6 @@ func _process(_d: float) -> void:
 	for x: Array in _danos:
 		soma += float(x[1])
 	var j := jogo.jogador
-	_info.text = "Dano total: %.0f\nDano por segundo: %.1f\nÚltimo: %s\nNível %d · XP %.0f/%d\nForça %.1f · Agilidade %.1f\nPontos de combate: %.0f" % [
+	_info.text = "Dano total: %.0f\nDano por segundo: %.1f\nÚltimo: %s\nNível %d · XP %.0f/%d\nForça %.1f · Agilidade %.1f\nFluxo %.1f · Força funcional %.1f\nPontos de combate: %.0f" % [
 		_total, soma / 5.0, _ultimo, int(j.ficha.get("nivel", 1)), float(j.ficha.get("xp", 0)), Evolucao.xp_para(int(j.ficha.get("nivel", 1))),
-		j.atributos.valor("forca"), j.atributos.valor("agilidade"), j.atributos.pontos_combate()]
+		j.atributos.valor("forca"), j.atributos.valor("agilidade"), j.atributos.valor("fluxo"), j.atributos.valor("forca_funcional"), j.atributos.pontos_combate()]

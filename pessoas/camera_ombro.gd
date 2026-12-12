@@ -21,6 +21,7 @@ var _fov_base := 70.0
 func _init() -> void:
 	name = "Camera"
 	top_level = true
+	add_to_group("camera_jogador")
 	braco = SpringArm3D.new()
 	braco.collision_mask = 1
 	braco.margin = 0.15
@@ -97,6 +98,22 @@ func frente_plana() -> Vector3:
 
 func direita_plana() -> Vector3:
 	return Vector3(cos(guinada), 0, -sin(guinada))
+
+
+## Quem está no meio da tela (pessoa ou boneco), ou null.
+func alvo_na_mira(alcance := 250.0) -> Node3D:
+	var origem := camera.global_position
+	var dir := -camera.global_transform.basis.z
+	var q := PhysicsRayQueryParameters3D.create(origem, origem + dir * alcance, 1 | 2 | 4)
+	if alvo:
+		q.exclude = [alvo.get_rid()]
+	var r := get_world_3d().direct_space_state.intersect_ray(q)
+	if r.is_empty():
+		return null
+	var c: Object = r["collider"]
+	if c is Node3D and (c as Node3D).is_in_group("alvos"):
+		return c as Node3D
+	return null
 
 
 ## O ponto do mundo que está no meio da tela (a mira).

@@ -12,7 +12,9 @@ var recarga := 0.0        # 0..1 (1 = acabou de usar)
 var quantidade := -1      # poções
 var vazio := true
 var desenho: Callable     # desenha o ícone (magias desenham o próprio símbolo)
+var magia: Dictionary = {}  # a magia do espaço (desenha o ícone dela)
 var _brilho := 0.0
+var _negado := 0.0
 
 
 func _init() -> void:
@@ -23,9 +25,16 @@ func piscar() -> void:
 	_brilho = 1.0
 
 
+## Não deu para usar (recarga, vazio…): pisca vermelho.
+func negar() -> void:
+	_negado = 1.0
+
+
 func _process(delta: float) -> void:
 	if _brilho > 0.0:
 		_brilho = maxf(0.0, _brilho - delta * 3.0)
+	if _negado > 0.0:
+		_negado = maxf(0.0, _negado - delta * 3.0)
 	queue_redraw()
 
 
@@ -51,6 +60,8 @@ func _draw() -> void:
 			draw_circle(c, size.x * 0.28, cor.darkened(0.1))
 			draw_circle(c, size.x * 0.18, cor.lightened(0.25))
 			draw_circle(c, size.x * 0.08, Color(1, 1, 1, 0.85))
+	if not magia.is_empty():
+		Magias.desenhar_icone(self, r.grow(-4), magia)
 	if icone:
 		draw_texture_rect(icone, r.grow(-6), false)
 	if desenho.is_valid():
@@ -58,8 +69,17 @@ func _draw() -> void:
 	if recarga > 0.0:
 		var alto := size.y * recarga
 		draw_rect(Rect2(0, size.y - alto, size.x, alto), Color(0, 0, 0, 0.62))
+	if recarga > 0.0:
+		var f2 := get_theme_default_font()
+		var txt := "%.0f" % ceilf(recarga * float(magia.get("recarga", 0.0))) if not magia.is_empty() else ""
+		if txt != "" and txt != "0":
+			var w2 := f2.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+			draw_string_outline(f2, Vector2(size.x * 0.5 - w2 * 0.5, size.y * 0.5 + 7), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0, 0, 0, 0.9))
+			draw_string(f2, Vector2(size.x * 0.5 - w2 * 0.5, size.y * 0.5 + 7), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 	if _brilho > 0.0:
 		draw_rect(r, Color(1, 1, 1, _brilho * 0.35))
+	if _negado > 0.0:
+		draw_rect(r, Color(1, 0.2, 0.15, _negado * 0.45))
 	var f := get_theme_default_font()
 	if tecla != "":
 		var tam := 12

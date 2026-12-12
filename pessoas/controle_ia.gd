@@ -16,6 +16,7 @@ var _t_ataque := 0.0
 var _t_rodear := 0.0
 var _lado := 1.0
 var _decidiu_sobre: Dictionary = {}   # derrotados já decididos
+var _t_magia := 1.0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -63,6 +64,15 @@ func _physics_process(delta: float) -> void:
 		pessoa.luta.parar_defesa()
 		return
 	pessoa.querer_correr = dist > 7.0
+	# magia: enquanto conjura, fica virado para o alvo e espera
+	if pessoa.conjurador.conjurando():
+		pessoa.querer_dir = Vector3.ZERO
+		return
+	_t_magia -= delta
+	if _t_magia <= 0.0:
+		_t_magia = _rng.randf_range(0.7, 1.8)
+		if _usar_magia(dist, vida_rel):
+			return
 	# reação ao golpe que vem
 	_t_defesa -= delta
 	if alvo.luta and alvo.luta.atacando() and alvo.luta.fase() == "preparo" and dist < 2.4:
@@ -102,6 +112,55 @@ func _physics_process(delta: float) -> void:
 		var agress := personalidade("agressividade", 0.5)
 		if _rng.randf() < 0.035 + agress * 0.05:
 			pessoa.luta.pedir("soco" if str(pessoa.luta.golpe.get("tipo")) == "soco" else "chute")
+
+
+## Escolhe uma magia pelo que ela faz (alcance, custo, recarga, dano), sem
+## código por magia: usa as mesmas regras e o mesmo executor do jogador.
+func _usar_magia(dist: float, vida_rel: float) -> bool:
+	var c := pessoa.conjurador
+	var melhor := ""
+	var melhor_v := 0.0
+	var prudencia := personalidade("prudencia", 0.5)
+	for id: String in c.conhecidas():
+		if c.motivo(id) != "":
+			continue
+		var def := Magias.normalizar(Registro.obter("magias", id))
+		if pessoa.atributos.energia < float(def["custo"]) * (0.6 + prudencia * 0.6):
+			continue
+		var tipos := Magias.senha(def)
+		var v := 0.0
+		if "efeito" in tipos or "barreira" in tipos:
+			if vida_rel < 0.55:
+				v = 40.0 * (1.0 - vida_rel)
+		elif "campo" in tipos and def["pecas"][0].get("alvos", "") == "aliados":
+			if vida_rel < 0.5:
+				v = 30.0
+		else:
+			var alc := Magias.alcance(def)
+			if dist > alc * 0.95:
+				continue
+			var dano := Magias.dano_estimado(def)
+			if dano <= 0.0:
+				continue
+			v = dano * _rng.randf_range(0.7, 1.3)
+			if dist < 2.2 and not ("onda" in tipos or "campo" in tipos or "explodir" in tipos and alc < 6.0):
+				v *= 0.25
+			elif dist > 3.0:
+				v *= 1.6
+		if v > melhor_v:
+			melhor_v = v
+			melhor = id
+	if melhor == "" or _rng.randf() > 0.35 + personalidade("agressividade", 0.5) * 0.4:
+		return false
+	var a := alvo
+	var inst := c.usar(melhor, a.global_position + Vector3(0, 1.0, 0), a, func() -> Vector3:
+		return a.global_position + Vector3(0, 1.0, 0) if is_instance_valid(a) else pessoa.global_position + pessoa.frente() * 5.0)
+	if inst == null:
+		return false
+	# solta a carga depois de um tempo (quem é mais agressivo carrega menos)
+	var espera := _rng.randf_range(0.0, 1.2) * (1.0 - personalidade("agressividade", 0.5) * 0.5)
+	get_tree().create_timer(espera, false).timeout.connect(c.soltar)
+	return true
 
 
 func _reagir(dir: Vector3) -> void:

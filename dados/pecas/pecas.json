@@ -1,0 +1,1661 @@
+{
+ "lista": [
+  {
+   "id": "condensar",
+   "nome": "Condensar",
+   "icone": "◉",
+   "descricao": "Junta a energia num núcleo que cresce. Pode ser segurada para carregar mais forte.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s)",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.1,
+     "max": 6,
+     "passo": 0.1
+    },
+    {
+     "id": "tamanho",
+     "nome": "Tamanho do núcleo (m)",
+     "tipo": "numero",
+     "padrao": 0.5,
+     "min": 0.05,
+     "max": 8,
+     "passo": 0.05
+    },
+    {
+     "id": "forma",
+     "nome": "Forma",
+     "tipo": "escolha",
+     "padrao": "esfera",
+     "opcoes": [
+      "esfera",
+      "cristal",
+      "anel",
+      "cubo"
+     ]
+    },
+    {
+     "id": "carregavel",
+     "nome": "Segurar para carregar",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "carga_max",
+     "nome": "Carga máxima (×)",
+     "tipo": "numero",
+     "padrao": 2.0,
+     "min": 1,
+     "max": 4,
+     "passo": 0.1
+    },
+    {
+     "id": "circulo",
+     "nome": "Círculo mágico no chão",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "particulas",
+     "nome": "Partículas sugadas",
+     "tipo": "bool",
+     "padrao": true
+    }
+   ]
+  },
+  {
+   "id": "lancar",
+   "nome": "Lançar",
+   "icone": "➶",
+   "descricao": "Atira o núcleo (ou projéteis novos) na direção da mira.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "velocidade",
+     "nome": "Velocidade (m/s)",
+     "tipo": "numero",
+     "padrao": 28,
+     "min": 2,
+     "max": 160,
+     "passo": 1
+    },
+    {
+     "id": "alcance",
+     "nome": "Alcance (m)",
+     "tipo": "numero",
+     "padrao": 60,
+     "min": 3,
+     "max": 600,
+     "passo": 1
+    },
+    {
+     "id": "movimento",
+     "nome": "Movimento",
+     "tipo": "escolha",
+     "padrao": "reto",
+     "opcoes": [
+      "reto",
+      "arco",
+      "perseguir",
+      "espiral",
+      "rasteiro"
+     ]
+    },
+    {
+     "id": "quantidade",
+     "nome": "Quantidade",
+     "tipo": "numero",
+     "padrao": 1,
+     "min": 1,
+     "max": 16,
+     "passo": 1,
+     "inteiro": true
+    },
+    {
+     "id": "dispersao",
+     "nome": "Abertura (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 90,
+     "passo": 1
+    },
+    {
+     "id": "tamanho",
+     "nome": "Tamanho (m)",
+     "tipo": "numero",
+     "padrao": 0.4,
+     "min": 0.05,
+     "max": 8,
+     "passo": 0.05
+    },
+    {
+     "id": "dano",
+     "nome": "Dano",
+     "tipo": "numero",
+     "padrao": 12,
+     "min": 0,
+     "max": 5000,
+     "passo": 1
+    },
+    {
+     "id": "empurrao",
+     "nome": "Empurrão",
+     "tipo": "numero",
+     "padrao": 2,
+     "min": 0,
+     "max": 60,
+     "passo": 0.5
+    },
+    {
+     "id": "perfura",
+     "nome": "Atravessa pessoas",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "rastro",
+     "nome": "Rastro",
+     "tipo": "bool",
+     "padrao": true
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    },
+    {
+     "id": "potencia",
+     "nome": "Potência no choque",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.1,
+     "max": 5,
+     "passo": 0.1
+    }
+   ]
+  },
+  {
+   "id": "explodir",
+   "nome": "Explodir",
+   "icone": "✸",
+   "descricao": "Explode onde a peça anterior parou: dano em área, empurrão, tremor e cratera.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "raio",
+     "nome": "Raio (m)",
+     "tipo": "numero",
+     "padrao": 4,
+     "min": 0.5,
+     "max": 100000,
+     "passo": 0.5
+    },
+    {
+     "id": "dano",
+     "nome": "Dano",
+     "tipo": "numero",
+     "padrao": 25,
+     "min": 0,
+     "max": 50000,
+     "passo": 1
+    },
+    {
+     "id": "empurrao",
+     "nome": "Empurrão",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 0,
+     "max": 80,
+     "passo": 0.5
+    },
+    {
+     "id": "levantar",
+     "nome": "Joga para cima",
+     "tipo": "bool",
+     "padrao": true
+    },
+    {
+     "id": "cratera",
+     "nome": "Cratera (m de fundo)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 30,
+     "passo": 0.1
+    },
+    {
+     "id": "tremor",
+     "nome": "Tremor da câmera",
+     "tipo": "numero",
+     "padrao": 0.5,
+     "min": 0,
+     "max": 3,
+     "passo": 0.1
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    },
+    {
+     "id": "acerta_dono",
+     "nome": "Acerta quem lançou",
+     "tipo": "bool",
+     "padrao": false
+    }
+   ]
+  },
+  {
+   "id": "feixe",
+   "nome": "Feixe",
+   "icone": "═",
+   "descricao": "Um raio contínuo na direção da mira, que dá dano enquanto dura.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "alcance",
+     "nome": "Alcance (m)",
+     "tipo": "numero",
+     "padrao": 40,
+     "min": 2,
+     "max": 1000,
+     "passo": 1
+    },
+    {
+     "id": "largura",
+     "nome": "Largura (m)",
+     "tipo": "numero",
+     "padrao": 0.5,
+     "min": 0.05,
+     "max": 20,
+     "passo": 0.05
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s)",
+     "tipo": "numero",
+     "padrao": 1.5,
+     "min": 0.1,
+     "max": 10,
+     "passo": 0.1
+    },
+    {
+     "id": "dano",
+     "nome": "Dano por segundo",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 20000,
+     "passo": 1
+    },
+    {
+     "id": "empurrao",
+     "nome": "Empurrão",
+     "tipo": "numero",
+     "padrao": 3,
+     "min": 0,
+     "max": 60,
+     "passo": 0.5
+    },
+    {
+     "id": "perfura",
+     "nome": "Atravessa pessoas",
+     "tipo": "bool",
+     "padrao": true
+    },
+    {
+     "id": "seguir_mira",
+     "nome": "Segue a mira",
+     "tipo": "bool",
+     "padrao": true
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    },
+    {
+     "id": "potencia",
+     "nome": "Potência no choque",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.1,
+     "max": 5,
+     "passo": 0.1
+    }
+   ]
+  },
+  {
+   "id": "onda",
+   "nome": "Onda",
+   "icone": "◌",
+   "descricao": "Um anel que se espalha pelo chão a partir do ponto, empurrando quem pega.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "raio",
+     "nome": "Raio final (m)",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 1,
+     "max": 100000,
+     "passo": 0.5
+    },
+    {
+     "id": "velocidade",
+     "nome": "Velocidade (m/s)",
+     "tipo": "numero",
+     "padrao": 18,
+     "min": 1,
+     "max": 400,
+     "passo": 1
+    },
+    {
+     "id": "dano",
+     "nome": "Dano",
+     "tipo": "numero",
+     "padrao": 10,
+     "min": 0,
+     "max": 20000,
+     "passo": 1
+    },
+    {
+     "id": "empurrao",
+     "nome": "Empurrão",
+     "tipo": "numero",
+     "padrao": 10,
+     "min": 0,
+     "max": 80,
+     "passo": 0.5
+    },
+    {
+     "id": "altura",
+     "nome": "Altura (m)",
+     "tipo": "numero",
+     "padrao": 1.2,
+     "min": 0.2,
+     "max": 40,
+     "passo": 0.1
+    },
+    {
+     "id": "apaga_projeteis",
+     "nome": "Desfaz projéteis fracos",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campo",
+   "nome": "Campo",
+   "icone": "◎",
+   "descricao": "Uma área que fica um tempo: dano ou cura a cada intervalo, e pode puxar ou empurrar.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "raio",
+     "nome": "Raio (m)",
+     "tipo": "numero",
+     "padrao": 5,
+     "min": 0.5,
+     "max": 100000,
+     "passo": 0.5
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s)",
+     "tipo": "numero",
+     "padrao": 4,
+     "min": 0.2,
+     "max": 120,
+     "passo": 0.1
+    },
+    {
+     "id": "intervalo",
+     "nome": "Intervalo (s)",
+     "tipo": "numero",
+     "padrao": 0.5,
+     "min": 0.1,
+     "max": 10,
+     "passo": 0.1
+    },
+    {
+     "id": "dano",
+     "nome": "Dano por vez",
+     "tipo": "numero",
+     "padrao": 5,
+     "min": 0,
+     "max": 10000,
+     "passo": 1
+    },
+    {
+     "id": "cura",
+     "nome": "Cura por vez",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 10000,
+     "passo": 1
+    },
+    {
+     "id": "puxar",
+     "nome": "Puxar (negativo empurra)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -60,
+     "max": 60,
+     "passo": 0.5
+    },
+    {
+     "id": "alvos",
+     "nome": "Quem pega",
+     "tipo": "escolha",
+     "padrao": "inimigos",
+     "opcoes": [
+      "inimigos",
+      "aliados",
+      "todos"
+     ]
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    },
+    {
+     "id": "cupula",
+     "nome": "Mostrar cúpula",
+     "tipo": "bool",
+     "padrao": true
+    }
+   ]
+  },
+  {
+   "id": "barreira",
+   "nome": "Barreira",
+   "icone": "⛉",
+   "descricao": "Ergue uma cúpula ou parede que segura projéteis e feixes até a vida dela acabar.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "forma",
+     "nome": "Forma",
+     "tipo": "escolha",
+     "padrao": "cupula",
+     "opcoes": [
+      "cupula",
+      "parede"
+     ]
+    },
+    {
+     "id": "raio",
+     "nome": "Raio ou largura (m)",
+     "tipo": "numero",
+     "padrao": 2.5,
+     "min": 0.5,
+     "max": 200,
+     "passo": 0.5
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s)",
+     "tipo": "numero",
+     "padrao": 6,
+     "min": 0.5,
+     "max": 120,
+     "passo": 0.5
+    },
+    {
+     "id": "vida",
+     "nome": "Resistência",
+     "tipo": "numero",
+     "padrao": 80,
+     "min": 1,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "segue",
+     "nome": "Acompanha quem lançou",
+     "tipo": "bool",
+     "padrao": true
+    }
+   ]
+  },
+  {
+   "id": "avancar",
+   "nome": "Avançar",
+   "icone": "»",
+   "descricao": "Leva quem lançou para a frente: investida rápida ou teleporte até a mira.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "modo",
+     "nome": "Como",
+     "tipo": "escolha",
+     "padrao": "investida",
+     "opcoes": [
+      "investida",
+      "teleporte"
+     ]
+    },
+    {
+     "id": "distancia",
+     "nome": "Distância (m)",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 1,
+     "max": 500,
+     "passo": 0.5
+    },
+    {
+     "id": "dano",
+     "nome": "Dano em quem passa",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 5000,
+     "passo": 1
+    },
+    {
+     "id": "empurrao",
+     "nome": "Empurrão",
+     "tipo": "numero",
+     "padrao": 4,
+     "min": 0,
+     "max": 60,
+     "passo": 0.5
+    }
+   ]
+  },
+  {
+   "id": "orbitais",
+   "nome": "Orbitais",
+   "icone": "✦",
+   "descricao": "Cria formas que giram em volta e vão atrás do inimigo mais perto, depois voltam.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "quantidade",
+     "nome": "Quantidade",
+     "tipo": "numero",
+     "padrao": 6,
+     "min": 1,
+     "max": 24,
+     "passo": 1,
+     "inteiro": true
+    },
+    {
+     "id": "forma",
+     "nome": "Forma",
+     "tipo": "escolha",
+     "padrao": "espada",
+     "opcoes": [
+      "espada",
+      "lanca",
+      "cristal",
+      "esfera"
+     ]
+    },
+    {
+     "id": "raio_orbita",
+     "nome": "Raio da órbita (m)",
+     "tipo": "numero",
+     "padrao": 1.6,
+     "min": 0.3,
+     "max": 20,
+     "passo": 0.1
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s)",
+     "tipo": "numero",
+     "padrao": 10,
+     "min": 1,
+     "max": 120,
+     "passo": 0.5
+    },
+    {
+     "id": "alcance_busca",
+     "nome": "Procura até (m)",
+     "tipo": "numero",
+     "padrao": 14,
+     "min": 1,
+     "max": 200,
+     "passo": 1
+    },
+    {
+     "id": "dano",
+     "nome": "Dano por golpe",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 0,
+     "max": 5000,
+     "passo": 1
+    },
+    {
+     "id": "velocidade",
+     "nome": "Velocidade (m/s)",
+     "tipo": "numero",
+     "padrao": 22,
+     "min": 2,
+     "max": 150,
+     "passo": 1
+    },
+    {
+     "id": "intervalo",
+     "nome": "Intervalo entre ataques (s)",
+     "tipo": "numero",
+     "padrao": 0.8,
+     "min": 0.1,
+     "max": 10,
+     "passo": 0.1
+    }
+   ]
+  },
+  {
+   "id": "corrente",
+   "nome": "Corrente",
+   "icone": "ϟ",
+   "descricao": "Salta do alvo atingido para outros perto que ainda não foram atingidos; o dano cai a cada salto.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "saltos",
+     "nome": "Saltos",
+     "tipo": "numero",
+     "padrao": 4,
+     "min": 1,
+     "max": 30,
+     "passo": 1,
+     "inteiro": true
+    },
+    {
+     "id": "alcance_salto",
+     "nome": "Distância do salto (m)",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 1,
+     "max": 100,
+     "passo": 0.5
+    },
+    {
+     "id": "dano",
+     "nome": "Dano",
+     "tipo": "numero",
+     "padrao": 14,
+     "min": 0,
+     "max": 10000,
+     "passo": 1
+    },
+    {
+     "id": "queda",
+     "nome": "Perde por salto (%)",
+     "tipo": "numero",
+     "padrao": 20,
+     "min": 0,
+     "max": 90,
+     "passo": 1
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "efeito",
+   "nome": "Efeito",
+   "icone": "✚",
+   "descricao": "Põe um efeito direto: cura, estado bom ou ruim, em si, em aliados perto ou no alvo da mira.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "alvo",
+     "nome": "Em quem",
+     "tipo": "escolha",
+     "padrao": "si",
+     "opcoes": [
+      "si",
+      "aliados_perto",
+      "alvo_mira"
+     ]
+    },
+    {
+     "id": "raio",
+     "nome": "Raio (aliados)",
+     "tipo": "numero",
+     "padrao": 6,
+     "min": 1,
+     "max": 1000,
+     "passo": 0.5
+    },
+    {
+     "id": "cura",
+     "nome": "Cura",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 50000,
+     "passo": 1
+    },
+    {
+     "id": "energia",
+     "nome": "Devolve energia",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 50000,
+     "passo": 1
+    },
+    {
+     "id": "estado",
+     "nome": "Estado",
+     "tipo": "escolha",
+     "padrao": "fortalecer",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento"
+     ]
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração do estado (s)",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 0.5,
+     "max": 600,
+     "passo": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -239,5 +239,7 @@ static func impacto(nome: String, pos: Vector3, dir: Vector3) -> void:
 			luz(pos, Color(0.6, 0.75, 1.0), 2.5, 4.0, 0.2)
 		"defesa":
 			faiscas(pos, -dir + Vector3.UP * 0.5, Color(0.85, 0.85, 0.9), 8, 0.7)
+		"nenhum":
+			pass
 		_:
 			faiscas(pos, -dir, Color(1, 1, 1), 8, 0.7)

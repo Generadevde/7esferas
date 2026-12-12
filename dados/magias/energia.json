@@ -1,0 +1,499 @@
+{
+ "lista": [
+  {
+   "id": "esfera_cinergica",
+   "nome": "Esfera Cinérgica",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Uma esfera vermelha que se condensa e depois dá a grande explosão.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 35,
+   "recarga": 8,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mao",
+     "visual": "plasma",
+     "cor": "esfera",
+     "cor2": "clara",
+     "duracao": 1.3,
+     "tamanho": 0.55,
+     "carregavel": true,
+     "carga_max": 2.0,
+     "circulo": true,
+     "brilho": 1.0
+    },
+    {
+     "tipo": "lancar",
+     "visual": "plasma",
+     "velocidade": 24,
+     "alcance": 90,
+     "tamanho": 0.55,
+     "dano": 10,
+     "empurrao": 3,
+     "rastro": true,
+     "potencia": 1.6,
+     "brilho": 1.0
+    },
+    {
+     "tipo": "explodir",
+     "visual": "plasma",
+     "raio": 7,
+     "dano": 60,
+     "empurrao": 14,
+     "levantar": true,
+     "cratera": 2.2,
+     "tremor": 1.6,
+     "brilho": 1.0
+    }
+   ],
+   "fonte": "REGRAS: exemplos de técnicas"
+  },
+  {
+   "id": "olho_da_marquesa",
+   "nome": "Olho da Marquesa",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Função lendária: lança uma grande quantidade de energia pelos olhos.",
+   "raridade": "lendaria",
+   "escala": "edificio",
+   "aprender": "meditacao",
+   "inicial": false,
+   "custo": 90,
+   "recarga": 25,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "olhos",
+     "visual": "plasma",
+     "duracao": 0.9,
+     "tamanho": 0.22,
+     "particulas": true,
+     "circulo": true,
+     "brilho": 1.2
+    },
+    {
+     "tipo": "feixe",
+     "origem": "olhos",
+     "visual": "plasma",
+     "cor2": "clara",
+     "alcance": 140,
+     "largura": 0.9,
+     "duracao": 3.2,
+     "dano": 85,
+     "empurrao": 6,
+     "perfura": true,
+     "seguir_mira": true,
+     "potencia": 2.6,
+     "brilho": 1.1
+    }
+   ],
+   "fonte": "REGRAS: exemplos de técnicas"
+  },
+  {
+   "id": "espadas_do_sentinela",
+   "nome": "Espadas do Sentinela",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Materializa seis espadas no ar; cada uma procura o inimigo mais próximo, investe e retorna à órbita.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 14,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "orbitais",
+     "origem": "si",
+     "visual": "plasma",
+     "cor2": "clara",
+     "quantidade": 6,
+     "forma": "espada",
+     "raio_orbita": 1.5,
+     "duracao": 12,
+     "alcance_busca": 16,
+     "dano": 9,
+     "velocidade": 26,
+     "intervalo": 0.55
+    }
+   ],
+   "fonte": "Catálogo 001"
+  },
+  {
+   "id": "lanca_solar",
+   "nome": "Lança Solar",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Carrega um núcleo luminoso e dispara uma lança perfurante com rastro dourado.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 18,
+   "recarga": 2.5,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mao",
+     "visual": "plasma",
+     "cor": "F2B13A",
+     "cor2": "FFF3C4",
+     "duracao": 0.7,
+     "tamanho": 0.35,
+     "carregavel": true,
+     "carga_max": 1.8
+    },
+    {
+     "tipo": "lancar",
+     "visual": "plasma",
+     "cor": "F2B13A",
+     "cor2": "FFE08A",
+     "velocidade": 70,
+     "alcance": 120,
+     "tamanho": 0.3,
+     "dano": 26,
+     "empurrao": 4,
+     "perfura": true,
+     "rastro": true,
+     "potencia": 1.3
+    }
+   ],
+   "fonte": "Catálogo 002"
+  },
+  {
+   "id": "pulso_arcano",
+   "nome": "Pulso Arcano",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Expande um anel energético que empurra inimigos e dissipa projéteis frágeis.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 15,
+   "recarga": 5,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "onda",
+     "origem": "chao",
+     "visual": "plasma",
+     "cor2": "clara",
+     "raio": 9,
+     "velocidade": 22,
+     "dano": 8,
+     "empurrao": 12,
+     "altura": 1.4,
+     "apaga_projeteis": true
+    }
+   ],
+   "fonte": "Catálogo 003"
+  },
+  {
+   "id": "relampago_em_cadeia",
+   "nome": "Relâmpago em Cadeia",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Salta entre alvos próximos ainda não atingidos; dano diminui a cada salto.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 22,
+   "recarga": 4,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "corrente",
+     "origem": "mao",
+     "visual": "eletricidade",
+     "cor": "8FB8FF",
+     "cor2": "E8F2FF",
+     "saltos": 5,
+     "alcance_salto": 9,
+     "dano": 18,
+     "queda": 18
+    }
+   ],
+   "fonte": "Catálogo 004"
+  },
+  {
+   "id": "barreira_prismatica",
+   "nome": "Barreira Prismática",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Ergue uma cúpula que segura ataques e gasta a sua resistência ao bloquear.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 25,
+   "recarga": 12,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "barreira",
+     "origem": "si",
+     "visual": "cristal",
+     "cor2": "FFD9F0",
+     "forma": "cupula",
+     "raio": 2.6,
+     "duracao": 8,
+     "vida": 140,
+     "segue": true
+    }
+   ],
+   "fonte": "Catálogo 005 (sem refração de feixes por enquanto)"
+  },
+  {
+   "id": "olho_do_sol",
+   "nome": "Olho do Sol",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Dispara um feixe ocular canalizado que acompanha a mira e acumula calor no alvo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 24,
+   "recarga": 7,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "feixe",
+     "origem": "olhos",
+     "visual": "fogo",
+     "cor": "FF9A2E",
+     "cor2": "FFE7B0",
+     "alcance": 45,
+     "largura": 0.35,
+     "duracao": 2.5,
+     "dano": 22,
+     "empurrao": 1,
+     "perfura": false,
+     "seguir_mira": true,
+     "estado": "queimadura"
+    }
+   ],
+   "fonte": "Catálogo 008"
+  },
+  {
+   "id": "estrela_cadente",
+   "nome": "Estrela Cadente",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Lança um núcleo energético em arco que se divide em fragmentos ao impactar.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 26,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "lancar",
+     "origem": "mao",
+     "visual": "cosmica",
+     "cor2": "clara",
+     "movimento": "arco",
+     "velocidade": 22,
+     "alcance": 70,
+     "tamanho": 0.5,
+     "dano": 14,
+     "empurrao": 4
+    },
+    {
+     "tipo": "explodir",
+     "visual": "cosmica",
+     "raio": 2.5,
+     "dano": 12,
+     "empurrao": 5,
+     "tremor": 0.4
+    },
+    {
+     "tipo": "lancar",
+     "quando": "depois",
+     "visual": "cosmica",
+     "quantidade": 5,
+     "dispersao": 120,
+     "movimento": "arco",
+     "velocidade": 12,
+     "alcance": 10,
+     "tamanho": 0.2,
+     "dano": 8,
+     "empurrao": 2,
+     "rastro": true
+    }
+   ],
+   "fonte": "Catálogo 009"
+  },
+  {
+   "id": "descarga_de_sobrecarga",
+   "nome": "Descarga de Sobrecarga",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Libera a carga armazenada em explosão; a força cresce conforme o acúmulo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 9,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "peito",
+     "visual": "eletricidade",
+     "cor2": "clara",
+     "duracao": 0.6,
+     "tamanho": 0.5,
+     "carregavel": true,
+     "carga_max": 3.5,
+     "circulo": true
+    },
+    {
+     "tipo": "explodir",
+     "origem": "si",
+     "visual": "eletricidade",
+     "raio": 6,
+     "dano": 22,
+     "empurrao": 12,
+     "tremor": 1.0
+    }
+   ],
+   "fonte": "Catálogo 013"
+  },
+  {
+   "id": "aneis_de_repulsao",
+   "nome": "Anéis de Repulsão",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Emite anéis concêntricos sucessivos que repelem criaturas.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 24,
+   "recarga": 8,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "onda",
+     "origem": "chao",
+     "visual": "plasma",
+     "raio": 6,
+     "velocidade": 16,
+     "dano": 3,
+     "empurrao": 9,
+     "altura": 1.0
+    },
+    {
+     "tipo": "onda",
+     "origem": "anterior",
+     "visual": "plasma",
+     "raio": 8,
+     "velocidade": 18,
+     "dano": 3,
+     "empurrao": 11,
+     "altura": 1.0
+    },
+    {
+     "tipo": "onda",
+     "origem": "anterior",
+     "visual": "plasma",
+     "raio": 10,
+     "velocidade": 20,
+     "dano": 3,
+     "empurrao": 13,
+     "altura": 1.0
+    }
+   ],
+   "fonte": "Catálogo 015"
+  },
+  {
+   "id": "canhao_de_aurora",
+   "nome": "Canhão de Aurora",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Acumula energia em círculos giratórios e libera um feixe.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 45,
+   "recarga": 14,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mao",
+     "visual": "espiritual",
+     "cor": "5FE0C8",
+     "cor2": "E0FFF8",
+     "duracao": 1.6,
+     "tamanho": 0.6,
+     "circulo": true,
+     "carregavel": true,
+     "carga_max": 2.2
+    },
+    {
+     "tipo": "feixe",
+     "visual": "espiritual",
+     "cor": "5FE0C8",
+     "cor2": "E0FFF8",
+     "alcance": 80,
+     "largura": 0.9,
+     "duracao": 1.8,
+     "dano": 55,
+     "empurrao": 5,
+     "perfura": true,
+     "seguir_mira": false,
+     "potencia": 1.8
+    }
+   ],
+   "fonte": "Catálogo 024 (feixe sem as três fases por enquanto)"
+  },
+  {
+   "id": "chuva_de_fagulhas",
+   "nome": "Chuva de Fagulhas",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Distribui microprojéteis em cone; cada impacto cria faíscas e pequeno dano.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 14,
+   "recarga": 3,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "lancar",
+     "origem": "mao",
+     "visual": "fogo",
+     "cor": "FFB347",
+     "cor2": "FFF0C0",
+     "quantidade": 12,
+     "dispersao": 40,
+     "velocidade": 36,
+     "alcance": 25,
+     "tamanho": 0.1,
+     "dano": 4,
+     "empurrao": 0.5,
+     "rastro": true
+    }
+   ],
+   "fonte": "Catálogo 028"
+  }
+ ]
+}

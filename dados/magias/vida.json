@@ -1,0 +1,91 @@
+{
+ "lista": [
+  {
+   "id": "toque_restaurador",
+   "nome": "Toque Restaurador",
+   "esfera": "vida",
+   "tipo": "funcao",
+   "descricao": "Cura um aliado (ou a si mesmo) e mostra uma luz orgânica pulsante.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 22,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "efeito",
+     "origem": "si",
+     "visual": "natureza",
+     "cor2": "B8FFC8",
+     "alvo": "si",
+     "cura": 35,
+     "estado": "regenerar",
+     "duracao": 4
+    }
+   ],
+   "fonte": "Catálogo 061"
+  },
+  {
+   "id": "circulo_de_regeneracao",
+   "nome": "Círculo de Regeneração",
+   "esfera": "vida",
+   "tipo": "funcao",
+   "descricao": "Área que restaura vida periodicamente enquanto aliados permanecem dentro dela.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 16,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "campo",
+     "origem": "chao",
+     "visual": "natureza",
+     "cor2": "B8FFC8",
+     "raio": 4.5,
+     "duracao": 8,
+     "intervalo": 1.0,
+     "dano": 0,
+     "cura": 7,
+     "alvos": "aliados",
+     "cupula": false
+    }
+   ],
+   "fonte": "Catálogo 062"
+  },
+  {
+   "id": "veneno_progressivo",
+   "nome": "Veneno Progressivo",
+   "esfera": "vida",
+   "tipo": "funcao",
+   "descricao": "Aplica toxina que ganha intensidade por acúmulo e passa depois de um tempo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 12,
+   "recarga": 1.5,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "lancar",
+     "origem": "mao",
+     "visual": "natureza",
+     "cor": "7FD13B",
+     "cor2": "D8FF9A",
+     "velocidade": 32,
+     "alcance": 40,
+     "tamanho": 0.25,
+     "dano": 4,
+     "empurrao": 0.5,
+     "estado": "veneno"
+    }
+   ],
+   "fonte": "Catálogo 064"
+  }
+ ]
+}

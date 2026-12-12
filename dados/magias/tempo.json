@@ -1,0 +1,42 @@
+{
+ "lista": [
+  {
+   "id": "relampago_atrasado",
+   "nome": "Relâmpago Atrasado",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "Marca o chão com runas e dispara um relâmpago depois de um atraso, mesmo que quem lançou se afaste.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 22,
+   "recarga": 5,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mira",
+     "visual": "temporal",
+     "cor2": "FFF3C4",
+     "duracao": 1.6,
+     "tamanho": 0.3,
+     "circulo": true,
+     "particulas": false
+    },
+    {
+     "tipo": "explodir",
+     "visual": "eletricidade",
+     "cor": "D4B13A",
+     "cor2": "FFF6D0",
+     "raio": 3.5,
+     "dano": 40,
+     "empurrao": 6,
+     "tremor": 0.7,
+     "estado": "atordoar"
+    }
+   ],
+   "fonte": "Catálogo 192"
+  }
+ ]
+}

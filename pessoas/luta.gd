@@ -249,7 +249,7 @@ func defender_golpe(info: Dictionary) -> Dictionary:
 		d.y = 0
 		if d.length() > 0.05 and pessoa.frente().angle_to(d) > deg_to_rad(100):
 			return {"dano": info["dano"], "resultado": "acerto"}   # pelas costas
-	if _t_defesa <= JANELA_APARAR and not info.get("quebra_guarda", false):
+	if _t_defesa <= JANELA_APARAR and not info.get("quebra_guarda", false) and not info.get("magia", false):
 		aparou.emit(de)
 		return {"dano": 0.0, "resultado": "aparado"}
 	if info.get("quebra_guarda", false):

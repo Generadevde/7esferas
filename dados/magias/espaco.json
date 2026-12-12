@@ -1,0 +1,145 @@
+{
+ "lista": [
+  {
+   "id": "teleporte_ocular",
+   "nome": "Teleporte Ocular",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Escolhe o lugar pela direção do olhar e leva quem lança até lá, com brilho nos olhos.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 18,
+   "recarga": 4,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "olhos",
+     "visual": "vazio",
+     "cor2": "clara",
+     "duracao": 0.3,
+     "tamanho": 0.12,
+     "particulas": false
+    },
+    {
+     "tipo": "avancar",
+     "modo": "teleporte",
+     "visual": "vazio",
+     "distancia": 25
+    }
+   ],
+   "fonte": "Catálogo 145"
+  },
+  {
+   "id": "buraco_negro",
+   "nome": "Buraco Negro",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Núcleo escuro que atrai pessoas e projéteis, causa dano e colapsa depois de um tempo.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 55,
+   "recarga": 22,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mira",
+     "visual": "vazio",
+     "cor": "4C7BE8",
+     "cor2": "B8C8FF",
+     "duracao": 0.8,
+     "tamanho": 1.1,
+     "particulas": true
+    },
+    {
+     "tipo": "campo",
+     "origem": "anterior",
+     "visual": "vazio",
+     "raio": 9,
+     "duracao": 4,
+     "intervalo": 0.4,
+     "dano": 5,
+     "puxar": 9,
+     "alvos": "inimigos",
+     "cupula": false
+    },
+    {
+     "tipo": "explodir",
+     "visual": "vazio",
+     "cor": "4C7BE8",
+     "cor2": "B8C8FF",
+     "raio": 6,
+     "dano": 35,
+     "empurrao": 12,
+     "tremor": 1.2
+    }
+   ],
+   "fonte": "Catálogo 146"
+  },
+  {
+   "id": "corte_espacial",
+   "nome": "Corte Espacial",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Dano em linha instantânea, sem projétil viajando.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 26,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "feixe",
+     "origem": "mao",
+     "visual": "vazio",
+     "cor2": "E0E8FF",
+     "alcance": 30,
+     "largura": 0.12,
+     "duracao": 0.18,
+     "dano": 160,
+     "empurrao": 2,
+     "perfura": true,
+     "seguir_mira": false,
+     "potencia": 1.5
+    }
+   ],
+   "fonte": "Catálogo 151"
+  },
+  {
+   "id": "repulsor_de_massa",
+   "nome": "Repulsor de Massa",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Repele quem está perto com força maior quanto mais perto estiver.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 18,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "campo",
+     "origem": "si",
+     "visual": "cosmica",
+     "raio": 6,
+     "duracao": 0.8,
+     "intervalo": 0.8,
+     "dano": 4,
+     "puxar": -30,
+     "alvos": "inimigos",
+     "cupula": true
+    }
+   ],
+   "fonte": "Catálogo 161"
+  }
+ ]
+}

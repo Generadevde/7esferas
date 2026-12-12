@@ -32,6 +32,8 @@ var atributos := Atributos.new()
 var corpo: Corpo
 var mundo: Mundo
 var luta: Luta
+var estados: Estados
+var conjurador: Conjurador
 var eh_jogador := false
 var raio_alvo := 0.32
 
@@ -93,6 +95,10 @@ func _ready() -> void:
 	add_child(corpo)
 	luta = Luta.new(self)
 	add_child(luta)
+	estados = Estados.new(self)
+	add_child(estados)
+	conjurador = Conjurador.new(self)
+	add_child(conjurador)
 	if ficha.has("atributos"):
 		atributos.restaurar(ficha["atributos"])
 	else:
@@ -555,6 +561,9 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		VFX.impacto("defesa", ponto, dir)
 		Evolucao.treinar(self, "defesa", 0.6)
 		_empurrao += dir * float(info.get("empurrao", 1.0)) * 0.3
+	elif bool(info.get("leve", false)):
+		# dano contínuo (feixe, campo): sem parar a pessoa a cada toque
+		_empurrao += dir * float(info.get("empurrao", 0.0)) * 0.5
 	else:
 		var forte := bool(info.get("forte", false))
 		Sons.tocar_3d("acerto_forte" if forte else "acerto", ponto, 0.0)
@@ -579,7 +588,11 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	if de is Pessoa and de != self:
 		var quem := de as Pessoa
 		var treino := 0.15 if bool(ficha.get("boneco", false)) else 1.0
-		Evolucao.treinar(quem, "forca", (1.3 if str(info.get("tipo")) == "chute" else 1.0) * treino)
+		if str(info.get("tipo")) == "magia":
+			Evolucao.treinar(quem, "fluxo", 0.5 * treino)
+			Evolucao.treinar(quem, "forca_funcional", 0.4 * treino)
+		else:
+			Evolucao.treinar(quem, "forca", (1.3 if str(info.get("tipo")) == "chute" else 1.0) * treino)
 		if str(info.get("tipo")) == "chute":
 			Evolucao.treinar(quem, "agilidade", 0.3 * treino)
 		Evolucao.ganhar_xp(quem, dano_real * (0.5 if treino >= 1.0 else 0.12), "luta")

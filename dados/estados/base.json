@@ -1,0 +1,131 @@
+{
+ "lista": [
+  {
+   "id": "queimadura",
+   "nome": "Queimadura",
+   "cor": "FF7A2E",
+   "duracao": 4,
+   "dano_por_segundo": 4,
+   "acumula": 3,
+   "mods": []
+  },
+  {
+   "id": "veneno",
+   "nome": "Veneno",
+   "cor": "7FD13B",
+   "duracao": 8,
+   "dano_por_segundo": 2.5,
+   "acumula": 5,
+   "mods": [
+    {
+     "atributo": "regen_vida",
+     "op": "multiplicar",
+     "valor": 0
+    }
+   ]
+  },
+  {
+   "id": "gelo",
+   "nome": "Gelo",
+   "cor": "8FD8FF",
+   "duracao": 3,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "velocidade",
+     "op": "multiplicar",
+     "valor": 0.45
+    },
+    {
+     "atributo": "agilidade",
+     "op": "multiplicar",
+     "valor": 0.6
+    }
+   ]
+  },
+  {
+   "id": "atordoar",
+   "nome": "Atordoado",
+   "cor": "F2E27A",
+   "duracao": 1.2,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "atordoa": true
+  },
+  {
+   "id": "fraqueza",
+   "nome": "Fraqueza",
+   "cor": "9A7FB8",
+   "duracao": 8,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "forca",
+     "op": "multiplicar",
+     "valor": 0.7
+    },
+    {
+     "atributo": "defesa",
+     "op": "multiplicar",
+     "valor": 0.7
+    }
+   ]
+  },
+  {
+   "id": "fortalecer",
+   "nome": "Fortalecido",
+   "cor": "F2B13A",
+   "duracao": 10,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "forca",
+     "op": "multiplicar",
+     "valor": 1.3
+    },
+    {
+     "atributo": "defesa",
+     "op": "multiplicar",
+     "valor": 1.3
+    }
+   ]
+  },
+  {
+   "id": "regenerar",
+   "nome": "Regeneração",
+   "cor": "5FE08A",
+   "duracao": 8,
+   "dano_por_segundo": -5,
+   "acumula": 1,
+   "mods": []
+  },
+  {
+   "id": "lentidao",
+   "nome": "Lentidão",
+   "cor": "6C8FD8",
+   "duracao": 4,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "velocidade",
+     "op": "multiplicar",
+     "valor": 0.6
+    }
+   ]
+  },
+  {
+   "id": "sangramento",
+   "nome": "Sangramento",
+   "cor": "C2283A",
+   "duracao": 6,
+   "dano_por_segundo": 3,
+   "acumula": 4,
+   "mods": []
+  }
+ ]
+}

@@ -98,9 +98,12 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	var de: Node = info.get("de")
 	if de is Pessoa:
 		var p := de as Pessoa
-		Evolucao.treinar(p, "forca", 0.25)
+		if str(info.get("tipo", "")) == "magia":
+			Evolucao.treinar(p, "fluxo", 0.15)
+		else:
+			Evolucao.treinar(p, "forca", 0.25)
+			p.congelar(0.05)
 		Evolucao.ganhar_xp(p, dano * 0.12, "treino")
-		p.congelar(0.05)
 	Barramento.emitir("dano", {"alvo": "boneco", "origem": Pessoa._id_de(de), "valor": dano, "posicao": ponto, "tipo": str(info.get("tipo", ""))})
 	return {"resultado": "acerto", "dano": dano}
 

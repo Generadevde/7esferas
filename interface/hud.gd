@@ -65,6 +65,8 @@ func _ready() -> void:
 	_montar_botoes_mapa()
 	_montar_barra_magias()
 	_montar_atalhos()
+	Barramento.ouvir("magia_negada", _ao_negar)
+	Barramento.ouvir("magia_lancada", _ao_lancar)
 	aviso = Label.new()
 	aviso.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	aviso.position.y = 150
@@ -263,7 +265,7 @@ func _montar_atalhos() -> void:
 		b.acao = it[1]
 		b.tecla = Config.nome_tecla(it[1])
 		b.tooltip_text = it[2]
-		b.desligado = it[1] in ["inventario", "grimorio"]
+		b.desligado = it[1] == "inventario"
 		ancorar(b, Vector2(0, 1), Vector2(26 + i * 70, -98), Vector2(62, 76))
 		add_child(b)
 		_botoes_atalho.append(b)
@@ -604,6 +606,52 @@ func _desenhar_minimapa() -> void:
 
 # ---------------------------------------------------------------- por quadro
 
+## Barra de magias: ícone, recarga e se dá para pagar.
+func _atualizar_slots() -> void:
+	var c := pessoa.conjurador
+	if c == null:
+		return
+	for i in slots.size():
+		var s: SlotHud = slots[i]
+		var id := c.id_do_slot(i)
+		if id == "":
+			s.magia = {}
+			s.vazio = true
+			s.recarga = 0.0
+			s.tooltip_text = ""
+			continue
+		var def := Registro.obter("magias", id)
+		s.magia = def
+		s.vazio = def.is_empty()
+		s.cor = Config.cor_esfera(str(def.get("esfera", "")))
+		s.recarga = c.recarga(id)
+		s.modulate = Color(1, 1, 1) if pessoa.atributos.energia >= float(def.get("custo", 0.0)) else Color(1, 0.75, 0.75)
+
+
+func _ao_negar(d: Dictionary) -> void:
+	if pessoa == null or str(d.get("alvo", "")) != str(pessoa.ficha.get("id", "")):
+		return
+	var i := int(d.get("slot", -1))
+	if i >= 0 and i < slots.size():
+		(slots[i] as SlotHud).negar()
+	if str(d.get("motivo", "")) == "vazio":
+		avisar("Nenhuma magia aqui (%s abre as magias)" % Config.nome_tecla("grimorio"), 1.6)
+
+
+func _ao_lancar(d: Dictionary) -> void:
+	if pessoa == null or str(d.get("origem", "")) != str(pessoa.ficha.get("id", "")):
+		return
+	var c := pessoa.conjurador
+	for i in slots.size():
+		if c.id_do_slot(i) == str(d.get("magia", "")):
+			(slots[i] as SlotHud).piscar()
+
+
+func _exit_tree() -> void:
+	Barramento.parar("magia_negada", _ao_negar)
+	Barramento.parar("magia_lancada", _ao_lancar)
+
+
 func avisar(texto: String, seg := 2.5) -> void:
 	aviso.text = texto
 	aviso.modulate.a = 1.0
@@ -615,6 +663,7 @@ func _process(delta: float) -> void:
 		return
 	if _retrato_sujo:
 		_atualizar_retrato()
+	_atualizar_slots()
 	_t_mapa -= delta
 	if _t_mapa <= 0.0:
 		_t_mapa = 0.12
