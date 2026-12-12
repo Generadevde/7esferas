@@ -256,7 +256,7 @@ static func losango(c: CanvasItem, p: Vector2, t: float, cor: Color, borda: Colo
 # ---------------------------------------------------------------- atalhos
 
 func _montar_atalhos() -> void:
-	var itens := [["capacete", "personagem", "Personagem"], ["bolsa", "inventario", "Inventário (chega com os itens)"],
+	var itens := [["capacete", "personagem", "Personagem"], ["bolsa", "inventario", "Inventário"],
 		["livro", "grimorio", "Magias"], ["mapa", "mapa", "Mapa do mundo"]]
 	for i in itens.size():
 		var it: Array = itens[i]
@@ -265,7 +265,6 @@ func _montar_atalhos() -> void:
 		b.acao = it[1]
 		b.tecla = Config.nome_tecla(it[1])
 		b.tooltip_text = it[2]
-		b.desligado = it[1] == "inventario"
 		ancorar(b, Vector2(0, 1), Vector2(26 + i * 70, -98), Vector2(62, 76))
 		add_child(b)
 		_botoes_atalho.append(b)

@@ -255,7 +255,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("personagem"):
 		abrir_tela("personagem")
 	elif e.is_action_pressed("inventario") and pronto:
-		hud.avisar("O inventário chega junto com os itens", 2.0)
+		abrir_tela("inventario")
 	elif e.is_action_pressed("grimorio"):
 		abrir_tela("grimorio")
 	elif e.is_action_pressed("meditar"):
@@ -273,6 +273,26 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 ## Abre uma das telas por cima do jogo (mapa, diário, personagem). Pausa o mundo.
+func abrir_comercio(npc: Pessoa) -> void:
+	if tela_aberta and is_instance_valid(tela_aberta):
+		tela_aberta.queue_free()
+	var t := TelaComercio.new()
+	t.jogador = jogador
+	t.npc = npc
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
+func abrir_craft(funcao: String) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)):
+		return
+	var t := TelaCraft.new()
+	t.jogador = jogador
+	t.funcao = funcao
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
 func abrir_conversa(npc: Pessoa) -> void:
 	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)) or not jogador.viva() or npc == null:
 		return
@@ -312,6 +332,10 @@ func abrir_tela(tipo: String) -> void:
 			var md := TelaMeditacao.new()
 			md.jogador = jogador
 			t = md
+		"inventario":
+			var iv := TelaInventario.new()
+			iv.jogador = jogador
+			t = iv
 		"grimorio":
 			var g := TelaGrimorio.new()
 			g.jogador = jogador

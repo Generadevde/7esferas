@@ -79,6 +79,13 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	for d: Dictionary in Registro.todos("construcoes"):
 		refazer_construcao(str(d["id"]))
 	Projeto.coletor("construcoes", estado_construcoes)
+	for ic: Dictionary in Projeto.estado.get("itens_no_chao", []):
+		var pp: Array = ic.get("pos", [0, 0, 0])
+		ItemNoChao.criar(Vector3(float(pp[0]), float(pp[1]), float(pp[2])), ic.get("conteudo", {}), self)
+	Projeto.coletor("itens_no_chao", func() -> Array:
+		return get_tree().get_nodes_in_group("itens_no_chao").map(func(n: Node) -> Dictionary: return (n as ItemNoChao).estado()))
+	Barramento.ouvir("morte", _ao_morrer)
+	Barramento.ouvir("loot", _ao_loot)
 	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
 		if tipo == "construcoes":
 			refazer_construcao(_id)
@@ -135,6 +142,34 @@ var _mats := {}
 ## Propriedades do material do chão num ponto (velocidade, som do passo…).
 func chao_em(p: Vector3) -> Dictionary:
 	return _mats.get(dados.material_em(p.x, p.z), {})
+
+
+func _exit_tree() -> void:
+	Barramento.parar("morte", _ao_morrer)
+	Barramento.parar("loot", _ao_loot)
+
+
+## Quem morre deixa o que tinha no chão (uma vez só: sai da ficha).
+func _ao_morrer(d: Dictionary) -> void:
+	var p := MarcasPessoa.achar_pessoa(str(d.get("alvo", "")))
+	if p == null or p.mundo != self or p.eh_jogador:
+		return
+	var c := {"itens": (p.ficha.get("inventario", []) as Array).duplicate(true), "ouro": Inventario.ouro(p.ficha)}
+	for slot: String in (p.ficha.get("equip", {}) as Dictionary):
+		(c["itens"] as Array).append({"id": str(p.ficha["equip"][slot]), "qtd": 1})
+	p.ficha["inventario"] = []
+	p.ficha["equip"] = {}
+	p.ficha["ouro"] = 0
+	ItemNoChao.criar(p.global_position, c, self)
+
+
+## Baú quebrado espalha o que tinha (o aberto vai direto para quem abriu).
+func _ao_loot(d: Dictionary) -> void:
+	if str(d.get("motivo", "")) != "quebrou" or not d.get("posicao") is Vector3:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	ItemNoChao.criar(d["posicao"], Loot.rolar(str(d.get("tabela", "")), rng), self)
 
 
 ## Cria (ou refaz, ou tira) a construção de um id, guardando o estado do jogo.

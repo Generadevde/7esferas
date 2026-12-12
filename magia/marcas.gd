@@ -70,6 +70,18 @@ func adicionar(def_magia: Dictionary, p: Dictionary, criador: Node) -> Dictionar
 	return m2
 
 
+func tem_fonte(f: String) -> bool:
+	return lista.any(func(m: Dictionary) -> bool: return str(m.get("fonte_item", "")) == f)
+
+
+## Tira as Marcas de itens que a pessoa não está mais vestindo.
+func tirar_de_itens(ativas: Array) -> void:
+	for m: Dictionary in lista.duplicate():
+		var fi := str(m.get("fonte_item", ""))
+		if fi != "" and not ativas.has(fi):
+			remover(str(m["uid"]), "item")
+
+
 func remover(uid: String, motivo := "") -> void:
 	for i in lista.size():
 		var m: Dictionary = lista[i]
@@ -220,8 +232,8 @@ func _tique(m: Dictionary, dt: float) -> void:
 		if float(m["restante"]) <= 0.0:
 			remover(str(m["uid"]), "acabou")
 			return
-	# energia de quem criou
-	var dreno := float(p.get("dreno", 0.0)) / 60.0 * dt
+	# energia de quem criou (Marca dada por item não gasta: o item é que sustenta)
+	var dreno := 0.0 if m.has("fonte_item") else float(p.get("dreno", 0.0)) / 60.0 * dt
 	if dreno > 0.0:
 		var c := MarcasPessoa.achar_pessoa(str(m["criador"]))
 		if c:

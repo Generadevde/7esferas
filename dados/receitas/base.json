@@ -1,0 +1,164 @@
+{
+ "lista": [
+  {
+   "id": "lingote",
+   "nome": "Fundir ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "minerio_ferro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "lingote_ferro",
+    "qtd": 1
+   },
+   "minutos": 30
+  },
+  {
+   "id": "espada",
+   "nome": "Forjar espada de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 3
+    },
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "espada_ferro",
+    "qtd": 1
+   },
+   "minutos": 90
+  },
+  {
+   "id": "machado",
+   "nome": "Forjar machado",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "machado",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "picareta",
+   "nome": "Forjar picareta",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "picareta",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "bastao",
+   "nome": "Fazer bastão",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "bastao",
+    "qtd": 1
+   },
+   "minutos": 20
+  },
+  {
+   "id": "roupa_couro",
+   "nome": "Costurar roupa de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 3
+    },
+    {
+     "id": "tecido",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "roupa_couro",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "pao",
+   "nome": "Assar pão",
+   "estacao": "cozinhar",
+   "entradas": [
+    {
+     "id": "trigo",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "pao_rustico",
+    "qtd": 2
+   },
+   "minutos": 30
+  },
+  {
+   "id": "carne",
+   "nome": "Assar carne",
+   "estacao": "cozinhar",
+   "entradas": [
+    {
+     "id": "carne_crua",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "carne_assada",
+    "qtd": 1
+   },
+   "minutos": 15
+  },
+  {
+   "id": "consertar",
+   "nome": "Desmontar espada (volta ferro)",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "espada_ferro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "lingote_ferro",
+    "qtd": 2
+   },
+   "minutos": 30
+  }
+ ]
+}

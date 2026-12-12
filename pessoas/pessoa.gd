@@ -109,6 +109,8 @@ func _ready() -> void:
 	if not ficha.has("nascimento"):
 		ficha["nascimento"] = Idade.nascimento_para(float(ficha.get("idade", 20)))
 	Idade.aplicar(self)
+	if not (ficha.get("equip", {}) as Dictionary).is_empty():
+		Inventario.aplicar.call_deferred(self)
 	if not ficha.has("atributos"):
 		atributos.encher()
 	Relogio.dia_mudou.connect(_novo_dia)
@@ -319,7 +321,8 @@ func _mover_normal(dt: float) -> void:
 		if _vel_queda > 7.0:
 			corpo.tocar("aterrissar", 0.05, 1.6, true)
 			Sons.tocar_3d("queda", global_position, -4.0)
-			if _vel_queda > 14.0:
+			var leve := (ficha.get("equip", {}) as Dictionary).values().any(func(x: Variant) -> bool: return bool(Inventario.item(str(x)).get("queda_leve", false)))
+			if _vel_queda > 14.0 and not leve:
 				receber_dano((_vel_queda - 14.0) * 6.0, null, "queda")
 		if estado == "ar":
 			_mudar("normal")

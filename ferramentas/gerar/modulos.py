@@ -65,7 +65,7 @@ mod("barricada", "Barricada", "defesa", [caixa([2.2, 0.25, 0.25], [0, 0.4, 0], r
 mod("cama", "Cama", "movel", [caixa([1.0, 0.35, 2.0], [0, 0.25, 0]), caixa([0.9, 0.12, 1.9], [0, 0.48, 0], "tecido"), caixa([0.7, 0.12, 0.35], [0, 0.58, -0.75], "tecido_claro"), caixa([1.0, 0.7, 0.08], [0, 0.35, -0.98])], "madeira", 50, funcao="dormir", capacidade=1)
 mod("mesa", "Mesa", "movel", [caixa([1.6, 0.08, 0.9], [0, 0.78, 0])] + [caixa([0.08, 0.74, 0.08], [x, 0.37, z]) for x in (-0.72, 0.72) for z in (-0.38, 0.38)], "madeira", 40, funcao="comer", capacidade=4)
 mod("cadeira", "Cadeira", "movel", [caixa([0.5, 0.06, 0.5], [0, 0.45, 0]), caixa([0.5, 0.55, 0.06], [0, 0.72, -0.22])] + [caixa([0.05, 0.45, 0.05], [x, 0.22, z]) for x in (-0.2, 0.2) for z in (-0.2, 0.2)], "madeira", 20, funcao="sentar", capacidade=1)
-mod("bau", "Baú", "movel", [caixa([0.9, 0.5, 0.55], [0, 0.25, 0]), caixa([0.92, 0.12, 0.57], [0, 0.56, 0]), caixa([0.12, 0.14, 0.04], [0, 0.45, 0.29], "ferro")], "madeira", 60, funcao="armazenar", capacidade=1)
+mod("bau", "Baú", "movel", [caixa([0.9, 0.5, 0.55], [0, 0.25, 0]), caixa([0.92, 0.12, 0.57], [0, 0.56, 0]), caixa([0.12, 0.14, 0.04], [0, 0.45, 0.29], "ferro")], "madeira", 60, funcao="armazenar", capacidade=1, loot="bau_comum")
 mod("barril", "Barril", "movel", [cil(0.38, 1.0, [0, 0, 0], 10)], "madeira", 35, funcao="armazenar")
 mod("caixote", "Caixote", "movel", [caixa([0.8, 0.8, 0.8], [0, 0.4, 0])], "madeira", 30, funcao="armazenar")
 mod("estante", "Estante", "movel", [caixa([1.2, 2.0, 0.08], [0, 1.0, -0.2])] + [caixa([1.2, 0.05, 0.4], [0, 0.4 + 0.5 * k, 0]) for k in range(4)], "madeira", 40, funcao="armazenar")

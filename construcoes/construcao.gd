@@ -236,7 +236,11 @@ func interagir(i: int, quem: Node) -> void:
 			Barramento.emitir("dormir", {"construcao": id_c, "peca": i, "quem": quem})
 		"sentar":
 			Barramento.emitir("sentar", {"construcao": id_c, "peca": i, "quem": quem})
-		"luz", "cozinhar", "fabricar", "rezar", "cristal":
+		"cozinhar", "fabricar", "trabalhar":
+			if not pc.ligada and pc.luz:
+				_ligar(i, true)
+			Barramento.emitir("usar_estacao", {"construcao": id_c, "peca": i, "funcao": pc.funcao(), "quem": quem})
+		"luz", "rezar", "cristal":
 			_ligar(i, not pc.ligada)
 		"alavanca", "sino":
 			acionar(i, quem)

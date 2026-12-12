@@ -19,8 +19,29 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 - Etapa 7 (pessoas) — pronta no essencial (12/12/2026): vida dos NPCs, falas,
   conversa, companheiros, sincronia, renome e títulos, editor de pessoas,
   culturas, personalidade, falas, profissões e espécies. O que falta está no PLANO.
-- Próximo: etapa 8 (sociedade e mundo vivo).
+- Etapa 8 (sociedade e mundo vivo) — em andamento. Parte A pronta: itens
+  (com os 20 exemplos dele), inventário, equipar, arma no golpe, Marca de
+  armadura, usar, loot (baús, quem morre), pegar do chão, comércio com ouro
+  de verdade, craft nas estações, cortar árvore e quebrar pedra, editor de
+  itens. Próximo: reinos, leis, crimes, procurados, guardas, bandidos,
+  facções, bichos, gerar vilas, simulação por distância.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 8 — o que existe (parte A: itens)
+
+- dados/itens, loot, receitas: gerados por ferramentas/gerar/itens.py.
+- pessoas/inventario.gd (dar, tirar, pilhas, capacidade, equipar com mods
+  "equip:<slot>", Marca de item sem dreno, arma na mão, usar, poder de item,
+  preço com afinidade), loot.gd, craft.gd, loja.gd.
+- construcoes/forma_item.gd (malha por forma), item_no_chao.gd (saco no chão,
+  salvo no coletor "itens_no_chao").
+- Luta: com arma, o soco vira golpe da arma (dano e alcance do item).
+- Conjurador: anel com recarga_mult; Pessoa: botas com queda_leve.
+- Mundo: quem morre deixa tudo no chão; baú quebrado espalha o loot.
+- Interacao: pegar do chão, cortar árvore (machado) e quebrar pedra (picareta),
+  usar estação (forja, bancada, cozinha) abre o craft.
+- Telas: inventário (B), comércio (pela conversa), craft. Editor de itens (aba Itens).
+- Testes: teste_itens.gd (8). Roteiro: itens.
 
 ## Etapa 7 — o que existe (parte 2)
 

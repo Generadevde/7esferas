@@ -158,8 +158,11 @@ func cancelar() -> void:
 
 
 func _process(delta: float) -> void:
+	var ritmo := 1.0
+	for slot: String in (pessoa.ficha.get("equip", {}) as Dictionary):
+		ritmo /= float(Inventario.item(str(pessoa.ficha["equip"][slot])).get("recarga_mult", 1.0))
 	for id: String in recargas.keys():
-		recargas[id] = float(recargas[id]) - delta
+		recargas[id] = float(recargas[id]) - delta * ritmo
 		if float(recargas[id]) <= 0.0:
 			recargas.erase(id)
 	if atual and is_instance_valid(atual) and not atual.acabou():

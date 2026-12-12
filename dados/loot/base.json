@@ -1,0 +1,133 @@
+{
+ "lista": [
+  {
+   "id": "bau_comum",
+   "nome": "Baú comum",
+   "rolagens": 3,
+   "ouro": [
+    3,
+    25
+   ],
+   "itens": [
+    {
+     "id": "pao_rustico",
+     "chance": 0.6,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "tora",
+     "chance": 0.3,
+     "qtd": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "tecido",
+     "chance": 0.3,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "antidoto_verde",
+     "chance": 0.15,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "lingote_ferro",
+     "chance": 0.15,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "capuz",
+     "chance": 0.08,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bau_raro",
+   "nome": "Baú raro",
+   "rolagens": 2,
+   "ouro": [
+    40,
+    120
+   ],
+   "itens": [
+    {
+     "id": "elixir_lua",
+     "chance": 0.5,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "anel_cronologico",
+     "chance": 0.12,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "adaga_ocular",
+     "chance": 0.08,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "tomo_vortice",
+     "chance": 0.05,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ouro_pepita",
+     "chance": 0.4,
+     "qtd": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pessoa_comum",
+   "nome": "O que uma pessoa leva",
+   "rolagens": 1,
+   "ouro": [
+    0,
+    12
+   ],
+   "itens": [
+    {
+     "id": "pao_rustico",
+     "chance": 0.4,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

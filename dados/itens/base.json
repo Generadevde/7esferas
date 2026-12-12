@@ -1,0 +1,553 @@
+{
+ "lista": [
+  {
+   "id": "tora",
+   "nome": "Tora de madeira",
+   "tipo": "recurso",
+   "forma": "tora",
+   "cor": "8a6440",
+   "valor": 2,
+   "peso": 3.0,
+   "pilha": 50
+  },
+  {
+   "id": "pedra_bruta",
+   "nome": "Pedra bruta",
+   "tipo": "recurso",
+   "forma": "pedra",
+   "cor": "8d8a84",
+   "valor": 1,
+   "peso": 4.0,
+   "pilha": 50
+  },
+  {
+   "id": "minerio_ferro",
+   "nome": "Minério de ferro",
+   "tipo": "recurso",
+   "forma": "pedra",
+   "cor": "6a5a52",
+   "valor": 4,
+   "peso": 4.0,
+   "pilha": 50
+  },
+  {
+   "id": "lingote_ferro",
+   "nome": "Lingote de ferro",
+   "tipo": "recurso",
+   "forma": "lingote",
+   "cor": "7a7e86",
+   "valor": 10,
+   "peso": 2.0,
+   "pilha": 50
+  },
+  {
+   "id": "palha",
+   "nome": "Feixe de palha",
+   "tipo": "recurso",
+   "forma": "feixe",
+   "cor": "c8a85a",
+   "valor": 1,
+   "peso": 1.0,
+   "pilha": 50
+  },
+  {
+   "id": "couro",
+   "nome": "Couro",
+   "tipo": "recurso",
+   "forma": "pano",
+   "cor": "7a5232",
+   "valor": 6,
+   "peso": 1.0,
+   "pilha": 50
+  },
+  {
+   "id": "tecido",
+   "nome": "Tecido",
+   "tipo": "recurso",
+   "forma": "pano",
+   "cor": "b8b0a0",
+   "valor": 5,
+   "peso": 0.5,
+   "pilha": 50
+  },
+  {
+   "id": "carne_crua",
+   "nome": "Carne crua",
+   "tipo": "consumivel",
+   "forma": "carne",
+   "cor": "a8443a",
+   "valor": 3,
+   "peso": 0.5,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 15
+   }
+  },
+  {
+   "id": "carne_assada",
+   "nome": "Carne assada",
+   "tipo": "consumivel",
+   "forma": "carne",
+   "cor": "7a3a1c",
+   "valor": 8,
+   "peso": 0.5,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 45,
+    "vida": 10
+   }
+  },
+  {
+   "id": "trigo",
+   "nome": "Trigo",
+   "tipo": "recurso",
+   "forma": "feixe",
+   "cor": "d8b860",
+   "valor": 1,
+   "peso": 0.5,
+   "pilha": 50
+  },
+  {
+   "id": "ouro_pepita",
+   "nome": "Pepita de ouro",
+   "tipo": "recurso",
+   "forma": "pedra",
+   "cor": "e2c27a",
+   "valor": 25,
+   "peso": 0.3,
+   "pilha": 50
+  },
+  {
+   "id": "machado",
+   "nome": "Machado",
+   "tipo": "arma",
+   "forma": "machado",
+   "cor": "8d8a84",
+   "valor": 18,
+   "peso": 2.5,
+   "slot": "arma",
+   "ferramenta": "machado",
+   "ataque": {
+    "dano": 11,
+    "alcance": 1.6,
+    "tipo": "corte",
+    "velocidade": 0.9
+   }
+  },
+  {
+   "id": "picareta",
+   "nome": "Picareta",
+   "tipo": "arma",
+   "forma": "picareta",
+   "cor": "8d8a84",
+   "valor": 18,
+   "peso": 3.0,
+   "slot": "arma",
+   "ferramenta": "picareta",
+   "ataque": {
+    "dano": 10,
+    "alcance": 1.5,
+    "tipo": "impacto",
+    "velocidade": 0.85
+   }
+  },
+  {
+   "id": "espada_ferro",
+   "nome": "Espada de ferro",
+   "tipo": "arma",
+   "forma": "espada",
+   "cor": "b8bcc4",
+   "valor": 40,
+   "peso": 2.0,
+   "slot": "arma",
+   "ataque": {
+    "dano": 14,
+    "alcance": 1.8,
+    "tipo": "corte",
+    "velocidade": 1.0
+   }
+  },
+  {
+   "id": "bastao",
+   "nome": "Bastão",
+   "tipo": "arma",
+   "forma": "cajado",
+   "cor": "6e4c33",
+   "valor": 6,
+   "peso": 1.5,
+   "slot": "arma",
+   "ataque": {
+    "dano": 8,
+    "alcance": 1.9,
+    "tipo": "impacto",
+    "velocidade": 1.1
+   }
+  },
+  {
+   "id": "roupa_couro",
+   "nome": "Roupa de couro",
+   "tipo": "armadura",
+   "forma": "armadura",
+   "cor": "7a5232",
+   "valor": 30,
+   "peso": 4.0,
+   "slot": "corpo",
+   "atributos": {
+    "defesa": 4,
+    "resistencia": 1
+   }
+  },
+  {
+   "id": "capuz",
+   "nome": "Capuz",
+   "tipo": "armadura",
+   "forma": "capuz",
+   "cor": "5a4a3a",
+   "valor": 10,
+   "peso": 0.5,
+   "slot": "cabeca",
+   "atributos": {
+    "defesa": 1,
+    "percepcao": 1
+   }
+  },
+  {
+   "id": "espada_orbital",
+   "nome": "Espada orbital",
+   "tipo": "arma",
+   "forma": "espada",
+   "cor": "ff8a3a",
+   "valor": 300,
+   "peso": 2.0,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 16,
+    "alcance": 1.8,
+    "tipo": "corte",
+    "velocidade": 1.0
+   },
+   "poder": {
+    "magia": "espadas_do_sentinela",
+    "quando": "usar",
+    "recarga": 20
+   },
+   "descricao": "Invoca lâminas que atacam inimigos próximos."
+  },
+  {
+   "id": "machado_ferramar",
+   "nome": "Machado de Ferramar",
+   "tipo": "arma",
+   "forma": "machado",
+   "cor": "6a6e76",
+   "valor": 220,
+   "peso": 3.0,
+   "slot": "arma",
+   "raridade": "rara",
+   "ferramenta": "machado",
+   "ataque": {
+    "dano": 18,
+    "alcance": 1.7,
+    "tipo": "corte",
+    "velocidade": 0.85,
+    "quebra_guarda": true
+   },
+   "descricao": "Corta madeira e rompe armaduras."
+  },
+  {
+   "id": "arco_eco",
+   "nome": "Arco do Eco",
+   "tipo": "arma",
+   "forma": "arco",
+   "cor": "8a6440",
+   "valor": 240,
+   "peso": 1.5,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 9,
+    "alcance": 1.4,
+    "tipo": "impacto",
+    "velocidade": 1.0
+   },
+   "poder": {
+    "magia": "pulso_arcano",
+    "quando": "usar",
+    "recarga": 4
+   },
+   "descricao": "Projéteis retornam ao dono (o retorno entra com o editor de ataques à distância)."
+  },
+  {
+   "id": "cajado_vital",
+   "nome": "Cajado vital",
+   "tipo": "arma",
+   "forma": "cajado",
+   "cor": "6ab06a",
+   "valor": 260,
+   "peso": 2.0,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 7,
+    "alcance": 1.9,
+    "tipo": "impacto",
+    "velocidade": 1.0
+   },
+   "poder": {
+    "magia": "toque_restaurador",
+    "quando": "usar",
+    "recarga": 8
+   },
+   "descricao": "Alterna cura e dano."
+  },
+  {
+   "id": "escudo_horizonte",
+   "nome": "Escudo do Horizonte",
+   "tipo": "armadura",
+   "forma": "escudo",
+   "cor": "d9a441",
+   "valor": 280,
+   "peso": 4.0,
+   "slot": "mao_esquerda",
+   "raridade": "rara",
+   "atributos": {
+    "defesa": 6
+   },
+   "poder": {
+    "magia": "reflexo_radiante",
+    "quando": "usar",
+    "recarga": 25
+   },
+   "descricao": "Reflete magias elegíveis."
+  },
+  {
+   "id": "martelo_tectonico",
+   "nome": "Martelo tectônico",
+   "tipo": "arma",
+   "forma": "martelo",
+   "cor": "6f6a62",
+   "valor": 320,
+   "peso": 5.0,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 20,
+    "alcance": 1.7,
+    "tipo": "impacto",
+    "velocidade": 0.75,
+    "estrutural": 3.0
+   },
+   "poder": {
+    "magia": "terremoto_local",
+    "quando": "usar",
+    "recarga": 30
+   },
+   "descricao": "Gera impacto e dano estrutural."
+  },
+  {
+   "id": "adaga_ocular",
+   "nome": "Adaga ocular",
+   "tipo": "arma",
+   "forma": "adaga",
+   "cor": "9a6cff",
+   "valor": 300,
+   "peso": 0.8,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 9,
+    "alcance": 1.2,
+    "tipo": "corte",
+    "velocidade": 1.35
+   },
+   "poder": {
+    "magia": "teleporte_ocular",
+    "quando": "usar",
+    "recarga": 12
+   },
+   "descricao": "Teleporta ao alvo visado válido."
+  },
+  {
+   "id": "lanca_estelar",
+   "nome": "Lança estelar",
+   "tipo": "arma",
+   "forma": "lanca",
+   "cor": "c8ecff",
+   "valor": 300,
+   "peso": 2.5,
+   "slot": "arma",
+   "raridade": "rara",
+   "ataque": {
+    "dano": 13,
+    "alcance": 2.4,
+    "tipo": "perfura",
+    "velocidade": 0.95,
+    "perfura": true
+   },
+   "descricao": "Penetra múltiplos alvos."
+  },
+  {
+   "id": "manto_ancestral",
+   "nome": "Manto ancestral",
+   "tipo": "armadura",
+   "forma": "manto",
+   "cor": "4a3a6a",
+   "valor": 200,
+   "peso": 1.5,
+   "slot": "costas",
+   "raridade": "rara",
+   "atributos": {
+    "percepcao": 4
+   },
+   "descricao": "Revela espíritos."
+  },
+  {
+   "id": "botas_gravitacionais",
+   "nome": "Botas gravitacionais",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "5a5e66",
+   "valor": 200,
+   "peso": 1.5,
+   "slot": "pes",
+   "raridade": "rara",
+   "atributos": {
+    "agilidade": 2
+   },
+   "queda_leve": true,
+   "descricao": "Alteram a queda (sem dano de queda)."
+  },
+  {
+   "id": "armadura_dragao",
+   "nome": "Armadura do Dragão",
+   "tipo": "armadura",
+   "forma": "armadura",
+   "cor": "9a3a2a",
+   "valor": 600,
+   "peso": 8.0,
+   "slot": "corpo",
+   "raridade": "lendaria",
+   "atributos": {
+    "defesa": 8,
+    "resistencia": 3
+   },
+   "marca": "marca_do_dragao",
+   "descricao": "Concede a Marca de força."
+  },
+  {
+   "id": "anel_cronologico",
+   "nome": "Anel cronológico",
+   "tipo": "acessorio",
+   "forma": "anel",
+   "cor": "d9b860",
+   "valor": 260,
+   "peso": 0.1,
+   "slot": "acessorio",
+   "raridade": "rara",
+   "recarga_mult": 0.8,
+   "descricao": "Reduz recarga (as magias recarregam 20% mais rápido)."
+  },
+  {
+   "id": "pao_rustico",
+   "nome": "Pão rústico",
+   "tipo": "consumivel",
+   "forma": "pao",
+   "cor": "c8963a",
+   "valor": 4,
+   "peso": 0.3,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 40
+   },
+   "descricao": "Recupera fome."
+  },
+  {
+   "id": "elixir_lua",
+   "nome": "Elixir da Lua",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "7fb2e0",
+   "valor": 30,
+   "peso": 0.3,
+   "pilha": 10,
+   "consumivel": {
+    "estado": "regenerar",
+    "energia": 30
+   },
+   "descricao": "Restaura mana aos poucos."
+  },
+  {
+   "id": "nectar_eco",
+   "nome": "Néctar do Eco",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "e8d06a",
+   "valor": 40,
+   "peso": 0.3,
+   "pilha": 10,
+   "consumivel": {
+    "estado": "fortalecer",
+    "fome": 10
+   },
+   "descricao": "Percepção e saciedade fictícias."
+  },
+  {
+   "id": "antidoto_verde",
+   "nome": "Antídoto verde",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "5ab05a",
+   "valor": 20,
+   "peso": 0.3,
+   "pilha": 10,
+   "consumivel": {
+    "tirar_estado": "veneno"
+   },
+   "descricao": "Remove venenos."
+  },
+  {
+   "id": "ovo_cristalino",
+   "nome": "Ovo cristalino",
+   "tipo": "especial",
+   "forma": "ovo",
+   "cor": "9fd8ff",
+   "valor": 500,
+   "peso": 1.0,
+   "descricao": "Choca criatura (com os bichos)."
+  },
+  {
+   "id": "tomo_vortice",
+   "nome": "Tomo do Vórtice",
+   "tipo": "livro",
+   "forma": "livro",
+   "cor": "4a6aa0",
+   "valor": 400,
+   "peso": 1.0,
+   "ensina": "buraco_negro",
+   "descricao": "Ensina uma função de Espaço."
+  },
+  {
+   "id": "chave_mutavel",
+   "nome": "Chave mutável",
+   "tipo": "chave",
+   "forma": "chave",
+   "cor": "d9b860",
+   "valor": 120,
+   "peso": 0.1,
+   "chave": "*",
+   "descricao": "Abre fechaduras compatíveis."
+  },
+  {
+   "id": "bolsa_dimensional",
+   "nome": "Bolsa dimensional",
+   "tipo": "acessorio",
+   "forma": "bolsa",
+   "cor": "6a4a9a",
+   "valor": 350,
+   "peso": 0.5,
+   "slot": "cinto",
+   "armazenamento": 20,
+   "descricao": "Amplia o armazenamento."
+  }
+ ]
+}

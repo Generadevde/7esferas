@@ -145,6 +145,8 @@ func _lista_materiais(com_padrao: bool) -> Array:
 	if com_padrao:
 		r.append(["", "O da peça"])
 	for m: Dictionary in Registro.todos("materiais_construcao"):
+		if bool(m.get("interno", false)):
+			continue
 		r.append([str(m["id"]), str(m.get("nome", m["id"]))])
 	return r
 

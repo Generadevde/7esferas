@@ -1603,7 +1603,8 @@
    "material": "madeira",
    "vida": 60,
    "funcao": "armazenar",
-   "capacidade": 1
+   "capacidade": 1,
+   "loot": "bau_comum"
   },
   {
    "id": "barril",

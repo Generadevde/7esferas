@@ -1,0 +1,61 @@
+class_name FormaItem
+extends RefCounted
+## Malha low poly de um item pela "forma" (espada, machado, frasco…), com as
+## mesmas primitivas das construções. Serve para a mão, o chão e o ícone.
+
+static var _cache := {}
+
+
+static func partes(forma: String) -> Array:
+	match forma:
+		"espada":
+			return [{"forma": "caixa", "tam": [0.06, 0.8, 0.012], "pos": [0, 0.55, 0], "mat": "ferro"}, {"forma": "caixa", "tam": [0.2, 0.03, 0.04], "pos": [0, 0.14, 0], "mat": "base"},
+				{"forma": "caixa", "tam": [0.035, 0.14, 0.035], "pos": [0, 0.05, 0], "mat": "madeira_escura"}]
+		"adaga":
+			return [{"forma": "caixa", "tam": [0.045, 0.32, 0.01], "pos": [0, 0.3, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.12, 0.025, 0.03], "pos": [0, 0.13, 0], "mat": "ferro"},
+				{"forma": "caixa", "tam": [0.03, 0.11, 0.03], "pos": [0, 0.05, 0], "mat": "madeira_escura"}]
+		"machado", "picareta":
+			var lamina := {"forma": "caixa", "tam": [0.24, 0.16, 0.025], "pos": [0.1, 0.62, 0], "mat": "base"} if forma == "machado" else {"forma": "caixa", "tam": [0.42, 0.05, 0.04], "pos": [0, 0.64, 0], "mat": "base"}
+			return [{"forma": "caixa", "tam": [0.035, 0.72, 0.035], "pos": [0, 0.33, 0], "mat": "madeira"}, lamina]
+		"martelo":
+			return [{"forma": "caixa", "tam": [0.04, 0.75, 0.04], "pos": [0, 0.35, 0], "mat": "madeira"}, {"forma": "caixa", "tam": [0.3, 0.16, 0.16], "pos": [0, 0.74, 0], "mat": "base"}]
+		"lanca":
+			return [{"forma": "caixa", "tam": [0.035, 1.6, 0.035], "pos": [0, 0.55, 0], "mat": "madeira"}, {"forma": "cunha", "tam": [0.06, 0.25, 0.02], "pos": [0, 1.35, 0], "mat": "base"}]
+		"cajado":
+			return [{"forma": "caixa", "tam": [0.045, 1.5, 0.045], "pos": [0, 0.5, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.1, 0.1, 0.1], "pos": [0, 1.28, 0], "mat": "cristal", "rot": [45, 45, 0]}]
+		"arco":
+			return [{"forma": "caixa", "tam": [0.03, 1.1, 0.03], "pos": [0, 0.3, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.006, 1.0, 0.006], "pos": [0, 0.3, -0.08], "mat": "tecido_claro"}]
+		"escudo":
+			return [{"forma": "cilindro", "raio": 0.32, "alt": 0.05, "pos": [0, 0, 0], "lados": 10, "mat": "base"}]
+		"frasco":
+			return [{"forma": "cilindro", "raio": 0.07, "alt": 0.16, "pos": [0, 0, 0], "lados": 8, "mat": "base"}, {"forma": "caixa", "tam": [0.04, 0.06, 0.04], "pos": [0, 0.19, 0], "mat": "madeira"}]
+		"pao":
+			return [{"forma": "caixa", "tam": [0.22, 0.1, 0.12], "pos": [0, 0.05, 0], "mat": "base"}]
+		"carne":
+			return [{"forma": "caixa", "tam": [0.18, 0.08, 0.12], "pos": [0, 0.04, 0], "mat": "base", "rot": [0, 20, 0]}]
+		"tora":
+			return [{"forma": "cilindro", "raio": 0.12, "alt": 0.8, "pos": [0, 0, 0], "lados": 7, "mat": "base"}]
+		"lingote":
+			return [{"forma": "caixa", "tam": [0.2, 0.06, 0.08], "pos": [0, 0.03, 0], "mat": "base"}]
+		"livro":
+			return [{"forma": "caixa", "tam": [0.2, 0.05, 0.26], "pos": [0, 0.025, 0], "mat": "base"}]
+		"chave":
+			return [{"forma": "caixa", "tam": [0.025, 0.14, 0.01], "pos": [0, 0.07, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.06, 0.06, 0.012], "pos": [0, 0.16, 0], "mat": "base"}]
+		"anel":
+			return [{"forma": "cilindro", "raio": 0.03, "alt": 0.012, "pos": [0, 0, 0], "lados": 8, "mat": "base"}]
+		"ovo":
+			return [{"forma": "cilindro", "raio": 0.08, "alt": 0.2, "pos": [0, 0, 0], "lados": 6, "mat": "cristal"}]
+	return [{"forma": "caixa", "tam": [0.22, 0.18, 0.22], "pos": [0, 0.09, 0], "mat": "base"}]
+
+
+static func malha(d: Dictionary) -> ArrayMesh:
+	var chave := str(d.get("id", "")) + str(d.get("forma", "")) + str(d.get("cor", ""))
+	if _cache.has(chave):
+		return _cache[chave]
+	# a cor do item vira um material provisório "base"
+	var mat := "item_" + str(d.get("cor", "888888"))
+	if not Registro.existe("materiais_construcao", mat):
+		Registro._por("materiais_construcao", {"id": mat, "nome": "cor de item", "cor": str(d.get("cor", "888888")), "cor2": Color.html(str(d.get("cor", "888888"))).lightened(0.15).to_html(false), "interno": true}, "base")
+	var m := FormaPeca.malha({"id": "item_" + str(d.get("id", "")), "partes": partes(str(d.get("forma", "")))}, mat)
+	_cache[chave] = m
+	return m

@@ -129,11 +129,14 @@ func _menu(nivel: String) -> void:
 
 
 func _comerciar() -> void:
-	var t := _linha(["comercio"])
-	if t == "":
+	if not Loja.vende(npc.ficha):
 		_dizer(_linha(["oficio", "social"]), "%s não tem nada para vender." % npc.ficha.get("nome", ""))
-	else:
-		_dizer(t, "(O comércio de verdade chega com os itens, na etapa 8.)")
+		return
+	var jogo := get_tree().current_scene
+	if jogo.has_method("abrir_comercio"):
+		var n := npc
+		fechar()
+		jogo.abrir_comercio(n)
 
 
 func _chamar() -> void:

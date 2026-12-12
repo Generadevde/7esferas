@@ -27,12 +27,12 @@ func _ready() -> void:
 	_texto.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	_texto.add_theme_constant_override("outline_size", 4)
 	add_child(_texto)
-	for ev: String in ["loot", "dormir", "sentar", "porta_trancada"]:
+	for ev: String in ["loot", "dormir", "sentar", "porta_trancada", "usar_estacao"]:
 		Barramento.ouvir(ev, _evento.bind(ev))
 
 
 func _exit_tree() -> void:
-	for ev: String in ["loot", "dormir", "sentar", "porta_trancada"]:
+	for ev: String in ["loot", "dormir", "sentar", "porta_trancada", "usar_estacao"]:
 		Barramento.parar(ev, _evento.bind(ev))
 
 
@@ -68,6 +68,18 @@ func _process(delta: float) -> void:
 		if d < melhor:
 			melhor = d
 			_alvo = pc
+	# coisas no chão
+	_chao = null
+	for n3: Node in get_tree().get_nodes_in_group("itens_no_chao"):
+		var ic := n3 as ItemNoChao
+		var di := ic.global_position.distance_to(j.global_position)
+		if di < 2.0:
+			_chao = ic
+	# árvore na frente, com machado (ou pedra, com picareta)
+	_arvore = {}
+	var ferr := str(Inventario.arma(j).get("ferramenta", ""))
+	if ferr != "" and j.mundo:
+		_arvore = _planta_na_frente(j, ferr)
 	# gente: conversar
 	_pessoa = null
 	var mp := 2.6
@@ -81,6 +93,16 @@ func _process(delta: float) -> void:
 		if dd < mp and (dv.length() < 0.3 or dv.normalized().dot(frente) > 0.2):
 			mp = dd
 			_pessoa = o
+	if _chao:
+		_alvo = null
+		_pessoa = null
+		_texto.text = "%s — Pegar (%s)" % [Config.nome_tecla("interagir"), _chao.nome()]
+		return
+	if not _arvore.is_empty():
+		_alvo = null
+		_pessoa = null
+		_texto.text = "%s — %s" % [Config.nome_tecla("interagir"), "Cortar a árvore" if str(_arvore["ferr"]) == "machado" else "Quebrar a pedra"]
+		return
 	if _pessoa and (_alvo == null or mp < melhor):
 		_alvo = null
 		_texto.text = "%s — Conversar (%s)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]
@@ -128,7 +150,68 @@ func _inspecionar() -> void:
 			_etiquetas.erase(id2)
 
 
+var _chao: ItemNoChao
+var _arvore := {}
+
+
+func _planta_na_frente(j: Pessoa, ferr: String) -> Dictionary:
+	var nat := j.mundo.natureza
+	var c := j.mundo.dados.pedaco_de(j.global_position.x, j.global_position.z)
+	var quer := "pedra" if ferr == "picareta" else ""
+	for id: String in nat.posicoes(c):
+		var def := Registro.obter("plantas", id)
+		var forma := str(def.get("forma", ""))
+		if (quer == "pedra" and forma != "pedra") or (quer == "" and not forma in ["pinheiro", "copa"]):
+			continue
+		for it: Dictionary in nat.posicoes(c)[id]:
+			var t: Transform3D = it["t"]
+			var dv := t.origin - j.global_position
+			dv.y = 0
+			if dv.length() < 1.9 and (dv.length() < 0.4 or dv.normalized().dot(j.frente()) > 0.3):
+				return {"c": c, "i": str(it["i"]), "t": t, "def": def, "ferr": ferr, "esc": float(it.get("esc", 1.0))}
+	return {}
+
+
+func _cortar() -> void:
+	var j := _jogador()
+	var a := _arvore
+	j.corpo.tocar("cortar_arvore" if str(a["ferr"]) == "machado" else "consertar", 0.15)
+	Sons.tocar_3d("acerto", (a["t"] as Transform3D).origin + Vector3(0, 1, 0), -2.0)
+	j.mundo.natureza.remover(a["c"], str(a["i"]))
+	var hud: Variant = jogo.get("hud")
+	if str(a["ferr"]) == "machado":
+		Destroco.de_arvore(Formas.planta(a["def"], (a["c"] as Vector2i).x * 7 + (a["c"] as Vector2i).y), a["t"], j.mundo, j.global_position, false, j.mundo.natureza._material)
+		var n := maxi(1, int(roundf(3.0 * float(a["esc"]))))
+		Inventario.dar(j.ficha, "tora", n)
+		if hud:
+			hud.avisar("+%d toras de madeira" % n, 2.0)
+	else:
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		Inventario.dar(j.ficha, "pedra_bruta", 2)
+		var extra := ""
+		if rng.randf() < 0.35:
+			Inventario.dar(j.ficha, "minerio_ferro", 1)
+			extra = " e minério de ferro"
+		if hud:
+			hud.avisar("+2 pedras%s" % extra, 2.0)
+	Evolucao.treinar(j, "forca", 0.4)
+	_arvore = {}
+
+
 func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed("interagir") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if _chao and is_instance_valid(_chao):
+			var hud2: Variant = jogo.get("hud")
+			var txt := _chao.pegar(_jogador())
+			if hud2:
+				hud2.avisar(txt, 2.5)
+			get_viewport().set_input_as_handled()
+			return
+		if not _arvore.is_empty():
+			_cortar()
+			get_viewport().set_input_as_handled()
+			return
 	if e is InputEventKey and e.pressed and not e.echo and (e as InputEventKey).keycode == KEY_F3:
 		inspecao = not inspecao
 		_inspecionar()
@@ -162,8 +245,18 @@ func _evento(d: Dictionary, ev: String) -> void:
 	var hud: Variant = jogo.get("hud") if jogo else null
 	match ev:
 		"loot":
-			if d.get("quem") == j and hud:
-				hud.avisar("Você abriu o baú (os itens chegam com o inventário, na etapa 8)", 3.0)
+			if d.get("quem") == j and j:
+				var rng := RandomNumberGenerator.new()
+				rng.randomize()
+				var l := Loot.rolar(str(d.get("tabela", "")), rng)
+				var sobrou := Loot.entregar(j.ficha, l)
+				if not sobrou.is_empty():
+					ItemNoChao.criar(j.global_position + j.frente(), {"itens": sobrou, "ouro": 0}, j.mundo)
+				if hud:
+					hud.avisar("No baú: " + Loot.texto(l), 3.5)
+		"usar_estacao":
+			if d.get("quem") == j and jogo.has_method("abrir_craft"):
+				jogo.abrir_craft(str(d.get("funcao", "")))
 		"porta_trancada":
 			if hud:
 				hud.avisar("Está trancada", 2.0)

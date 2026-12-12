@@ -189,6 +189,9 @@ func _virar_para_alvo() -> void:
 
 func _tentar_acertar() -> void:
 	var alcance := float(golpe.get("alcance", 1.3)) * pessoa.escala()
+	var arma := Inventario.arma(pessoa)
+	if not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
+		alcance = maxf(alcance, float((arma.get("ataque", {}) as Dictionary).get("alcance", 1.3)) * pessoa.escala())
 	var angulo := deg_to_rad(float(golpe.get("angulo", 70)))
 	var frente := pessoa.frente()
 	var melhor: Node3D = null
@@ -226,6 +229,11 @@ func _tentar_acertar() -> void:
 func calcular(alvo: Node3D) -> Dictionary:
 	var a := pessoa.atributos
 	var base := float(golpe.get("dano", 6))
+	# com arma na mão, o soco vira golpe da arma (o chute continua chute)
+	var arma := Inventario.arma(pessoa)
+	if not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
+		var at: Dictionary = arma.get("ataque", {})
+		base = float(at.get("dano", base))
 	var forca := a.valor("forca")
 	var dano := base * (0.55 + forca / 22.0) * randf_range(0.92, 1.08)
 	var dir := alvo.global_position - pessoa.global_position
