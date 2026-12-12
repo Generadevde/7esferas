@@ -20,6 +20,7 @@ static func criar(d: Dictionary) -> Lago:
 	l.mesh = cil
 	var m := ShaderMaterial.new()
 	m.shader = load("res://mundo/agua.gdshader")
+	Rio.aplicar_fluido(m, str(d.get("fluido", "agua")))
 	l.material_override = m
 	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var c: Array = d.get("centro", [0, 0])

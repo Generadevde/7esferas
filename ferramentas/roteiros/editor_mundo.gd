@@ -4,6 +4,12 @@ extends Node
 
 func rodar() -> void:
 	var F := Fotografo
+	# um projeto só para as fotos: o mundo principal não muda
+	if Projeto.existe("fotos_editor") and OS.get_environment("PARTE") in ["", "a"]:
+		Projeto.remover("fotos_editor")
+	if not Projeto.existe("fotos_editor"):
+		Projeto.criar("Fotos do editor", 4096, 7, "fotos_editor")
+	Projeto.abrir("fotos_editor")
 	get_tree().change_scene_to_file("res://editores/editor.tscn")
 	await F.esperar(8)
 	var tela: TelaEditores = get_tree().current_scene

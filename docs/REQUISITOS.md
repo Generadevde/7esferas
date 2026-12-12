@@ -94,6 +94,30 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E4-14 | ESPEC 11 | Ambiente: céu, luz, nuvens | pecas/peca_ambiente.gd, mundo/ceu.gd | feito | foto: etapa4 (08) |
 | E4-15 | ESPEC 12 | Condições E/OU/NÃO; limite de execuções | instancia_magia.gd (condicao_ok, LIMITE_PECAS) | feito | teste: teste_condicao_e_nao |
 
+## Etapa 5 — Editor de mundo
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E5-01 | ESPEC 03 / REGRAS | Editor de mundo, um modo, câmera livre e vista de cima | editores/editor_mundo.gd | feito | foto: editor_mundo (01, 03) |
+| E5-02 | ESPEC 03 | Pincéis com raio, força e queda; desfazer | mundo/pincel_terreno.gd | feito | teste: teste_elevar_e_desfazer, teste_suavizar_e_terracear |
+| E5-03 | ESPEC 03 | Carimbo, máscara, simetria, seleção, copiar/colar | — | falta | — |
+| E5-04 | ESPEC 03 | Zonas intocáveis | editor_mundo.gd (_protegido) | feito | teste: teste_protegido |
+| E5-05 | ESPEC 03 | Gerador por semente que preserva o manual | dados_terreno.gd | feito | teste: teste_gerador_mantem_o_manual |
+| E5-06 | ESPEC 04 | Biomas como recursos, escolhidos pelo clima e altitude, com bordas misturadas | dados/biomas, dados_terreno.gd | feito | teste: teste_biomas_pelo_clima; foto: editor_mundo2 (04) |
+| E5-07 | ESPEC 04 | Pintar bioma por pincel sem mudar a semente; salvar | pincel_terreno.gd (pintar_bioma) | feito | teste: teste_pincel_de_bioma_e_desfazer |
+| E5-08 | ESPEC 04 | Ver fronteiras, temperatura, umidade | chao.gdshader (ver), imagem_mundo.gd (mapa_clima) | feito | foto: editor_mundo2 (04, 05) |
+| E5-09 | ESPEC 04 | Bioma muda plantas e capim | natureza.gd, capim.gd | feito | teste: teste_bioma_muda_as_plantas |
+| E5-10 | ESPEC 04 | Materiais do chão com propriedades físicas (velocidade, som) | dados/materiais_chao, mundo.gd (chao_em) | parcial (5 materiais; sem pegadas) | teste: teste_material_do_chao |
+| E5-11 | ESPEC 04 | Estradas e rios por curva; pontes | editor_mundo.gd, rio.gd | parcial (sem ponte) | teste: teste_pintar_e_estrada, teste_rio_curva_leito_e_corrente |
+| E5-12 | ESPEC 05 | Mar, lagos, rios com corrente, cachoeira; nadar | rio.gd, lago.gd, mundo.gd (agua_em), pessoa.gd | feito | foto: editor_mundo2 (06) |
+| E5-13 | ESPEC 05 | Lava, ácido, fluidos mágicos | dados/fluidos, agua.gdshader, pessoa.gd (_checar_fluido) | feito | teste: teste_lava_queima; foto: editor_mundo2 (06b) |
+| E5-14 | ESPEC 05 | Calendário, estações, hora | editor_mundo.gd (céu), clima.gd | feito | painel Céu |
+| E5-15 | ESPEC 05 | Clima por bioma, região e mundo; chuva, neve, tempestade, neblina, vento; chão molhado e neve | mundo/clima.gd | feito | teste: teste_clima_molha_e_neva, teste_regiao_fixa_o_tempo_e_perigos; foto: editor_mundo2 (07, 08) |
+| E5-16 | ESPEC 05 | Som ambiente por zona; música por lugar | mundo/som_ambiente.gd, nucleo/sons.gd | parcial (sem música por situação) | código |
+| E5-17 | ESPEC 03 | Regiões com nome, mapa topográfico | mundo.gd (regiao_em), imagem_mundo.gd | feito | teste: teste_regiao_e_lago, teste_mapa_topografico; foto: editor_mundo2 (09) |
+| E5-18 | ESPEC 04 | Biblioteca natural (criador de árvores…) | — | falta (com a etapa 6) | — |
+| E5-19 | ESPEC 03 | Dimensões, relatório de orçamento, vazios e rotas | — | falta | — |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

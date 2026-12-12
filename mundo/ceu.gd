@@ -13,6 +13,8 @@ var nublado := 0.0           # clima: 0 céu limpo, 1 fechado
 var tinta := Color.WHITE     # magias e eventos globais tingem o céu
 var forca_tinta := 0.0
 var escuridao := 0.0          # magias de ambiente escurecem o mundo
+var fator_clima := 1.0        # o Clima engrossa a névoa (neblina, chuva)
+var clarao := 0.0             # relâmpago
 
 
 func _init() -> void:
@@ -103,9 +105,9 @@ func atualizar() -> void:
 	ceu_mat.set_shader_parameter("nuvens", lerpf(0.3, 0.95, nublado))
 	ceu_mat.set_shader_parameter("tinta_magica", tinta)
 	ceu_mat.set_shader_parameter("forca_tinta", forca_tinta)
-	env.ambient_light_energy = lerpf(0.15, 0.5, dia) * (1.0 - escuridao * 0.7)
-	env.fog_light_color = Color("eccfa0").lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4)
-	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia) * fator_nevoa
+	env.ambient_light_energy = lerpf(0.15, 0.5, dia) * (1.0 - escuridao * 0.7) * (1.0 - nublado * 0.3) + clarao * 2.5
+	env.fog_light_color = Color("eccfa0").lerp(Color("8a9096"), clampf(nublado * 1.1, 0.0, 1.0)).lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4 * (1.0 - nublado))
+	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia) * fator_nevoa * fator_clima
 	env.glow_intensity = lerpf(0.8, 0.55, dia)
 
 

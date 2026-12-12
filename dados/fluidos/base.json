@@ -1,0 +1,8 @@
+{
+	"lista": [
+		{"id": "agua", "nome": "Água", "raso": "3d8c94", "fundo": "12384f", "transparencia": 0.78, "brilho": 0.0, "lava": 0.0, "estado": "", "nado": 1.0},
+		{"id": "lava", "nome": "Lava", "raso": "ff8a24", "fundo": "5a1204", "transparencia": 1.0, "brilho": 2.2, "lava": 1.0, "estado": "queimadura", "nado": 0.35},
+		{"id": "acido", "nome": "Ácido", "raso": "a6e34f", "fundo": "2c5810", "transparencia": 0.85, "brilho": 0.35, "lava": 0.0, "estado": "veneno", "nado": 0.8},
+		{"id": "magico", "nome": "Fluido mágico", "raso": "b892ff", "fundo": "35186e", "transparencia": 0.8, "brilho": 1.0, "lava": 0.0, "estado": "", "nado": 1.0}
+	]
+}

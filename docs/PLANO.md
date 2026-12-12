@@ -79,20 +79,20 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 5 — Editor de mundo: terra, água e céu (03, 04, 05, 07 parte, 08)
 
-- [ ] Editor de mundo (abas no topo, ferramentas à esquerda, 3D no meio, propriedades à direita), câmera livre e vista de cima
-- [ ] Pincéis: elevar, abaixar, nivelar, suavizar, terracear, erodir, ruído, achatar, carimbo; raio, força, queda, máscara, simetria
-- [ ] Seleção por área, copiar/colar, girar, zonas intocáveis
-- [ ] Gerador por semente (altitude, temperatura, umidade), regenerar só a seleção, preservar o manual
-- [ ] Biomas como recursos (clima, solo, vegetação, fauna, água, luz, sons, perigos), pintura de bioma, transições
-- [ ] Estúdio de chão: camadas de material, pintura, propriedades físicas (atrito, som de passo, pegadas)
-- [ ] Estradas, trilhas e rios por linha (spline), pontes
-- [ ] Água: mar, lagos, rios com corrente, cachoeiras; nadar; lava e fluidos mágicos
-- [ ] Biblioteca natural: criador de árvores, arbustos, flores, rochas, cristais; scatter com densidade e exclusões
-- [ ] Calendário, estações, clima por região (chuva, neve, tempestade, neblina, vento), luz por hora
-- [ ] Áudio ambiente por zona; espaços de música por lugar e por situação
-- [ ] Hierarquia mundo → regiões → pedaços → camadas; regiões e lugares com nome (à mão ou gerador); mapa topográfico
-- [ ] Mundos de tamanhos diferentes; dimensões e portais (base)
-- [ ] Streaming com orçamento, LOD, instâncias; relatório de vazios e rotas
+- [x] Editor de mundo (abas no topo, ferramentas à esquerda, 3D no meio, propriedades à direita), câmera livre e vista de cima
+- [~] Pincéis: elevar, abaixar, nivelar, suavizar, terracear, erodir, ruído; raio, força, queda — falta carimbo, máscara, simetria
+- [~] Zonas intocáveis (regiões) — falta seleção por área, copiar/colar, girar
+- [~] Gerador por semente (altitude, temperatura, umidade) preservando o manual — falta regenerar só a seleção
+- [x] Biomas como recursos (faixa de clima e altitude, cor, solo, vegetação, clima, som, perigos), pintura de bioma, transições — fauna entra com os bichos (etapa 8)
+- [~] Estúdio de chão: 5 materiais (cor, velocidade, som do passo) — falta mais camadas (barro, cascalho, lama, musgo, cinzas, pavimento) e pegadas
+- [~] Estradas por linha e rios por curva — falta ponte
+- [x] Água: mar, lagos, rios com corrente, cachoeiras; nadar; lava, ácido e fluido mágico
+- [ ] Biblioteca natural: criador de árvores, arbustos, flores, rochas, cristais; scatter com densidade e exclusões (vai junto com a etapa 6)
+- [x] Calendário, estações, clima por bioma e por região (chuva, neve, tempestade, neblina, vento), luz por hora
+- [x] Áudio ambiente por bioma/região (sons sintetizados até haver arquivos); música por lugar — falta música por situação (luta, noite)
+- [~] Regiões com nome (à mão), mapa topográfico e mapas de biomas/calor/umidade — falta nomes pelo gerador
+- [~] Mundos de tamanhos diferentes (já existia) — falta dimensões e portais
+- [~] Streaming com LOD e instâncias (já existia) — falta relatório de orçamento, vazios e rotas
 
 ## Etapa 6 — Construções e destruição (06, 07, 23)
 

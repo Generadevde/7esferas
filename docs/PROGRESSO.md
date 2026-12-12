@@ -11,11 +11,31 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   linha do tempo com scrub e o som escolhido por fase (ver PLANO).
 - Etapa 4 (Marcas, meditação, efeitos avançados) — pronta no essencial (12/12/2026);
   o que falta está anotado no PLANO.
-- Etapa 5 (editor de mundo) — em andamento. Parte 1 pronta: editor com câmera
-  livre e vista de cima, pincéis, pintura, plantas, estrada, regiões, lagos,
-  gerador, mar, céu e calendário. Próximo: biomas (temperatura e umidade),
-  rios, estúdio de chão, clima por região, som ambiente, mapa topográfico.
+- Etapa 5 (editor de mundo) — pronta no essencial (12/12/2026); o que falta
+  está no PLANO (carimbo/simetria, copiar área, pontes, mais materiais,
+  criador de árvores, dimensões, relatório de orçamento).
+- Próximo: etapa 6 (construções e destruição).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 5 — o que existe (parte 2)
+
+- Biomas: dados/biomas/base.json (16 da lista dele); DadosTerreno.clima_em,
+  pesos_naturais, pesos_bioma (pintado em células de 4 m, mapa_bioma,
+  biomas.bin), mistura_bioma, bioma_em, sortear_bioma; a malha leva a cor da
+  grama em UV/UV2 e o chao.gdshader tem modos de ver (temperatura, umidade,
+  biomas, curvas). Natureza e capim usam o bioma.
+- Rios: mundo/rio.gd (curva Catmull-Rom, nível que só desce, faixa com
+  cachoeira), PincelTerreno.leito, Mundo.agua_em (nível, corrente, fluido),
+  nado com corrente. Fluidos: dados/fluidos (água, lava, ácido, mágico).
+- Clima: mundo/clima.gd (sorteio por bioma, região fixa, mundo fixo, prévia
+  no editor, molhado, neve que acumula, vento, chuva/flocos, relâmpago,
+  estações). Som: mundo/som_ambiente.gd + sons em laço sintetizados em Sons.
+- Materiais do chão: dados/materiais_chao; Mundo.chao_em (velocidade, som do passo).
+- Mapas: ImagemMundo.topografico e mapa_clima (biomas, calor, umidade) na
+  janela "Mapa" do editor; salva PNG no projeto.
+- Perigos: Mundo.perigos_em (frio, calor) na fome e na estamina.
+- Fotos do editor usam o projeto "fotos_editor" (o principal não muda).
+- Testes: teste_editor_mundo.gd (15). Roteiro: editor_mundo2 (PARTE=a|b|c).
 
 ## Etapa 5 — o que existe (parte 1)
 

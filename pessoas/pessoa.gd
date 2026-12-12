@@ -171,6 +171,7 @@ func _physics_process(delta: float) -> void:
 			corpo.anim.speed_scale = 1.0
 		return
 	_t_estado += dt
+	_checar_fluido(dt)
 	if luta:
 		luta.processar(dt)
 	match estado:
@@ -257,7 +258,7 @@ func _mover_normal(dt: float) -> void:
 	elif querer_correr and dir.length() > 0.1 and atributos.estamina > 1.0:
 		alvo_vel = VEL_CORRER
 		correndo = true
-	alvo_vel *= velocidade_mult()
+	alvo_vel *= velocidade_mult() * float(_chao.get("velocidade", 1.0))
 	var vh := Vector3(velocity.x, 0, velocity.z)
 	var quer := dir * alvo_vel
 	var acel := 14.0 if no_chao else 3.0
@@ -354,6 +355,8 @@ func _passos(dt: float, no_chao: bool, vel: float, correndo: bool) -> void:
 		_t_passo = 0.27 if correndo else (0.34 if vel > VEL_ANDAR * 1.3 else 0.5)
 		var som := "passo"
 		if mundo:
+			_chao = mundo.chao_em(global_position)
+			som = str(_chao.get("som_passo", "passo"))
 			var inc := mundo.dados.inclinacao(global_position.x, global_position.z)
 			if inc > 0.25:
 				som = "passo_pedra"
@@ -393,10 +396,12 @@ func _mover_esquiva(dt: float) -> void:
 
 
 func _mover_nadando(dt: float) -> void:
-	var nivel := mundo.nivel_agua(global_position.x, global_position.z) if mundo else 0.0
+	var ag := mundo.agua_em(global_position.x, global_position.z) if mundo else {"nivel": 0.0, "corrente": Vector3.ZERO, "fluido": "agua"}
+	var nivel: float = ag["nivel"]
 	var alvo_y := nivel - 1.15
 	velocity.y = lerpf(velocity.y, (alvo_y - global_position.y) * 3.0, clampf(4.0 * dt, 0.0, 1.0))
-	var vh := querer_dir * VEL_NADAR * velocidade_mult()
+	var fl := Registro.obter("fluidos", str(ag["fluido"])) if Registro.existe("fluidos", str(ag["fluido"])) else {}
+	var vh := querer_dir * VEL_NADAR * velocidade_mult() * float(fl.get("nado", 1.0)) + (ag["corrente"] as Vector3)
 	velocity.x = lerpf(velocity.x, vh.x, clampf(3.0 * dt, 0.0, 1.0))
 	velocity.z = lerpf(velocity.z, vh.z, clampf(3.0 * dt, 0.0, 1.0))
 	move_and_slide()
@@ -408,6 +413,29 @@ func _mover_nadando(dt: float) -> void:
 	gastar_estamina(3.0 * dt * querer_dir.length())
 	if mundo and mundo.dados.altura(global_position.x, global_position.z) > nivel - 1.0:
 		_mudar("normal")
+
+
+var _t_fluido := 0.0
+var _t_perigo := 0.0
+var _chao: Dictionary = {}   # material do chão sob os pés (atualizado a cada passo)
+var _perigos: Array = []
+
+
+## Lava, ácido e outros fluidos põem o estado deles em quem entra.
+func _checar_fluido(dt: float) -> void:
+	_t_fluido -= dt
+	if mundo == null or _t_fluido > 0.0 or estado == "morto":
+		return
+	_t_fluido = 0.5
+	var ag := mundo.agua_em(global_position.x, global_position.z)
+	if global_position.y > float(ag["nivel"]) - 0.05:
+		return
+	var id := str(ag["fluido"])
+	if not Registro.existe("fluidos", id):
+		return
+	var est := str(Registro.obter("fluidos", id).get("estado", ""))
+	if est != "" and estados:
+		estados.por(est, null, 3.0)
 
 
 func _mover_parado(dt: float) -> void:
@@ -496,6 +524,18 @@ func _fome(dt: float) -> void:
 		return
 	var f := float(ficha.get("fome", 100.0))
 	var ritmo := 1.5 if querer_correr or em_combate > 0.0 else 1.0
+	_t_perigo -= dt
+	if _t_perigo <= 0.0 and mundo:
+		_t_perigo = 2.0
+		_perigos = mundo.perigos_em(global_position)
+		var calor := _perigos.has("calor")
+		if calor != atributos.tem_fonte("calor"):
+			if calor:
+				atributos.por_mod("calor", "regen_estamina", "multiplicar", 0.7)
+			else:
+				atributos.tirar_mod("calor")
+	if _perigos.has("frio"):
+		ritmo *= 1.5
 	f = maxf(0.0, f - dt * Relogio.escala * ritmo * 100.0 / (DIAS_FOME * Relogio.mpd()))
 	ficha["fome"] = f
 	var faminto := f <= 0.0

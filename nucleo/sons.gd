@@ -147,6 +147,16 @@ func _sintetizar(nome: String) -> AudioStream:
 		"fechar": return _tom(0.09, 990.0, 0.2, 660.0)
 		"nivel": return _acorde(0.9)
 		"morte": return _baque(0.6, 55.0, 1.0, 0.4)
+		# ambiente (em laço) e bichos
+		"amb_vento": return _laco_ruido(6.0, 380.0, 0.5, 0.35, 0.0)
+		"amb_folhas": return _laco_ruido(6.0, 1500.0, 0.16, 0.45, 0.0)
+		"amb_chuva": return _laco_ruido(4.0, 3400.0, 0.42, 0.06, 0.0)
+		"amb_mar": return _laco_ruido(8.0, 700.0, 0.75, 0.0, 2.0)
+		"amb_pantano": return _laco_ruido(6.0, 240.0, 0.32, 0.2, 0.0)
+		"amb_insetos": return _insetos(4.0)
+		"passaro": return _passaro()
+		"sapo": return _sapo()
+		"trovao": return _trovao(3.6)
 	return _tom(0.08, 800.0, 0.2)
 
 
@@ -286,4 +296,98 @@ func _acorde(dur: float) -> AudioStreamWAV:
 			if t > ini:
 				s += sin((t - ini) * float(notas[k]) * TAU) * exp(-(t - ini) * 3.0)
 		a[i] = s * 0.18
+	return _wav(a)
+
+
+## Ruído em laço sem emenda (para vento, chuva, mar). `mod` = quanto o volume
+## sobe e desce devagar; `ondas` = quantas ondas de mar cabem no laço.
+func _laco_ruido(dur: float, corte: float, vol: float, mod: float, ondas: float) -> AudioStreamWAV:
+	var n := int(dur * TAXA)
+	var m := int(0.4 * TAXA)
+	var a := PackedFloat32Array()
+	a.resize(n + m)
+	var lp := 0.0
+	var lp2 := 0.0
+	var k := clampf(corte / TAXA * TAU, 0.0, 1.0)
+	for i in n + m:
+		var t := float(i) / TAXA
+		lp += (_rng.randf_range(-1, 1) - lp) * k
+		lp2 += (lp - lp2) * k
+		var amp := 1.0 - mod * 0.5 + mod * 0.5 * sin(TAU * t * 2.0 / dur)
+		if ondas > 0.0:
+			var fase := fposmod(t * ondas / dur, 1.0)
+			amp *= 0.25 + 0.75 * pow(sin(PI * fase), 3.0)
+		a[i] = lp2 * vol * 4.0 * amp
+	for i in m:
+		var f := float(i) / m
+		a[i] = a[i] * f + a[n + i] * (1.0 - f)
+	a.resize(n)
+	var w := _wav(a)
+	w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	w.loop_begin = 0
+	w.loop_end = n
+	return w
+
+
+func _insetos(dur: float) -> AudioStreamWAV:
+	var n := int(dur * TAXA)
+	var a := PackedFloat32Array()
+	a.resize(n)
+	for i in n:
+		var t := float(i) / TAXA
+		var pulso := pow(maxf(0.0, sin(TAU * t * 18.0)), 6.0) * (0.6 + 0.4 * sin(TAU * t * 2.0 / dur))
+		a[i] = sin(TAU * 4300.0 * t) * pulso * 0.09 + sin(TAU * 3700.0 * t + 1.0) * pow(maxf(0.0, sin(TAU * t * 11.0 + 2.0)), 8.0) * 0.05
+	var w := _wav(a)
+	w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	w.loop_end = n
+	return w
+
+
+func _passaro() -> AudioStreamWAV:
+	var notas := _rng.randi_range(2, 5)
+	var dur := notas * 0.11 + 0.05
+	var n := int(dur * TAXA)
+	var a := PackedFloat32Array()
+	a.resize(n)
+	var f0 := _rng.randf_range(2300.0, 3600.0)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var nota := int(t / 0.11)
+		var tt := fmod(t, 0.11)
+		var f := f0 * (1.0 + 0.25 * sin(nota * 2.1)) + 900.0 * sin(tt / 0.11 * PI)
+		fase += TAU * f / TAXA
+		var env := sin(clampf(tt / 0.09, 0.0, 1.0) * PI) if tt < 0.09 else 0.0
+		a[i] = sin(fase) * env * 0.22
+	return _wav(a)
+
+
+func _sapo() -> AudioStreamWAV:
+	var dur := 0.35
+	var n := int(dur * TAXA)
+	var a := PackedFloat32Array()
+	a.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var f := 140.0 + 40.0 * sin(t * 50.0)
+		fase += TAU * f / TAXA
+		var env := pow(maxf(0.0, sin(t / dur * PI)), 0.6) * (0.6 + 0.4 * signf(sin(TAU * t * 28.0)))
+		a[i] = (sin(fase) + 0.4 * sin(fase * 2.0)) * env * 0.3
+	return _wav(a)
+
+
+func _trovao(dur: float) -> AudioStreamWAV:
+	var n := int(dur * TAXA)
+	var a := PackedFloat32Array()
+	a.resize(n)
+	var lp := 0.0
+	var lp2 := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var k := clampf(lerpf(900.0, 90.0, t / dur) / TAXA * TAU, 0.0, 1.0)
+		lp += (_rng.randf_range(-1, 1) - lp) * k
+		lp2 += (lp - lp2) * k
+		var env := (1.0 - exp(-t * 30.0)) * exp(-t * 1.1) * (0.7 + 0.3 * sin(t * 9.0))
+		a[i] = lp2 * env * 6.0
 	return _wav(a)

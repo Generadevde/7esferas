@@ -11,8 +11,13 @@ var natureza: Natureza
 var capim: Capim
 var agua: Agua
 var ceu: Ceu
+var clima: Clima
+var som: SomAmbiente
 var entidades: Node3D      # pessoas, bichos, magias, objetos soltos
 var lagos: Node3D
+var _lagos: Array = []
+var _rios: Array = []      # {pts, meia, vel, fluido, grade}
+const CEL_RIO := 16.0
 var alvo: Node3D:
 	set(v):
 		alvo = v
@@ -37,6 +42,7 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	dados.nivel_mar = float(Projeto.info.get("nivel_mar", 0.0))
 	for k: String in ajustes:
 		dados.gerador[k] = ajustes[k]
+	dados.definir_biomas(Registro.todos("biomas"))
 	if Projeto.aberto_algum():
 		dados.carregar(Projeto.caminho("mundo/terreno"))
 	ceu = Ceu.new()
@@ -60,33 +66,125 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	add_child(lagos)
 	refazer_lagos()
 	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
-		if tipo == "lagos":
-			refazer_lagos())
-	var clima: Dictionary = Projeto.info.get("clima", {})
-	ceu.nublado = float(clima.get("nublado", ceu.nublado))
-	ceu.nevoa_base = float(clima.get("nevoa", ceu.nevoa_base))
+		if tipo in ["lagos", "rios", "fluidos"]:
+			refazer_lagos()
+		elif tipo == "materiais_chao":
+			aplicar_materiais()
+		elif tipo == "biomas":
+			dados.definir_biomas(Registro.todos("biomas"))
+			refazer_tudo())
+	var cl: Dictionary = Projeto.info.get("clima", {})
+	ceu.nublado = float(cl.get("nublado", ceu.nublado))
+	ceu.nevoa_base = float(cl.get("nevoa", ceu.nevoa_base))
+	aplicar_materiais()
+	clima = Clima.new()
+	clima.mundo = self
+	add_child(clima)
+	som = SomAmbiente.new()
+	som.mundo = self
+	add_child(som)
+	if Projeto.estado.has("clima"):
+		clima.restaurar(Projeto.estado["clima"])
+	Projeto.coletor("clima", clima.estado)
 	if Projeto.estado.has("natureza"):
 		natureza.restaurar(Projeto.estado["natureza"])
 	Projeto.coletor("natureza", natureza.estado)
 	pronto.emit()
 
 
+## Cores e rugosidade dos materiais do chão (Registro "materiais_chao").
+func aplicar_materiais() -> void:
+	var m := terreno.material
+	for d: Dictionary in Registro.todos("materiais_chao"):
+		var id := str(d["id"])
+		if id == "grama":
+			m.set_shader_parameter("grama1", Color.html(str(d.get("cor", "5f8946"))))
+			m.set_shader_parameter("grama2", Color.html(str(d.get("cor2", "6b9150"))))
+		elif id in ["terra", "pedra", "areia", "neve"]:
+			m.set_shader_parameter(id, Color.html(str(d.get("cor", "888888"))).lerp(Color.html(str(d.get("cor2", d.get("cor", "888888")))), 0.5))
+	_mats = {}
+	for d2: Dictionary in Registro.todos("materiais_chao"):
+		_mats[str(d2["id"])] = d2
+
+
+var _mats := {}
+
+
+## Propriedades do material do chão num ponto (velocidade, som do passo…).
+func chao_em(p: Vector3) -> Dictionary:
+	return _mats.get(dados.material_em(p.x, p.z), {})
+
+
+## Refaz o chão e as plantas de todos os pedaços (bioma ou gerador mudou).
+func refazer_tudo() -> void:
+	var todos: Array = []
+	for cz in dados.pedacos:
+		for cx in dados.pedacos:
+			todos.append(Vector2i(cx, cz))
+	terreno.refazer(todos)
+	natureza.refazer(todos)
+	capim.refazer()
+
+
+## Refaz lagos e rios (água, lava, ácido…) a partir do Registro.
 func refazer_lagos() -> void:
 	if lagos == null:
 		return
 	for c: Node in lagos.get_children():
 		c.queue_free()
-	for d: Dictionary in Registro.todos("lagos"):
+	_lagos = Registro.todos("lagos")
+	for d: Dictionary in _lagos:
 		lagos.add_child(Lago.criar(d))
+	_rios.clear()
+	for d: Dictionary in Registro.todos("rios"):
+		lagos.add_child(Rio.criar(d))
+		var pts := PackedVector3Array()
+		for c: Variant in d.get("curva", []):
+			pts.append(Vector3(float(c[0]), float(c[1]), float(c[2])))
+		var meia := float(d.get("largura", 6.0)) * 0.5
+		var alc := int(ceil((meia + Rio.PASSO) / CEL_RIO))
+		var grade := {}
+		for i in pts.size():
+			var cel := Vector2i(floori(pts[i].x / CEL_RIO), floori(pts[i].z / CEL_RIO))
+			for oz in range(-alc, alc + 1):
+				for ox in range(-alc, alc + 1):
+					var k := cel + Vector2i(ox, oz)
+					if not grade.has(k):
+						grade[k] = []
+					(grade[k] as Array).append(i)
+		_rios.append({"pts": pts, "meia": meia, "vel": float(d.get("velocidade", 1.5)), "fluido": str(d.get("fluido", "agua")), "grade": grade})
 
 
-## Nível da água num ponto: o do lago, se tiver um ali, senão o do mar.
-func nivel_agua(x: float, z: float) -> float:
-	for d: Dictionary in Registro.todos("lagos"):
+## A água num ponto: {"nivel", "corrente" (m/s), "fluido"}. Lago, rio ou mar.
+func agua_em(x: float, z: float) -> Dictionary:
+	for d: Dictionary in _lagos:
 		var c: Array = d.get("centro", [0, 0])
 		if Vector2(x - float(c[0]), z - float(c[1])).length() <= float(d.get("raio", 0.0)):
-			return float(d.get("nivel", 0.0))
-	return dados.nivel_mar
+			return {"nivel": float(d.get("nivel", 0.0)), "corrente": Vector3.ZERO, "fluido": str(d.get("fluido", "agua"))}
+	var cel := Vector2i(floori(x / CEL_RIO), floori(z / CEL_RIO))
+	for r: Dictionary in _rios:
+		var lista: Variant = (r["grade"] as Dictionary).get(cel)
+		if lista == null:
+			continue
+		var pts: PackedVector3Array = r["pts"]
+		var melhor := -1
+		var md := INF
+		for i: int in lista:
+			var dd := Vector2(pts[i].x - x, pts[i].z - z).length_squared()
+			if dd < md:
+				md = dd
+				melhor = i
+		var meia: float = r["meia"]
+		if melhor >= 0 and md <= (meia + 0.5) * (meia + 0.5):
+			var dir := pts[mini(melhor + 1, pts.size() - 1)] - pts[maxi(melhor - 1, 0)]
+			var corrente := Vector3(dir.x, 0.0, dir.z).normalized() * float(r["vel"])
+			return {"nivel": pts[melhor].y, "corrente": corrente, "fluido": r["fluido"]}
+	return {"nivel": dados.nivel_mar, "corrente": Vector3.ZERO, "fluido": "agua"}
+
+
+## Nível da água num ponto: o do lago ou do rio, se tiver ali, senão o do mar.
+func nivel_agua(x: float, z: float) -> float:
+	return float(agua_em(x, z)["nivel"])
 
 
 func salvar() -> void:
@@ -104,17 +202,48 @@ func no_chao(x: float, z: float) -> Vector3:
 
 
 ## Nome do lugar onde está um ponto (as regiões vêm do editor de mundo).
-func nome_lugar(_p: Vector3) -> String:
-	var regioes := Registro.todos("regioes")
-	for r: Dictionary in regioes:
+func nome_lugar(p: Vector3) -> String:
+	var r := regiao_em(p)
+	return str(r.get("nome", "")) if not r.is_empty() else "Lugar sem nome"
+
+
+## A região (definição) que contém um ponto; a menor ganha quando uma está dentro da outra.
+func regiao_em(p: Vector3) -> Dictionary:
+	var achou: Dictionary = {}
+	var menor := INF
+	for r: Dictionary in Registro.todos("regioes"):
 		var area: Array = r.get("area", [])
-		if area.size() >= 3:
-			var poli := PackedVector2Array()
-			for v: Variant in area:
-				poli.append(Vector2(float(v[0]), float(v[1])))
-			if Geometry2D.is_point_in_polygon(Vector2(_p.x, _p.z), poli):
-				return str(r.get("nome", ""))
-	return "Lugar sem nome"
+		if area.size() < 3:
+			continue
+		var poli := PackedVector2Array()
+		for v: Variant in area:
+			poli.append(Vector2(float(v[0]), float(v[1])))
+		if Geometry2D.is_point_in_polygon(Vector2(p.x, p.z), poli):
+			var caixa := Rect2(poli[0], Vector2.ZERO)
+			for q in poli:
+				caixa = caixa.expand(q)
+			var tam := caixa.get_area()
+			if tam < menor:
+				menor = tam
+				achou = r
+	return achou
+
+
+## Perigos do lugar agora: "frio" (de noite, nevando ou no inverno) e "calor" (de dia).
+func perigos_em(p: Vector3) -> Array:
+	var r: Array = []
+	var lista: Array = dados.bioma_em(p.x, p.z).get("perigos", [])
+	var reg := regiao_em(p)
+	if reg.has("perigos"):
+		lista = reg["perigos"]
+	var dia := Relogio.claridade()
+	var nevando := clima != null and clima.tipo == "neve" and clima.intensidade > 0.2
+	var inverno := (Relogio.calendario.get("estacoes", []) as Array).size() == 4 and Relogio.estacao() == 3
+	if lista.has("frio") and (dia < 0.5 or nevando or inverno):
+		r.append("frio")
+	if lista.has("calor") and dia > 0.6:
+		r.append("calor")
+	return r
 
 
 ## Espera o chão em volta de um ponto estar desenhado e com colisão.

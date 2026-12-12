@@ -1,7 +1,8 @@
 class_name MalhaTerreno
 extends RefCounted
 ## Monta a malha de um pedaço do chão (roda em thread).
-## Vértice: posição local ao pedaço, normal, COLOR = pintura (terra, pedra, areia, neve).
+## Vértice: posição local ao pedaço, normal, COLOR = pintura (terra, pedra, areia, neve),
+## UV = grama do bioma (r, g), UV2 = (b da grama, temperatura e umidade juntas).
 ## Uma "saia" desce em volta do pedaço para esconder frestas entre níveis de detalhe.
 
 
@@ -12,10 +13,14 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 	var vs := PackedVector3Array()
 	var ns := PackedVector3Array()
 	var cs := PackedColorArray()
+	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
 	var idx := PackedInt32Array()
 	vs.resize(n * n)
 	ns.resize(n * n)
 	cs.resize(n * n)
+	uv.resize(n * n)
+	uv2.resize(n * n)
 	var x0 := c.x * DadosTerreno.PEDACO
 	var z0 := c.y * DadosTerreno.PEDACO
 	for j in n:
@@ -30,8 +35,14 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 			var k := j * n + i
 			vs[k] = Vector3(i * passo, h, j * passo)
 			ns[k] = nrm
-			var p := dados.pintura_vertice(x0 + i * passo, z0 + j * passo, h, 1.0 - nrm.y)
+			var vx := x0 + i * passo
+			var vz := z0 + j * passo
+			var mis := dados.mistura_bioma(vx, vz, h)
+			var p := dados.pintura_vertice(vx, vz, h, 1.0 - nrm.y, mis)
 			cs[k] = Color(p[0], p[1], p[2], p[3])
+			var cl := dados.clima_em(vx, vz, h)
+			uv[k] = Vector2(mis[0], mis[1])
+			uv2[k] = Vector2(mis[2], floorf(cl.x * 255.0) + cl.y * 0.999)
 	for j in n - 1:
 		for i in n - 1:
 			var a := j * n + i
@@ -56,6 +67,8 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 		vs.append(vs[k2] - Vector3(0, queda, 0))
 		ns.append(ns[k2])
 		cs.append(cs[k2])
+		uv.append(uv[k2])
+		uv2.append(uv2[k2])
 	var nb := borda.size()
 	for t in nb:
 		var a2: int = borda[t]
@@ -68,5 +81,7 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 	arr[Mesh.ARRAY_VERTEX] = vs
 	arr[Mesh.ARRAY_NORMAL] = ns
 	arr[Mesh.ARRAY_COLOR] = cs
+	arr[Mesh.ARRAY_TEX_UV] = uv
+	arr[Mesh.ARRAY_TEX_UV2] = uv2
 	arr[Mesh.ARRAY_INDEX] = idx
 	return arr

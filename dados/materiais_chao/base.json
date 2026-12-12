@@ -1,0 +1,9 @@
+{
+	"lista": [
+		{"id": "grama", "nome": "Grama", "canal": -1, "cor": "5f8946", "cor2": "6b9150", "rugosidade": 0.95, "velocidade": 1.0, "som_passo": "passo", "pegadas": false},
+		{"id": "terra", "nome": "Terra", "canal": 0, "cor": "8a6a46", "cor2": "a27e55", "rugosidade": 0.95, "velocidade": 1.0, "som_passo": "passo", "pegadas": true},
+		{"id": "pedra", "nome": "Pedra", "canal": 1, "cor": "7c7a76", "cor2": "8d8a84", "rugosidade": 0.85, "velocidade": 1.0, "som_passo": "passo_pedra", "pegadas": false},
+		{"id": "areia", "nome": "Areia", "canal": 2, "cor": "ccb887", "cor2": "d8c693", "rugosidade": 0.95, "velocidade": 0.88, "som_passo": "passo", "pegadas": true},
+		{"id": "neve", "nome": "Neve", "canal": 3, "cor": "edf2fa", "cor2": "f4f7fb", "rugosidade": 0.6, "velocidade": 0.8, "som_passo": "passo", "pegadas": true}
+	]
+}

@@ -12,6 +12,8 @@ extends RefCounted
 const PEDACO := 64
 const RES := PEDACO + 1      # vértices por lado no passo de 1 m
 const CANAIS := 4            # terra, pedra, areia, neve
+const GRADE_BIOMA := 4       # metros por célula do mapa de biomas pintados
+const RB := PEDACO / GRADE_BIOMA + 1
 
 var tamanho := 4096
 var semente := 7
@@ -26,7 +28,22 @@ var gerador := {
 	"area_montanhas": 0.55, # 0 = montanha em todo lugar, 1 = quase nenhuma
 	"costa": 0.82,          # onde começa o mar (0..1 do centro à borda)
 	"detalhe": 1.2,
+	"temperatura": 0.55,    # 0 gelado, 1 quente (média do mundo)
+	"umidade": 0.5,         # 0 seco, 1 encharcado
+	"variacao_clima": 0.3,  # quanto o clima muda de um lugar para outro
+	"frio_altitude": 0.004, # quanto esfria por metro de altura
+	"transicao": 0.05,      # largura das bordas entre biomas
 }
+
+## Biomas (Registro "biomas"), na ordem. O mapa pintado guarda o índice+1 em
+## `ids_pintados` (0 = o que o clima escolher).
+var biomas: Array = []
+var ids_pintados: Array = []
+var mapa_bioma := {}  # Vector2i -> PackedByteArray (RB*RB)
+var _idx_bioma := {}
+var _cores_bioma: Array = []
+var _n_temp := FastNoiseLite.new()
+var _n_umid := FastNoiseLite.new()
 
 var edicoes := {}   # Vector2i -> PackedFloat32Array (RES*RES) diferenças de altura
 var pintura := {}   # Vector2i -> PackedByteArray (RES*RES*CANAIS) diferenças de pintura (com sinal)
@@ -70,6 +87,12 @@ func configurar(tam: int, sem: int) -> void:
 	_n_mancha.seed = sem + 53
 	_n_mancha.frequency = 1.0 / 28.0
 	_n_mancha.fractal_octaves = 3
+	_n_temp.seed = sem + 61
+	_n_temp.frequency = 1.0 / 1300.0
+	_n_temp.fractal_octaves = 3
+	_n_umid.seed = sem + 67
+	_n_umid.frequency = 1.0 / 1100.0
+	_n_umid.fractal_octaves = 3
 	_mutex.lock()
 	_cache.clear()
 	_mutex.unlock()
@@ -86,7 +109,7 @@ func altura_base(x: float, z: float) -> float:
 	var borda := maxf(absf(dx), absf(dz)) * 0.55 + sqrt(dx * dx + dz * dz) * 0.45
 	borda += _n_costa.get_noise_2d(x, z) * 0.09
 	var costa: float = gerador["costa"]
-	var terra := 1.0 - smoothstep(costa, minf(1.0, costa + 0.16), borda)
+	var terra := 1.0 - smoothstep(costa, costa + 0.16, borda)
 	var h: float = gerador["base"] + _n_colinas.get_noise_2d(x, z) * float(gerador["colinas"])
 	var reg := _n_regiao.get_noise_2d(x, z) * 0.5 + 0.5
 	var a_m: float = gerador["area_montanhas"]
@@ -194,22 +217,243 @@ func pedaco_de(x: float, z: float) -> Vector2i:
 	return Vector2i(clampi(int(floorf(x / PEDACO)), 0, pedacos - 1), clampi(int(floorf(z / PEDACO)), 0, pedacos - 1))
 
 
+# ---------------------------------------------------------------- biomas
+
+func definir_biomas(lista: Array) -> void:
+	var ordem := lista.duplicate()
+	ordem.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("ordem", 99)) < int(b.get("ordem", 99)))
+	var idx := {}
+	var cores: Array = []
+	for i in ordem.size():
+		var b: Dictionary = ordem[i]
+		idx[str(b["id"])] = i
+		cores.append(Color.html(str(b.get("grama", "5c8a45"))).srgb_to_linear())
+	_mutex.lock()
+	biomas = ordem
+	_idx_bioma = idx
+	_cores_bioma = cores
+	_mutex.unlock()
+	versao += 1
+
+
+## Temperatura e umidade (0 a 1) num ponto.
+func clima_em(x: float, z: float, h := INF) -> Vector2:
+	if h == INF:
+		h = altura(x, z)
+	var v := float(gerador.get("variacao_clima", 0.3)) * 1.6
+	var t := float(gerador.get("temperatura", 0.55)) + _n_temp.get_noise_2d(x, z) * v
+	t -= maxf(0.0, h - nivel_mar - 8.0) * float(gerador.get("frio_altitude", 0.004))
+	var u := float(gerador.get("umidade", 0.5)) + _n_umid.get_noise_2d(x, z) * v
+	return Vector2(clampf(t, 0.0, 1.0), clampf(u, 0.0, 1.0))
+
+
+static func _fora(v: float, faixa: Variant) -> float:
+	if not faixa is Array or (faixa as Array).size() < 2:
+		return 0.0
+	var a := float(faixa[0])
+	var b := float(faixa[1])
+	return maxf(0.0, a - v) + maxf(0.0, v - b)
+
+
+## Quanto de cada bioma o clima escolhe num ponto (soma 1, mistura nas bordas).
+func pesos_naturais(x: float, z: float, h: float) -> PackedFloat32Array:
+	var bs := biomas
+	var w := PackedFloat32Array()
+	w.resize(bs.size())
+	if bs.is_empty():
+		return w
+	var c := clima_em(x, z, h)
+	var l := maxf(0.005, float(gerador.get("transicao", 0.05)))
+	var soma := 0.0
+	var melhor := -1
+	var melhor_d := INF
+	for i in bs.size():
+		var b: Dictionary = bs[i]
+		if bool(b.get("so_pintado", false)):
+			continue
+		var d := _fora(c.x, b.get("temperatura", [0, 1])) + _fora(c.y, b.get("umidade", [0, 1]))
+		if b.has("altitude"):
+			d += _fora(h - nivel_mar, b["altitude"]) / 40.0
+		var p := exp(-(d / l) * (d / l)) * float(b.get("prioridade", 1.0))
+		w[i] = p
+		soma += p
+		if d < melhor_d:
+			melhor_d = d
+			melhor = i
+	if soma < 0.000001:
+		if melhor >= 0:
+			w[melhor] = 1.0
+		return w
+	for i in w.size():
+		w[i] /= soma
+	return w
+
+
+func _celula_bioma(gx: int, gz: int) -> int:
+	var por := PEDACO / GRADE_BIOMA
+	var c := Vector2i(clampi(gx / por, 0, pedacos - 1), clampi(gz / por, 0, pedacos - 1))
+	_mutex.lock()
+	var arr: Variant = mapa_bioma.get(c)
+	_mutex.unlock()
+	if arr == null:
+		return 0
+	var i := gx - c.x * por
+	var j := gz - c.y * por
+	if i < 0 or j < 0 or i >= RB or j >= RB:
+		return 0
+	return (arr as PackedByteArray)[j * RB + i]
+
+
+## Índice do bioma pintado numa célula (ou -1 se ali vale o clima).
+func _indice_pintado(v: int) -> int:
+	if v <= 0 or v > ids_pintados.size():
+		return -1
+	return int(_idx_bioma.get(ids_pintados[v - 1], -1))
+
+
+## Pesos de cada bioma num ponto, com o que foi pintado (mistura de 4 m).
+func pesos_bioma(x: float, z: float, h := INF) -> PackedFloat32Array:
+	if h == INF:
+		h = altura(x, z)
+	if mapa_bioma.is_empty():
+		return pesos_naturais(x, z, h)
+	var gx0 := floori(x / GRADE_BIOMA)
+	var gz0 := floori(z / GRADE_BIOMA)
+	var fx := x / GRADE_BIOMA - gx0
+	var fz := z / GRADE_BIOMA - gz0
+	var w := PackedFloat32Array()
+	w.resize(biomas.size())
+	var natural := 0.0
+	var cantos := [[0, 0, (1.0 - fx) * (1.0 - fz)], [1, 0, fx * (1.0 - fz)], [0, 1, (1.0 - fx) * fz], [1, 1, fx * fz]]
+	for k: Array in cantos:
+		var idx := _indice_pintado(_celula_bioma(gx0 + int(k[0]), gz0 + int(k[1])))
+		if idx < 0 or idx >= w.size():
+			natural += float(k[2])
+		else:
+			w[idx] += float(k[2])
+	if natural > 0.0001:
+		var wn := pesos_naturais(x, z, h)
+		for i in w.size():
+			w[i] += wn[i] * natural
+	return w
+
+
+## [r, g, b da grama (linear), terra, pedra, areia, neve, densidade] misturados.
+func mistura_de_pesos(w: PackedFloat32Array) -> PackedFloat32Array:
+	var r := PackedFloat32Array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+	var bs := biomas
+	var cores := _cores_bioma
+	if bs.is_empty() or w.size() != bs.size():
+		var g := Color("5c8a45").srgb_to_linear()
+		return PackedFloat32Array([g.r, g.g, g.b, 0.0, 0.0, 0.0, 0.0, 1.0])
+	for i in bs.size():
+		var p := w[i]
+		if p < 0.001:
+			continue
+		var b: Dictionary = bs[i]
+		var cor: Color = cores[i]
+		r[0] += cor.r * p
+		r[1] += cor.g * p
+		r[2] += cor.b * p
+		var solo: Dictionary = b.get("solo", {})
+		r[3] += float(solo.get("terra", 0.0)) * p
+		r[4] += float(solo.get("pedra", 0.0)) * p
+		r[5] += float(solo.get("areia", 0.0)) * p
+		r[6] += float(solo.get("neve", 0.0)) * p
+		r[7] += float(b.get("densidade", 1.0)) * p
+	return r
+
+
+func mistura_bioma(x: float, z: float, h := INF) -> PackedFloat32Array:
+	return mistura_de_pesos(pesos_bioma(x, z, h))
+
+
+## O bioma que mais pesa num ponto (definição), ou {} se não houver biomas.
+func bioma_em(x: float, z: float) -> Dictionary:
+	var w := pesos_bioma(x, z)
+	var melhor := -1
+	var mp := -1.0
+	for i in w.size():
+		if w[i] > mp:
+			mp = w[i]
+			melhor = i
+	return biomas[melhor] if melhor >= 0 else {}
+
+
+## Escolhe um bioma pelos pesos (sorte de 0 a 1): bordas viram mistura salpicada.
+func sortear_bioma(w: PackedFloat32Array, sorte: float) -> Dictionary:
+	var acc := 0.0
+	for i in w.size():
+		acc += w[i]
+		if sorte <= acc:
+			return biomas[i]
+	return biomas[biomas.size() - 1] if not biomas.is_empty() else {}
+
+
+## Pinta o bioma de uma célula de 4 m (id vazio = volta ao do clima).
+## Devolve o valor que estava (para desfazer).
+func pintar_bioma(gx: int, gz: int, id: String) -> int:
+	var v := 0
+	if id != "":
+		var k := ids_pintados.find(id)
+		if k < 0:
+			ids_pintados.append(id)
+			k = ids_pintados.size() - 1
+		v = k + 1
+	return por_celula_bioma(gx, gz, v)
+
+
+func por_celula_bioma(gx: int, gz: int, v: int) -> int:
+	var por := PEDACO / GRADE_BIOMA
+	var antes := _celula_bioma(gx, gz)
+	if gx < 0 or gz < 0 or gx > pedacos * por or gz > pedacos * por:
+		return antes
+	var cxs := [gx / por]
+	if gx % por == 0 and gx > 0:
+		cxs.append(gx / por - 1)
+	var czs := [gz / por]
+	if gz % por == 0 and gz > 0:
+		czs.append(gz / por - 1)
+	_mutex.lock()
+	for cx: int in cxs:
+		for cz: int in czs:
+			if cx >= pedacos or cz >= pedacos:
+				continue
+			var c := Vector2i(cx, cz)
+			if not mapa_bioma.has(c):
+				if v == 0:
+					continue
+				var novo := PackedByteArray()
+				novo.resize(RB * RB)
+				mapa_bioma[c] = novo
+			var arr: PackedByteArray = mapa_bioma[c]
+			arr[(gz - cz * por) * RB + (gx - cx * por)] = v
+			mapa_bioma[c] = arr
+	_mutex.unlock()
+	versao += 1
+	return antes
+
+
 # ---------------------------------------------------------------- pintura
 
 ## Pintura automática do gerador num vértice: [terra, pedra, areia, neve] de 0 a 1.
-func pintura_base(x: float, z: float, h: float, inc: float) -> PackedFloat32Array:
+func pintura_base(x: float, z: float, h: float, inc: float, mistura := PackedFloat32Array()) -> PackedFloat32Array:
+	if mistura.is_empty():
+		mistura = mistura_bioma(x, z, h)
 	var p := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 	p[2] = clampf(1.0 - (h - nivel_mar - 0.6) / 1.6, 0.0, 1.0)
 	p[3] = clampf((h - 95.0) / 18.0, 0.0, 1.0) * clampf(1.0 - inc * 2.5, 0.0, 1.0)
 	var mancha := _n_mancha.get_noise_2d(x, z)
 	p[0] = clampf((mancha - 0.32) * 3.0, 0.0, 0.85) * (1.0 - p[2])
 	p[1] = clampf((inc - 0.28) * 4.0, 0.0, 1.0)
+	for ch in CANAIS:
+		p[ch] = clampf(p[ch] + mistura[3 + ch], 0.0, 1.0)
 	return p
 
 
 ## Pintura final de um vértice (gerador + o que o criador pintou).
-func pintura_vertice(vx: int, vz: int, h: float, inc: float) -> PackedFloat32Array:
-	var p := pintura_base(vx, vz, h, inc)
+func pintura_vertice(vx: int, vz: int, h: float, inc: float, mistura := PackedFloat32Array()) -> PackedFloat32Array:
+	var p := pintura_base(vx, vz, h, inc, mistura)
 	var c := Vector2i(clampi(vx / PEDACO, 0, pedacos - 1), clampi(vz / PEDACO, 0, pedacos - 1))
 	_mutex.lock()
 	var pp: Variant = pintura.get(c)
@@ -223,6 +467,20 @@ func pintura_vertice(vx: int, vz: int, h: float, inc: float) -> PackedFloat32Arr
 			for ch in CANAIS:
 				p[ch] = clampf(p[ch] + arr.decode_s8(k + ch) / 127.0, 0.0, 1.0)
 	return p
+
+
+## O material do chão que mais aparece num ponto: "grama", "terra", "pedra", "areia" ou "neve".
+func material_em(x: float, z: float) -> String:
+	var h := altura(x, z)
+	var p := pintura_vertice(int(roundf(x)), int(roundf(z)), h, inclinacao(x, z))
+	var nomes := ["terra", "pedra", "areia", "neve"]
+	var melhor := "grama"
+	var mv := 0.5
+	for ch in CANAIS:
+		if p[ch] > mv:
+			mv = p[ch]
+			melhor = nomes[ch]
+	return melhor
 
 
 # ---------------------------------------------------------------- edição
@@ -284,8 +542,24 @@ func _pedacos_do_vertice(vx: int, vz: int) -> Array:
 
 func salvar(pasta: String) -> void:
 	DirAccess.make_dir_recursive_absolute(pasta)
-	var ajustes := {"gerador": gerador, "nivel_mar": nivel_mar}
+	var ajustes := {"gerador": gerador, "nivel_mar": nivel_mar, "biomas_pintados": ids_pintados}
 	Projeto.salvar_json_atomico(pasta.path_join("terreno.json"), ajustes)
+	var bb := PackedByteArray()
+	_mutex.lock()
+	for c: Vector2i in mapa_bioma:
+		var cab := PackedByteArray()
+		cab.resize(4)
+		cab.encode_u16(0, c.x)
+		cab.encode_u16(2, c.y)
+		bb.append_array(cab)
+		bb.append_array(mapa_bioma[c])
+	_mutex.unlock()
+	var arq_b := pasta.path_join("biomas.bin")
+	if bb.is_empty():
+		if FileAccess.file_exists(arq_b):
+			DirAccess.remove_absolute(arq_b)
+	else:
+		Projeto.salvar_bytes_atomico(arq_b, bb.compress(FileAccess.COMPRESSION_GZIP))
 	_mutex.lock()
 	var lista := sujos.keys()
 	sujos.clear()
@@ -313,11 +587,20 @@ func carregar(pasta: String) -> void:
 			for k: String in a["gerador"]:
 				gerador[k] = a["gerador"][k]
 		nivel_mar = float(a.get("nivel_mar", nivel_mar))
+		ids_pintados = (a.get("biomas_pintados", []) as Array).duplicate()
 	_mutex.lock()
 	edicoes.clear()
 	pintura.clear()
+	mapa_bioma.clear()
 	_cache.clear()
 	_mutex.unlock()
+	var arq_b := pasta.path_join("biomas.bin")
+	if FileAccess.file_exists(arq_b):
+		var bb := FileAccess.get_file_as_bytes(arq_b).decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP)
+		var k := 0
+		while k + 4 + RB * RB <= bb.size():
+			mapa_bioma[Vector2i(bb.decode_u16(k), bb.decode_u16(k + 2))] = bb.slice(k + 4, k + 4 + RB * RB)
+			k += 4 + RB * RB
 	var d := DirAccess.open(pasta)
 	if d == null:
 		return

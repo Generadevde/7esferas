@@ -185,6 +185,12 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Mente contra vontade**: medo, confusão, controle, provocação, sono e silêncio comparam a força funcional de quem lança com a vontade do alvo (força funcional e percepção). Vontade maior diminui o tempo; muito maior, resiste.
 - **Meditação**: cada tentativa passa 15 minutos no mundo e gasta 5 de energia; com percepção 16 ou mais a pessoa vê quantas peças estão certas. Descobre só magias da própria esfera.
 - **Magias iniciais das outras esferas**: Ancestralidade (Guardião Ancestral, Sussurro do Medo) e Peculiaridade (Marca do Guardião).
+- **Biomas do clima**: o gerador sorteia calor e umidade pelo mapa (esfria com a altura) e escolhe o bioma pelas faixas de cada um. Da lista dele, os que o clima escolhe sozinho são: campos, floresta temperada, pinheiros, floresta tropical, savana, deserto, tundra, neve, pântano e montanha. Praia, mangue, vulcão, floresta de cogumelos, terras corrompidas e zona cristalina só aparecem onde forem pintados. Faltam (precisam de forma própria): cavernas, recifes, ilhas flutuantes e vazio cósmico.
+- **Perigos dos biomas**: frio (de noite, nevando ou no inverno) faz a fome cair 1,5 vez mais rápido; calor (de dia) deixa a estamina voltar 30% mais devagar.
+- **Estações**: com 4 estações no calendário, a ordem é primavera, verão, outono, inverno; o verão esquenta e seca o capim, o inverno esfria (a chuva vira neve onde já é frio).
+- **Fluidos**: água, lava (queimadura, nado bem lento), ácido (veneno) e fluido mágico (só brilha, sem efeito, até ele dizer qual). Todos editáveis em dados/fluidos.
+- **Rio**: o criador clica da nascente até a foz; a água nunca sobe, e onde o chão sobe o leito é cavado (vira cânion). Onde cai rápido vira cachoeira.
+- **Editor de mundo salva sozinho ao sair** (lagos, rios, regiões e biomas já salvam na hora).
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

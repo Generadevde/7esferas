@@ -6,6 +6,7 @@ extends Node3D
 ## O que foi cortado ou destruído fica em `removidas` e vai para o save.
 
 const MAX_TAREFAS := 2
+const MAX_BIOMA := 2.5       # o bioma mais cheio tem até 2,5 vezes as plantas da base
 
 var dados: DadosTerreno
 var alvo: Node3D
@@ -106,7 +107,7 @@ func posicoes(c: Vector2i) -> Dictionary:
 		var regras: Dictionary = def.get("regras", {})
 		var dens := float(def.get("densidade", 0.3))
 		var flo := float(def.get("floresta", 0.5))
-		var tentativas := int(dens * 110.0)
+		var tentativas := int(dens * 110.0 * MAX_BIOMA)
 		var lista: Array = []
 		var alt: Array = def.get("altura", [1.0, 2.0])
 		var nat := Formas.altura_natural(def)
@@ -117,6 +118,8 @@ func posicoes(c: Vector2i) -> Dictionary:
 			var giro := rng.randf() * TAU
 			var t_alt := rng.randf()
 			var tom := rng.randf_range(0.86, 1.12)
+			var s_bioma := rng.randf()
+			var s_aceita := rng.randf()
 			var indice := "%s:%d" % [def["id"], k]
 			var mascara := _floresta.get_noise_2d(x, z) * 0.5 + 0.5
 			mascara = smoothstep(0.35, 0.7, mascara)
@@ -128,7 +131,15 @@ func posicoes(c: Vector2i) -> Dictionary:
 			var inc := dados.inclinacao(x, z)
 			if inc > float(regras.get("inclinacao_max", 0.4)):
 				continue
-			var pint := dados.pintura_vertice(int(x), int(z), h, inc)
+			var pesos := dados.pesos_bioma(x, z, h)
+			var mult := 1.0
+			if not dados.biomas.is_empty():
+				var bio := dados.sortear_bioma(pesos, s_bioma)
+				var veg: Dictionary = bio.get("vegetacao", {})
+				mult = float(veg.get(str(def["id"]), bio.get("outras", 0.5)))
+			if s_aceita * MAX_BIOMA > mult:
+				continue
+			var pint := dados.pintura_vertice(int(x), int(z), h, inc, dados.mistura_de_pesos(pesos))
 			if float(regras.get("evita_terra", 0.0)) > 0.0 and pint[0] > float(regras["evita_terra"]):
 				continue
 			if float(regras.get("evita_areia", 0.0)) > 0.0 and pint[2] > float(regras["evita_areia"]):

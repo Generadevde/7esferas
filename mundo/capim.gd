@@ -88,7 +88,10 @@ func _calcular(centro: Vector3) -> void:
 			var inc := dados.inclinacao(x, z)
 			if inc > 0.3:
 				continue
-			var pint := dados.pintura_vertice(int(roundf(x)), int(roundf(z)), h, inc)
+			var mis := dados.mistura_bioma(x, z, h)
+			if rng.randf() > mis[7] * 1.2:
+				continue
+			var pint := dados.pintura_vertice(int(roundf(x)), int(roundf(z)), h, inc, mis)
 			var bloqueio := maxf(maxf(pint[0] * 1.3, pint[1] * 1.6), maxf(pint[2] * 1.6, pint[3] * 2.0))
 			if rng.randf() < bloqueio:
 				continue
@@ -96,8 +99,9 @@ func _calcular(centro: Vector3) -> void:
 			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(rng.randf_range(0.8, 1.3), esc, rng.randf_range(0.8, 1.3)))
 			var t := Transform3D(b, Vector3(x, h - 0.02, z))
 			xs.append_array([t.basis.x.x, t.basis.y.x, t.basis.z.x, t.origin.x, t.basis.x.y, t.basis.y.y, t.basis.z.y, t.origin.y, t.basis.x.z, t.basis.y.z, t.basis.z.z, t.origin.z])
+	var mc := dados.mistura_bioma(centro.x, centro.z)
 	_mutex.lock()
-	_resultado = {"xs": xs}
+	_resultado = {"xs": xs, "cor": Color(mc[0], mc[1], mc[2])}
 	_mutex.unlock()
 
 
@@ -109,6 +113,10 @@ func _aplicar(r: Dictionary) -> void:
 	multimesh.buffer = xs
 	custom_aabb = AABB(_ultimo - Vector3(raio + 2, 60, raio + 2), Vector3(raio * 2 + 4, 120, raio * 2 + 4))
 	(material_override as ShaderMaterial).set_shader_parameter("raio", raio)
+	# o capim toma a cor da grama do bioma onde a câmera está
+	var cor: Color = (r["cor"] as Color).linear_to_srgb()
+	(material_override as ShaderMaterial).set_shader_parameter("cor1", cor.darkened(0.12))
+	(material_override as ShaderMaterial).set_shader_parameter("cor2", cor.lightened(0.06))
 
 
 func quantos() -> int:
