@@ -193,6 +193,9 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Editor de mundo salva sozinho ao sair** (lagos, rios, regiões e biomas já salvam na hora).
 - **Construções**: as peças são feitas de caixas, cunhas e cilindros com a cor do material (low poly puro). Vida = vida do módulo × vida do material; madeira e palha pegam fogo e o fogo pula para a peça vizinha; o que perde a ligação com o chão cai. Dormir só depois das 19h (acorda às 6h, vida e estamina cheias).
 - **Vida dos NPCs**: as profissões de base são lavrador, ferreiro, artesão, taverneiro, comerciante, guarda, soldado, sacerdote, aventureiro e sem ofício (nomes de ofício, editáveis). Necessidades além da fome: sono, companhia e lazer. Criança e quem é muito mais fraco foge; guarda e soldado encaram. Moradores: uma pessoa por cama; quem mora junto é família.
+- **Conversa**: as 4 opções são Conversar sobre o lugar (notícia, vida aqui, magia, voltar), Comerciar (ou Sincronizar, se for companheiro), Venha comigo (ou Pode ir) e Despedir-se. Notícias vêm só da memória da pessoa; o que ela não viu é dito como boato. A pessoa decide se vira companheira (afinidade, sociabilidade, lealdade, coragem contra prudência e trabalho).
+- **Sincronia**: +35% em força, agilidade, resistência, fluxo, força funcional e defesa; quem sobra fica com 80% por 30 s. Pede afinidade 60 dos dois lados.
+- **Renome**: vitória dá nível do derrotado × 8 (quase nada se ele era muito mais fraco); descoberta dá 100 (lendária 500); o mesmo feito no mesmo dia rende cada vez menos. Os títulos de exemplo do documento estão em dados/titulos, editáveis.
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

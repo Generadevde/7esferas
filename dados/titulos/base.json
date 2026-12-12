@@ -1,0 +1,11 @@
+{
+	"lista": [
+		{"id": "inviolavel", "nome": "O Inviolável", "condicao": "duelos_sem_derrota", "valor": 10, "alcance": "mundo", "tipo": "honorifico", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "mestre_funcoes", "nome": "Mestre das Funções", "condicao": "funcoes_raras", "valor": 3, "alcance": "mundo", "tipo": "honorifico", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "pai_marcas", "nome": "Pai das Marcas", "condicao": "marcas_em_aliados", "valor": 5, "alcance": "reino", "tipo": "honorifico", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "calamidade", "nome": "A Calamidade", "condicao": "cataclismo", "valor": 1, "alcance": "mundo", "tipo": "negativo", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "pacificador", "nome": "O Pacificador", "condicao": "guerras_encerradas", "valor": 1, "alcance": "mundo", "tipo": "honorifico", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "devorador_reinos", "nome": "Devorador de Reinos", "condicao": "reinos_conquistados", "valor": 3, "alcance": "mundo", "tipo": "negativo", "fonte": "Documento de renome (título de exemplo, editável)"},
+		{"id": "fundador", "nome": "O Fundador", "condicao": "faccao_relevante", "valor": 1, "alcance": "mundo", "tipo": "historico", "fonte": "Documento de renome (título de exemplo, editável)"}
+	]
+}

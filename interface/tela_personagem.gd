@@ -87,6 +87,21 @@ func montar() -> void:
 	var fv := float(f.get("fome", 100.0))
 	fome.text = "Fome: %d%%  %s" % [int(fv), "— faminto" if fv <= 0.0 else ("— com fome" if fv < 25.0 else "")]
 	v.add_child(fome)
+	var ren := Label.new()
+	var rv := float(f.get("renome", 0.0))
+	var tits: Array = []
+	for t: String in f.get("titulos", []):
+		tits.append(str(Registro.obter("titulos", t).get("nome", t)))
+	ren.text = "Renome: %d (%s)%s" % [int(rv), Renome.faixa(rv), ("  ·  " + ", ".join(tits)) if not tits.is_empty() else ""]
+	ren.add_theme_color_override("font_color", Config.DOURADO)
+	v.add_child(ren)
+	var comps := Companheiros.de(jogador)
+	if not comps.is_empty():
+		var cl := Label.new()
+		cl.text = "Companheiros: " + ", ".join(comps.map(func(n: Node) -> String:
+			var s := Sincronia.de(n as Pessoa)
+			return str((n as Pessoa).ficha.get("nome", "")) + (" (em sincronia)" if s and (s.a == jogador or s.b == jogador) else "")))
+		v.add_child(cl)
 	v.add_child(HSeparator.new())
 	var a := jogador.atributos
 	var pc := Label.new()

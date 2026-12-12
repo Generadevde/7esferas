@@ -441,6 +441,7 @@ func _mover_nadando(dt: float) -> void:
 
 var _t_fluido := 0.0
 var _t_perigo := 0.0
+var _atacantes := {}      # quem bateu nesta pessoa há pouco (para a afinidade de quem luta junto)
 var _chao: Dictionary = {}   # material do chão sob os pés (atualizado a cada passo)
 var _perigos: Array = []
 
@@ -599,6 +600,14 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 			Memoria.lembrar(ficha, {"tipo": "atacado", "quem": Relacoes._id_de(de as Pessoa), "nome": str((de as Pessoa).ficha.get("nome", "")), "peso": 2.0})
 		ultimo_agressor = de
 		Relacoes.mudar_afinidade(self, de as Pessoa, -clampf(float(info.get("dano", 5.0)) * 0.4, 0.5, 15.0))
+		# quem bate no mesmo inimigo junto vai ganhando afinidade
+		var agora := Time.get_ticks_msec()
+		for idv: int in _atacantes.keys():
+			var outro: Variant = instance_from_id(idv)
+			if outro is Pessoa and outro != de and is_instance_valid(outro) and agora - int(_atacantes[idv]) < 6000 and not Relacoes.hostil(outro as Pessoa, de as Pessoa):
+				Relacoes.mudar_afinidade(de as Pessoa, outro as Pessoa, 0.8)
+				Relacoes.mudar_afinidade(outro as Pessoa, de as Pessoa, 0.8)
+		_atacantes[de.get_instance_id()] = agora
 	var dir: Vector3 = info.get("dir", Vector3.ZERO)
 	var ponto: Vector3 = info.get("ponto", global_position + Vector3(0, 1.2 * _esc, 0))
 	# caído: quem bate num derrotado escolhe terminar

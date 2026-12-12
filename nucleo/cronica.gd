@@ -15,6 +15,8 @@ func _ready() -> void:
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("subiu_nivel", _ao_subir)
 	Barramento.ouvir("construcao_desabou", _ao_desabar)
+	Barramento.ouvir("morte", Renome.ao_morrer)
+	Barramento.ouvir("descobriu_magia", Renome.ao_descobrir)
 	Projeto.aberto.connect(_ao_abrir)
 
 

@@ -110,29 +110,28 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 7 — Pessoas (18, 19, 20)
 
-- [ ] Criador de pessoas: Aparência, Identidade, Comportamento, Habilidades, Equipamentos, Marcas, Rotina; prévia frente/lado/costas
-- [ ] Roupas e armaduras por slots e camadas
-- [ ] Espécies como recurso (só humanos agora, pronto para outras)
-- [ ] IA por camadas: percepção, decisão por utilidade, ações reutilizáveis com falha e fallback
-- [ ] Necessidades, personalidade, objetivos, medos, memória episódica, relações, afinidade
-- [ ] Rotinas diárias, emergências, retomar
-- [ ] Ciclo de vida: nascer, crescer, envelhecer (jogador também pode ser criança); crianças lutam um pouco mais fracas; fome em todos
-- [ ] Esfera determina o reino (exceto fora da lei); reinos aceitam outras esferas conforme a relação entre eles
-- [ ] Companheiros (até 3), sincronia (pelo diálogo, NPCs também; acaba ao encerrar, a mais de 30 m por 5 s, desmaio ou morte; sobrevivente abalado 30 s)
-- [ ] Diálogos: frases prontas + coisas do mundo, árvore com 4 opções, boatos
-- [ ] Banco das 2.100 falas importado (IDs SOL, FER, VER, ANC, PEC, ESP, TEM; 5 vozes; 10 contextos), seleção por cultura, voz, contexto, requisitos, peso e histórico (cooldown 180 s); variáveis [npc.nome] etc.; nunca inventar fatos
-- [ ] Culturas (simples): identidade, povo e roupas, voz e linguagem, costumes, prévia com 5 perfis; gerador de habitantes com semente; cultura separada de reino, espécie e esfera
-- [ ] Testes e diagnóstico (objetivo atual, motivo, caminho)
-- [ ] Renome, reputação e poder separados; faixas de renome; feitos com testemunhas e notícias; títulos conquistados (R-02); áreas Renome e Legado no editor de Pessoas
-- [ ] Crônica automática (registro histórico por ID, data, participantes, local, ação, alcance) usada por diálogos e legado (R-06)
-- [ ] IA do mundo vivo (docs/IA_MUNDO_VIVO.md, seções 3, 4, 5, 10, 11, 12, 13): personalidade com 12 traços (ambição, coragem, crueldade, honestidade, lealdade, ganância, curiosidade, orgulho, sociabilidade, agressividade, compaixão, prudência) que pesam mas não decidem sozinhos; distribuições e pesos editáveis; mudam durante a vida
-- [ ] Decisão por pontuação a intervalos (não a cada quadro): necessidades, personalidade, objetivos, recursos, perigo, relações, oportunidades, obrigações, poder próprio × poder estimado do outro, situação do reino, acontecimentos recentes; ações com duração, interrupção, prioridade e resultado; sem trocar de objetivo toda hora
-- [ ] Caminhos de vida sem classes fixas: trabalhar, procurar emprego, comerciar, ser soldado, mercenário, aventureiro, criminoso, caçador de recompensas, procurar mestre, treinar, meditar, descobrir funções, fundar facção, recrutar, assumir cargo, largar profissão, mudar de cidade ou reino, aposentar, largar o crime
-- [ ] Luta da IA: atacar, defender, aparar, esquivar, usar funções e Marcas pelo executor (lendo alcance, custo, recarga e condições), cuidar de energia e estamina, proteger companheiros, sincronizar, recuar, fugir, render-se, poupar, pedir ajuda; sem conhecimento impossível sobre o jogador
-- [ ] Relações com consequência: amizade, inimizade, rivalidade, família, cooperação, mestre e discípulo, lealdade, vingança, traição, aliança, sincronia
-- [ ] Evolução dos NPCs pelas mesmas regras do jogador (treinar, meditar, descobrir, aprender com outros, títulos, renome, desafiar, virar mestre)
-- [ ] Atividades do dia a dia simplificadas (conversar, trabalhar, treinar, crianças brincando, idosos descansando, viajantes, taverna, lojas, festas, caravanas, mudar de casa, reconstruir)
-- [ ] Inspeção de decisões (objetivo, motivo, pontuações) e indicadores de desempenho
+- [x] Criador de pessoas: Aparência, Identidade, Comportamento, Habilidades, Equipamentos (encaixes; itens na etapa 8), Marcas, Rotina, Renome e legado; prévia frente/lado/costas
+- [~] Roupas e armaduras por slots e camadas — hoje só as roupas do pacote (camponês, viajante); slots com os itens (etapa 8)
+- [x] Espécies como recurso (só humanos agora, pronto para outras)
+- [x] IA por camadas: percepção (perigo, gente perto), decisão por pontuação a cada 1,5–3 s com histerese, ações com destino, duração, falha e volta ao ocioso
+- [x] Necessidades (fome, sono, companhia, lazer), 12 traços, memória com testemunhas e boatos, relações, afinidade
+- [x] Rotinas pela hora e pela profissão (ou da pessoa), emergência (fugir) e volta depois
+- [~] Ciclo de vida: crescer e envelhecer (já existia), crianças mais fracas, fome em todos — falta nascer e morrer de velhice (com a simulação da etapa 8)
+- [x] Esfera determina o reino (cultura); fora da lei pode ser de qualquer esfera — aceitar outras esferas pela relação entre reinos vem na etapa 8
+- [x] Companheiros (até 3), sincronia (pelo diálogo, NPCs também; acaba ao encerrar, a mais de 30 m por 5 s, desmaio ou morte; sobrevivente abalado 30 s)
+- [x] Diálogos: frases do banco + coisas do mundo, árvore com 4 opções, boatos
+- [x] Banco das 2.100 falas importado (IDs, 5 vozes, 10 contextos), seleção por cultura, voz, contexto, requisitos, peso e histórico (180 s)
+- [x] Culturas (simples): identidade, povo e roupas (paleta), voz e linguagem, costumes, prévia com 5 perfis
+- [x] Testes e diagnóstico (F3: objetivo, motivo, pontuações, necessidades)
+- [~] Renome, reputação e poder separados; faixas; feitos; títulos — faltam notícias por região (o renome é global por enquanto)
+- [x] Crônica automática (já existia) usada pela memória, pelas notícias e pela aba Renome e legado
+- [x] Personalidade de 12 traços com distribuições editáveis; mudam durante a vida (GeradorPessoas.marcar_traco)
+- [x] Decisão por pontuação a intervalos (sem trocar de objetivo toda hora)
+- [~] Caminhos de vida sem classes fixas — a profissão é trocável no editor; mudar de vida sozinho vem com a economia e o crime (etapa 8)
+- [x] Luta da IA (já existia) + lutar ou fugir pela força estimada e personalidade, sincronizar, poupar
+- [~] Evolução dos NPCs pelas mesmas regras (treinar no boneco, meditar e descobrir magia, XP do trabalho) — falta aprender com mestre e desafiar
+- [~] Atividades do dia a dia (trabalhar, conversar, treinar, crianças brincando, idosos sentados, taverna à tarde, patrulha) — faltam festas, caravanas e mudança de casa (etapa 8)
+- [x] Inspeção de decisões (F3)
 
 ## Etapa 8 — Sociedade e mundo vivo (Regras: Sociedade; 07, 16, 19, 27)
 

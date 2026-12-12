@@ -16,14 +16,32 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   criador de árvores, dimensões, relatório de orçamento).
 - Etapa 6 (construções e destruição) — pronta no essencial (12/12/2026); falta
   construir jogando (com o craft, etapa 8), navegação (etapa 7) e oficina de módulo no editor.
-- Etapa 7 (pessoas) — em andamento. Parte 1 pronta: 12 traços, necessidades,
-  profissões, Mente (decisão por pontuação com motivo), rotina pela hora e
-  profissão, casa e trabalho, caminho com portas, degraus, lutar ou fugir,
-  memória com testemunhas e boatos, afinidade, população perto/longe,
-  moradores pelo editor, inspeção F3. Próximo: diálogos (banco de 2.100
-  falas, 4 opções), companheiros, sincronia, renome, criador de pessoas,
-  culturas, espécies.
+- Etapa 7 (pessoas) — pronta no essencial (12/12/2026): vida dos NPCs, falas,
+  conversa, companheiros, sincronia, renome e títulos, editor de pessoas,
+  culturas, personalidade, falas, profissões e espécies. O que falta está no PLANO.
+- Próximo: etapa 8 (sociedade e mundo vivo).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 7 — o que existe (parte 2)
+
+- dados/falas/banco_2100.json (importado do banco dele, IDs iguais) e
+  dados/falas_meta; pessoas/falas.gd (voz, cultura de origem, contexto,
+  requisitos viram verificações, sem repetir, notícia só do que sabe).
+- interface/tela_conversa.gd (4 opções em árvore: conversar sobre o lugar →
+  notícia, vida, magia, voltar; comerciar ou sincronizar; venha comigo ou
+  pode ir; despedir-se). Interacao: F perto de NPC abre a conversa.
+- pessoas/companheiros.gd (até 3, a pessoa decide), pessoas/sincronia.gd
+  (mesma esfera, afinidade 60, +35% nos atributos de luta, ataque junto,
+  acaba por distância, desmaio ou morte, quem sobra fica abalado 30 s; NPCs
+  sincronizam sozinhos na luta), afinidade de quem luta junto.
+- pessoas/renome.gd (faixas, feito repetido rende menos, reputação por reino,
+  títulos de dados/titulos), ligado a morte e descoberta pela Crônica.
+- Balões de fala nas conversas entre NPCs (Mente._falar_alto).
+- editores/editor_pessoas.gd (aba Pessoas do F2): Pessoas (Aparência,
+  Identidade, Comportamento, Habilidades, Equipamentos, Marcas, Rotina, Renome
+  e legado), Culturas (com prévia de 5 perfis), Personalidade (distribuições
+  com histograma), Falas (busca e edição), Profissões, Espécies.
+- Testes: teste_conversas.gd (7). Roteiros: conversa, editor_pessoas.
 
 ## Etapa 7 — o que existe (parte 1)
 

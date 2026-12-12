@@ -31,6 +31,9 @@ static func lider(p: Pessoa) -> Pessoa:
 	var id := str(p.ficha.get("aliado_de", ""))
 	if id != "":
 		return MarcasPessoa.achar_pessoa(id)
+	var cid := str(p.ficha.get("companheiro_de", ""))
+	if cid != "":
+		return MarcasPessoa.achar_pessoa(cid)
 	return null
 
 

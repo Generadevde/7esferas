@@ -5,6 +5,7 @@ extends Control
 
 var jogo: Node
 var _alvo: PecaConstrucao
+var _pessoa: Pessoa
 var _t := 0.0
 var _texto: Label
 
@@ -13,9 +14,14 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_texto = Label.new()
-	_texto.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_texto.position += Vector2(-120, 70)
-	_texto.custom_minimum_size = Vector2(240, 0)
+	_texto.anchor_left = 0.5
+	_texto.anchor_right = 0.5
+	_texto.anchor_top = 0.5
+	_texto.anchor_bottom = 0.5
+	_texto.offset_left = -260
+	_texto.offset_right = 260
+	_texto.offset_top = 60
+	_texto.offset_bottom = 90
 	_texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto.add_theme_color_override("font_color", Color("f0dfb0"))
 	_texto.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
@@ -62,7 +68,24 @@ func _process(delta: float) -> void:
 		if d < melhor:
 			melhor = d
 			_alvo = pc
-	if _alvo:
+	# gente: conversar
+	_pessoa = null
+	var mp := 2.6
+	for n2: Node in get_tree().get_nodes_in_group("pessoas"):
+		var o := n2 as Pessoa
+		if o == j or o == null or not o.de_pe() or o.get_node_or_null("Mente") == null or Relacoes.hostil(o, j):
+			continue
+		var dv := o.global_position - j.global_position
+		var dd := dv.length()
+		dv.y = 0
+		if dd < mp and (dv.length() < 0.3 or dv.normalized().dot(frente) > 0.2):
+			mp = dd
+			_pessoa = o
+	if _pessoa and (_alvo == null or mp < melhor):
+		_alvo = null
+		_texto.text = "%s — Conversar (%s)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]
+	elif _alvo:
+		_pessoa = null
 		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _alvo.acao_texto(), _alvo.nome()]
 	else:
 		_texto.text = ""
@@ -111,6 +134,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		_inspecionar()
 		get_viewport().set_input_as_handled()
 		return
+	if e.is_action_pressed("interagir") and _pessoa != null and is_instance_valid(_pessoa) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if jogo.has_method("abrir_conversa"):
+			jogo.abrir_conversa(_pessoa)
+			get_viewport().set_input_as_handled()
+			return
 	if e.is_action_pressed("interagir") and _alvo != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if interagir():
 			get_viewport().set_input_as_handled()

@@ -1,0 +1,92 @@
+{
+ "id": "banco_2100",
+ "nome": "Banco de 2.100 falas",
+ "contextos": [
+  {
+   "id": "social",
+   "titulo": "Encontros e saudações",
+   "regra": "Encontro casual; sem estado de emergência."
+  },
+  {
+   "id": "rotina",
+   "titulo": "Casa, rotina e clima",
+   "regra": "Vida civil; clima e horário conforme condições da fala."
+  },
+  {
+   "id": "oficio",
+   "titulo": "Trabalho, estudos e deveres",
+   "regra": "Atividade correspondente ou diálogo sobre o cotidiano."
+  },
+  {
+   "id": "magia",
+   "titulo": "Magias, esferas e Marcas",
+   "regra": "Assunto conhecido pelo NPC; não pressupõe que tenha poderes."
+  },
+  {
+   "id": "perigo",
+   "titulo": "Perigo, defesa e combate",
+   "regra": "Conversa preventiva; falas de perigo imediato têm filtro adicional."
+  },
+  {
+   "id": "ruinas",
+   "titulo": "Destruição, perda e reconstrução",
+   "regra": "Somente após dano ou evento de reconstrução na região conhecida."
+  },
+  {
+   "id": "relacoes",
+   "titulo": "Família, confiança e reputação",
+   "regra": "Diálogo pessoal; respeitar familiaridade e estado de relação."
+  },
+  {
+   "id": "comercio",
+   "titulo": "Mercado, itens e recompensas",
+   "regra": "Conversa econômica; sem criar transações automaticamente."
+  },
+  {
+   "id": "viagem",
+   "titulo": "Viagem, território e fronteiras",
+   "regra": "Conversa sobre locais conhecidos e acessíveis."
+  },
+  {
+   "id": "memoria",
+   "titulo": "Histórias, boatos e tradição",
+   "regra": "Tradições ou opiniões; fatos dinâmicos dependem de memória."
+  }
+ ],
+ "orientacoes": [
+  {
+   "titulo": "Seleção contextual",
+   "texto": "Filtrar pelo reino cultural de origem (não somente localização atual), perfil, idioma, relação, atividade, conhecimento, humor, situação e segurança. Um viajante mantém sua origem e pode aprender costumes locais. Criança, adulto e idoso são faixas etárias; soldado e comerciante são funções. Para evitar dupla seleção, o editor define voz principal por fala, permitindo combinação de idade com profissão em conteúdo futuro."
+  },
+  {
+   "titulo": "Fatos e memória",
+   "texto": "Nenhuma fala cria um fato no mundo. Para uma afirmação sobre parentes, serviços, objetos, ruínas, experiência pessoal ou clima, validar a biografia, memória e estado real antes de exibir. A condição por contexto não basta: vincular requisitos de cada frase a entidades/locais/eventos concretos. Sem conhecimento, ocultar a fala, não inventar. Boatos são opiniões ou relatos de tradição, nunca confirmação automática."
+  },
+  {
+   "titulo": "Diálogo e variedade",
+   "texto": "Preferir fala local autoral quando se encaixar; alternar contextos e evitar repetir uma frase ou o mesmo padrão em conversas sucessivas. Usar histórico por NPC e interlocutor, cooldown sugerido de 180 s de jogo, sorteio ponderado e exclusão das últimas falas. Evitar repetição global dos modelos compartilhados. Permitir respostas curtas a escolhas do jogador; não tratar fala ambiente como árvore completa de diálogo."
+  },
+  {
+   "titulo": "Integração com os editores",
+   "texto": "Mundo fornece bioma, clima, calendário, região e estado de destruição; eventos fornecem ocorrência, fase, alcance e testemunhas; NPC fornece idade, profissão, cultura, memória, relação e necessidades; magias fornecem esfera, Marca, efeito percebido e conhecimento. Inventário e loot fornecem itens realmente possuídos, estoque, propriedade e recompensas efetivamente concedidas."
+  },
+  {
+   "titulo": "Condições de emergência",
+   "texto": "Desastre conhecido habilita a categoria de ruínas apenas na região afetada ou quando houver notícia recebida. Reações imediatas a ataque, incêndio, colapso, ruptura temporal ou espacial devem suprimir conversa casual. Fala preventiva pode ocorrer sem perigo ativo; alerta factual só com evento confirmado. Cataclismos globais devem considerar regiões e dimensões afetadas."
+  },
+  {
+   "titulo": "Editor e importação",
+   "texto": "Importar o JSON companheiro como registros editáveis (UTF-8); manter IDs estáveis, permitir busca, tags, variantes, edição de requisitos, revisão autoral, preview e testes com NPC real. Os requisitos são rótulos semânticos propostos, não código pronto: mapear ao esquema existente e confirmar condições específicas antes de ativar. Nenhuma fala depende de IA generativa para ser escolhida."
+  },
+  {
+   "titulo": "Conceitos variáveis",
+   "texto": "Em novos registros, usar campos tipados como npc.nome, local.nome, evento.nome, evento.regiao, magia.nome, marca.nome, item.nome e quantidade. Resolver artigos/concordância e fallback; nunca mostrar variável sem valor. Exemplo: «Ouvi dizer que [evento.nome] atingiu [evento.regiao].» Exigir boato conhecido, evento válido e região conhecida. Outro exemplo: «Tenho [quantidade] unidades de [item.nome].» Exigir comerciante e estoque atual."
+  },
+  {
+   "titulo": "Teste de aceitação",
+   "texto": "Verificar 2.100 IDs únicos, 300 por reino e 60 por voz; simular paz, comércio, magia, invasão, reconstrução, troca de reino e ausência de memória. Confirmar que não há alerta falso, oferta fantasma, frase de profissão errada ou repetição imediata. Após salvar/recarregar, preservar o histórico recente, condições e origem cultural."
+  }
+ ],
+ "observacao": "Banco independente de falas pré-definidas para o New Begins. Cada reino tem 300 frases, distribuídas em cinco vozes de 60 falas. As Sete Esferas continuam sendo domínios de poder, não fronteiras obrigatórias; as culturas abaixo são propostas e podem ser renomeadas sem alterar seus IDs.",
+ "versao": "1.0"
+}

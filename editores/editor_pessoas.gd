@@ -1,0 +1,838 @@
+class_name EditorPessoas
+extends Control
+## Editor de pessoas (um modo só). No topo escolhe o que editar: Pessoas,
+## Culturas, Personalidade, Falas, Profissões e Espécies.
+## Pessoas: lista à esquerda, o corpo em 3D no meio (frente, lado, costas) e
+## as abas à direita: Aparência, Identidade, Comportamento, Habilidades,
+## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
+
+const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
+	["profissoes", "Profissões"], ["especies", "Espécies"]]
+
+var secao := "pessoas"
+var atual := ""             # id do habitante sendo editado
+var _corpo_area: Control
+var _lista: VBoxContainer
+var _dir: Control
+var _vp: SubViewport
+var _corpo: Corpo
+var _giro := 0.0
+var _secao_box: Control
+var _busca_falas := ""
+var _filtro_falas := {"reino": "", "perfil": "", "contexto": ""}
+var _cultura_sel := "SOL"
+
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+
+func _ready() -> void:
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var g := ButtonGroup.new()
+	for s: Array in SECOES:
+		var b := Button.new()
+		b.text = s[1]
+		b.toggle_mode = true
+		b.button_group = g
+		b.button_pressed = s[0] == secao
+		b.focus_mode = Control.FOCUS_NONE
+		var id: String = s[0]
+		b.pressed.connect(func() -> void:
+			secao = id
+			_montar())
+		topo.add_child(b)
+	_secao_box = Control.new()
+	_secao_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(_secao_box)
+	_montar()
+
+
+func _limpar() -> void:
+	for c: Node in _secao_box.get_children():
+		c.queue_free()
+	_corpo = null
+
+
+func _montar() -> void:
+	_limpar()
+	match secao:
+		"pessoas":
+			_montar_pessoas()
+		"culturas":
+			_montar_culturas()
+		"personalidade":
+			_montar_personalidade()
+		"falas":
+			_montar_falas()
+		"profissoes":
+			_montar_simples("profissoes", [["nome", "Nome", "texto"], ["acao", "O que faz no turno (trabalhar, patrulhar, treinar)", "texto"],
+				["estacoes", "Onde trabalha (funções das peças, separadas por vírgula)", "lista"], ["horario", "Horário (de, até)", "faixa"],
+				["perfil_fala", "Voz nas falas (Adulto, Soldado, Comerciante)", "texto"], ["luta", "Encara briga", "bool"]])
+		"especies":
+			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
+				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
+
+
+# ================================================================ pessoas
+
+func _montar_pessoas() -> void:
+	var h := HSplitContainer.new()
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_secao_box.add_child(h)
+	var esq := VBoxContainer.new()
+	esq.custom_minimum_size = Vector2(230, 0)
+	h.add_child(esq)
+	var nova := Button.new()
+	nova.text = "+ Nova pessoa"
+	nova.pressed.connect(_nova_pessoa)
+	esq.add_child(nova)
+	var rol := ScrollContainer.new()
+	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	esq.add_child(rol)
+	_lista = VBoxContainer.new()
+	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(_lista)
+	var h2 := HSplitContainer.new()
+	h.add_child(h2)
+	var meio := VBoxContainer.new()
+	meio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	meio.custom_minimum_size = Vector2(300, 0)
+	h2.add_child(meio)
+	var cont := SubViewportContainer.new()
+	cont.stretch = true
+	cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	meio.add_child(cont)
+	_vp = SubViewport.new()
+	_vp.own_world_3d = true
+	cont.add_child(_vp)
+	var env := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color("1d1b18")
+	e.ambient_light_color = Color("a89880")
+	e.ambient_light_energy = 0.75
+	env.environment = e
+	_vp.add_child(env)
+	var luz := DirectionalLight3D.new()
+	luz.rotation_degrees = Vector3(-35, 30, 0)
+	luz.light_color = Color("ffe3bd")
+	_vp.add_child(luz)
+	var cam := Camera3D.new()
+	cam.fov = 32
+	cam.look_at_from_position(Vector3(0, 1.0, 3.8), Vector3(0, 0.9, 0))
+	_vp.add_child(cam)
+	var vistas := HBoxContainer.new()
+	vistas.alignment = BoxContainer.ALIGNMENT_CENTER
+	meio.add_child(vistas)
+	for par: Array in [["Frente", 0.0], ["Lado", PI * 0.5], ["Costas", PI]]:
+		var b := Button.new()
+		b.text = par[0]
+		var ang: float = par[1]
+		b.pressed.connect(func() -> void: _giro = ang)
+		vistas.add_child(b)
+	_dir = ScrollContainer.new()
+	_dir.custom_minimum_size = Vector2(380, 0)
+	(_dir as ScrollContainer).horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	h2.add_child(_dir)
+	_preencher_lista()
+	if atual == "" and not Registro.todos("habitantes").is_empty():
+		atual = str(Registro.todos("habitantes")[0]["id"])
+	_mostrar_pessoa()
+
+
+func _preencher_lista() -> void:
+	for c: Node in _lista.get_children():
+		c.queue_free()
+	var todos := Registro.todos("habitantes")
+	todos.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["ficha"].get("nome", "")) < str(b["ficha"].get("nome", "")))
+	for d: Dictionary in todos:
+		var b := Button.new()
+		var f: Dictionary = d.get("ficha", {})
+		b.text = "%s (%d)" % [f.get("nome", "?"), int(Idade.anos(f))]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.toggle_mode = true
+		b.button_pressed = str(d["id"]) == atual
+		var id := str(d["id"])
+		b.pressed.connect(func() -> void:
+			atual = id
+			_preencher_lista()
+			_mostrar_pessoa())
+		_lista.add_child(b)
+	if todos.is_empty():
+		var l := Label.new()
+		l.text = "Ninguém ainda. Crie aqui ou ponha moradores no editor de mundo."
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		_lista.add_child(l)
+
+
+func _nova_pessoa() -> void:
+	var f := GeradorPessoas.gerar(randi(), {"idade": 25.0})
+	f.erase("idade")
+	var d := {"id": Registro.novo_id("habitantes", str(f["nome"])), "ficha": f, "pos": [0, 0, 0]}
+	Comandos.executar("Nova pessoa", func() -> void: Registro.registrar("habitantes", d, true), func() -> void: Registro.remover("habitantes", str(d["id"])))
+	atual = str(d["id"])
+	_preencher_lista()
+	_mostrar_pessoa()
+
+
+func _def() -> Dictionary:
+	return Registro.obter("habitantes", atual).duplicate(true) if Registro.existe("habitantes", atual) else {}
+
+
+func _salvar_ficha(f: Dictionary, desc := "Pessoa") -> void:
+	var antes := _def()
+	if antes.is_empty():
+		return
+	var depois := antes.duplicate(true)
+	depois["ficha"] = f.duplicate(true)
+	Comandos.executar(desc, func() -> void: Registro.registrar("habitantes", depois, true), func() -> void: Registro.registrar("habitantes", antes, true))
+
+
+func _mostrar_pessoa() -> void:
+	for c: Node in _dir.get_children():
+		c.queue_free()
+	if _corpo:
+		_corpo.queue_free()
+		_corpo = null
+	var d := _def()
+	if d.is_empty():
+		return
+	var f: Dictionary = d["ficha"]
+	_corpo = Corpo.criar(f.get("aparencia", {}))
+	var anos := Idade.anos(f)
+	var esc := 1.0 if anos >= 17.0 else clampf(0.5 + anos / 17.0 * 0.48, 0.5, 0.98)
+	_corpo.scale = Vector3.ONE * esc
+	_vp.add_child(_corpo)
+	_corpo.tocar("parado", 0.0)
+	var abas := TabContainer.new()
+	abas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	abas.custom_minimum_size = Vector2(360, 600)
+	_dir.add_child(abas)
+	_aba_aparencia(abas, f)
+	_aba_identidade(abas, f, d)
+	_aba_comportamento(abas, f)
+	_aba_habilidades(abas, f)
+	_aba_equipamentos(abas)
+	_aba_marcas(abas, f)
+	_aba_rotina(abas, f)
+	_aba_renome(abas, f)
+
+
+func _aba(abas: TabContainer, nome: String) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.name = nome
+	v.add_theme_constant_override("separation", 4)
+	abas.add_child(v)
+	return v
+
+
+func _rotulo(v: Control, t: String) -> void:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_color_override("font_color", Color(0.8, 0.77, 0.7))
+	v.add_child(l)
+
+
+func _opcoes(v: Control, titulo: String, itens: Array, atual_v: String, ao_mudar: Callable) -> void:
+	_rotulo(v, titulo)
+	var op := OptionButton.new()
+	var sel := 0
+	for it: Array in itens:
+		op.add_item(str(it[1]))
+		op.set_item_metadata(op.item_count - 1, str(it[0]))
+		if str(it[0]) == atual_v:
+			sel = op.item_count - 1
+	if op.item_count > 0:
+		op.select(sel)
+	op.item_selected.connect(func(i: int) -> void: ao_mudar.call(str(op.get_item_metadata(i))))
+	v.add_child(op)
+
+
+func _numero(v: Control, titulo: String, valor: float, mn: float, mx: float, passo: float, ao_mudar: Callable) -> void:
+	_rotulo(v, titulo)
+	var s := SpinBox.new()
+	s.min_value = mn
+	s.max_value = mx
+	s.step = passo
+	s.value = valor
+	s.value_changed.connect(ao_mudar)
+	v.add_child(s)
+
+
+func _texto(v: Control, titulo: String, valor: String, ao_mudar: Callable, longo := false) -> void:
+	_rotulo(v, titulo)
+	if longo:
+		var te := TextEdit.new()
+		te.text = valor
+		te.custom_minimum_size = Vector2(0, 90)
+		te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		te.focus_exited.connect(func() -> void: ao_mudar.call(te.text))
+		v.add_child(te)
+		return
+	var le := LineEdit.new()
+	le.text = valor
+	le.text_submitted.connect(func(t: String) -> void: ao_mudar.call(t))
+	le.focus_exited.connect(func() -> void:
+		if le.text != valor:
+			ao_mudar.call(le.text))
+	v.add_child(le)
+
+
+func _aba_aparencia(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Aparência")
+	var ap: Dictionary = f.get("aparencia", {})
+	var mudar := func(k: String, val: Variant) -> void:
+		var f2 := f.duplicate(true)
+		var a2: Dictionary = f2.get("aparencia", {})
+		a2[k] = val
+		if k == "sexo":
+			f2["sexo"] = val
+			a2["partes"] = ((GeradorPessoas.PECAS if val == "Male" else GeradorPessoas.PECAS_F)[str(a2.get("traje", "Peasant"))] as Array).duplicate()
+			var cab: Array = GeradorPessoas.CABELOS_H if val == "Male" else GeradorPessoas.CABELOS_M
+			if not cab.has(str(a2.get("cabelo", ""))):
+				a2["cabelo"] = cab[0]
+		if k == "traje":
+			a2["partes"] = ((GeradorPessoas.PECAS if str(a2.get("sexo", "Male")) == "Male" else GeradorPessoas.PECAS_F)[val] as Array).duplicate()
+		f2["aparencia"] = a2
+		_salvar_ficha(f2, "Aparência")
+		_mostrar_pessoa()
+	_opcoes(v, "Corpo", [["Male", "Homem"], ["Female", "Mulher"]], str(ap.get("sexo", f.get("sexo", "Male"))), func(x: String) -> void: mudar.call("sexo", x))
+	_opcoes(v, "Roupa", [["Peasant", "Camponês"], ["Ranger", "Viajante"]], str(ap.get("traje", "Peasant")), func(x: String) -> void: mudar.call("traje", x))
+	var cabs: Array = GeradorPessoas.CABELOS_H if str(ap.get("sexo", "Male")) == "Male" else GeradorPessoas.CABELOS_M
+	_opcoes(v, "Cabelo", cabs.map(func(c: String) -> Array: return [c, c.trim_prefix("Hair_") if c != "" else "Careca"]), str(ap.get("cabelo", "")), func(x: String) -> void: mudar.call("cabelo", x))
+	_rotulo(v, "Cor do cabelo")
+	var cor := ColorPickerButton.new()
+	cor.color = Color.html(str(ap.get("cor_cabelo", "3a281c")))
+	cor.custom_minimum_size = Vector2(0, 30)
+	cor.popup_closed.connect(func() -> void: mudar.call("cor_cabelo", cor.color.to_html(false)))
+	v.add_child(cor)
+	_numero(v, "Idade (anos)", snappedf(Idade.anos(f), 1.0), 0, 120, 1, func(x: float) -> void:
+		var f3 := f.duplicate(true)
+		f3["nascimento"] = Idade.nascimento_para(x)
+		_salvar_ficha(f3, "Idade")
+		_mostrar_pessoa())
+	var sortear := Button.new()
+	sortear.text = "Sortear aparência"
+	sortear.pressed.connect(func() -> void:
+		var g := GeradorPessoas.gerar(randi(), {"sexo": str(ap.get("sexo", "Male")), "idade": Idade.anos(f)})
+		var f4 := f.duplicate(true)
+		f4["aparencia"] = g["aparencia"]
+		_salvar_ficha(f4, "Aparência")
+		_mostrar_pessoa())
+	v.add_child(sortear)
+
+
+func _aba_identidade(abas: TabContainer, f: Dictionary, d: Dictionary) -> void:
+	var v := _aba(abas, "Identidade")
+	var mudar := func(k: String, val: Variant) -> void:
+		var f2 := f.duplicate(true)
+		f2[k] = val
+		if k == "cultura" and not bool(f2.get("fora_da_lei", false)):
+			f2["esfera"] = str(Registro.obter("culturas", str(val)).get("esfera_id", f2.get("esfera", "")))
+			f2["reino"] = str(val)
+		_salvar_ficha(f2, "Identidade")
+		_mostrar_pessoa()
+	_texto(v, "Nome", str(f.get("nome", "")), func(x: String) -> void: mudar.call("nome", x))
+	_texto(v, "Título", str(f.get("titulo", "")), func(x: String) -> void: mudar.call("titulo", x))
+	_opcoes(v, "Cultura (o reino vem da esfera)", Registro.todos("culturas").map(func(c: Dictionary) -> Array: return [str(c["id"]), "%s — %s" % [c.get("nome", ""), c.get("esfera_id", "")]]),
+		str(f.get("cultura", "")), func(x: String) -> void: mudar.call("cultura", x))
+	var fl := CheckBox.new()
+	fl.text = "Fora da lei (pode ser de qualquer esfera)"
+	fl.button_pressed = bool(f.get("fora_da_lei", false))
+	fl.toggled.connect(func(x: bool) -> void: mudar.call("fora_da_lei", x))
+	v.add_child(fl)
+	if bool(f.get("fora_da_lei", false)):
+		_opcoes(v, "Esfera", Registro.todos("esferas").map(func(e: Dictionary) -> Array: return [str(e["id"]), str(e.get("nome", e["id"]))]), str(f.get("esfera", "")), func(x: String) -> void: mudar.call("esfera", x))
+	else:
+		_rotulo(v, "Esfera: %s (da cultura)" % f.get("esfera", ""))
+	_opcoes(v, "Profissão", Registro.todos("profissoes").map(func(p: Dictionary) -> Array: return [str(p["id"]), str(p.get("nome", p["id"]))]), str(f.get("profissao", "sem_oficio")), func(x: String) -> void: mudar.call("profissao", x))
+	_opcoes(v, "Espécie", Registro.todos("especies").map(func(e: Dictionary) -> Array: return [str(e["id"]), str(e.get("nome", e["id"]))]), str(f.get("especie", "humano")), func(x: String) -> void: mudar.call("especie", x))
+	_texto(v, "História", str(f.get("historia", "")), func(x: String) -> void: mudar.call("historia", x), true)
+	var casa: Dictionary = d.get("casa", {})
+	_rotulo(v, "Mora em: %s" % (Registro.obter("construcoes", str(casa.get("c", ""))).get("nome", "—") if not casa.is_empty() else "— (sem casa)"))
+	var trab: Dictionary = d.get("trabalho", {})
+	_rotulo(v, "Trabalha em: %s" % (Registro.obter("construcoes", str(trab.get("c", ""))).get("nome", "—") if not trab.is_empty() else "—"))
+	var x := Button.new()
+	x.text = "Tirar esta pessoa do mundo"
+	x.pressed.connect(func() -> void:
+		var dd := _def()
+		Comandos.executar("Tirar pessoa", func() -> void: Registro.remover("habitantes", atual), func() -> void: Registro.registrar("habitantes", dd, true))
+		atual = ""
+		_montar())
+	v.add_child(x)
+
+
+func _aba_comportamento(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Comportamento")
+	_rotulo(v, "Os traços pesam nas decisões, mas não decidem sozinhos.")
+	var p: Dictionary = f.get("personalidade", {})
+	for t: Dictionary in Registro.todos("personalidade"):
+		var id := str(t["id"])
+		var h := HBoxContainer.new()
+		var l := Label.new()
+		l.text = str(t.get("nome", id))
+		l.custom_minimum_size = Vector2(120, 0)
+		l.tooltip_text = str(t.get("descricao", ""))
+		h.add_child(l)
+		var s := HSlider.new()
+		s.min_value = 0.0
+		s.max_value = 1.0
+		s.step = 0.01
+		s.value = float(p.get(id, 0.5))
+		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var val := Label.new()
+		val.text = "%.2f" % s.value
+		val.custom_minimum_size = Vector2(40, 0)
+		s.value_changed.connect(func(x: float) -> void: val.text = "%.2f" % x)
+		s.drag_ended.connect(func(_m: bool) -> void:
+			var f2 := f.duplicate(true)
+			var p2: Dictionary = f2.get("personalidade", {})
+			p2[id] = snappedf(s.value, 0.01)
+			f2["personalidade"] = p2
+			_salvar_ficha(f2, "Personalidade"))
+		h.add_child(s)
+		h.add_child(val)
+		v.add_child(h)
+	var b := Button.new()
+	b.text = "Sortear pela distribuição"
+	b.pressed.connect(func() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		var f3 := f.duplicate(true)
+		f3["personalidade"] = GeradorPessoas.personalidade(rng)
+		_salvar_ficha(f3, "Personalidade")
+		_mostrar_pessoa())
+	v.add_child(b)
+
+
+func _aba_habilidades(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Habilidades")
+	_numero(v, "Nível", float(f.get("nivel", 1)), 1, 200, 1, func(x: float) -> void:
+		var g := GeradorPessoas.gerar(int(f.get("semente", 1)), {"nivel": int(x), "esfera": str(f.get("esfera", ""))})
+		var f2 := f.duplicate(true)
+		f2["nivel"] = int(x)
+		if g.has("atributos_base"):
+			f2["atributos_base"] = g["atributos_base"]
+		else:
+			f2.erase("atributos_base")
+		_salvar_ficha(f2, "Nível"))
+	_rotulo(v, "Magias que já sabe (da esfera dela)")
+	var sabe: Array = f.get("magias", [])
+	for m: Dictionary in Registro.todos("magias"):
+		if str(m.get("esfera", "")) != str(f.get("esfera", "")):
+			continue
+		var cb := CheckBox.new()
+		cb.text = str(m.get("nome", m["id"]))
+		cb.button_pressed = sabe.has(str(m["id"]))
+		var mid := str(m["id"])
+		cb.toggled.connect(func(x: bool) -> void:
+			var f2 := f.duplicate(true)
+			var s2: Array = (f2.get("magias", []) as Array).duplicate()
+			if x and not s2.has(mid):
+				s2.append(mid)
+			elif not x:
+				s2.erase(mid)
+			f2["magias"] = s2
+			_salvar_ficha(f2, "Magias"))
+		v.add_child(cb)
+
+
+func _aba_equipamentos(abas: TabContainer) -> void:
+	var v := _aba(abas, "Equipamentos")
+	_rotulo(v, "Cabeça · Corpo · Mãos · Pernas · Pés · Acessório · Arma")
+	var l := Label.new()
+	l.text = "Os itens chegam com o editor de itens (etapa 8). Aqui vão aparecer os encaixes para vestir e armar a pessoa."
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.add_theme_color_override("font_color", Color(0.6, 0.58, 0.52))
+	v.add_child(l)
+
+
+func _aba_marcas(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Marcas")
+	_rotulo(v, "Marcas que a pessoa já sabe pôr (magias com a peça Marcar)")
+	var sabe: Array = f.get("magias", [])
+	var achou := false
+	for m: Dictionary in Registro.todos("magias"):
+		var tem := false
+		for pc: Dictionary in m.get("pecas", []):
+			if str(pc.get("tipo", "")) == "marcar":
+				tem = true
+		if not tem:
+			continue
+		achou = true
+		var cb := CheckBox.new()
+		cb.text = "%s (%s)" % [m.get("nome", m["id"]), m.get("esfera", "")]
+		cb.button_pressed = sabe.has(str(m["id"]))
+		var mid := str(m["id"])
+		cb.toggled.connect(func(x: bool) -> void:
+			var f2 := f.duplicate(true)
+			var s2: Array = (f2.get("magias", []) as Array).duplicate()
+			if x and not s2.has(mid):
+				s2.append(mid)
+			elif not x:
+				s2.erase(mid)
+			f2["magias"] = s2
+			_salvar_ficha(f2, "Marcas"))
+		v.add_child(cb)
+	if not achou:
+		_rotulo(v, "Nenhuma magia de Marca ainda.")
+
+
+func _aba_rotina(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Rotina")
+	_rotulo(v, "Vazio = segue a profissão. A pessoa ainda decide pela fome, sono e perigo.")
+	var r: Dictionary = f.get("rotina", {})
+	var prof := Registro.obter("profissoes", str(f.get("profissao", ""))) if Registro.existe("profissoes", str(f.get("profissao", ""))) else {}
+	var hor: Array = r.get("trabalho", prof.get("horario", [8, 17]))
+	var mudar := func(k: String, val: Variant) -> void:
+		var f2 := f.duplicate(true)
+		var r2: Dictionary = f2.get("rotina", {})
+		r2[k] = val
+		f2["rotina"] = r2
+		_salvar_ficha(f2, "Rotina")
+	_numero(v, "Começa a trabalhar (hora)", float(hor[0]), 0, 24, 0.5, func(x: float) -> void: mudar.call("trabalho", [x, float(hor[1])]))
+	_numero(v, "Para de trabalhar (hora)", float(hor[1]), 0, 24, 0.5, func(x: float) -> void: mudar.call("trabalho", [float(hor[0]), x]))
+	_numero(v, "Vai dormir (hora)", float(r.get("dormir", 21.5)), 0, 24, 0.5, func(x: float) -> void: mudar.call("dormir", x))
+	_numero(v, "Acorda (hora)", float(r.get("acordar", 5.5)), 0, 24, 0.5, func(x: float) -> void: mudar.call("acordar", x))
+
+
+func _aba_renome(abas: TabContainer, f: Dictionary) -> void:
+	var v := _aba(abas, "Renome e legado")
+	var rv := float(f.get("renome", 0.0))
+	_numero(v, "Renome (%s)" % Renome.faixa(rv), rv, 0, 1000000, 10, func(x: float) -> void:
+		var f2 := f.duplicate(true)
+		f2["renome"] = x
+		_salvar_ficha(f2, "Renome"))
+	_rotulo(v, "Títulos")
+	var ts: Array = f.get("titulos", [])
+	for t: Dictionary in Registro.todos("titulos"):
+		var cb := CheckBox.new()
+		cb.text = str(t.get("nome", t["id"]))
+		cb.button_pressed = ts.has(str(t["id"]))
+		var tid := str(t["id"])
+		cb.toggled.connect(func(x: bool) -> void:
+			var f2 := f.duplicate(true)
+			var t2: Array = (f2.get("titulos", []) as Array).duplicate()
+			if x and not t2.has(tid):
+				t2.append(tid)
+			elif not x:
+				t2.erase(tid)
+			f2["titulos"] = t2
+			_salvar_ficha(f2, "Títulos"))
+		v.add_child(cb)
+	_rotulo(v, "Crônica (o que se sabe desta pessoa)")
+	var cr := RichTextLabel.new()
+	cr.fit_content = true
+	cr.custom_minimum_size = Vector2(0, 80)
+	var linhas: Array = []
+	for e: Dictionary in Cronica.sobre(atual):
+		linhas.append("%s — %s" % [e.get("data", ""), e.get("texto", "")])
+	cr.text = "\n".join(linhas) if not linhas.is_empty() else "Nada registrado ainda."
+	v.add_child(cr)
+
+
+func _process(delta: float) -> void:
+	if _corpo and is_instance_valid(_corpo):
+		_corpo.rotation.y = lerp_angle(_corpo.rotation.y, _giro, clampf(delta * 6.0, 0.0, 1.0))
+
+
+# ================================================================ culturas
+
+func _montar_culturas() -> void:
+	var h := HSplitContainer.new()
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_secao_box.add_child(h)
+	var esq := VBoxContainer.new()
+	esq.custom_minimum_size = Vector2(200, 0)
+	h.add_child(esq)
+	for c: Dictionary in Registro.todos("culturas"):
+		var b := Button.new()
+		b.text = str(c.get("nome", c["id"]))
+		b.toggle_mode = true
+		b.button_pressed = str(c["id"]) == _cultura_sel
+		b.add_theme_color_override("font_color", Config.cor_esfera(str(c.get("esfera_id", ""))).lightened(0.3))
+		var id := str(c["id"])
+		b.pressed.connect(func() -> void:
+			_cultura_sel = id
+			_montar())
+		esq.add_child(b)
+	var rol := ScrollContainer.new()
+	rol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	h.add_child(rol)
+	var cols := HBoxContainer.new()
+	cols.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 20)
+	rol.add_child(cols)
+	var c := Registro.obter("culturas", _cultura_sel).duplicate(true)
+	if c.is_empty():
+		return
+	var mudar := func(k: String, val: Variant) -> void:
+		var antes := Registro.obter("culturas", _cultura_sel).duplicate(true)
+		var depois := antes.duplicate(true)
+		depois[k] = val
+		Comandos.executar("Cultura", func() -> void: Registro.registrar("culturas", depois, true), func() -> void: Registro.registrar("culturas", antes, true))
+	var v1 := VBoxContainer.new()
+	v1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(v1)
+	v1.add_child(Config.titulo("Identidade", 18))
+	for par: Array in [["nome", "Nome do povo"], ["reino_nome", "Reino"], ["capital", "Capital"], ["regiao", "Região"]]:
+		var k: String = par[0]
+		_texto(v1, str(par[1]), str(c.get(k, "")), func(x: String) -> void: mudar.call(k, x))
+	_opcoes(v1, "Esfera do reino", Registro.todos("esferas").map(func(e: Dictionary) -> Array: return [str(e["id"]), str(e.get("nome", e["id"]))]), str(c.get("esfera_id", "")), func(x: String) -> void: mudar.call("esfera_id", x))
+	_texto(v1, "Descrição", str(c.get("descricao", "")), func(x: String) -> void: mudar.call("descricao", x), true)
+	v1.add_child(Config.titulo("Povo e roupas", 18))
+	var pal := HBoxContainer.new()
+	var paleta: Array = c.get("paleta", [])
+	for i in paleta.size():
+		var cb := ColorPickerButton.new()
+		cb.color = Color.html(str(paleta[i]))
+		cb.custom_minimum_size = Vector2(44, 30)
+		var idx := i
+		cb.popup_closed.connect(func() -> void:
+			var p2: Array = (Registro.obter("culturas", _cultura_sel).get("paleta", []) as Array).duplicate()
+			p2[idx] = cb.color.to_html(false)
+			mudar.call("paleta", p2))
+		pal.add_child(cb)
+	v1.add_child(pal)
+	var v2 := VBoxContainer.new()
+	v2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(v2)
+	v2.add_child(Config.titulo("Voz e linguagem", 18))
+	_texto(v2, "Saudação", str(c.get("saudacao", "")), func(x: String) -> void: mudar.call("saudacao", x))
+	_texto(v2, "Provérbio", str(c.get("proverbio", "")), func(x: String) -> void: mudar.call("proverbio", x))
+	_texto(v2, "Nomes (vírgula)", ", ".join(c.get("nomes", [])), func(x: String) -> void:
+		mudar.call("nomes", Array(x.split(",")).map(func(s: String) -> String: return s.strip_edges()).filter(func(s: String) -> bool: return s != "")))
+	v2.add_child(Config.titulo("Costumes", 18))
+	for par2: Array in [["comida", "Comida"], ["festa", "Festa"], ["material", "Material"], ["oficio", "Ofício"], ["guilda", "Guilda"], ["guarda", "Guarda"], ["marco", "Marco"], ["lenda", "Lenda"], ["perigo", "Perigo"]]:
+		var k2: String = par2[0]
+		_texto(v2, str(par2[1]), str(c.get(k2, "")), func(x: String) -> void: mudar.call(k2, x))
+	# prévia: as 5 vozes, com nome e uma fala de cada
+	var v3 := VBoxContainer.new()
+	v3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(v3)
+	v3.add_child(Config.titulo("Prévia: 5 perfis", 18))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(_cultura_sel)
+	for perfil: Array in [["Criança", 9.0, "sem_oficio"], ["Adulto", 32.0, "lavrador"], ["Idoso", 70.0, "sem_oficio"], ["Soldado", 28.0, "soldado"], ["Comerciante", 40.0, "comerciante"]]:
+		var g := GeradorPessoas.gerar(rng.randi(), {"esfera": str(c.get("esfera_id", "")), "idade": float(perfil[1]), "profissao": str(perfil[2])})
+		g["cultura"] = _cultura_sel
+		var fala := Falas.escolher(g, ["social", "rotina", "oficio"], {}, rng)
+		var l := RichTextLabel.new()
+		l.bbcode_enabled = true
+		l.fit_content = true
+		l.text = "[b]%s[/b] — %s, %d anos\n[color=#f0dfb0]“%s”[/color]" % [perfil[0], g.get("nome", ""), int(perfil[1]), fala.get("texto", "…")]
+		v3.add_child(l)
+
+
+# ================================================================ personalidade
+
+func _montar_personalidade() -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	v.add_child(Config.titulo("Como os traços são sorteados (média e espalhamento)", 18))
+	var rng := RandomNumberGenerator.new()
+	for t: Dictionary in Registro.todos("personalidade"):
+		var id := str(t["id"])
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		var l := Label.new()
+		l.text = str(t.get("nome", id))
+		l.custom_minimum_size = Vector2(130, 0)
+		l.tooltip_text = str(t.get("descricao", ""))
+		h.add_child(l)
+		var mudar := func(k: String, x: float) -> void:
+			var antes := Registro.obter("personalidade", id).duplicate(true)
+			var depois := antes.duplicate(true)
+			depois[k] = x
+			Comandos.executar("Traço", func() -> void: Registro.registrar("personalidade", depois, true), func() -> void: Registro.registrar("personalidade", antes, true))
+		for par: Array in [["media", "média"], ["desvio", "espalha"], ["min", "mín"], ["max", "máx"]]:
+			var k: String = par[0]
+			var s := SpinBox.new()
+			s.min_value = 0
+			s.max_value = 1
+			s.step = 0.01
+			s.value = float(t.get(k, 0.5))
+			s.prefix = str(par[1])
+			s.value_changed.connect(func(x: float) -> void: mudar.call(k, x))
+			h.add_child(s)
+		# histograma de 200 pessoas sorteadas
+		var hist := Control.new()
+		hist.custom_minimum_size = Vector2(180, 30)
+		var baldes := PackedInt32Array()
+		baldes.resize(10)
+		rng.seed = hash(id)
+		for i in 200:
+			var x := clampf(rng.randfn(float(t.get("media", 0.5)), float(t.get("desvio", 0.2))), float(t.get("min", 0.0)), float(t.get("max", 1.0)))
+			baldes[mini(9, int(x * 10.0))] += 1
+		hist.draw.connect(func() -> void:
+			var mx := 1
+			for b: int in baldes:
+				mx = maxi(mx, b)
+			for i2 in 10:
+				var alt := float(baldes[i2]) / mx * 28.0
+				hist.draw_rect(Rect2(i2 * 18, 30 - alt, 15, alt), Config.DOURADO.darkened(0.2)))
+		h.add_child(hist)
+		v.add_child(h)
+
+
+# ================================================================ falas
+
+func _montar_falas() -> void:
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_secao_box.add_child(v)
+	var filtros := HBoxContainer.new()
+	v.add_child(filtros)
+	var busca := LineEdit.new()
+	busca.placeholder_text = "Procurar texto ou ID…"
+	busca.text = _busca_falas
+	busca.custom_minimum_size = Vector2(240, 0)
+	busca.text_submitted.connect(func(t: String) -> void:
+		_busca_falas = t
+		_montar())
+	filtros.add_child(busca)
+	for par: Array in [["reino", ["", "SOL", "FER", "VER", "ANC", "PEC", "ESP", "TEM"]], ["perfil", ["", "Criança", "Adulto", "Idoso", "Soldado", "Comerciante"]],
+		["contexto", ["", "social", "rotina", "oficio", "magia", "perigo", "ruinas", "relacoes", "comercio", "viagem", "memoria"]]]:
+		var k: String = par[0]
+		var op := OptionButton.new()
+		for x: String in par[1]:
+			op.add_item(x if x != "" else "(%s: todos)" % k)
+		op.select(maxi(0, (par[1] as Array).find(str(_filtro_falas[k]))))
+		var lista: Array = par[1]
+		op.item_selected.connect(func(i: int) -> void:
+			_filtro_falas[k] = lista[i]
+			_montar())
+		filtros.add_child(op)
+	var rol := ScrollContainer.new()
+	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var lista_v := VBoxContainer.new()
+	lista_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(lista_v)
+	var n := 0
+	for f: Dictionary in Registro.todos("falas"):
+		if _filtro_falas["reino"] != "" and str(f.get("reino", "")) != _filtro_falas["reino"]:
+			continue
+		if _filtro_falas["perfil"] != "" and str(f.get("perfil", "")) != _filtro_falas["perfil"]:
+			continue
+		if _filtro_falas["contexto"] != "" and str(f.get("contexto", "")) != _filtro_falas["contexto"]:
+			continue
+		if _busca_falas != "" and not (str(f.get("texto", "")).to_lower().contains(_busca_falas.to_lower()) or str(f["id"]).to_lower().contains(_busca_falas.to_lower())):
+			continue
+		n += 1
+		if n > 120:
+			break
+		var h := HBoxContainer.new()
+		var id := Label.new()
+		id.text = str(f["id"])
+		id.custom_minimum_size = Vector2(140, 0)
+		id.add_theme_color_override("font_color", Color(0.6, 0.58, 0.52))
+		h.add_child(id)
+		var te := LineEdit.new()
+		te.text = str(f.get("texto", ""))
+		te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var def := f
+		te.text_submitted.connect(func(t: String) -> void:
+			var antes := def.duplicate(true)
+			var depois := def.duplicate(true)
+			depois["texto"] = t
+			Comandos.executar("Fala", func() -> void: Registro.registrar("falas", depois, true), func() -> void: Registro.registrar("falas", antes, true)))
+		h.add_child(te)
+		var peso := SpinBox.new()
+		peso.min_value = 0
+		peso.max_value = 10
+		peso.step = 0.5
+		peso.value = float(f.get("peso", 1.0))
+		peso.prefix = "peso"
+		peso.value_changed.connect(func(x: float) -> void:
+			var d2 := def.duplicate(true)
+			d2["peso"] = x
+			Registro.registrar("falas", d2, true))
+		h.add_child(peso)
+		lista_v.add_child(h)
+	var rodape := Label.new()
+	rodape.text = "%s falas mostradas (até 120). Os IDs não mudam; editar aqui grava no projeto." % (str(n) if n <= 120 else "120+")
+	v.add_child(rodape)
+
+
+# ================================================================ simples
+
+func _montar_simples(tipo: String, campos: Array) -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	for d: Dictionary in Registro.todos(tipo):
+		var caixa := VBoxContainer.new()
+		v.add_child(Config.titulo(str(d.get("nome", d["id"])), 17))
+		v.add_child(caixa)
+		var def := d
+		var mudar := func(k: String, val: Variant) -> void:
+			var antes := Registro.obter(tipo, str(def["id"])).duplicate(true)
+			var depois := antes.duplicate(true)
+			depois[k] = val
+			Comandos.executar("Editar", func() -> void: Registro.registrar(tipo, depois, true), func() -> void: Registro.registrar(tipo, antes, true))
+		var g := GridContainer.new()
+		g.columns = 2
+		caixa.add_child(g)
+		for c: Array in campos:
+			var k: String = c[0]
+			var l := Label.new()
+			l.text = str(c[1])
+			l.custom_minimum_size = Vector2(320, 0)
+			g.add_child(l)
+			match str(c[2]):
+				"texto":
+					var le := LineEdit.new()
+					le.text = str(d.get(k, ""))
+					le.custom_minimum_size = Vector2(280, 0)
+					le.text_submitted.connect(func(t: String) -> void: mudar.call(k, t))
+					g.add_child(le)
+				"lista":
+					var le2 := LineEdit.new()
+					le2.text = ", ".join(d.get(k, []))
+					le2.custom_minimum_size = Vector2(280, 0)
+					le2.text_submitted.connect(func(t: String) -> void:
+						mudar.call(k, Array(t.split(",")).map(func(s: String) -> String: return s.strip_edges()).filter(func(s: String) -> bool: return s != "")))
+					g.add_child(le2)
+				"numero":
+					var sp := SpinBox.new()
+					sp.max_value = 10000
+					sp.step = 0.05
+					sp.value = float(d.get(k, 0))
+					sp.value_changed.connect(func(x: float) -> void: mudar.call(k, x))
+					g.add_child(sp)
+				"faixa":
+					var hb := HBoxContainer.new()
+					var fx: Array = d.get(k, [0, 0])
+					for i in 2:
+						var sp2 := SpinBox.new()
+						sp2.max_value = 1000
+						sp2.step = 0.5
+						sp2.value = float(fx[i])
+						var idx := i
+						sp2.value_changed.connect(func(x: float) -> void:
+							var f2: Array = (Registro.obter(tipo, str(def["id"])).get(k, [0, 0]) as Array).duplicate()
+							f2[idx] = x
+							mudar.call(k, f2))
+						hb.add_child(sp2)
+					g.add_child(hb)
+				"bool":
+					var cb := CheckBox.new()
+					cb.button_pressed = bool(d.get(k, false))
+					cb.toggled.connect(func(x: bool) -> void: mudar.call(k, x))
+					g.add_child(cb)

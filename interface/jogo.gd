@@ -273,6 +273,16 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 ## Abre uma das telas por cima do jogo (mapa, diário, personagem). Pausa o mundo.
+func abrir_conversa(npc: Pessoa) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)) or not jogador.viva() or npc == null:
+		return
+	var t := TelaConversa.new()
+	t.jogador = jogador
+	t.npc = npc
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
 func abrir_tela(tipo: String) -> void:
 	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)) or (pausa and is_instance_valid(pausa)):
 		return

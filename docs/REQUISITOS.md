@@ -136,6 +136,28 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E6-12 | ESPEC 07 | Navegação que se atualiza | — | falta (etapa 7) | — |
 | E6-13 | ESPEC 07 | Cavernas por peças | dados/modulos (caverna_*) | feito | prefab caverna |
 
+## Etapa 7 — Pessoas
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E7-01 | ESPEC 18 | Criador de pessoas com abas e prévia frente/lado/costas | editores/editor_pessoas.gd | feito | foto: editor_pessoas (22, 23) |
+| E7-02 | ESPEC 18 | Roupas e armaduras por slots | — | parcial (slots com os itens, etapa 8) | — |
+| E7-03 | REGRAS / ESPEC 18 | Espécies como recurso | dados/especies | feito | editor (Espécies) |
+| E7-04 | ESPEC 19 / IA-04 | Decisão por pontuação a intervalos, ações com duração e falha | pessoas/mente.gd | feito | teste: teste_decisoes_por_necessidade_e_hora |
+| E7-05 | ESPEC 19 | Necessidades e memória | mente.gd, memoria.gd | feito | teste: teste_memoria_testemunha_e_boato |
+| E7-06 | ESPEC 19 | Rotinas, emergência e retomar | mente.gd (_pontuar, rotina) | feito | teste: teste_vai_para_a_cama_pela_porta |
+| E7-07 | IA-03 | 12 traços editáveis que mudam na vida | dados/personalidade, gerador_pessoas.gd | feito | teste: teste_personalidade_12_tracos |
+| E7-08 | REGRAS (sincronia) | Sincronia pelo diálogo e entre NPCs, fim e abalo | pessoas/sincronia.gd | feito | teste: teste_sincronia |
+| E7-09 | REGRAS | Até 3 companheiros | pessoas/companheiros.gd | feito | teste: teste_companheiros |
+| E7-10 | REGRAS (diálogos) | Árvore de 4 opções com frases prontas e coisas do mundo | interface/tela_conversa.gd | feito | foto: conversa (20, 21) |
+| E7-11 | Banco de falas | 2.100 falas, IDs, voz, contexto, requisitos, peso, sem repetir | dados/falas, pessoas/falas.gd | feito | teste: teste_banco_importado, teste_sem_repetir_e_requisitos |
+| E7-12 | IA-15 | Comentar só o que sabe; boato marcado | falas.gd (noticia), memoria.gd | feito | teste: teste_noticia_so_do_que_sabe |
+| E7-13 | CULTURAS | Editor simples de culturas com prévia de 5 perfis | editor_pessoas.gd (culturas) | feito | foto: editor_pessoas (24) |
+| E7-14 | R-02 | Renome, reputação, poder; faixas; títulos | pessoas/renome.gd, dados/titulos | parcial (sem notícia por região) | teste: teste_renome_e_titulos |
+| E7-15 | ESPEC 20 | Diagnóstico: objetivo, motivo, pontuações | mente.gd (diagnostico), interacao.gd (F3) | feito | foto: vila_viva (17) |
+| E7-16 | ESPEC 19 | População perto/longe, salvar só o que muda | mundo/populacao.gd | feito | teste: teste_populacao_perto_e_longe |
+| E7-17 | ESPEC 06/19 | Portas e degraus no caminho | mente.gd (_planejar), pessoa.gd (_subir_degrau) | feito | teste: teste_vai_para_a_cama_pela_porta |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e
@@ -146,19 +168,19 @@ do plano:
 
 | ID | Seção | Requisito | Etapa | Estado |
 | -- | ----- | --------- | ----- | ------ |
-| IA-03 | 3 | 12 traços de personalidade, editáveis, mudam na vida | 7 | parcial (3 de 12) |
-| IA-04 | 4 | Decisão por pontuação a intervalos, ações com duração e interrupção | 7 | falta |
+| IA-03 | 3 | 12 traços de personalidade, editáveis, mudam na vida | 7 | feito (E7-07) |
+| IA-04 | 4 | Decisão por pontuação a intervalos, ações com duração e interrupção | 7 | feito (E7-04) |
 | IA-05 | 5 | Caminhos de vida sem classe fixa | 7 | falta |
 | IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | falta |
 | IA-07 | 7 | Procurados e recompensas | 8 | falta |
 | IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | falta |
 | IA-09 | 9 | Guardas e caçadores de recompensa | 8 | falta |
-| IA-10 | 10 | Relações com consequência | 7 | parcial (hostilidade) |
+| IA-10 | 10 | Relações com consequência | 7 | parcial (afinidade, família, amigo/inimigo, sincronia; falta vingança e traição) |
 | IA-11 | 11 | NPC evolui pelas mesmas regras | 7 | parcial (XP e treino por uso já valem para NPC) |
 | IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |
-| IA-13 | 13 | Atividades do dia a dia | 7, 8 | falta |
+| IA-13 | 13 | Atividades do dia a dia | 7, 8 | parcial (trabalho, conversa, treino, brincar, descansar, taverna, patrulha) |
 | IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | falta |
 | IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | falta |
 | IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | falta |
-| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | falta |
+| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | parcial (inspeção F3; medir desempenho na etapa 10) |
 | IA-19 | 19 | Os 15 testes | 9, 10 | falta |

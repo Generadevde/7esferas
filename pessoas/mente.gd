@@ -73,8 +73,7 @@ func profissao() -> Dictionary:
 
 ## Pontos de combate: a soma dos atributos de luta (para comparar forças).
 static func pontos_combate(p: Pessoa) -> float:
-	var a := p.atributos
-	return a.valor("forca") + a.valor("agilidade") + a.valor("resistencia") + a.valor("fluxo") + a.valor("forca_funcional") + a.valor("vida_max") * 0.1
+	return p.atributos.pontos_combate()
 
 
 ## A pessoa topa lutar contra `o` ou foge? (decisão guardada uns segundos)
@@ -110,6 +109,10 @@ func _process(delta: float) -> void:
 	var lutando := ia != null and ia.alvo != null and is_instance_valid(ia.alvo)
 	if lutando:
 		_sair_da_pose()
+		_t_decidir -= delta
+		if _t_decidir <= 0.0:
+			_t_decidir = 3.0
+			_sincronizar_na_luta()
 		return
 	_t_decidir -= delta
 	if _t_decidir <= 0.0:
@@ -147,15 +150,18 @@ func _necessidades() -> void:
 
 func _pontuar() -> Dictionary:
 	var h := Relogio.hora()
-	var noite := h >= 21.5 or h < 5.5
+	var noite: bool = h >= 21.5 or h < 5.5
 	var anos := Idade.anos(pessoa.ficha)
 	var crianca := anos < 13.0
 	var idoso := anos >= 60.0
 	var prof := profissao()
+	var rot: Dictionary = pessoa.ficha.get("rotina", {})
+	var hor: Array = rot.get("trabalho", prof.get("horario", [0, 0]))
+	if rot.has("dormir"):
+		noite = h >= float(rot["dormir"]) or h < float(rot.get("acordar", 5.5))
 	var s := {"ocioso": 8.0}
 	s["dormir"] = (100.0 - necessidade("sono")) * 0.9 + (45.0 if noite else -25.0)
 	s["comer"] = (100.0 - necessidade("fome")) * 1.0 - 25.0 + (25.0 if necessidade("fome") < 25.0 else 0.0) + (15.0 if h in [7, 12, 19] or absf(h - 12.5) < 0.6 or absf(h - 19.0) < 0.6 else 0.0)
-	var hor: Array = prof.get("horario", [0, 0])
 	var no_turno := float(hor[0]) != float(hor[1]) and h >= float(hor[0]) and h < float(hor[1])
 	var acao_prof := str(prof.get("acao", ""))
 	if no_turno and acao_prof != "" and not crianca:
@@ -564,6 +570,8 @@ func _ao_chegar() -> void:
 		var mp := par.get_node_or_null("Mente") as Mente
 		if mp and mp.par == pessoa:
 			Barramento.emitir("conversa", {"a": _id(), "b": str(par.ficha.get("id", "")), "posicao": pessoa.global_position})
+			# numa conversa as notícias passam adiante (como boato)
+			Memoria.contar(par.ficha, pessoa.ficha, _rng)
 	if olhar.length() > 0.1:
 		pessoa.querer_olhar = olhar.normalized()
 	match acao:
@@ -602,6 +610,8 @@ func _fazer(delta: float) -> void:
 				pessoa.corpo.tocar("conversar" if _rng.randf() < 0.7 else ("sim" if _rng.randf() < 0.5 else "nao"), 0.3)
 				if par and is_instance_valid(par):
 					Relacoes.mudar_afinidade(pessoa, par, 0.4)
+					if not par.eh_jogador and _rng.randf() < 0.45:
+						_falar_alto(["social", "rotina", "oficio", "memoria"])
 			"descansar":
 				pessoa.corpo.tocar("sentar", 0.3)
 			"meditar":
@@ -616,6 +626,49 @@ func _fazer(delta: float) -> void:
 				pessoa.corpo.tocar("bracos_cruzados", 0.3)
 	if _t_acao > _dur and acao in ["comer", "conversar", "meditar", "passear", "treinar", "brincar", "descansar", "ocioso", "fugir", "voltar_casa"]:
 		_t_decidir = 0.0
+
+
+## NPCs sincronizam sozinhos na luta, com um aliado da mesma esfera e afinidade.
+func _sincronizar_na_luta() -> void:
+	if Sincronia.de(pessoa) or _rng.randf() > 0.35:
+		return
+	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+		var o := n as Pessoa
+		if o == pessoa or o.eh_jogador or o.em_combate <= 0.0:
+			continue
+		if Sincronia.pode(pessoa, o) == "" and not Relacoes.hostil(pessoa, o):
+			Sincronia.iniciar(pessoa, o)
+			return
+
+
+var _balao: Label3D
+
+
+## Fala no ar (as pessoas conversando na rua): só aparece perto do jogador.
+func _falar_alto(contextos: Array) -> void:
+	var cam := pessoa.get_viewport().get_camera_3d()
+	if cam == null or cam.global_position.distance_to(pessoa.global_position) > 22.0:
+		return
+	var f := Falas.escolher(pessoa.ficha, contextos, {"com": str(par.ficha.get("id", "")) if par else ""}, _rng)
+	if f.is_empty():
+		return
+	if _balao == null or not is_instance_valid(_balao):
+		_balao = Label3D.new()
+		_balao.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_balao.font_size = 26
+		_balao.pixel_size = 0.005
+		_balao.outline_size = 8
+		_balao.width = 420.0
+		_balao.autowrap_mode = TextServer.AUTOWRAP_WORD
+		_balao.modulate = Color(1.0, 0.95, 0.82)
+		_balao.position = Vector3(0, 2.15 * pessoa.escala(), 0)
+		pessoa.add_child(_balao)
+	_balao.text = str(f["texto"])
+	_balao.visible = true
+	var t := pessoa.get_tree().create_timer(4.5, false)
+	t.timeout.connect(func() -> void:
+		if is_instance_valid(_balao):
+			_balao.visible = false)
 
 
 func _tentar_meditar() -> void:
