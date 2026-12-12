@@ -53,6 +53,27 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E2-22 | Pedido 12/12 (HUD) | Tirar a tela de carregar da Godot; telas do próprio jogo | assets/splash.png, interface/tela_carregando.gd | feito | foto: hud (01) |
 | E2-23 | Pedido 12/12 (HUD) | Missões do mundo (que aparecem no rastreador) | nucleo/missoes.gd | parcial (as missões chegam com os eventos, etapa 9; hoje mostra a ambição) | teste: teste_missao_mostra_ambicao_sem_missoes |
 
+## Etapa 3 — Magia
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E3-01 | ESPEC 09 | Esferas como dados | dados/esferas | feito | editor (filtro por esfera) |
+| E3-02 | REGRAS (magia) | Magia por peças; a ordem é a combinação | magia/magias.gd (senha) | feito | teste: teste_normalizar_e_senha |
+| E3-03 | ESPEC 10 | Fases depois/junto/condicional, ramos por projétil | magia/instancia_magia.gd | feito | foto: magia (estrela cadente, meteoros) |
+| E3-04 | REGRAS | Mesmo executor para jogador e NPC | instancia_magia.gd, conjurador.gd, controle_ia.gd | feito | teste: teste_npc_usa_o_mesmo_executor |
+| E3-05 | REGRAS (energia) | Custo de energia; sem energia gasta vida; recarga | pessoas/conjurador.gd | feito | teste: teste_custo_recarga_e_vida |
+| E3-06 | ESPEC 11 | Vital (dano, cura), físico (empurrar, puxar, levantar), estados | pecas/*.gd, magia/estados.gd | feito | testes: teste_explosao_cai_com_a_distancia, teste_estados |
+| E3-07 | REGRAS (atributos mágicos) | Domínio, fluxo, força funcional (choque com a diferença) | instancia_magia.gd, peca_lancar.gd, peca_feixe.gd | feito | teste: teste_choque_de_projeteis_sobra_a_diferenca; foto: magia (choque) |
+| E3-08 | ESPEC 24 | Escala de poder no executor; efeito global | instancia_magia.gd (raio_efetivo, efeito_global) | parcial (cataclismos na etapa 9) | editor (ficha) |
+| E3-09 | ESPEC 23 / REGRAS | Crateras na superfície | instancia_magia.gd (cratera) | feito | teste: teste_cratera_muda_o_chao |
+| E3-10 | ESPEC 13 | Estúdio de efeitos: camadas, materiais, rastros, feixes, impacto, círculos | magia/visual_magia.gd, shaders | feito | foto: magia |
+| E3-11 | ESPEC 14 | Linha do tempo com scrub, som escolhido por fase | — | falta | — |
+| E3-12 | ESPEC 14 | Editor: esferas, biblioteca, prévia 3D, ficha, peças, testar, balanceamento | editores/editor_magias.gd, previa_magia.gd | feito | foto: editor |
+| E3-13 | REGRAS (HUD) | Barra 1 2 3 4 Q E R com recarga | interface/hud.gd, slot_hud.gd | feito | foto: magia |
+| E3-14 | REGRAS (técnicas) | Esfera Cinérgica e Olho da Marquesa | dados/magias/energia.json | feito | foto: magia |
+| E3-15 | Catálogo | Poderes que os módulos permitem: 001, 002, 003, 004, 005 (parcial), 008, 009, 013, 015, 024 (parcial), 028, 031, 032, 045 (parcial), 061, 062, 064, 145, 146, 151, 161, 192 | dados/magias | feito | teste: todas válidas |
+| E3-16 | ESPEC 12 | Barreira segura projéteis e feixes | magia/pecas/peca_barreira.gd | feito | teste: teste_barreira_segura_projetil |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

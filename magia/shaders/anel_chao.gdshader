@@ -1,7 +1,7 @@
 shader_type spatial;
 // Anel no chão (onda de choque, marca do impacto, onda que se espalha).
 // Num plano: `raio` (0..1 da borda) e `espessura`; o ruído quebra o anel.
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 #include "res://magia/shaders/ruido.gdshaderinc"
 
 uniform vec4 cor : source_color = vec4(1.0, 0.6, 0.4, 1.0);

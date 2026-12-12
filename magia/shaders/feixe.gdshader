@@ -1,7 +1,7 @@
 shader_type spatial;
 // Feixe: cilindro ao longo do eixo Y (UV.y do começo ao fim). O ruído corre
 // pelo comprimento, o miolo fica claro e as bordas na cor da magia.
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 #include "res://magia/shaders/ruido.gdshaderinc"
 
 uniform vec4 cor : source_color = vec4(1.0, 0.3, 0.3, 1.0);

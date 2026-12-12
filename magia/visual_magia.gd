@@ -32,6 +32,8 @@ const PRESETS := {
 
 static var _shaders := {}
 static var _malhas := {}
+## O editor de magias põe aqui o mundo da prévia (as magias nascem nele).
+static var raiz_forcada: Node
 
 
 static func shader(caminho: String) -> Shader:
@@ -50,6 +52,8 @@ static func qualidade() -> float:
 
 
 static func raiz() -> Node:
+	if raiz_forcada and is_instance_valid(raiz_forcada) and raiz_forcada.is_inside_tree():
+		return raiz_forcada
 	var t := Engine.get_main_loop() as SceneTree
 	var cena := t.current_scene
 	if cena and cena.get("mundo") and (cena.get("mundo") as Node).get("entidades"):

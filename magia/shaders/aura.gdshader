@@ -2,7 +2,7 @@ shader_type spatial;
 // Casca que brilha (aditiva): aura em volta do núcleo, ondas de choque,
 // cúpulas de barreira. `intensidade` apaga e acende; `hexagonos` desenha a
 // grade da barreira; `pulso` faz a borda pulsar.
-render_mode unshaded, blend_add, depth_draw_never, cull_back, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_back, shadows_disabled, fog_disabled;
 #include "res://magia/shaders/ruido.gdshaderinc"
 
 uniform vec4 cor : source_color = vec4(1.0, 0.4, 0.3, 1.0);

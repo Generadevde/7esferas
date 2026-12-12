@@ -243,6 +243,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		hud.avisar("O inventário chega junto com os itens", 2.0)
 	elif e.is_action_pressed("grimorio"):
 		abrir_tela("grimorio")
+	elif e.is_action_pressed("editor") and pronto and modo == "jogo":
+		Projeto.salvar_jogo()
+		TelaEditores.voltar_para_jogo = true
+		get_tree().change_scene_to_file("res://editores/editor.tscn")
 	elif e.is_action_pressed("salvar_rapido") and modo == "jogo":
 		Projeto.salvar_jogo()
 	elif e.is_action_pressed("carregar_rapido") and modo == "jogo":

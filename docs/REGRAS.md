@@ -177,6 +177,10 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Poderes globais desde o começo**: a escala de cada magia (pessoal, área, vila, região, reino, planeta) já entra na etapa 3, junto com o executor. A etapa 9 completa os cataclismos.
 - **Fome**: vai de cheia a vazia em 5 dias do mundo (mais rápido correndo ou lutando). Com fome zerada a vida para de voltar, a estamina cai 20% e a vida desce devagar até 10% — a fome sozinha não mata. A comida chega com os itens (etapa 8).
 - **HUD novo (12/12)**: segue a imagem de referência. Teclas novas: I abre a ficha da pessoa, B o inventário (quando existir), J o diário (missões, crônica, vidas passadas), M o mapa. O mapa do mundo só mostra o que a pessoa já viu (110 m em volta) e isso fica salvo com o mundo, valendo para todas as vidas. Sem missões, o canto dos objetivos mostra a ambição.
+- **Magias que a pessoa já sabe ao nascer**: as marcadas "inicial" no editor, da esfera dela. Por enquanto: Lança Solar e Pulso Arcano (Energia), Bola de Fogo (Matéria), Toque Restaurador e Veneno Progressivo (Vida), Teleporte Ocular (Espaço), Relâmpago Atrasado (Tempo).
+- **Domínio**: limita o tamanho das áreas (explosão, onda, campo, barreira) conforme a escala da magia; não limita o alcance de projéteis, feixes e teleporte.
+- **Fluxo e carga**: multiplicam o dano. **Força funcional**: decide os choques (projétil contra projétil, feixe contra feixe, contra barreira).
+- **Golpes contínuos** (feixe, campo) machucam sem travar a pessoa a cada toque; golpes de magia não podem ser aparados, só defendidos.
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

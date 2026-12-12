@@ -1,6 +1,6 @@
 shader_type spatial;
 // Rastro (fita) e raios: a cor vem do vértice; o brilho passa de 1 para o glow.
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 uniform float brilho = 2.0;
 

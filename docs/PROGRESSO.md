@@ -7,8 +7,30 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 
 - Etapa 1 (fundação) — pronta e testada em 12/12/2026.
 - Etapa 2 (luta, atributos, morte, fome e HUD novo) — pronta e testada em 12/12/2026.
-- Próximo: etapa 3 (magia: executor, peças, efeitos visuais, editor de magias).
+- Etapa 3 (magia e editor de funções) — quase toda pronta (12/12/2026); falta a
+  linha do tempo com scrub e o som escolhido por fase (ver PLANO).
+- Próximo: etapa 4 (Marcas, meditação, efeitos avançados).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 3 — o que existe
+
+- Dados: dados/pecas/pecas.json (11 peças com os parâmetros que o editor
+  mostra), dados/estados/base.json, dados/magias/*.json (24 magias).
+- magia/magias.gd (normalizar, senha = tipos das peças em ordem, validar,
+  alcance, dano estimado, ícone), magia/instancia_magia.gd (o executor: grupos
+  "depois/junto/ao_acertar", ramos por projétil, acertar, curar, cratera,
+  efeito global, tremor; listas estáticas de projéteis, feixes e barreiras para
+  choques), magia/peca_magia.gd + magia/pecas/*.gd.
+- Visual: magia/visual_magia.gd (presets, explosão em camadas, anel no chão,
+  círculo mágico, raio elétrico, coluna), nucleo_magia.gd, rastro_magia.gd e
+  os shaders em magia/shaders (todos os aditivos sem névoa).
+- pessoas/conjurador.gd (magias conhecidas, barra, recarga, custo que gasta
+  vida, carregar segurando, interromper), magia/estados.gd.
+- Jogador: teclas 1 2 3 4 Q E R; K abre TelaGrimorio. NPC: ControleIA._usar_magia.
+- Editor: editores/editor.tscn (abas; Magias pronto), editor_magias.gd,
+  previa_magia.gd (arena da prévia com o mesmo executor). Menu "Editores" e F2.
+- Arena: aprende todas as magias, "Inimigo que usa magia", "Magia sem custo".
+- Roteiros de foto: magia (MAGIA_SO=parte), explosao, editor.
 
 ## Etapa 2 — o que existe
 
@@ -72,5 +94,8 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   animação feita por código precisa de trilha para todos os ossos.
 - Com o jogo a ~1 fps (xvfb), o tempo do jogo anda mais devagar que o real:
   roteiros de foto esperam com Fotografo.esperar_seg (tempo de jogo).
+- Projéteis andam muito por quadro quando o jogo fica lento: colisão sempre
+  pelo segmento do quadro (alvos_no_segmento), nunca só pelo ponto.
+- Materiais aditivos precisam de fog_disabled, senão a névoa clareia tudo.
 - O minimapa é uma câmera de cima com ambiente próprio (sem névoa; luz que
   sobe à noite). O mapa do mundo é uma imagem pintada, não uma câmera.

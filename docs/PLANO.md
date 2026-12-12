@@ -54,17 +54,17 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 3 — Magia e editor de funções (09, 10, 11 parte, 13, 14)
 
-- [ ] Esferas como dados (cor, nome, domínio, regras)
-- [ ] Peças (Condensar, Lançar, Explodir, Feixe, …) = fases com módulos: ativação, origem (mão, olho, arma, chão, céu…), forma, movimento, colisão, alvo/seleção, efeitos
-- [ ] Executor único (jogador e NPC), custo de energia → vida, recarga, cargas, conjuração, canalização
-- [ ] Efeitos básicos: vital (dano, cura, dreno…), físico (empurrar, puxar, levantar, gravidade), estados (queimadura, gelo, veneno, atordoar…)
-- [ ] Domínio (área), fluxo (quantidade), força funcional (choque: a mais forte vence com a diferença; em efeito direto na pessoa, contra a vontade do alvo)
-- [ ] Escala de poder desde já (pessoal, alvo, área, edifício, vila, cidade, região, reino, continente, planeta, dimensional) no executor (seção 24); crateras e fissuras de magia na superfície
-- [ ] Estúdio de efeitos: camadas (núcleo, superfície, aura, partículas, rastro, faíscas, fumaça, ondas, círculos, runas, distorção, luz, orbitais), materiais (emissão, fresnel, dissolve, ruído), rastros e feixes, impacto (clarão, onda, fragmentos, hitstop, tremor), círculos mágicos, presets
-- [ ] Linha do tempo (pistas, keyframes, scrub), sons por fase, animações de conjuração
-- [ ] Editor de magias: esferas no topo, biblioteca, prévia 3D com boneco, ficha, peças, grafo quando precisar, testar, arena integrada, balanceamento (DPS, consumo)
-- [ ] Barra de magias no jogo (1 2 3 4 Q E R) com recarga
-- [ ] Esfera Cinérgica e Olho da Marquesa caprichadas; poderes do catálogo que os módulos já permitem
+- [x] Esferas como dados (cor, nome, domínio, regras)
+- [x] Peças (Condensar, Lançar, Explodir, Feixe, …) = fases com módulos: ativação, origem (mão, olho, arma, chão, céu…), forma, movimento, colisão, alvo/seleção, efeitos
+- [x] Executor único (jogador e NPC), custo de energia → vida, recarga, cargas, conjuração, canalização
+- [x] Efeitos básicos: vital (dano, cura, dreno…), físico (empurrar, puxar, levantar, gravidade), estados (queimadura, gelo, veneno, atordoar…)
+- [x] Domínio (área), fluxo (quantidade), força funcional (choque: a mais forte vence com a diferença; em efeito direto na pessoa, contra a vontade do alvo)
+- [x] Escala de poder desde já (pessoal, alvo, área, edifício, vila, cidade, região, reino, continente, planeta, dimensional) no executor (seção 24); crateras e fissuras de magia na superfície
+- [x] Estúdio de efeitos: camadas (núcleo, superfície, aura, partículas, rastro, faíscas, fumaça, ondas, círculos, runas, distorção, luz, orbitais), materiais (emissão, fresnel, dissolve, ruído), rastros e feixes, impacto (clarão, onda, fragmentos, hitstop, tremor), círculos mágicos, presets
+- [ ] Linha do tempo (pistas, keyframes, scrub), sons por fase, animações de conjuração — feito: animações de conjuração e som de cada peça; falta: linha do tempo com scrub e escolher o som de cada fase
+- [x] Editor de magias: esferas no topo, biblioteca, prévia 3D com boneco, ficha, peças, grafo quando precisar, testar, arena integrada, balanceamento (DPS, consumo) — sem grafo por enquanto: a corrente de peças com "depois / junto / ao acertar" já cobre as fases
+- [x] Barra de magias no jogo (1 2 3 4 Q E R) com recarga
+- [x] Esfera Cinérgica e Olho da Marquesa caprichadas; poderes do catálogo que os módulos já permitem
 
 ## Etapa 4 — Marcas, meditação e efeitos avançados (11, 12, 26)
 

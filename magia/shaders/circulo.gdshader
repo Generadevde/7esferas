@@ -1,7 +1,7 @@
 shader_type spatial;
 // Círculo mágico: anéis, marcas em volta, uma estrela de sete pontas (as
 // sete esferas) e pequenas runas, tudo girando devagar.
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 uniform vec4 cor : source_color = vec4(1.0, 0.5, 0.4, 1.0);
 uniform float intensidade = 1.6;

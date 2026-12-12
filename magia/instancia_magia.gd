@@ -272,8 +272,9 @@ func no_chao(p: Vector3) -> Vector3:
 	return Vector3(p.x, 0.0, p.z)
 
 
+## Sem mundo (prévia do editor, testes) o chão é plano na altura 0.
 func altura_chao(p: Vector3) -> float:
-	return mundo.altura(p.x, p.z) if mundo else -1000.0
+	return mundo.altura(p.x, p.z) if mundo else 0.0
 
 
 ## O raio que a pessoa consegue: o que a magia pede, limitado pelo domínio na
