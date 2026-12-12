@@ -14,8 +14,11 @@ config/name="7 Esferas"
 config/description="RPG 3D de magia e luta."
 run/main_scene="res://interface/menu_principal.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/show_image=false
-boot_splash/bg_color=Color(0.055, 0.06, 0.075, 1)
+boot_splash/show_image=true
+boot_splash/image="res://assets/splash.png"
+boot_splash/stretch_mode=4
+boot_splash/use_filter=true
+boot_splash/bg_color=Color(0.043, 0.051, 0.071, 1)
 config/icon="res://assets/icone.svg"
 
 [autoload]
@@ -27,6 +30,8 @@ Comandos="*res://nucleo/comandos.gd"
 Relogio="*res://nucleo/relogio.gd"
 Projeto="*res://nucleo/projeto.gd"
 Sons="*res://nucleo/sons.gd"
+Cronica="*res://nucleo/cronica.gd"
+Missoes="*res://nucleo/missoes.gd"
 Fotografo="*res://ferramentas/fotografo.gd"
 
 [display]

@@ -23,6 +23,7 @@ var _feitos: Array = []     # resultados prontos para virar malha
 var _ultimo_centro := Vector2i(-999, -999)
 var _versao_vista := -1
 var _sujos := {}            # pedaços a refazer (edição)
+var _quer_total := 1
 
 
 func _init(d: DadosTerreno) -> void:
@@ -85,6 +86,7 @@ func _planejar(centro: Vector2i) -> void:
 			if c.x < 0 or c.y < 0 or c.x >= dados.pedacos or c.y >= dados.pedacos:
 				continue
 			quer[c] = lod_para(centro, c)
+	_quer_total = maxi(1, quer.size())
 	# tira o que saiu da vista
 	for c: Vector2i in _pedacos.keys():
 		if not quer.has(c):
@@ -218,6 +220,11 @@ func preparar_em(p: Vector3) -> void:
 
 func pedacos_visiveis() -> int:
 	return _pedacos.size()
+
+
+## Quanto do chão em volta já está desenhado (0..1), para a tela de carregar.
+func progresso() -> float:
+	return clampf(float(_pedacos.size()) / float(_quer_total), 0.0, 1.0)
 
 
 func ocupado() -> bool:

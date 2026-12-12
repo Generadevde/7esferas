@@ -27,13 +27,15 @@ func _init() -> void:
 
 
 ## Monta o mundo do projeto aberto (ou um mundo de teste, sem projeto).
-func montar(tamanho := -1, semente := -1) -> void:
+func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	if tamanho < 0:
 		tamanho = int(Projeto.info.get("tamanho", 1024))
 	if semente < 0:
 		semente = int(Projeto.info.get("semente", 7))
 	dados = DadosTerreno.new(tamanho, semente)
 	dados.nivel_mar = float(Projeto.info.get("nivel_mar", 0.0))
+	for k: String in ajustes:
+		dados.gerador[k] = ajustes[k]
 	if Projeto.aberto_algum():
 		dados.carregar(Projeto.caminho("mundo/terreno"))
 	ceu = Ceu.new()
@@ -87,11 +89,13 @@ func nome_lugar(_p: Vector3) -> String:
 
 
 ## Espera o chão em volta de um ponto estar desenhado e com colisão.
-func esperar_chao(p: Vector3, max_seg := 20.0) -> void:
+func esperar_chao(p: Vector3, max_seg := 20.0, ao_avancar := Callable()) -> void:
 	terreno.preparar_em(p)
 	var t := 0.0
 	while t < max_seg:
 		await get_tree().process_frame
 		t += get_process_delta_time()
+		if ao_avancar.is_valid():
+			ao_avancar.call(terreno.progresso())
 		if not terreno.ocupado() and terreno.pedacos_visiveis() > 0:
 			break

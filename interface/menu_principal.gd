@@ -41,17 +41,21 @@ func _ready() -> void:
 	_botao("Continuar — " + str(ultimo.get("nome", "")), _continuar.bind(str(ultimo.get("id", Projeto.ID_PRINCIPAL))))
 	_botao("Novo mundo", _novo_mundo)
 	_botao("Abrir mundo", _abrir_mundo)
+	_botao("Arena de testes", func() -> void:
+		Jogo.modo_inicial = "arena"
+		get_tree().change_scene_to_file("res://interface/jogo.tscn"))
 	_botao("Configurações", func() -> void: add_child(TelaConfig.new()))
 	_botao("Sair", func() -> void: get_tree().quit())
 	var versao := Label.new()
-	versao.text = "Etapa 1 · Godot " + Engine.get_version_info()["string"]
+	versao.text = "Etapa 2 · Godot " + Engine.get_version_info()["string"]
 	versao.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	versao.position = Vector2(16, -30)
 	versao.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
 	versao.add_theme_font_size_override("font_size", 12)
 	add_child(versao)
 	await get_tree().process_frame
-	(_botoes.get_child(0) as Button).grab_focus()
+	if is_inside_tree():
+		(_botoes.get_child(0) as Button).grab_focus()
 
 
 func _botao(texto: String, acao: Callable) -> Button:

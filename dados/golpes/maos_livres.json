@@ -1,0 +1,25 @@
+{
+	"lista": [
+		{"id": "soco_1", "nome": "Soco 1", "ordem": 1, "tipo": "soco", "anim": "soco_1", "velocidade": 1.7, "duracao": 0.5,
+		 "janela": [0.13, 0.24], "combo": [0.2, 0.5], "proximo": "soco_2", "dano": 7, "alcance": 1.3, "angulo": 70,
+		 "empurrao": 0.8, "estamina": 5, "risco": 0.0, "som": "soco", "efeito": "faisca", "avanco": 0.6},
+		{"id": "soco_2", "nome": "Soco 2", "ordem": 2, "tipo": "soco", "anim": "soco_2", "velocidade": 1.6, "duracao": 0.52,
+		 "janela": [0.14, 0.26], "combo": [0.2, 0.52], "proximo": "soco_3", "dano": 8, "alcance": 1.3, "angulo": 70,
+		 "empurrao": 1.0, "estamina": 5, "risco": 0.0, "som": "soco", "efeito": "faisca", "avanco": 0.7},
+		{"id": "soco_3", "nome": "Soco 3", "ordem": 3, "tipo": "soco", "anim": "soco_3", "velocidade": 1.5, "duracao": 0.6,
+		 "janela": [0.2, 0.32], "combo": [0.26, 0.6], "proximo": "soco_4", "dano": 10, "alcance": 1.35, "angulo": 80,
+		 "empurrao": 1.4, "estamina": 6, "risco": 0.0, "som": "soco", "efeito": "faisca", "avanco": 0.8},
+		{"id": "soco_4", "nome": "Soco final", "ordem": 4, "tipo": "soco", "anim": "soco_2", "velocidade": 1.25, "duracao": 0.7,
+		 "janela": [0.18, 0.32], "combo": [9, 9], "proximo": "", "dano": 13, "alcance": 1.4, "angulo": 70,
+		 "empurrao": 3.2, "estamina": 8, "risco": 0.15, "som": "soco", "efeito": "faisca_forte", "avanco": 1.1, "forte": true},
+		{"id": "chute_1", "nome": "Chute", "ordem": 5, "tipo": "chute", "anim": "chute", "velocidade": 1.0, "duracao": 0.78,
+		 "janela": [0.27, 0.42], "combo": [0.38, 0.78], "proximo": "chute_2", "dano": 15, "alcance": 1.8, "angulo": 65,
+		 "empurrao": 5.0, "estamina": 12, "risco": 0.45, "som": "chute", "efeito": "poeira", "avanco": 0.5, "forte": true},
+		{"id": "chute_2", "nome": "Chute forte", "ordem": 6, "tipo": "chute", "anim": "chute_forte", "velocidade": 1.0, "duracao": 0.95,
+		 "janela": [0.36, 0.52], "combo": [9, 9], "proximo": "", "dano": 21, "alcance": 1.9, "angulo": 90,
+		 "empurrao": 7.5, "estamina": 15, "risco": 0.55, "som": "chute", "efeito": "poeira_forte", "avanco": 0.4, "forte": true},
+		{"id": "empurrao", "nome": "Empurrão", "ordem": 7, "tipo": "empurrao", "anim": "empurrao", "velocidade": 1.5, "duracao": 0.6,
+		 "janela": [0.18, 0.32], "combo": [9, 9], "proximo": "", "dano": 3, "alcance": 1.4, "angulo": 70,
+		 "empurrao": 6.5, "estamina": 10, "risco": 0.2, "som": "soco", "efeito": "poeira", "avanco": 0.9, "quebra_guarda": true}
+	]
+}

@@ -3,6 +3,7 @@ extends Control
 ## Um espaço da barra de magias ou de poções no HUD.
 
 var tecla := ""
+var tecla_no_canto := false  # a tecla fica no canto de cima (barra de magias)
 var redondo := false
 var cor := Color(0.3, 0.3, 0.35)
 var icone: Texture2D
@@ -64,6 +65,8 @@ func _draw() -> void:
 		var tam := 12
 		var w := f.get_string_size(tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 		var caixa := Rect2(size.x * 0.5 - w * 0.5 - 5, size.y - 9, w + 10, 16)
+		if tecla_no_canto:
+			caixa = Rect2(-4, -4, w + 10, 16)
 		var s2 := StyleBoxFlat.new()
 		s2.bg_color = Color(0.03, 0.03, 0.04, 0.95)
 		s2.border_color = Config.DOURADO.darkened(0.2)

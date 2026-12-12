@@ -175,6 +175,8 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Força funcional em poderes abstratos**: projéteis, feixes e barreiras se chocam pela força funcional. Quando o efeito age direto numa pessoa (mente, tempo, espaço), a força funcional de quem lança enfrenta a vontade do alvo (a força funcional dele mais a percepção). Se o alvo for mais forte, o efeito diminui ou falha.
 - **Crateras de magia**: magias podem abrir crateras e fissuras na superfície do chão (sem túneis). O jogador continua sem poder cavar à mão.
 - **Poderes globais desde o começo**: a escala de cada magia (pessoal, área, vila, região, reino, planeta) já entra na etapa 3, junto com o executor. A etapa 9 completa os cataclismos.
+- **Fome**: vai de cheia a vazia em 5 dias do mundo (mais rápido correndo ou lutando). Com fome zerada a vida para de voltar, a estamina cai 20% e a vida desce devagar até 10% — a fome sozinha não mata. A comida chega com os itens (etapa 8).
+- **HUD novo (12/12)**: segue a imagem de referência. Teclas novas: I abre a ficha da pessoa, B o inventário (quando existir), J o diário (missões, crônica, vidas passadas), M o mapa. O mapa do mundo só mostra o que a pessoa já viu (110 m em volta) e isso fica salvo com o mundo, valendo para todas as vidas. Sem missões, o canto dos objetivos mostra a ambição.
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

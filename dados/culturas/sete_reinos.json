@@ -1,0 +1,284 @@
+{
+	"lista": [
+		{
+			"id": "SOL",
+			"ordem": 1,
+			"nome": "Solária",
+			"reino_nome": "Solária",
+			"esfera_id": "energia",
+			"capital": "Aurélia",
+			"regiao": "Campos do Alvorecer",
+			"comida": "pão de açafrão",
+			"material": "latão solar",
+			"guilda": "Oficina dos Faróis",
+			"guarda": "Guarda do Alvorecer",
+			"oficio": "lapidação de lentes",
+			"marco": "a Ponte dos Sete Arcos",
+			"perigo": "uma tempestade de luz",
+			"festa": "a Festa das Lanternas",
+			"lenda": "a Sentinela do Primeiro Sol",
+			"saudacao": "Que a luz te encontre",
+			"proverbio": "A luz não escolhe janela",
+			"descricao": "Planícies douradas, torres luminosas, moinhos e oficinas ópticas. Orgulho cívico, hospitalidade e disputa entre tradição e inovação. A Energia é prestigiada, mas não exclusiva.",
+			"nomes": [
+				"Aurel",
+				"Lia",
+				"Elian",
+				"Sora"
+			],
+			"paleta_nomes": [
+				"Marfim",
+				"âmbar",
+				"dourado fosco",
+				"azul de céu"
+			],
+			"paleta": [
+				"f2ead3",
+				"d9a441",
+				"b8933a",
+				"7fb2e0"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "FER",
+			"ordem": 2,
+			"nome": "Ferramar",
+			"reino_nome": "Ferramar",
+			"esfera_id": "materia",
+			"capital": "Bastilha de Basalto",
+			"regiao": "Cordões de Granito",
+			"comida": "ensopado de raiz",
+			"material": "ferro de basalto",
+			"guilda": "Liga das Forjas",
+			"guarda": "Vigia da Muralha",
+			"oficio": "forja de ferramentas",
+			"marco": "a Escadaria dos Titãs",
+			"perigo": "um deslizamento de rochas",
+			"festa": "a Vigília da Brasa",
+			"lenda": "o Ferreiro da Montanha Oca",
+			"saudacao": "Firme como a rocha",
+			"proverbio": "Pedra firme também precisa de alicerce",
+			"descricao": "Montanhas, minas, vulcões, fortalezas e sistemas de canais. Cultura de ofício, responsabilidade coletiva e independência; afinidade comum com Matéria.",
+			"nomes": [
+				"Doran",
+				"Brina",
+				"Tarek",
+				"Nara"
+			],
+			"paleta_nomes": [
+				"carvão",
+				"ferrugem",
+				"cinza de basalto",
+				"cobre"
+			],
+			"paleta": [
+				"2f2f33",
+				"8c4a2f",
+				"5b5c60",
+				"b06a3b"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "VER",
+			"ordem": 3,
+			"nome": "Verdelume",
+			"reino_nome": "Verdelume",
+			"esfera_id": "vida",
+			"capital": "Raizalta",
+			"regiao": "Bosques da Seiva",
+			"comida": "bolo de mel silvestre",
+			"material": "fibra de raiz-lua",
+			"guilda": "Círculo dos Cultivadores",
+			"guarda": "Guarda das Trilhas",
+			"oficio": "cultivo de ervas",
+			"marco": "a Árvore das Quatro Estações",
+			"perigo": "um surto de fungos arcanos",
+			"festa": "a Festa das Sementes",
+			"lenda": "a Jardineira das Mil Folhas",
+			"saudacao": "Que suas raízes encontrem água",
+			"proverbio": "O broto não apressa a árvore",
+			"descricao": "Florestas, pomares, aldeias sobre raízes e jardins medicinais. Relação prática com a natureza, cura, agricultura e limites éticos da Vida.",
+			"nomes": [
+				"Iara",
+				"Lume",
+				"Silas",
+				"Tília"
+			],
+			"paleta_nomes": [
+				"verde-musgo",
+				"ocre",
+				"creme",
+				"azul de rio"
+			],
+			"paleta": [
+				"5a6b34",
+				"c08a3e",
+				"e9dfc1",
+				"4f7f9e"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "ANC",
+			"ordem": 4,
+			"nome": "Velária",
+			"reino_nome": "Velária",
+			"esfera_id": "ancestralidade",
+			"capital": "Porto dos Ecos",
+			"regiao": "Ilhas da Névoa",
+			"comida": "caldo de algas",
+			"material": "madeira de salgueiro-cinza",
+			"guilda": "Arquivo das Memórias",
+			"guarda": "Vigias do Véu",
+			"oficio": "encadernação de relatos",
+			"marco": "o Salão dos Antepassados",
+			"perigo": "uma manifestação espectral",
+			"festa": "a Noite dos Nomes",
+			"lenda": "a Barqueira sem Sombra",
+			"saudacao": "Que a memória te acompanhe",
+			"proverbio": "Um nome lembrado não é uma dívida",
+			"descricao": "Ilhas, canais, arquivos, necrotérios rituais e cidades de névoa. Respeito à memória e tensão sobre invocação, ilusão e autonomia mental; Ancestralidade tem tradição local.",
+			"nomes": [
+				"Miren",
+				"Noam",
+				"Vela",
+				"Sélio"
+			],
+			"paleta_nomes": [
+				"cinza-azulado",
+				"vinho",
+				"violeta",
+				"prata"
+			],
+			"paleta": [
+				"6c7a89",
+				"6e2a3a",
+				"6f4d93",
+				"b8bcc4"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "PEC",
+			"ordem": 5,
+			"nome": "Quiméria",
+			"reino_nome": "Quiméria",
+			"esfera_id": "peculiaridade",
+			"capital": "Encruzilhada Rubra",
+			"regiao": "Terras das Mil Marcas",
+			"comida": "torta de especiarias",
+			"material": "âmbar rubro",
+			"guilda": "Confraria dos Selos",
+			"guarda": "Sentinelas da Praça",
+			"oficio": "gravação de selos",
+			"marco": "o Pátio das Mil Faces",
+			"perigo": "uma anomalia de Marca",
+			"festa": "a Feira dos Símbolos",
+			"lenda": "o Portador da Marca sem Nome",
+			"saudacao": "Que seu caminho seja próprio",
+			"proverbio": "A marca não escreve o destino",
+			"descricao": "Cidades de artesãos, clãs e migrantes, com tradição de Marcas singulares e habilidades híbridas. Valorizam identidade individual e debatem privilégios hereditários; Peculiaridade é uma afinidade, não uma obrigação.",
+			"nomes": [
+				"Ravi",
+				"Zena",
+				"Kiro",
+				"Amaya"
+			],
+			"paleta_nomes": [
+				"rubro",
+				"creme",
+				"turquesa",
+				"preto"
+			],
+			"paleta": [
+				"a3262f",
+				"eadfc4",
+				"2fa39a",
+				"1d1c20"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "ESP",
+			"ordem": 6,
+			"nome": "Nexária",
+			"reino_nome": "Nexária",
+			"esfera_id": "espaco",
+			"capital": "Mirante dos Portais",
+			"regiao": "Arquipélago Suspenso",
+			"comida": "biscoito de sal estelar",
+			"material": "cristal de âncora",
+			"guilda": "Cartógrafos das Fendas",
+			"guarda": "Guardiões das Passagens",
+			"oficio": "cartografia dimensional",
+			"marco": "o Observatório das Fendas",
+			"perigo": "uma instabilidade espacial",
+			"festa": "a Travessia das Estrelas",
+			"lenda": "o Viajante das Sete Portas",
+			"saudacao": "Que seus passos encontrem destino",
+			"proverbio": "Toda passagem pede um retorno",
+			"descricao": "Ilhas flutuantes, observatórios, pontes, portais e comunidades de viajantes. Curiosidade, regras de trânsito dimensional e comércio de longa distância; Espaço tem prestígio cultural.",
+			"nomes": [
+				"Nexo",
+				"Ori",
+				"Astra",
+				"Lian"
+			],
+			"paleta_nomes": [
+				"azul noturno",
+				"índigo",
+				"prata",
+				"turquesa"
+			],
+			"paleta": [
+				"1f2a4d",
+				"3b3f8f",
+				"c0c6d0",
+				"3fa7b5"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		},
+		{
+			"id": "TEM",
+			"ordem": 7,
+			"nome": "Cronávia",
+			"reino_nome": "Cronávia",
+			"esfera_id": "tempo",
+			"capital": "Meridiana",
+			"regiao": "Vales do Pêndulo",
+			"comida": "broa de canela",
+			"material": "bronze de meridiano",
+			"guilda": "Casa dos Relojoeiros",
+			"guarda": "Vigília das Horas",
+			"oficio": "calibração de relógios",
+			"marco": "o Relógio das Eras",
+			"perigo": "uma ruptura temporal",
+			"festa": "a Virada dos Sinos",
+			"lenda": "a Guardiã do Último Minuto",
+			"saudacao": "Que suas horas sejam boas",
+			"proverbio": "Nem toda hora perdida precisa voltar",
+			"descricao": "Vales de sinos, arquivos cronológicos, relógios públicos e observatórios. Respeito a registros e responsabilidade por alterações temporais; debate sobre destino, memória e liberdade. Tempo tem tradição local.",
+			"nomes": [
+				"Merian",
+				"Teo",
+				"Cora",
+				"Elara"
+			],
+			"paleta_nomes": [
+				"bronze",
+				"marfim",
+				"verde-petróleo",
+				"azul"
+			],
+			"paleta": [
+				"9c6b30",
+				"efe6d2",
+				"24575a",
+				"3d6aa8"
+			],
+			"fonte": "Banco de diálogos 2.100 e documento de culturas do criador (nomes de exemplo, editáveis)"
+		}
+	]
+}

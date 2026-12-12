@@ -1,0 +1,54 @@
+# Matriz de requisitos
+
+Pedida na DIRETRIZ_MESTRA. Cada linha: o que foi pedido, de onde veio, onde
+está no código, o estado e a prova. Estados: **feito** (testado rodando),
+**parcial** (funciona, falta parte que depende de outra etapa), **falta**.
+Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
+(ferramentas/roteiros/).
+
+## Etapa 1 — Fundação
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E1-01 | ESPEC 02 | Teclas remapeáveis, salvas | nucleo/config.gd | feito | teste: teste_nucleo; tela Configurações |
+| E1-02 | ESPEC 02 | Registro por ID estável (base + projeto), quem usa, validar | nucleo/registro.gd | feito | teste: teste_nucleo |
+| E1-03 | ESPEC 02 | Barramento de eventos com payload e correlação | nucleo/barramento.gd | feito | teste: teste_nucleo |
+| E1-04 | ESPEC 02 | Desfazer/refazer e transações | nucleo/comandos.gd | feito | teste: teste_nucleo |
+| E1-05 | ESPEC 03 | Mundos (principal + novos), save atômico, autosave, 3 backups | nucleo/projeto.gd | feito | teste: teste_json_estragado_usa_backup |
+| E1-06 | ESPEC 03 | Terreno em pedaços, LOD, colisão perto, edições salvas | mundo/dados_terreno.gd, terreno.gd | feito | teste: teste_terreno; foto: etapa1 |
+| E1-07 | REGRAS (estilo B) | Chão grama/terra/pedra/areia/neve | mundo/chao.gdshader | feito | foto: etapa1 |
+| E1-08 | ESPEC 03 | Árvores, pedras, capim com vento | mundo/natureza.gd, capim.gd | feito | foto: etapa1 |
+| E1-09 | ESPEC 03 | Mar nas bordas | mundo/agua.gd | feito | foto: mapa (borda azul); teste_imagem_do_mundo |
+| E1-10 | ESPEC 04 | Pessoa montada por peças; andar, correr, pular, esquivar, nadar | pessoas/corpo.gd, pessoa.gd | feito | teste: teste_pessoa; foto: etapa1 |
+| E1-11 | ESPEC 04 | Câmera de ombro, mira, 1ª pessoa (V) | pessoas/camera_ombro.gd | feito | foto: etapa1 (05_primeira_pessoa) |
+| E1-12 | ESPEC 05 | Dia e noite, calendário, estações, céu, névoa | nucleo/relogio.gd, mundo/ceu.gd | feito | foto: etapa1 (manhã, pôr do sol, noite) |
+| E1-13 | REGRAS (HUD) | HUD com retrato, barras, minimapa, magias, poções | interface/hud.gd | feito (refeito na etapa 2) | foto: hud |
+| E1-14 | ESPEC 02 | Menu principal | interface/menu_principal.gd | feito | foto: etapa1 (01_menu) |
+
+## Etapa 2 — Luta, atributos e HUD
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E2-01 | ESPEC 18 | Atributos: base + modificadores por fonte + atual | pessoas/atributos.gd | feito | teste: teste_modificadores_idempotentes, teste_estado_ida_e_volta |
+| E2-02 | REGRAS (Luta) | Soco em combo, chute com risco e empurrão, empurrão, defender, aparar | pessoas/luta.gd, dados/golpes/maos_livres.json | feito | teste: teste_luta; foto: arena_luta |
+| E2-03 | REGRAS (Luta) | Esquiva com invencibilidade | pessoas/pessoa.gd | feito | teste: teste_luta |
+| E2-04 | REGRAS (esferas) | Estamina; energia acabou gasta vida; regeneração | pessoas/pessoa.gd | feito | teste: teste_pessoa |
+| E2-05 | ESPEC 20 | Reação ao golpe, empurrão, hitstop, sons, faíscas | pessoas/luta.gd, magia/vfx.gd, nucleo/sons.gd | feito | foto: arena_luta |
+| E2-06 | REGRAS (sincronia) | Pontos de combate; nível, XP e treino por uso | pessoas/atributos.gd, evolucao.gd | feito | teste: teste_luta |
+| E2-07 | REGRAS (morte) | Derrota → caído 25 s; bater em caído mata; NPC cruel ou piedoso | pessoas/pessoa.gd, controle_ia.gd | feito | teste: teste_luta; foto: morte |
+| E2-08 | REGRAS (morte) | Jogador morto: criar outra pessoa ou escolher entre 5 do mesmo nível | interface/tela_morte.gd, jogo.gd | feito | foto: morte (04, 05) |
+| E2-09 | REGRAS (morte) | Vida anterior vai para a crônica | nucleo/cronica.gd | feito | teste: teste_cronica_registra_morte; Diário → Vidas passadas |
+| E2-10 | REGRAS (morte) | Itens ficam no lugar da morte | — | parcial (itens na etapa 8) | — |
+| E2-11 | REGRAS (pessoa) | Criar pessoa: nome, sexo, idade, esfera/reino, aparência, ambição | interface/criar_pessoa.gd | feito | foto: morte (01, 02) |
+| E2-12 | REGRAS (ciclo de vida) | Crianças lutam, mais fracas e menores; crescem com o tempo | pessoas/idade.gd | feito | teste: teste_pessoa; foto: morte (02) |
+| E2-13 | ESPEC 20 | IA de luta com o mesmo corpo (distância, esquiva, aparar, fuga) | pessoas/controle_ia.gd | feito | foto: arena_luta |
+| E2-14 | ESPEC 26 | Arena de testes | interface/painel_arena.gd | feito | foto: arena_luta |
+| E2-15 | REGRAS (fome) | Fome básica: 5 dias, faminto não regenera, não mata sozinha | pessoas/pessoa.gd (_fome, comer) | feito | teste: teste_fome_desce_e_trava_vida |
+| E2-16 | Pedido 12/12 (HUD) | Barras refinadas com ícones, estamina menor, coxinhas | interface/hud.gd | feito | foto: hud (02) |
+| E2-17 | Pedido 12/12 (HUD) | Bússola no alto | interface/hud.gd (_desenhar_bussola) | feito | foto: hud (02) |
+| E2-18 | Pedido 12/12 (HUD) | Dia, estação e hora com sol/lua | interface/hud.gd (_desenhar_dia) | feito | foto: hud (02, 06) |
+| E2-19 | Pedido 12/12 (HUD) | Minimapa redondo com +/−, M, pessoas e missões | interface/hud.gd (_desenhar_minimapa) | feito | foto: hud (02, 06) |
+| E2-20 | Pedido 12/12 (HUD) | Objetivos e missão no canto; diário de missões | interface/hud.gd, tela_diario.gd, nucleo/missoes.gd | feito | teste: teste_missoes_rastreio_e_conclusao; foto: hud (04) |
+| E2-21 | Pedido 12/12 (HUD) | Mapa do mundo só com o explorado | interface/tela_mapa.gd, mundo/exploracao.gd, imagem_mundo.gd | feito | teste: teste_exploracao_revela_e_salva, teste_imagem_do_mundo; foto: mapa |
+| E2-22 | Pedido 12/12 (HUD) | Tirar a tela de carregar da Godot; telas do próprio jogo | assets/splash.png, interface/tela_carregando.gd | feito | foto: hud (01) |
+| E2-23 | Pedido 12/12 (HUD) | Missões do mundo (que aparecem no rastreador) | nucleo/missoes.gd | parcial (as missões chegam com os eventos, etapa 9; hoje mostra a ambição) | teste: teste_missao_mostra_ambicao_sem_missoes |

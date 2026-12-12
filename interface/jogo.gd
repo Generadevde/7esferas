@@ -1,6 +1,12 @@
+class_name Jogo
 extends Node3D
-## A cena do jogo: mundo, jogador, câmera, HUD e menu de pausa.
+## A cena do jogo: mundo, jogador, câmera, HUD, pausa, morte e troca de pessoa.
+## No modo "arena" é a arena de testes: chão plano, nada é salvo no mundo.
 
+## O próximo modo a abrir ("jogo" ou "arena"). O menu muda isso antes de trocar de cena.
+static var modo_inicial := "jogo"
+
+var modo := "jogo"
 var mundo: Mundo
 var jogador: Pessoa
 var camera: CameraOmbro
@@ -8,77 +14,268 @@ var controle: ControleJogador
 var hud: Hud
 var pausa: Control
 var interface: CanvasLayer
+var painel_arena: Control
 var pronto := false
+var _numeros := true
+var carregando: TelaCarregando
+var exploracao: Exploracao
+var imagem_mundo: ImagemMundo
+var tela_aberta: TelaJogo
 
 
 func _ready() -> void:
-	if not Projeto.aberto_algum():
+	modo = modo_inicial
+	modo_inicial = "jogo"
+	interface = CanvasLayer.new()
+	interface.name = "Interface"
+	add_child(interface)
+	carregando = TelaCarregando.new()
+	interface.add_child(carregando)
+	carregando.definir("Abrindo o mundo…", 0.04)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if modo == "arena":
+		Projeto.fechar()
+		Missoes.limpar()
+	elif not Projeto.aberto_algum():
 		Projeto.garantir_principal()
 		Projeto.abrir(Projeto.ID_PRINCIPAL)
 	mundo = Mundo.new()
 	add_child(mundo)
-	mundo.montar()
-	var f: Dictionary = Projeto.estado.get("jogador", {})
-	if f.is_empty():
-		f = Pessoa.ficha_padrao()
-		f["id"] = "jogador"
-		f["nome"] = "Jogador"
-	jogador = Pessoa.new(f)
-	jogador.eh_jogador = true
-	jogador.mundo = mundo
-	mundo.entidades.add_child(jogador)
+	if modo == "arena":
+		mundo.montar(512, 99, {"colinas": 0.0, "montanhas": 0.0, "detalhe": 0.15, "base": 6.0, "costa": 0.95})
+	else:
+		mundo.montar()
+	carregando.definir("Lendo o que já foi explorado…", 0.18)
+	await get_tree().process_frame
+	exploracao = Exploracao.new(mundo.dados.tamanho)
+	if modo == "jogo":
+		exploracao.carregar(Projeto.caminho("mundo/explorado.bin"))
+	add_child(exploracao)
+	imagem_mundo = ImagemMundo.new()
+	imagem_mundo.comecar(mundo.dados)
+	var f: Dictionary = Projeto.estado.get("jogador", {}) if modo == "jogo" else {}
+	if f.is_empty() or str(f.get("estado", "")) == "morto":
+		if Fotografo.ativo or modo == "arena":
+			f = GeradorPessoas.gerar(7, {"esfera": "energia", "idade": 24.0, "sexo": "Male", "traje": "Ranger"})
+			f["id"] = "jogador"
+		else:
+			carregando.visible = false
+			var c := CriarPessoa.new()
+			interface.add_child(c)
+			f = await c.pronto
+			f["id"] = "jogador_%d" % Time.get_unix_time_from_system()
+			carregando.visible = true
+	carregando.definir("Acordando as pessoas…", 0.28)
 	var pos: Vector3
 	if f.has("posicao"):
 		var p: Array = f["posicao"]
 		pos = Vector3(float(p[0]), float(p[1]), float(p[2]))
-		jogador.rotation.y = float(f.get("giro", 0.0))
 	else:
-		pos = mundo.dados.ponto_inicial()
-	pos.y = mundo.altura(pos.x, pos.z) + 0.2
-	jogador.global_position = pos
+		pos = mundo.dados.ponto_inicial() if modo == "jogo" else Vector3(256, 0, 256)
+	_criar_jogador(f, pos)
 	camera = CameraOmbro.new()
 	camera.alvo = jogador
 	add_child(camera)
 	camera.global_position = pos + Vector3(0, 1.5, 0)
 	camera.guinada = jogador.rotation.y
 	mundo.alvo = camera
-	mundo.terreno.ancoras.append(jogador)
-	mundo.natureza.ancoras.append(jogador)
 	controle = ControleJogador.new()
 	controle.pessoa = jogador
 	controle.camera = camera
 	jogador.add_child(controle)
-	interface = CanvasLayer.new()
-	interface.name = "Interface"
-	add_child(interface)
 	hud = Hud.new()
 	hud.pessoa = jogador
 	hud.mundo = mundo
+	hud.camera = camera
 	interface.add_child(hud)
-	Projeto.coletor("jogador", jogador.estado_salvo)
-	Projeto.salvo.connect(func() -> void:
-		mundo.salvar()
-		hud.avisar("Jogo salvo", 1.5))
+	Barramento.ouvir("dano", _numero_dano)
+	if modo == "jogo":
+		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
+		Projeto.salvo.connect(_ao_salvar)
 	# espera o chão para não cair
+	carregando.definir("Desenhando o chão…", 0.34)
 	jogador.set_physics_process(false)
-	await mundo.esperar_chao(pos)
-	jogador.global_position.y = mundo.altura(pos.x, pos.z) + 0.1
+	await mundo.esperar_chao(pos, 20.0, func(fr: float) -> void: carregando.definir("Desenhando o chão…", 0.34 + 0.62 * fr))
+	jogador.global_position.y = mundo.altura(jogador.global_position.x, jogador.global_position.z) + 0.1
 	jogador.set_physics_process(true)
 	pronto = true
+	carregando.terminar()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if not Fotografo.ativo else Input.MOUSE_MODE_VISIBLE
-	hud.avisar(mundo.nome_lugar(jogador.global_position), 3.0)
-	Barramento.emitir("jogo_comecou", {"projeto": Projeto.info.get("id", "")})
+	if modo == "arena":
+		painel_arena = PainelArena.new()
+		painel_arena.set("jogo", self)
+		interface.add_child(painel_arena)
+		hud.avisar("Arena de testes", 2.0)
+	else:
+		hud.avisar(mundo.nome_lugar(jogador.global_position), 3.0)
+	Barramento.emitir("jogo_comecou", {"projeto": Projeto.info.get("id", ""), "modo": modo})
+
+
+func _exit_tree() -> void:
+	Barramento.parar("dano", _numero_dano)
+	if imagem_mundo:
+		imagem_mundo.esperar()
+
+
+func _ao_salvar() -> void:
+	mundo.salvar()
+	exploracao.salvar(Projeto.caminho("mundo/explorado.bin"))
+	hud.avisar("Jogo salvo", 1.5)
+
+
+func _criar_jogador(f: Dictionary, pos: Vector3) -> void:
+	jogador = Pessoa.new(f)
+	jogador.eh_jogador = true
+	jogador.mundo = mundo
+	mundo.entidades.add_child(jogador)
+	pos.y = mundo.altura(pos.x, pos.z) + 0.2
+	jogador.global_position = pos
+	if f.has("giro"):
+		jogador.rotation.y = float(f["giro"])
+	mundo.terreno.ancoras.append(jogador)
+	mundo.natureza.ancoras.append(jogador)
+	jogador.morreu.connect(_jogador_morreu)
+	if exploracao:
+		exploracao.alvo = jogador
+	Missoes.jogador = jogador
+
+
+## Cria um NPC com cérebro de luta (o mesmo corpo do jogador).
+func criar_npc(f: Dictionary, pos: Vector3) -> Pessoa:
+	var p := Pessoa.new(f)
+	p.mundo = mundo
+	mundo.entidades.add_child(p)
+	pos.y = mundo.altura(pos.x, pos.z) + 0.2
+	p.global_position = pos
+	var ia := ControleIA.new(p)
+	p.add_child(ia)
+	mundo.terreno.ancoras.append(p)
+	return p
+
+
+func _jogador_morreu(p: Pessoa) -> void:
+	if p != jogador:
+		return
+	var vida := Cronica.guardar_vida(p.ficha, "morte")
+	controle.ativo = false
+	await get_tree().create_timer(2.2).timeout
+	var t := TelaMorte.new()
+	t.morto = p.ficha.duplicate(true)
+	t.vida = vida
+	var nivel := int(p.ficha.get("nivel", 1))
+	for i in 5:
+		var semente := hash([p.ficha.get("id", ""), i, Relogio.dia()])
+		t.candidatos.append(GeradorPessoas.gerar(semente, {"nivel": nivel}))
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	interface.add_child(t)
+	t.escolheu.connect(_nova_vida.bind(p))
+
+
+## Continua o jogo com outra pessoa (criada ou escolhida). A anterior fica no mundo.
+func _nova_vida(f: Dictionary, perto: bool, antigo: Pessoa) -> void:
+	var pos := antigo.global_position
+	if perto:
+		var ang := randf() * TAU
+		pos += Vector3(cos(ang), 0, sin(ang)) * 12.0
+	else:
+		pos = mundo.dados.ponto_inicial() if modo == "jogo" else Vector3(256, 0, 256)
+	if not f.has("id") or str(f["id"]).begins_with("p"):
+		f["id"] = str(f.get("id", "jogador")) + "_j"
+	controle.queue_free()
+	antigo.eh_jogador = false
+	antigo.morreu.disconnect(_jogador_morreu)
+	_criar_jogador(f, pos)
+	controle = ControleJogador.new()
+	controle.pessoa = jogador
+	controle.camera = camera
+	jogador.add_child(controle)
+	camera.alvo = jogador
+	camera.braco.clear_excluded_objects()
+	camera.braco.add_excluded_object(jogador.get_rid())
+	hud.pessoa = jogador
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Cronica.registrar("nova_vida", "%s começa a sua história." % f.get("nome", ""), [str(f["id"])], mundo.nome_lugar(pos))
+	if modo == "jogo":
+		Projeto.salvar_jogo()
+
+
+func _numero_dano(d: Dictionary) -> void:
+	if not _numeros or not d.has("posicao"):
+		return
+	var v := float(d.get("valor", 0.0))
+	if v < 0.5:
+		return
+	var l := Label3D.new()
+	l.text = str(int(roundf(v)))
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.fixed_size = true
+	l.pixel_size = 0.0018
+	l.font_size = 28 if v < 15 else 36
+	l.outline_size = 8
+	var res := str(d.get("resultado", ""))
+	l.modulate = Color(1, 0.95, 0.85) if str(d.get("alvo")) != str(jogador.ficha.get("id")) else Color(1, 0.45, 0.4)
+	if res == "defendido":
+		l.modulate = Color(0.7, 0.75, 0.85)
+	add_child(l)
+	l.global_position = (d["posicao"] as Vector3) + Vector3(randf_range(-0.2, 0.2), 0.3, randf_range(-0.2, 0.2))
+	var tw := l.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "global_position:y", l.global_position.y + 0.9, 0.8).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate:a", 0.0, 0.8).set_delay(0.3)
+	tw.chain().tween_callback(l.queue_free)
 
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("pausa"):
 		alternar_pausa()
-	elif e.is_action_pressed("salvar_rapido"):
+	elif e.is_action_pressed("mapa"):
+		abrir_tela("mapa")
+	elif e.is_action_pressed("diario"):
+		abrir_tela("diario")
+	elif e.is_action_pressed("personagem"):
+		abrir_tela("personagem")
+	elif e.is_action_pressed("inventario") and pronto:
+		hud.avisar("O inventário chega junto com os itens", 2.0)
+	elif e.is_action_pressed("grimorio") and pronto:
+		hud.avisar("O grimório chega junto com as magias", 2.0)
+	elif e.is_action_pressed("salvar_rapido") and modo == "jogo":
 		Projeto.salvar_jogo()
-	elif e.is_action_pressed("carregar_rapido"):
+	elif e.is_action_pressed("carregar_rapido") and modo == "jogo":
 		get_tree().paused = false
 		Projeto.abrir(str(Projeto.info.get("id", Projeto.ID_PRINCIPAL)))
 		get_tree().reload_current_scene()
+
+
+## Abre uma das telas por cima do jogo (mapa, diário, personagem). Pausa o mundo.
+func abrir_tela(tipo: String) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)) or (pausa and is_instance_valid(pausa)):
+		return
+	if not jogador.viva():
+		return
+	var t: TelaJogo
+	match tipo:
+		"mapa":
+			var m := TelaMapa.new()
+			m.mundo = mundo
+			m.jogador = jogador
+			m.exploracao = exploracao
+			m.imagem_mundo = imagem_mundo
+			t = m
+		"diario":
+			var d := TelaDiario.new()
+			d.jogador = jogador
+			t = d
+		"personagem":
+			var p := TelaPersonagem.new()
+			p.jogador = jogador
+			t = p
+		_:
+			return
+	get_viewport().set_input_as_handled()
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
 
 
 func alternar_pausa() -> void:
@@ -96,7 +293,9 @@ func alternar_pausa() -> void:
 
 
 func sair_para_menu() -> void:
-	Projeto.salvar_jogo()
+	if modo == "jogo":
+		Projeto.salvar_jogo()
 	get_tree().paused = false
+	Engine.time_scale = 1.0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file("res://interface/menu_principal.tscn")

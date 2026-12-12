@@ -20,7 +20,7 @@ func emitir(nome: String, dados := {}) -> int:
 		return -1
 	_seq += 1
 	var d := dados.duplicate()
-	d["nome"] = nome
+	d["evento"] = nome
 	if not d.has("correlacao"):
 		d["correlacao"] = _seq
 	d["seq"] = _seq

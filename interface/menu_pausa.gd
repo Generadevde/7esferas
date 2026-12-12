@@ -40,7 +40,8 @@ func _ready() -> void:
 		b.pressed.connect(par[1])
 		v.add_child(b)
 	await get_tree().process_frame
-	(v.get_child(2) as Button).grab_focus()
+	if is_inside_tree():
+		(v.get_child(2) as Button).grab_focus()
 
 
 func _continuar() -> void:

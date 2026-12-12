@@ -1,31 +1,39 @@
 class_name Pessoa
 extends CharacterBody3D
 ## Uma pessoa do mundo. O jogador é uma Pessoa com ControleJogador; um NPC é
-## a mesma Pessoa com um controle de IA. Corpo, atributos, movimento, luta e
-## magia são os mesmos para os dois.
+## a mesma Pessoa com um ControleIA. Corpo, atributos, movimento, luta e magia
+## são os mesmos para os dois.
 ##
-## O controle só preenche as intenções (querer_*) e pede ações (pedir_*).
+## O controle só preenche as intenções (querer_*) e pede ações (pedir_*,
+## luta.pedir, magia.lancar).
 
 signal morreu(pessoa: Pessoa)
+signal derrotada(pessoa: Pessoa, por: Node)
+signal levantou(pessoa: Pessoa)
 signal levou_golpe(pessoa: Pessoa, dano: float, de: Node)
 signal acao_comecou(pessoa: Pessoa, acao: String)
+signal subiu_nivel(pessoa: Pessoa, nivel: int)
 
 const GRAVIDADE := 20.0
 const VEL_ANDAR := 1.8
 const VEL_TROTAR := 4.3
 const VEL_CORRER := 7.2
 const VEL_NADAR := 2.6
+const VEL_DEFENDENDO := 1.6
 const PULO := 6.6
 const CUSTO_CORRER := 11.0      # estamina por segundo
 const CUSTO_ESQUIVA := 20.0
 const CUSTO_PULO := 6.0
+const TEMPO_CAIDO := 25.0       # derrotado fica no chão; se ninguém terminar, levanta
 
-## Ficha: id, nome, sexo, esfera, idade, nível, xp, aparência…
+## Ficha: id, nome, sexo, esfera, nascimento, nível, xp, aparência, treino…
 var ficha: Dictionary = {}
 var atributos := Atributos.new()
 var corpo: Corpo
 var mundo: Mundo
+var luta: Luta
 var eh_jogador := false
+var raio_alvo := 0.32
 
 # intenções (o controle preenche)
 var querer_dir := Vector3.ZERO     # direção no mundo, tamanho 0..1
@@ -33,18 +41,29 @@ var querer_correr := false
 var querer_andar := false
 var querer_olhar := Vector3.ZERO   # para onde virar (mira); zero = vira para onde anda
 var mirando := false
+var direcao_mira := Vector3.ZERO   # para onde o controle está olhando (câmera do jogador, alvo da IA)
 
 # estado
-var estado := "normal"             # normal | ar | esquiva | acao | atordoado | caido | nadando | morto
+var estado := "normal"             # normal | ar | esquiva | acao | atordoado | caido | nadando | meditando | morto
 var invencivel := false
 var no_chao_antes := true
+var ultimo_agressor: Node = null
+var em_combate := 0.0              # segundos desde a última troca de golpes
 var _t_estado := 0.0
+var _dur_estado := 0.0
 var _t_passo := 0.0
 var _t_sem_gastar := 0.0
 var _dir_esquiva := Vector3.ZERO
 var _pedido_pulo := false
 var _pedido_esquiva := false
 var _vel_queda := 0.0
+var _congelado := 0.0
+var _empurrao := Vector3.ZERO
+var _desloc := Vector3.ZERO
+var _t_golpe_cabeca := false
+var _esc := 1.0
+
+const DIAS_FOME := 5.0     # dias do mundo para a fome ir de cheia a vazia
 
 
 func _init(f: Dictionary = {}) -> void:
@@ -61,6 +80,8 @@ func _init(f: Dictionary = {}) -> void:
 	cs.position = Vector3(0, 0.875, 0)
 	cs.name = "Forma"
 	add_child(cs)
+	add_to_group("pessoas")
+	add_to_group("alvos")
 
 
 func _ready() -> void:
@@ -70,13 +91,22 @@ func _ready() -> void:
 	corpo = Corpo.criar(ficha.get("aparencia", {}))
 	corpo.rotation.y = PI      # o modelo olha para +Z; a pessoa olha para -Z
 	add_child(corpo)
-	var esc := float((ficha.get("aparencia", {}) as Dictionary).get("escala", 1.0))
-	var forma := get_node("Forma") as CollisionShape3D
-	(forma.shape as CapsuleShape3D).height = 1.75 * esc
-	(forma.shape as CapsuleShape3D).radius = 0.32 * clampf(esc, 0.6, 1.2)
-	forma.position.y = 0.875 * esc
+	luta = Luta.new(self)
+	add_child(luta)
 	if ficha.has("atributos"):
 		atributos.restaurar(ficha["atributos"])
+	else:
+		GeradorPessoas.aplicar_base(self)
+	if not ficha.has("nascimento"):
+		ficha["nascimento"] = Idade.nascimento_para(float(ficha.get("idade", 20)))
+	Idade.aplicar(self)
+	if not ficha.has("atributos"):
+		atributos.encher()
+	Relogio.dia_mudou.connect(_novo_dia)
+
+
+func _novo_dia(_d: int) -> void:
+	Idade.aplicar(self)
 
 
 static func ficha_padrao() -> Dictionary:
@@ -87,8 +117,32 @@ static func ficha_padrao() -> Dictionary:
 	}
 
 
+func definir_escala(esc: float) -> void:
+	_esc = esc
+	if corpo:
+		corpo.scale = Vector3.ONE * esc
+	var forma := get_node_or_null("Forma") as CollisionShape3D
+	if forma:
+		(forma.shape as CapsuleShape3D).height = 1.75 * esc
+		(forma.shape as CapsuleShape3D).radius = 0.32 * clampf(esc, 0.6, 1.2)
+		forma.position.y = 0.875 * esc
+	raio_alvo = 0.32 * clampf(esc, 0.6, 1.2)
+
+
+func escala() -> float:
+	return _esc
+
+
 func viva() -> bool:
 	return estado != "morto"
+
+
+func de_pe() -> bool:
+	return estado not in ["morto", "caido"]
+
+
+func pode_agir() -> bool:
+	return estado in ["normal", "ar"]
 
 
 func pedir_pulo() -> void:
@@ -101,17 +155,32 @@ func pedir_esquiva() -> void:
 
 func _physics_process(delta: float) -> void:
 	var dt := delta * Relogio.fator(get_instance_id())
+	if _congelado > 0.0:
+		_congelado -= delta
+		corpo.anim.speed_scale = 0.02
+		if _congelado <= 0.0:
+			corpo.anim.speed_scale = 1.0
+		return
 	_t_estado += dt
+	if luta:
+		luta.processar(dt)
 	match estado:
 		"morto":
 			_mover_morto(dt)
+		"caido":
+			_mover_caido(dt)
 		"esquiva":
 			_mover_esquiva(dt)
 		"nadando":
 			_mover_nadando(dt)
+		"atordoado":
+			_mover_atordoado(dt)
+		"meditando":
+			_mover_parado(dt)
 		_:
 			_mover_normal(dt)
 	_regenerar(dt)
+	_fome(dt)
 	_nao_afundar()
 	_pedido_pulo = false
 	_pedido_esquiva = false
@@ -127,18 +196,54 @@ func _nao_afundar() -> void:
 		velocity.y = maxf(velocity.y, 0.0)
 
 
-func _mudar(novo: String) -> void:
+func _mudar(novo: String, dur := 0.0) -> void:
 	estado = novo
 	_t_estado = 0.0
+	_dur_estado = dur
+
+
+func entrar_acao() -> void:
+	if estado in ["normal", "ar"]:
+		_mudar("acao")
+
+
+func sair_acao() -> void:
+	if estado == "acao":
+		_mudar("normal")
+
+
+## Desloca a pessoa (avanço de golpe, empurrão de magia).
+func empurrar_se(v: Vector3) -> void:
+	_desloc += v
+
+
+## Empurrão com velocidade (golpe, onda de choque).
+func impulso(v: Vector3) -> void:
+	_empurrao += Vector3(v.x, 0, v.z)
+	if v.y > 0.0:
+		velocity.y = maxf(velocity.y, v.y)
+
+
+func _aplicar_empurroes(_dt: float) -> void:
+	if _empurrao.length() > 0.001:
+		velocity.x += _empurrao.x
+		velocity.z += _empurrao.z
+		_empurrao = Vector3.ZERO
+	if _desloc.length() > 0.0001:
+		move_and_collide(Vector3(_desloc.x, 0, _desloc.z))
+		_desloc = Vector3.ZERO
 
 
 func _mover_normal(dt: float) -> void:
 	var no_chao := is_on_floor()
 	var pode_mover := estado in ["normal", "ar"]
+	var defendendo := luta != null and luta.defendendo and estado == "normal"
 	var dir := querer_dir if pode_mover else Vector3.ZERO
 	var alvo_vel := VEL_TROTAR
 	var correndo := false
-	if querer_andar:
+	if defendendo:
+		alvo_vel = VEL_DEFENDENDO
+	elif querer_andar:
 		alvo_vel = VEL_ANDAR
 	elif querer_correr and dir.length() > 0.1 and atributos.estamina > 1.0:
 		alvo_vel = VEL_CORRER
@@ -147,26 +252,33 @@ func _mover_normal(dt: float) -> void:
 	var vh := Vector3(velocity.x, 0, velocity.z)
 	var quer := dir * alvo_vel
 	var acel := 14.0 if no_chao else 3.0
-	vh = vh.move_toward(quer, acel * alvo_vel * dt / 4.0)
+	if estado == "acao":
+		acel = 10.0
+	vh = vh.move_toward(quer, acel * maxf(alvo_vel, 3.0) * dt / 4.0)
 	velocity.x = vh.x
 	velocity.z = vh.z
 	if correndo and no_chao:
-		_gastar_estamina(CUSTO_CORRER * dt)
+		gastar_estamina(CUSTO_CORRER * dt)
+		Evolucao.treinar(self, "estamina_max", 0.4 * dt)
 	# pulo e esquiva
-	if pode_mover and _pedido_pulo and no_chao and atributos.estamina > CUSTO_PULO:
+	if pode_mover and _pedido_pulo and no_chao and atributos.estamina > CUSTO_PULO and not defendendo:
 		velocity.y = PULO
-		_gastar_estamina(CUSTO_PULO)
+		gastar_estamina(CUSTO_PULO)
 		corpo.tocar("pular_inicio", 0.08, 1.4, true)
 		_mudar("ar")
 		Sons.tocar_3d("pulo", global_position)
 		no_chao = false
-	if pode_mover and _pedido_esquiva and no_chao and atributos.estamina >= CUSTO_ESQUIVA * 0.5:
-		_comecar_esquiva(dir)
+	var pode_esquivar := (pode_mover or (estado == "acao" and luta != null and luta.fase() != "ativo")) and no_chao
+	if pode_esquivar and _pedido_esquiva and atributos.estamina >= CUSTO_ESQUIVA * 0.5:
+		if luta:
+			luta.cancelar()
+		_comecar_esquiva(dir if dir.length() > 0.1 else querer_dir)
 		return
 	# gravidade
 	if not no_chao:
 		velocity.y -= GRAVIDADE * dt
 		_vel_queda = maxf(_vel_queda, -velocity.y)
+	_aplicar_empurroes(dt)
 	move_and_slide()
 	var agora_chao := is_on_floor()
 	if agora_chao and not no_chao_antes:
@@ -183,15 +295,22 @@ func _mover_normal(dt: float) -> void:
 	no_chao_antes = agora_chao
 	# virar
 	var olhar := querer_olhar if querer_olhar.length() > 0.1 else Vector3(velocity.x, 0, velocity.z)
+	if estado == "acao":
+		olhar = querer_olhar
 	if olhar.length() > 0.2:
-		_virar_para(olhar, dt, 12.0 if mirando else 9.0)
+		_virar_para(olhar, dt, 12.0 if mirando or defendendo else 9.0)
 	# água
 	if mundo and global_position.y < mundo.dados.nivel_mar - 1.25:
+		if luta:
+			luta.cancelar()
 		_mudar("nadando")
 		corpo.tocar("nadar", 0.3)
 		return
 	if estado in ["normal", "ar"]:
-		_animar_locomocao(agora_chao, vh.length(), correndo)
+		if defendendo and agora_chao:
+			corpo.tocar("guarda", 0.12)
+		else:
+			_animar_locomocao(agora_chao, vh.length(), correndo)
 	_passos(dt, agora_chao, vh.length(), correndo)
 
 
@@ -214,7 +333,7 @@ func _animar_locomocao(no_chao: bool, vel: float, correndo: bool) -> void:
 
 
 func animacao_parado() -> String:
-	return "parado"
+	return "guarda" if em_combate > 0.0 else "parado"
 
 
 func _passos(dt: float, no_chao: bool, vel: float, correndo: bool) -> void:
@@ -238,9 +357,9 @@ func _virar_para(dir: Vector3, dt: float, rapidez: float) -> void:
 
 
 func _comecar_esquiva(dir: Vector3) -> void:
-	_gastar_estamina(CUSTO_ESQUIVA)
+	gastar_estamina(CUSTO_ESQUIVA)
 	if dir.length() < 0.1:
-		dir = basis.z   # para trás
+		dir = global_transform.basis.z   # para trás
 	_dir_esquiva = Vector3(dir.x, 0, dir.z).normalized()
 	rotation.y = atan2(-_dir_esquiva.x, -_dir_esquiva.z)
 	corpo.tocar("rolar", 0.06, 1.65, true)
@@ -252,7 +371,7 @@ func _comecar_esquiva(dir: Vector3) -> void:
 func _mover_esquiva(dt: float) -> void:
 	var dur := 0.82
 	var p := _t_estado / dur
-	invencivel = p > 0.08 and p < 0.62
+	invencivel = p > 0.06 and p < 0.62
 	var vel := lerpf(8.5, 2.0, clampf(p, 0.0, 1.0)) * velocidade_mult()
 	velocity.x = _dir_esquiva.x * vel
 	velocity.z = _dir_esquiva.z * vel
@@ -277,12 +396,46 @@ func _mover_nadando(dt: float) -> void:
 		corpo.tocar("nadar", 0.3)
 	else:
 		corpo.tocar("boiar", 0.3)
-	_gastar_estamina(3.0 * dt * querer_dir.length())
+	gastar_estamina(3.0 * dt * querer_dir.length())
 	if mundo and mundo.dados.altura(global_position.x, global_position.z) > nivel - 1.0:
 		_mudar("normal")
 
 
+func _mover_parado(dt: float) -> void:
+	velocity.x = move_toward(velocity.x, 0, 10.0 * dt)
+	velocity.z = move_toward(velocity.z, 0, 10.0 * dt)
+	if not is_on_floor():
+		velocity.y -= GRAVIDADE * dt
+	move_and_slide()
+
+
+func _mover_atordoado(dt: float) -> void:
+	_aplicar_empurroes(dt)
+	velocity.x = move_toward(velocity.x, 0, 9.0 * dt)
+	velocity.z = move_toward(velocity.z, 0, 9.0 * dt)
+	if not is_on_floor():
+		velocity.y -= GRAVIDADE * dt
+	move_and_slide()
+	if _t_estado >= _dur_estado:
+		_mudar("normal")
+
+
+func _mover_caido(dt: float) -> void:
+	_mover_morto(dt)
+	if _t_estado >= TEMPO_CAIDO:
+		_levantar()
+
+
+func _levantar() -> void:
+	atributos.vida = atributos.valor("vida_max") * 0.15
+	corpo.tocar("deitado_levantar", 0.2, 1.0, true)
+	_mudar("atordoado", 1.6)
+	levantou.emit(self)
+	Barramento.emitir("levantou", {"alvo": ficha.get("id", ""), "posicao": global_position})
+
+
 func _mover_morto(dt: float) -> void:
+	_aplicar_empurroes(dt)
 	velocity.x = move_toward(velocity.x, 0, 8.0 * dt)
 	velocity.z = move_toward(velocity.z, 0, 8.0 * dt)
 	if not is_on_floor():
@@ -294,7 +447,11 @@ func velocidade_mult() -> float:
 	return clampf(0.75 + atributos.valor("velocidade") / 40.0, 0.5, 2.5)
 
 
-func _gastar_estamina(q: float) -> void:
+func velocidade_golpe() -> float:
+	return clampf(0.8 + atributos.valor("agilidade") / 50.0, 0.6, 2.0)
+
+
+func gastar_estamina(q: float) -> void:
 	atributos.estamina = maxf(0.0, atributos.estamina - q)
 	_t_sem_gastar = 0.0
 
@@ -310,36 +467,217 @@ func gastar_energia(q: float) -> void:
 
 
 func _regenerar(dt: float) -> void:
-	if estado == "morto":
+	if estado in ["morto", "caido"]:
 		return
+	em_combate = maxf(0.0, em_combate - dt)
 	_t_sem_gastar += dt
 	var a := atributos
 	if _t_sem_gastar > 0.8:
 		a.estamina = minf(a.valor("estamina_max"), a.estamina + a.valor("regen_estamina") * dt)
+	var fora_combate := 1.0 if em_combate <= 0.0 else 0.35
 	a.energia = minf(a.valor("energia_max"), a.energia + a.valor("regen_energia") * dt)
-	a.vida = minf(a.valor("vida_max"), a.vida + a.valor("regen_vida") * dt)
+	a.vida = minf(a.valor("vida_max"), a.vida + a.valor("regen_vida") * dt * fora_combate)
 
 
-## Dano (o sistema de luta da etapa 2 trata defesa, aparar e reação).
+## Fome (necessidade básica): vai de 100 (cheia) a 0 em DIAS_FOME dias do mundo,
+## mais rápido correndo ou lutando. Com fome zerada a vida para de voltar, a
+## estamina cai um pouco e a vida desce devagar até 10% — a fome sozinha não mata.
+func _fome(dt: float) -> void:
+	if estado == "morto" or Relogio.pausado:
+		return
+	var f := float(ficha.get("fome", 100.0))
+	var ritmo := 1.5 if querer_correr or em_combate > 0.0 else 1.0
+	f = maxf(0.0, f - dt * Relogio.escala * ritmo * 100.0 / (DIAS_FOME * Relogio.mpd()))
+	ficha["fome"] = f
+	var faminto := f <= 0.0
+	if faminto != atributos.tem_fonte("fome"):
+		if faminto:
+			atributos.por_mod("fome", "regen_vida", "multiplicar", 0.0)
+			atributos.por_mod("fome", "estamina_max", "multiplicar", 0.8)
+			atributos.por_mod("fome", "regen_estamina", "multiplicar", 0.7)
+		else:
+			atributos.tirar_mod("fome")
+	if faminto:
+		var minimo := atributos.valor("vida_max") * 0.1
+		if atributos.vida > minimo:
+			atributos.vida = maxf(minimo, atributos.vida - dt * Relogio.escala * 0.05)
+
+
+## Come algo (a comida de verdade chega com os itens). `q` de 0 a 100.
+func comer(q: float) -> void:
+	ficha["fome"] = clampf(float(ficha.get("fome", 100.0)) + q, 0.0, 100.0)
+	_fome(0.0)
+
+
+## Um golpe chegou (soco, chute, magia física…). Devolve o que aconteceu.
+func receber_golpe(info: Dictionary) -> Dictionary:
+	var de: Node = info.get("de")
+	if estado == "morto":
+		return {"resultado": "nada"}
+	if invencivel:
+		Evolucao.treinar(self, "agilidade", 1.5)
+		Barramento.emitir("esquivou", {"alvo": ficha.get("id", ""), "posicao": global_position})
+		return {"resultado": "esquivou"}
+	em_combate = 6.0
+	if de is Pessoa:
+		(de as Pessoa).em_combate = 6.0
+		ultimo_agressor = de
+	var dir: Vector3 = info.get("dir", Vector3.ZERO)
+	var ponto: Vector3 = info.get("ponto", global_position + Vector3(0, 1.2 * _esc, 0))
+	# caído: quem bate num derrotado escolhe terminar
+	if estado == "caido":
+		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
+		morrer(de)
+		return {"resultado": "matou"}
+	var r := luta.defender_golpe(info) if luta else {"dano": info["dano"], "resultado": "acerto"}
+	var res := str(r["resultado"])
+	if res == "aparado":
+		Sons.tocar_3d("aparar", ponto, 0.0)
+		VFX.impacto("aparar", ponto, dir)
+		Evolucao.treinar(self, "percepcao", 1.5)
+		Evolucao.treinar(self, "agilidade", 0.5)
+		congelar(0.12)
+		if de is Pessoa:
+			(de as Pessoa).congelar(0.12)
+		Barramento.emitir("aparou", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": ponto})
+		return {"resultado": "aparado", "dano": 0.0}
+	var dano := float(r["dano"])
+	# defesa e resistência
+	var def := atributos.valor("defesa") + atributos.valor("resistencia") * 0.5
+	dano *= 1.0 - def / (def + 60.0)
+	dano = maxf(0.5, dano)
+	var dano_real := minf(dano, maxf(atributos.vida, 0.0))
+	atributos.vida -= dano
+	levou_golpe.emit(self, dano, de)
+	Evolucao.treinar(self, "resistencia", 0.6)
+	if res == "defendido":
+		Sons.tocar_3d("defesa", ponto, -2.0)
+		VFX.impacto("defesa", ponto, dir)
+		Evolucao.treinar(self, "defesa", 0.6)
+		_empurrao += dir * float(info.get("empurrao", 1.0)) * 0.3
+	else:
+		var forte := bool(info.get("forte", false))
+		Sons.tocar_3d("acerto_forte" if forte else "acerto", ponto, 0.0)
+		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
+		var emp := float(info.get("empurrao", 1.0)) / clampf(atributos.valor("resistencia") / 10.0, 0.6, 3.0)
+		_empurrao += dir * emp
+		if luta:
+			luta.cancelar()
+		if res == "guarda_quebrada":
+			corpo.tocar("arremessado", 0.05, 1.3, true)
+			_mudar("atordoado", 0.9)
+		elif emp > 4.5:
+			corpo.tocar("arremessado", 0.05, 1.2, true)
+			_mudar("atordoado", 0.85)
+		else:
+			_t_golpe_cabeca = not _t_golpe_cabeca
+			corpo.tocar("golpe_cabeca" if _t_golpe_cabeca else "golpe_peito", 0.04, 1.5, true)
+			_mudar("atordoado", 0.32 if not forte else 0.5)
+		congelar(0.07 if not forte else 0.11)
+		if de is Pessoa:
+			(de as Pessoa).congelar(0.06 if not forte else 0.1)
+	if de is Pessoa and de != self:
+		var quem := de as Pessoa
+		var treino := 0.15 if bool(ficha.get("boneco", false)) else 1.0
+		Evolucao.treinar(quem, "forca", (1.3 if str(info.get("tipo")) == "chute" else 1.0) * treino)
+		if str(info.get("tipo")) == "chute":
+			Evolucao.treinar(quem, "agilidade", 0.3 * treino)
+		Evolucao.ganhar_xp(quem, dano_real * (0.5 if treino >= 1.0 else 0.12), "luta")
+	Barramento.emitir("dano", {"origem": _id_de(de), "alvo": ficha.get("id", ""), "valor": dano, "tipo": str(info.get("tipo", "golpe")),
+		"resultado": res, "posicao": ponto})
+	if atributos.vida <= 0.0:
+		_derrotar(de)
+	return {"resultado": res, "dano": dano}
+
+
+static func _id_de(n: Node) -> String:
+	if n is Pessoa:
+		return str((n as Pessoa).ficha.get("id", ""))
+	return ""
+
+
+## Dano direto (queda, energia que acabou, magia que não é golpe).
 func receber_dano(dano: float, de: Node, tipo := "golpe") -> void:
 	if estado == "morto" or (invencivel and tipo != "energia"):
 		return
+	if estado == "caido" and tipo != "energia":
+		morrer(de)
+		return
 	atributos.vida -= dano
 	levou_golpe.emit(self, dano, de)
-	Barramento.emitir("dano", {"origem": de.get("ficha").get("id") if de and de.get("ficha") else "", "alvo": ficha.get("id", ""), "valor": dano, "tipo": tipo, "posicao": global_position})
+	Barramento.emitir("dano", {"origem": _id_de(de), "alvo": ficha.get("id", ""), "valor": dano, "tipo": tipo, "posicao": global_position})
 	if atributos.vida <= 0.0:
-		morrer(de)
+		if tipo == "queda":
+			morrer(de)
+		else:
+			atributos.vida = 0.0
+			_derrotar(de)    # quem gasta a vida toda em magia desmaia
+
+
+## Vida acabou numa luta: a pessoa cai derrotada. Quem venceu decide se termina.
+func _derrotar(por: Node) -> void:
+	if estado in ["caido", "morto"]:
+		return
+	if bool(ficha.get("boneco", false)):
+		atributos.vida = atributos.valor("vida_max")
+		return
+	atributos.vida = 0.0
+	if luta:
+		luta.cancelar()
+	_mudar("caido")
+	invencivel = false
+	corpo.tocar("morrer", 0.1, 1.0, true)
+	Sons.tocar_3d("queda", global_position)
+	VFX.poeira(global_position + Vector3(0, 0.2, 0), 0.8)
+	if por is Pessoa and por != self:
+		Evolucao.ganhar_xp(por as Pessoa, Evolucao.xp_derrota(por as Pessoa, self), "vitoria")
+	Barramento.emitir("derrota", {"alvo": ficha.get("id", ""), "origem": _id_de(por), "posicao": global_position})
+	derrotada.emit(self, por)
 
 
 func morrer(de: Node = null) -> void:
 	if estado == "morto":
 		return
 	atributos.vida = 0.0
+	if luta:
+		luta.cancelar()
+	var ja_no_chao := estado == "caido"
 	_mudar("morto")
-	corpo.tocar("morrer", 0.1, 1.0, true)
+	if not ja_no_chao:
+		corpo.tocar("morrer", 0.1, 1.0, true)
 	Sons.tocar_3d("morte", global_position)
-	Barramento.emitir("morte", {"alvo": ficha.get("id", ""), "origem": de.get("ficha").get("id") if de and de.get("ficha") else "", "posicao": global_position})
+	collision_layer = 0
+	remove_from_group("alvos")
+	Barramento.emitir("morte", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": global_position,
+		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1)})
 	morreu.emit(self)
+
+
+## Guarda aberta (foi aparado, errou um chute): fica parado um instante.
+func atordoar(seg: float, _motivo := "") -> void:
+	if estado in ["morto", "caido"]:
+		return
+	if luta:
+		luta.cancelar()
+	corpo.tocar("golpe_peito", 0.05, 0.8, true)
+	_mudar("atordoado", seg)
+
+
+## Parada curtinha no impacto (dá peso ao golpe).
+func congelar(seg: float) -> void:
+	_congelado = maxf(_congelado, seg)
+
+
+func comecar_meditacao() -> void:
+	if estado != "normal" or not is_on_floor():
+		return
+	_mudar("meditando")
+	corpo.tocar("meditar", 0.4)
+
+
+func parar_meditacao() -> void:
+	if estado == "meditando":
+		_mudar("normal")
 
 
 ## Posição da cabeça (para a câmera de 1ª pessoa e para mirar dos olhos).
@@ -356,4 +694,5 @@ func estado_salvo() -> Dictionary:
 	f["atributos"] = atributos.estado()
 	f["posicao"] = [global_position.x, global_position.y, global_position.z]
 	f["giro"] = rotation.y
+	f["estado"] = estado if estado in ["morto", "caido"] else "normal"
 	return f

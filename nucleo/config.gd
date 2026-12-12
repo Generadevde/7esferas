@@ -32,7 +32,9 @@ const TECLAS_PADRAO := {
 	"interagir": ["tecla:F"],
 	"camera": ["tecla:V"],
 	"mapa": ["tecla:M"],
-	"inventario": ["tecla:I"],
+	"personagem": ["tecla:I"],
+	"inventario": ["tecla:B"],
+	"diario": ["tecla:J"],
 	"grimorio": ["tecla:K"],
 	"meditar": ["tecla:T"],
 	"companheiros": ["tecla:H"],
@@ -50,7 +52,8 @@ const NOMES_ACOES := {
 	"mirar": "Mira de precisão", "magia_1": "Magia 1", "magia_2": "Magia 2", "magia_3": "Magia 3",
 	"magia_4": "Magia 4", "magia_q": "Magia Q", "magia_e": "Magia E", "magia_r": "Magia R",
 	"pocao_1": "Poção 1", "pocao_2": "Poção 2", "interagir": "Interagir / conversar",
-	"camera": "1ª / 3ª pessoa", "mapa": "Mapa", "inventario": "Inventário", "grimorio": "Magias",
+	"camera": "1ª / 3ª pessoa", "mapa": "Mapa", "personagem": "Personagem", "inventario": "Inventário",
+	"diario": "Diário (missões)", "grimorio": "Magias",
 	"meditar": "Meditar", "companheiros": "Companheiros", "pausa": "Pausa", "salvar_rapido": "Salvar rápido",
 	"carregar_rapido": "Carregar rápido", "editor": "Abrir os editores",
 }
@@ -108,6 +111,9 @@ func carregar() -> void:
 	for k: String in (dd.get("teclas", {}) as Dictionary):
 		if TECLAS_PADRAO.has(k):
 			teclas[k] = dd["teclas"][k]
+	# configurações antigas (antes da tecla de personagem): I era o inventário
+	if not (dd.get("teclas", {}) as Dictionary).has("personagem") and teclas.get("inventario", []) == ["tecla:I"]:
+		teclas["inventario"] = TECLAS_PADRAO["inventario"].duplicate()
 	for grupo: Array in [[graficos, "graficos"], [controle, "controle"], [acessibilidade, "acessibilidade"], [audio, "audio"]]:
 		var alvo: Dictionary = grupo[0]
 		var lido: Dictionary = dd.get(grupo[1], {})

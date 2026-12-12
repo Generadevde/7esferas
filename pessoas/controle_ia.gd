@@ -1,0 +1,179 @@
+class_name ControleIA
+extends Node
+## Cérebro de luta de um NPC. Usa exatamente as mesmas ações do jogador
+## (luta.pedir, pedir_esquiva, defender). Reage pelo que vê: percepção decide
+## o tempo de reação e a chance de aparar; agilidade, a de esquivar.
+## A personalidade (ficha.personalidade) decide coragem e crueldade.
+
+var pessoa: Pessoa
+var alvo: Pessoa
+var ativo := true
+var _t_busca := 0.0
+var _t_reacao := 0.0
+var _reagindo := false
+var _t_defesa := 0.0
+var _t_ataque := 0.0
+var _t_rodear := 0.0
+var _lado := 1.0
+var _decidiu_sobre: Dictionary = {}   # derrotados já decididos
+var _rng := RandomNumberGenerator.new()
+
+
+func _init(p: Pessoa) -> void:
+	pessoa = p
+	name = "ControleIA"
+	_rng.randomize()
+
+
+func personalidade(chave: String, padrao: float) -> float:
+	var p: Dictionary = pessoa.ficha.get("personalidade", {})
+	return float(p.get(chave, padrao))
+
+
+func _physics_process(delta: float) -> void:
+	if not ativo or pessoa == null or not pessoa.de_pe():
+		return
+	_t_busca -= delta
+	if _t_busca <= 0.0:
+		_t_busca = 0.4
+		_procurar_alvo()
+	if alvo == null or not is_instance_valid(alvo):
+		_parado()
+		return
+	var d := alvo.global_position - pessoa.global_position
+	d.y = 0
+	var dist := d.length()
+	var dir := d / maxf(dist, 0.01)
+	pessoa.querer_olhar = dir
+	pessoa.direcao_mira = dir
+	pessoa.mirando = true
+	# alvo derrotado: terminar ou poupar
+	if alvo.estado == "caido":
+		_decidir_derrotado(dist, dir)
+		return
+	if alvo.estado == "morto":
+		alvo = null
+		_parado()
+		return
+	# fugir quando está muito ferido e não tem coragem
+	var vida_rel := pessoa.atributos.vida / maxf(pessoa.atributos.valor("vida_max"), 1.0)
+	if vida_rel < 0.22 and _rng.randf() < 1.0 - personalidade("coragem", 0.5):
+		pessoa.querer_dir = -dir
+		pessoa.querer_correr = true
+		pessoa.luta.parar_defesa()
+		return
+	pessoa.querer_correr = dist > 7.0
+	# reação ao golpe que vem
+	_t_defesa -= delta
+	if alvo.luta and alvo.luta.atacando() and alvo.luta.fase() == "preparo" and dist < 2.4:
+		if not _reagindo:
+			_reagindo = true
+			_t_reacao = clampf(0.42 - pessoa.atributos.valor("percepcao") / 80.0, 0.08, 0.42)
+	if _reagindo:
+		_t_reacao -= delta
+		if _t_reacao <= 0.0:
+			_reagindo = false
+			_reagir(dir)
+	if _t_defesa > 0.0:
+		pessoa.luta.comecar_defesa()
+		pessoa.querer_dir = Vector3.ZERO
+		return
+	pessoa.luta.parar_defesa()
+	# distância e ataque
+	_t_ataque -= delta
+	var ideal := 1.15 * pessoa.escala()
+	if dist > ideal + 0.35:
+		pessoa.querer_dir = dir
+	elif dist < ideal - 0.45:
+		pessoa.querer_dir = -dir * 0.6
+	else:
+		pessoa.querer_dir = Vector3.ZERO
+		if _t_ataque <= 0.0 and pessoa.pode_agir() and not pessoa.luta.atacando():
+			_atacar(dist)
+	# rodear quando está esperando
+	_t_rodear -= delta
+	if _t_rodear <= 0.0:
+		_t_rodear = _rng.randf_range(1.0, 2.5)
+		_lado = -_lado
+	if pessoa.querer_dir == Vector3.ZERO and _t_ataque > 0.25 and not pessoa.luta.atacando():
+		pessoa.querer_dir = Vector3(-dir.z, 0, dir.x) * _lado * 0.5
+	# continuar o combo
+	if pessoa.luta.atacando() and pessoa.luta.fase() == "recuperando" and dist < 1.6:
+		var agress := personalidade("agressividade", 0.5)
+		if _rng.randf() < 0.035 + agress * 0.05:
+			pessoa.luta.pedir("soco" if str(pessoa.luta.golpe.get("tipo")) == "soco" else "chute")
+
+
+func _reagir(dir: Vector3) -> void:
+	var a := pessoa.atributos
+	var p_aparar := clampf(a.valor("percepcao") / 60.0, 0.05, 0.6)
+	var p_esquivar := clampf(a.valor("agilidade") / 50.0, 0.05, 0.6)
+	var sorte := _rng.randf()
+	if sorte < p_aparar:
+		_t_defesa = _rng.randf_range(0.35, 0.6)
+		pessoa.luta.comecar_defesa()
+	elif sorte < p_aparar + p_esquivar and a.estamina > Pessoa.CUSTO_ESQUIVA:
+		pessoa.querer_dir = Vector3(-dir.z, 0, dir.x) * (1.0 if _rng.randf() < 0.5 else -1.0)
+		pessoa.pedir_esquiva()
+	elif sorte < p_aparar + p_esquivar + 0.25:
+		_t_defesa = _rng.randf_range(0.4, 0.8)
+
+
+func _atacar(dist: float) -> void:
+	var agress := personalidade("agressividade", 0.5)
+	_t_ataque = _rng.randf_range(0.35, 1.1) * (1.4 - agress)
+	if pessoa.atributos.estamina < 15.0:
+		_t_ataque += 0.8
+		return
+	if alvo.luta and alvo.luta.defendendo and _rng.randf() < 0.55:
+		pessoa.luta.pedir("empurrao")
+	elif dist > 1.25 * pessoa.escala() or _rng.randf() < 0.3:
+		pessoa.luta.pedir("chute")
+	else:
+		pessoa.luta.pedir("soco")
+
+
+func _decidir_derrotado(dist: float, dir: Vector3) -> void:
+	var id := str(alvo.ficha.get("id", ""))
+	if not _decidiu_sobre.has(id):
+		var cruel := _rng.randf() < personalidade("crueldade", 0.3)
+		_decidiu_sobre[id] = cruel
+		Barramento.emitir("decidiu_derrotado", {"origem": pessoa.ficha.get("id", ""), "alvo": id, "cruel": cruel, "posicao": pessoa.global_position})
+	if _decidiu_sobre[id]:
+		if dist > 1.2:
+			pessoa.querer_dir = dir
+		elif pessoa.pode_agir() and not pessoa.luta.atacando():
+			pessoa.querer_dir = Vector3.ZERO
+			pessoa.luta.pedir("chute")
+	else:
+		# poupou: vai embora do lado dele
+		alvo = null
+		_parado()
+
+
+func _parado() -> void:
+	pessoa.querer_dir = Vector3.ZERO
+	pessoa.querer_correr = false
+	pessoa.querer_olhar = Vector3.ZERO
+	pessoa.mirando = false
+	pessoa.luta.parar_defesa()
+
+
+func _procurar_alvo() -> void:
+	if alvo and is_instance_valid(alvo) and alvo.viva() and alvo.global_position.distance_to(pessoa.global_position) < 30.0:
+		if not (alvo.estado == "caido" and _decidiu_sobre.has(str(alvo.ficha.get("id", ""))) and not _decidiu_sobre[str(alvo.ficha.get("id", ""))]):
+			return
+	alvo = null
+	var melhor := 25.0
+	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+		var o := n as Pessoa
+		if o == pessoa or not o.viva():
+			continue
+		if o.estado == "caido" and _decidiu_sobre.has(str(o.ficha.get("id", ""))):
+			continue
+		if not Relacoes.hostil(pessoa, o):
+			continue
+		var dd := o.global_position.distance_to(pessoa.global_position)
+		if dd < melhor:
+			melhor = dd
+			alvo = o

@@ -18,34 +18,39 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 1 — Fundação e primeiros passos (02, 03)
 
-- [ ] Projeto Godot 4.7 (renderizador Compatibility), autoloads, mapa de teclas remapeável
-- [ ] Registro de recursos por ID estável (definições em JSON; base em res://dados, projeto em user://)
-- [ ] Barramento de eventos com payload (origem, alvo, posição, instante, id de correlação)
-- [ ] Comandos reversíveis (desfazer/refazer) e transações
-- [ ] Projetos: mundo principal + criar mundos novos (nome, tamanho, semente); salvar atômico, autosave, backup
-- [ ] Terreno em pedaços (chunks) com altura gerada por semente + edições salvas por pedaço; LOD; colisão perto
-- [ ] Chão estilo B (grama, terra, pedra, areia, neve) misturado por pintura e inclinação
-- [ ] Natureza: árvores (pinheiro, copa redonda), pedras, capim de verdade perto do jogador, com vento
-- [ ] Água do mar (plano com shader) nas bordas
-- [ ] Pessoa (corpo Quaternius montado por peças) com animações; jogador anda, corre (Shift), pula, esquiva (Ctrl)
-- [ ] Câmera de ombro com mira; V troca para 1ª pessoa
-- [ ] Relógio do mundo: dia e noite, sol, lua, céu, névoa
-- [ ] HUD: retrato com nível e nome, barras de vida/energia/estamina, minimapa com o chão real e nome do lugar, barra de magias 1 2 3 4 Q E R, poções Z X
-- [ ] Menu principal: continuar, novo mundo, abrir, configurações (teclas, gráficos), sair
-- [ ] Testes automáticos (headless) e roteiro de fotos
+- [x] Projeto Godot 4.7 (renderizador Compatibility), autoloads, mapa de teclas remapeável
+- [x] Registro de recursos por ID estável (definições em JSON; base em res://dados, projeto em user://)
+- [x] Barramento de eventos com payload (origem, alvo, posição, instante, id de correlação)
+- [x] Comandos reversíveis (desfazer/refazer) e transações
+- [x] Projetos: mundo principal + criar mundos novos (nome, tamanho, semente); salvar atômico, autosave, backup
+- [x] Terreno em pedaços (chunks) com altura gerada por semente + edições salvas por pedaço; LOD; colisão perto
+- [x] Chão estilo B (grama, terra, pedra, areia, neve) misturado por pintura e inclinação
+- [x] Natureza: árvores (pinheiro, copa redonda), pedras, capim de verdade perto do jogador, com vento
+- [x] Água do mar (plano com shader) nas bordas
+- [x] Pessoa (corpo Quaternius montado por peças) com animações; jogador anda, corre (Shift), pula, esquiva (Ctrl)
+- [x] Câmera de ombro com mira; V troca para 1ª pessoa
+- [x] Relógio do mundo: dia e noite, sol, lua, céu, névoa
+- [x] HUD: retrato com nível e nome, barras de vida/energia/estamina, minimapa com o chão real e nome do lugar, barra de magias 1 2 3 4 Q E R, poções Z X
+- [x] Menu principal: continuar, novo mundo, abrir, configurações (teclas, gráficos), sair
+- [x] Testes automáticos (headless) e roteiro de fotos
 
 ## Etapa 2 — Luta e atributos (Regras: Luta; 18 atributos; 20 combate)
 
-- [ ] Atributos com base + modificadores + atual (vida, energia, estamina, força, agilidade, resistência, percepção, velocidade, defesa, precisão, regeneração, domínio, fluxo, força funcional)
-- [ ] Soco (combo 3–4), chute (1–2, empurra, risco), empurrão, esquiva com quadros de invencibilidade, aparar (abre a guarda), defender
-- [ ] Estamina (bater, correr, esquivar), energia acaba → gasta vida, regeneração
-- [ ] Reação a golpe (hit, knockback, queda), hitstop leve, sons de golpe, partículas de impacto
-- [ ] Pontos de combate (soma de atributos), nível, experiência, evolução por lutar/treinar/meditar
-- [ ] Morte: deixar vivo ou ser cruel (personalidade); jogador morto → tela criar nova pessoa ou escolher entre 5 do mesmo nível; crônica da vida anterior, itens no lugar da morte
-- [ ] Criação de pessoa simples (nome, sexo, esfera de nascença, aparência básica) — o criador completo vem na etapa 7
-- [ ] IA de luta (distância, esquiva, aparar, combos, fuga) usando o mesmo corpo do jogador
-- [ ] Arena de teste (bonecos, inimigos, pausa, câmera lenta, reset)
-- [ ] Chute: animação própria (não existe na biblioteca; feita por código)
+- [x] Atributos com base + modificadores + atual (vida, energia, estamina, força, agilidade, resistência, percepção, velocidade, defesa, precisão, regeneração, domínio, fluxo, força funcional)
+- [x] Soco (combo 3–4), chute (1–2, empurra, risco), empurrão, esquiva com quadros de invencibilidade, aparar (abre a guarda), defender
+- [x] Estamina (bater, correr, esquivar), energia acaba → gasta vida, regeneração
+- [x] Reação a golpe (hit, knockback, queda), hitstop leve, sons de golpe, partículas de impacto
+- [x] Pontos de combate (soma de atributos), nível, experiência, evolução por lutar/treinar/meditar (meditar entra com a meditação, etapa 5)
+- [x] Morte: deixar vivo ou ser cruel (personalidade); jogador morto → tela criar nova pessoa ou escolher entre 5 do mesmo nível; crônica da vida anterior, itens no lugar da morte (os itens chegam na etapa 8)
+- [x] Criação de pessoa simples (nome, sexo, esfera de nascença, aparência básica) — o criador completo vem na etapa 7
+- [x] IA de luta (distância, esquiva, aparar, combos, fuga) usando o mesmo corpo do jogador
+- [x] Arena de teste (bonecos, inimigos, pausa, câmera lenta, reset)
+- [x] Chute: animação própria (não existe na biblioteca; feita por código)
+- [x] Fome (necessidade básica): coxinhas no HUD, 5 dias para esvaziar, faminto não regenera vida (a comida vem na etapa 8)
+- [x] HUD novo (pedido de 12/12, imagem de referência): retrato com moldura, nível e estandarte da esfera; barras refinadas com ícones (estamina menor); coxinhas da fome; bússola; dia, estação e hora com sol/lua; minimapa redondo com +/−, M e marcas; objetivos no canto; atalhos I B K M e emblema T
+- [x] Mapa do mundo (M) só com o que foi explorado (névoa salva com o mundo), zoom, arrastar, escala, rosa dos ventos
+- [x] Diário (J): missões (seguir uma), crônica do mundo e vidas passadas; ficha da pessoa (I)
+- [x] Telas de carregar do próprio jogo (no lugar da tela da Godot) e imagem de abertura
 
 ## Etapa 3 — Magia e editor de funções (09, 10, 11 parte, 13, 14)
 

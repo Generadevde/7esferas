@@ -36,7 +36,7 @@ func esperar(quadros: int) -> void:
 
 
 func esperar_seg(seg: float) -> void:
-	await get_tree().create_timer(seg, true, false, true).timeout
+	await get_tree().create_timer(seg, true, false, false).timeout
 
 
 func foto(nome: String) -> String:

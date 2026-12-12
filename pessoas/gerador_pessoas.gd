@@ -1,0 +1,82 @@
+class_name GeradorPessoas
+extends RefCounted
+## Gera pessoas (fichas) a partir das culturas do Registro: nome (dos nomes de
+## exemplo da cultura), esfera (a esfera determina o reino), aparência, idade,
+## nível e personalidade. Com a mesma semente sai sempre a mesma pessoa.
+
+const TRAJES := ["Peasant", "Ranger"]
+const CABELOS_H := ["Hair_SimpleParted", "Hair_Buzzed", "Hair_Long", "Hair_Beard", ""]
+const CABELOS_M := ["Hair_Buns", "Hair_Long", "Hair_BuzzedFemale", "Hair_SimpleParted"]
+const CORES_CABELO := ["1c1410", "3a281c", "5a3a22", "8a5a30", "b8894a", "d4b07a", "7a2e1c"]
+const PECAS := {
+	"Peasant": ["Arms", "Legs", "Feet"],
+	"Ranger": ["Arms", "Legs", "Feet_Boots", "Acc_Pauldron"],
+}
+const PECAS_F := {
+	"Peasant": ["Arms", "Legs", "Feet"],
+	"Ranger": ["Arms", "Legs", "Feet", "Acc_Pauldrons"],
+}
+
+
+static func cultura_da_esfera(esfera: String) -> Dictionary:
+	for c: Dictionary in Registro.todos("culturas"):
+		if str(c.get("esfera_id", "")) == esfera:
+			return c
+	return {}
+
+
+static func gerar(semente: int, opcoes := {}) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semente
+	var esferas := Registro.todos("esferas")
+	var esfera := str(opcoes.get("esfera", ""))
+	if esfera == "" and not esferas.is_empty():
+		esfera = str(esferas[rng.randi() % esferas.size()]["id"])
+	var cultura := cultura_da_esfera(esfera)
+	var sexo := str(opcoes.get("sexo", "Male" if rng.randf() < 0.5 else "Female"))
+	var nomes: Array = cultura.get("nomes", ["Sem nome"])
+	var nome := str(opcoes.get("nome", nomes[rng.randi() % nomes.size()]))
+	var idade := float(opcoes.get("idade", rng.randf_range(16.0, 62.0)))
+	var nivel := int(opcoes.get("nivel", 1))
+	var traje := str(opcoes.get("traje", TRAJES[rng.randi() % TRAJES.size()]))
+	var cabelos := CABELOS_H if sexo == "Male" else CABELOS_M
+	var cabelo := str(cabelos[rng.randi() % cabelos.size()])
+	var cor := str(CORES_CABELO[rng.randi() % CORES_CABELO.size()])
+	if idade > 58.0:
+		cor = "c9c4bc"
+	var pecas: Array = (PECAS if sexo == "Male" else PECAS_F)[traje]
+	var f := {
+		"id": str(opcoes.get("id", "p%d" % (semente & 0x7fffffff))),
+		"nome": nome, "sexo": sexo, "esfera": esfera, "cultura": str(cultura.get("id", "")),
+		"reino": str(cultura.get("id", "")), "nascimento": Idade.nascimento_para(idade), "idade": int(idade),
+		"nivel": 1, "xp": 0.0,
+		"aparencia": {"sexo": sexo, "traje": traje, "partes": pecas.duplicate(), "cabelo": cabelo, "cor_cabelo": cor},
+		"personalidade": {
+			"coragem": snappedf(rng.randf_range(0.15, 0.95), 0.01),
+			"crueldade": snappedf(rng.randf_range(0.0, 0.7), 0.01),
+			"agressividade": snappedf(rng.randf_range(0.2, 0.9), 0.01),
+		},
+		"semente": semente,
+	}
+	if opcoes.has("hostis"):
+		f["hostis"] = opcoes["hostis"]
+	if nivel > 1:
+		var at := Atributos.new()
+		for k: String in Evolucao.POR_NIVEL:
+			at.base[k] = float(at.base.get(k, 0.0)) + float(Evolucao.POR_NIVEL[k]) * (nivel - 1)
+		# um pouco de variação individual
+		for k2: String in ["forca", "agilidade", "resistencia", "percepcao", "fluxo", "forca_funcional"]:
+			at.base[k2] = float(at.base[k2]) * rng.randf_range(0.85, 1.15)
+		f["nivel"] = nivel
+		f["atributos_base"] = at.base.duplicate()
+	return f
+
+
+## Aplica os atributos de base gerados (se houver) numa pessoa já criada.
+static func aplicar_base(p: Pessoa) -> void:
+	if p.ficha.has("atributos_base") and not p.ficha.has("atributos"):
+		var b: Dictionary = p.ficha["atributos_base"]
+		for k: String in b:
+			p.atributos.base[k] = float(b[k])
+		p.atributos._mudou()
+		p.atributos.encher()

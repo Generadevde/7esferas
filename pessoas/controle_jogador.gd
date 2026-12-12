@@ -9,7 +9,7 @@ var pessoa: Pessoa
 var camera: CameraOmbro
 var ativo := true
 ## Ações que só avisam (a luta e a magia escutam acao_pedida).
-const ACOES := ["soco", "chute", "empurrao", "defender", "magia_1", "magia_2", "magia_3", "magia_4",
+const ACOES := ["magia_1", "magia_2", "magia_3", "magia_4",
 	"magia_q", "magia_e", "magia_r", "pocao_1", "pocao_2", "interagir", "meditar", "companheiros"]
 
 
@@ -30,6 +30,15 @@ func _unhandled_input(e: InputEvent) -> void:
 		pessoa.pedir_pulo()
 	elif e.is_action_pressed("esquivar"):
 		pessoa.pedir_esquiva()
+	elif e.is_action_pressed("soco") or e.is_action_pressed("chute") or e.is_action_pressed("empurrao"):
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			return
+		var a := "soco" if e.is_action_pressed("soco") else ("chute" if e.is_action_pressed("chute") else "empurrao")
+		if pessoa.estado == "meditando":
+			return
+		pessoa.luta.pedir(a)
+		acao_pedida.emit(a)
 	else:
 		for a: String in ACOES:
 			if e.is_action_pressed(a):
@@ -53,7 +62,12 @@ func _physics_process(_d: float) -> void:
 	pessoa.querer_correr = Input.is_action_pressed("correr")
 	camera.mira = Input.is_action_pressed("mirar")
 	pessoa.mirando = camera.mira or camera.primeira_pessoa
-	if pessoa.mirando or pessoa.estado == "acao":
+	if Input.is_action_pressed("defender") and pessoa.de_pe():
+		pessoa.luta.comecar_defesa()
+	else:
+		pessoa.luta.parar_defesa()
+	pessoa.direcao_mira = camera.frente_plana()
+	if pessoa.mirando or pessoa.luta.defendendo:
 		pessoa.querer_olhar = camera.frente_plana()
 	else:
 		pessoa.querer_olhar = Vector3.ZERO
