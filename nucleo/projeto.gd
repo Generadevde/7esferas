@@ -121,7 +121,10 @@ func abrir(id: String) -> bool:
 	if estado.has("relogio"):
 		Relogio.restaurar(estado["relogio"])
 	else:
-		Relogio.restaurar({"minutos": 8.0 * 60.0})
+		Relogio.restaurar({"minutos": float(info.get("hora_inicial", 8.0)) * 60.0})
+	# o calendário feito no editor de mundo vale sobre o do save
+	if info.has("calendario"):
+		Relogio.restaurar({"minutos": Relogio.minutos, "calendario": info["calendario"]})
 	_tempo_autosave = 0.0
 	aberto.emit(info)
 	return true

@@ -244,6 +244,62 @@ func remover(c: Vector2i, indice: String) -> void:
 	refazer([c])
 
 
+## Tira (ou devolve) as plantas num raio — pincel de natureza do editor.
+## Devolve os pedaços mexidos e o que mudou, para desfazer.
+func pincel(centro: Vector3, raio: float, tirar: bool) -> Dictionary:
+	var mudou := {}
+	var c0 := dados.pedaco_de(centro.x - raio, centro.z - raio)
+	var c1 := dados.pedaco_de(centro.x + raio, centro.z + raio)
+	for cz in range(c0.y, c1.y + 1):
+		for cx in range(c0.x, c1.x + 1):
+			var c := Vector2i(cx, cz)
+			var chave := "%d_%d" % [c.x, c.y]
+			var guardadas: Dictionary = removidas.get(chave, {})
+			if not tirar:
+				removidas.erase(chave)
+			var lugares := posicoes(c)
+			if not tirar:
+				removidas[chave] = guardadas
+			for id_p: String in lugares:
+				for it: Dictionary in lugares[id_p]:
+					var o: Vector3 = (it["t"] as Transform3D).origin
+					if Vector2(o.x - centro.x, o.z - centro.z).length() > raio:
+						continue
+					var idx := str(it["i"])
+					var estava := (removidas.get(chave, {}) as Dictionary).has(idx)
+					if tirar and not estava:
+						if not removidas.has(chave):
+							removidas[chave] = {}
+						removidas[chave][idx] = true
+						mudou["%s|%s" % [chave, idx]] = true
+					elif not tirar and estava:
+						(removidas[chave] as Dictionary).erase(idx)
+						mudou["%s|%s" % [chave, idx]] = false
+			if not mudou.is_empty():
+				refazer([c])
+	return mudou
+
+
+## Desfaz/refaz o pincel de natureza (`mudou`: "chave|indice" -> foi tirada).
+func reverter_pincel(mudou: Dictionary, desfazer: bool) -> void:
+	var pedacos := {}
+	for k: String in mudou:
+		var partes := k.split("|")
+		var chave := partes[0]
+		var idx := partes[1]
+		var tirada: bool = mudou[k]
+		var tirar := tirada != desfazer
+		if tirar:
+			if not removidas.has(chave):
+				removidas[chave] = {}
+			removidas[chave][idx] = true
+		elif removidas.has(chave):
+			(removidas[chave] as Dictionary).erase(idx)
+		var cc := chave.split("_")
+		pedacos[Vector2i(int(cc[0]), int(cc[1]))] = true
+	refazer(pedacos.keys())
+
+
 func estado() -> Dictionary:
 	return {"removidas": removidas}
 

@@ -309,7 +309,7 @@ func _mover_normal(dt: float) -> void:
 	if olhar.length() > 0.2:
 		_virar_para(olhar, dt, 12.0 if mirando or defendendo else 9.0)
 	# água
-	if mundo and global_position.y < mundo.dados.nivel_mar - 1.25:
+	if mundo and global_position.y < mundo.nivel_agua(global_position.x, global_position.z) - 1.25:
 		if luta:
 			luta.cancelar()
 		_mudar("nadando")
@@ -393,7 +393,7 @@ func _mover_esquiva(dt: float) -> void:
 
 
 func _mover_nadando(dt: float) -> void:
-	var nivel := mundo.dados.nivel_mar if mundo else 0.0
+	var nivel := mundo.nivel_agua(global_position.x, global_position.z) if mundo else 0.0
 	var alvo_y := nivel - 1.15
 	velocity.y = lerpf(velocity.y, (alvo_y - global_position.y) * 3.0, clampf(4.0 * dt, 0.0, 1.0))
 	var vh := querer_dir * VEL_NADAR * velocidade_mult()

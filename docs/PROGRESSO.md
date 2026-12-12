@@ -11,8 +11,26 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   linha do tempo com scrub e o som escolhido por fase (ver PLANO).
 - Etapa 4 (Marcas, meditação, efeitos avançados) — pronta no essencial (12/12/2026);
   o que falta está anotado no PLANO.
-- Próximo: etapa 5 (editor de mundo: terra, água e céu).
+- Etapa 5 (editor de mundo) — em andamento. Parte 1 pronta: editor com câmera
+  livre e vista de cima, pincéis, pintura, plantas, estrada, regiões, lagos,
+  gerador, mar, céu e calendário. Próximo: biomas (temperatura e umidade),
+  rios, estúdio de chão, clima por região, som ambiente, mapa topográfico.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 5 — o que existe (parte 1)
+
+- editores/editor_mundo.gd (EditorMundo, aba Mundo do F2): SubViewport com o
+  próprio Mundo, câmera livre (botão direito gira, WASD/Q/E, Shift, roda),
+  "Vista de cima" (tira a névoa: Ceu.fator_nevoa), cursor em anel, barra de
+  estado (posição, altura, inclinação, pedaço, lugar).
+- mundo/pincel_terreno.gd: elevar, abaixar, suavizar, nivelar, terracear,
+  ruído, erodir; pintar grama/terra/pedra/areia/neve; estrada; registro de
+  desfazer (Comandos.registrar). Zonas intocáveis = regiões com "intocavel".
+- mundo/natureza.gd: pincel(tirar/devolver) e reverter_pincel.
+- mundo/lago.gd + Mundo.nivel_agua (nadar em lago); Registro "lagos",
+  "regioes", "estradas".
+- Projeto.info: hora_inicial, calendario, clima (nublado, nevoa), nivel_mar.
+- Testes: teste_editor_mundo.gd (6). Roteiro: editor_mundo (PARTE=3 só a vista de cima).
 
 ## Etapa 4 — o que existe
 

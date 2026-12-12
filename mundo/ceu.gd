@@ -8,6 +8,7 @@ var sol: DirectionalLight3D
 var lua: DirectionalLight3D
 var ceu_mat: ShaderMaterial
 var nevoa_base := 0.0024
+var fator_nevoa := 1.0  ## o editor de mundo tira a névoa na vista de cima
 var nublado := 0.0           # clima: 0 céu limpo, 1 fechado
 var tinta := Color.WHITE     # magias e eventos globais tingem o céu
 var forca_tinta := 0.0
@@ -104,7 +105,7 @@ func atualizar() -> void:
 	ceu_mat.set_shader_parameter("forca_tinta", forca_tinta)
 	env.ambient_light_energy = lerpf(0.15, 0.5, dia) * (1.0 - escuridao * 0.7)
 	env.fog_light_color = Color("eccfa0").lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4)
-	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia)
+	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia) * fator_nevoa
 	env.glow_intensity = lerpf(0.8, 0.55, dia)
 
 

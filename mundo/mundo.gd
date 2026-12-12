@@ -12,6 +12,7 @@ var capim: Capim
 var agua: Agua
 var ceu: Ceu
 var entidades: Node3D      # pessoas, bichos, magias, objetos soltos
+var lagos: Node3D
 var alvo: Node3D:
 	set(v):
 		alvo = v
@@ -54,10 +55,38 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	entidades = Node3D.new()
 	entidades.name = "Entidades"
 	add_child(entidades)
+	lagos = Node3D.new()
+	lagos.name = "Lagos"
+	add_child(lagos)
+	refazer_lagos()
+	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
+		if tipo == "lagos":
+			refazer_lagos())
+	var clima: Dictionary = Projeto.info.get("clima", {})
+	ceu.nublado = float(clima.get("nublado", ceu.nublado))
+	ceu.nevoa_base = float(clima.get("nevoa", ceu.nevoa_base))
 	if Projeto.estado.has("natureza"):
 		natureza.restaurar(Projeto.estado["natureza"])
 	Projeto.coletor("natureza", natureza.estado)
 	pronto.emit()
+
+
+func refazer_lagos() -> void:
+	if lagos == null:
+		return
+	for c: Node in lagos.get_children():
+		c.queue_free()
+	for d: Dictionary in Registro.todos("lagos"):
+		lagos.add_child(Lago.criar(d))
+
+
+## Nível da água num ponto: o do lago, se tiver um ali, senão o do mar.
+func nivel_agua(x: float, z: float) -> float:
+	for d: Dictionary in Registro.todos("lagos"):
+		var c: Array = d.get("centro", [0, 0])
+		if Vector2(x - float(c[0]), z - float(c[1])).length() <= float(d.get("raio", 0.0)):
+			return float(d.get("nivel", 0.0))
+	return dados.nivel_mar
 
 
 func salvar() -> void:
