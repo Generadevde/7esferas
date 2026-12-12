@@ -96,17 +96,17 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 6 — Construções e destruição (06, 07, 23)
 
-- [ ] Arquivo de objetos do criador (cubos, outros polígonos, shaders) — conferir divergências
-- [ ] Oficina de peças (fundação, piso, parede, porta, janela, arco, pilar, escada, telhado…) com encaixe, sockets e colisão
-- [ ] Prefabs (casas, tavernas, castelos, ruínas…) com variantes e paletas
-- [ ] Cercas, muralhas e torres por linha, portões com estados
-- [ ] Interiores e móveis com funções (dormir, comer, trabalhar…) e reservas para NPC
-- [ ] Cavernas por peças (corredores e salas)
-- [ ] Objetos, obstáculos e armadilhas
-- [ ] Construir jogando (receitas, custos, fases, reparo)
-- [ ] Destruição por recurso (vida estrutural, dureza, suporte, propagação), destroços, crateras na superfície, árvores que caem e queimam, reconstrução, persistência sem duplicar loot
-- [ ] Navegação que se atualiza
-- [ ] Objetos funcionais (I-07): móveis, baús, portas, lanternas, estações de trabalho; mecanismos por conexões (alavanca abre portão, placa aciona armadilha…); estado persistente
+- [x] Arquivo de objetos do criador conferido (ITENS_OBJETOS 07/08): sem divergência com a espec; as peças são de primitivas (caixa, cunha, cilindro) com cor de material
+- [~] Peças (50 módulos: fundação, piso, paredes, porta, janela, arco, pilar, viga, escada, rampa, telhado, empena, ponte…) com encaixe na grade e em cima de outra peça, colisão e prévia verde/vermelha — falta oficina para criar módulo novo pelo editor (hoje é por dados/modulos)
+- [x] Prefabs (cabana, casa, casa de dois andares, taverna, celeiro, oficina, templo, torre, torre de madeira, guarita, ruína, acampamento, caverna) com paletas; construção vira prefab
+- [x] Cercas, muralhas e torres por linha que acompanham o chão, portão funcional
+- [x] Móveis com funções (dormir, comer, sentar, guardar, trabalhar, fabricar, cozinhar, rezar, treinar, beber) e reservas para NPC
+- [x] Cavernas por peças (entrada, corredor, sala)
+- [x] Obstáculos e armadilhas (tronco, barricada, espinhos, placa de pressão)
+- [ ] Construir jogando (receitas, custos, fases, reparo) — vai junto com itens e craft (etapa 8)
+- [x] Destruição por recurso (vida pelo material, resistência por tipo, fogo que espalha, suporte), destroços, crateras (etapa 3), árvores que tombam e queimam, restaurar, salvar sem duplicar loot
+- [ ] Navegação que se atualiza — o jogo ainda não tem navmesh; entra com a IA das pessoas (etapa 7)
+- [x] Objetos funcionais: portas e portões, baús, lanternas, lareira, forja, cama, cadeira; alavanca/placa/sino ligados a portão, armadilha, luz; estado salvo
 
 ## Etapa 7 — Pessoas (18, 19, 20)
 

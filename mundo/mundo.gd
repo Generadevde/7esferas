@@ -15,6 +15,8 @@ var clima: Clima
 var som: SomAmbiente
 var entidades: Node3D      # pessoas, bichos, magias, objetos soltos
 var lagos: Node3D
+var construcoes: Node3D
+var _estado_construcoes := {}
 var _lagos: Array = []
 var _rios: Array = []      # {pts, meia, vel, fluido, grade}
 const CEL_RIO := 16.0
@@ -65,7 +67,23 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	lagos.name = "Lagos"
 	add_child(lagos)
 	refazer_lagos()
+	construcoes = Node3D.new()
+	construcoes.name = "Construcoes"
+	add_child(construcoes)
+	if Projeto.estado.has("construcoes"):
+		_estado_construcoes = (Projeto.estado["construcoes"] as Dictionary).duplicate(true)
+	for d: Dictionary in Registro.todos("construcoes"):
+		refazer_construcao(str(d["id"]))
+	Projeto.coletor("construcoes", estado_construcoes)
 	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
+		if tipo == "construcoes":
+			refazer_construcao(_id)
+			return
+		if tipo in ["modulos", "materiais_construcao"]:
+			FormaPeca.limpar_cache()
+			for c0: Node in construcoes.get_children():
+				(c0 as Construcao).montar()
+			return
 		if tipo in ["lagos", "rios", "fluidos"]:
 			refazer_lagos()
 		elif tipo == "materiais_chao":
@@ -113,6 +131,41 @@ var _mats := {}
 ## Propriedades do material do chão num ponto (velocidade, som do passo…).
 func chao_em(p: Vector3) -> Dictionary:
 	return _mats.get(dados.material_em(p.x, p.z), {})
+
+
+## Cria (ou refaz, ou tira) a construção de um id, guardando o estado do jogo.
+func refazer_construcao(id: String) -> void:
+	var velha := construcoes.get_node_or_null("C_" + id) as Construcao
+	if velha:
+		_estado_construcoes[id] = velha.estado_salvo()
+		construcoes.remove_child(velha)
+		velha.queue_free()
+	if not Registro.existe("construcoes", id):
+		_estado_construcoes.erase(id)
+		return
+	var c := Construcao.criar(Registro.obter("construcoes", id), self, _estado_construcoes.get(id, {}))
+	construcoes.add_child(c)
+
+
+func construcao(id: String) -> Construcao:
+	return construcoes.get_node_or_null("C_" + id) as Construcao
+
+
+func estado_construcoes() -> Dictionary:
+	var r := _estado_construcoes.duplicate(true)
+	for c: Node in construcoes.get_children():
+		var cons := c as Construcao
+		if cons and not cons.simulacao:
+			var e := cons.estado_salvo()
+			var vazio := true
+			for k: String in e:
+				if not (e[k] as Dictionary).is_empty():
+					vazio = false
+			if vazio:
+				r.erase(str(cons.def.get("id", "")))
+			else:
+				r[str(cons.def.get("id", ""))] = e
+	return r
 
 
 ## Refaz o chão e as plantas de todos os pedaços (bioma ou gerador mudou).

@@ -42,6 +42,7 @@ func comecar() -> void:
 	for b2: Dictionary in InstanciaMagia.barreiras:
 		if b2["inst"] != inst and (b2["centro"] as Vector3).distance_to(pos) < raio + float(b2["raio"]):
 			PecaBarreira.levar(b2, dano * 0.5 * inst.mult_dano(), pos)
+	Destruicao.dano_area(inst.mundo, pos, raio, dano * inst.mult_dano(), Destruicao.tipo_da_magia(p), inst.dono)
 	if perto_chao and float(p.get("cratera", 0.0)) > 0.0:
 		inst.cratera(Vector3(pos.x, chao, pos.z), raio * 0.75, float(p.get("cratera", 0.0)))
 	inst.efeito_global(pos, raio, inst.cor(p))

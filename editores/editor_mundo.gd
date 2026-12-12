@@ -33,6 +33,7 @@ var _guinada := 0.6
 var _arfagem := -0.5
 var _de_cima := false
 var _sujo := false
+var _cons: FerramentasConstrucao
 var _bioma_pincel := ""
 var largura_rio := 6.0
 var profundidade_rio := 1.8
@@ -114,6 +115,9 @@ func _ready() -> void:
 	mc.set_shader_parameter("intensidade", 2.0)
 	_cursor.material_override = mc
 	vp.add_child(_cursor)
+	_cons = FerramentasConstrucao.new()
+	_cons.ed = self
+	add_child(_cons)
 	_escolher("elevar")
 	Comandos.limpar()
 
@@ -134,6 +138,7 @@ func _ferramentas() -> Control:
 	rol.add_child(v)
 	var grupos := [["Esculpir", PincelTerreno.ESCULPIR], ["Pintar o chão", PincelTerreno.PINTAR.keys() + ["bioma"]],
 		["Natureza", ["tirar_plantas", "devolver_plantas"]], ["Linhas e áreas", ["estrada", "rio", "regiao", "lago"]],
+		["Construir", FerramentasConstrucao.FERRAMENTAS],
 		["Mundo", ["biomas", "materiais", "gerador", "agua", "ceu"]]]
 	var nomes := {"tirar_plantas": "Tirar plantas", "devolver_plantas": "Devolver plantas", "estrada": "Estrada", "regiao": "Região com nome",
 		"lago": "Lago", "rio": "Rio (curva)", "bioma": "Bioma", "biomas": "Biomas (editar)", "materiais": "Materiais do chão", "gerador": "Gerador (semente)", "agua": "Nível do mar", "ceu": "Céu, clima e tempo"}
@@ -144,7 +149,7 @@ func _ferramentas() -> Control:
 		v.add_child(l)
 		for id: String in g[1]:
 			var b := Button.new()
-			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, id))
+			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, FerramentasConstrucao.NOMES.get(id, id)))
 			b.toggle_mode = true
 			b.focus_mode = Control.FOCUS_NONE
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -155,6 +160,8 @@ func _ferramentas() -> Control:
 
 
 func _escolher(id: String) -> void:
+	if _cons:
+		_cons.sair()
 	ferramenta = id
 	for k: String in _botoes:
 		(_botoes[k] as Button).button_pressed = k == id
@@ -169,6 +176,9 @@ func _montar_props() -> void:
 	for c: Node in _props.get_children():
 		c.queue_free()
 	_props.add_child(Config.titulo(str(_botoes[ferramenta].text) if _botoes.has(ferramenta) else ferramenta, 18))
+	if _cons and _cons.ativa(ferramenta):
+		_cons.props(ferramenta, _props)
+		return
 	if ferramenta in PincelTerreno.ESCULPIR or PincelTerreno.PINTAR.has(ferramenta) or ferramenta in ["tirar_plantas", "devolver_plantas", "bioma"]:
 		if ferramenta == "bioma":
 			_escolha_bioma()
@@ -502,6 +512,10 @@ func _process(delta: float) -> void:
 	pivo.global_position.y = maxf(pivo.global_position.y, chao + 1.5)
 	pivo.rotation = Vector3(_arfagem, _guinada, 0)
 	_atualizar_mira()
+	if _cons and _cons.ativa(ferramenta):
+		_cons.atualizar(_mira)
+		if ferramenta == "destruir":
+			_cursor.scale = Vector3.ONE * _cons.raio_dano
 	if _pintando and _mira != Vector3.INF:
 		_pincelar(delta)
 
@@ -515,7 +529,7 @@ func _atualizar_mira() -> void:
 	var origem := cam.project_ray_origin(m * escala)
 	var dir := cam.project_ray_normal(m * escala)
 	_mira = _raio_chao(origem, dir)
-	_cursor.visible = _mira != Vector3.INF and not ferramenta in ["gerador", "agua", "ceu", "biomas", "materiais"]
+	_cursor.visible = _mira != Vector3.INF and not ferramenta in ["gerador", "agua", "ceu", "biomas", "materiais", "peca", "prefab", "apagar_peca", "conectar"]
 	if _mira != Vector3.INF:
 		_cursor.global_position = _mira + Vector3(0, 0.15, 0)
 		_cursor.scale = Vector3.ONE * (raio if not ferramenta in ["estrada", "regiao", "rio"] else (largura_rio * 0.5 if ferramenta == "rio" else 1.0))
@@ -555,7 +569,7 @@ func _entrada_vista(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
 		var b := e as InputEventMouseButton
 		if b.button_index == MOUSE_BUTTON_RIGHT:
-			if ferramenta in ["estrada", "regiao", "rio"] and b.pressed and not _pontos.is_empty():
+			if ferramenta in ["estrada", "regiao", "rio", "muralha"] and b.pressed and not _pontos.is_empty():
 				_terminar_linha()
 				return
 			_girando = b.pressed
@@ -575,12 +589,16 @@ func _entrada_vista(e: InputEvent) -> void:
 		var m := e as InputEventMouseMotion
 		_guinada -= m.relative.x * 0.005
 		_arfagem = clampf(_arfagem - m.relative.y * 0.005, -1.55, 0.6)
+	elif e is InputEventKey and e.pressed and (e as InputEventKey).keycode == KEY_R and not (e as InputEventKey).ctrl_pressed:
+		_cons.girar(15.0 if (e as InputEventKey).shift_pressed else 90.0)
 	elif e is InputEventKey and e.pressed and (e as InputEventKey).keycode in [KEY_ENTER, KEY_KP_ENTER] and not _pontos.is_empty():
 		_terminar_linha()
 	elif e is InputEventKey and e.pressed and (e as InputEventKey).ctrl_pressed:
 		var k := (e as InputEventKey).keycode
 		if k == KEY_Z:
 			Comandos.desfazer()
+			if _cons and _cons.ativa(ferramenta):
+				_montar_props()
 		elif k == KEY_Y:
 			Comandos.refazer()
 		elif k == KEY_S:
@@ -588,6 +606,9 @@ func _entrada_vista(e: InputEvent) -> void:
 
 
 func _clique() -> void:
+	if _cons and _cons.ativa(ferramenta):
+		_cons.clique(_mira)
+		return
 	if _mira == Vector3.INF:
 		return
 	match ferramenta:
@@ -719,6 +740,8 @@ func _terminar_linha() -> void:
 		_sujo = true
 	elif ferramenta == "rio" and pts.size() >= 2:
 		criar_rio(pts)
+	elif ferramenta == "muralha" and pts.size() >= 2:
+		_cons.criar_linha(pts)
 	elif ferramenta == "regiao" and pts.size() >= 3:
 		var dlg := AcceptDialog.new()
 		dlg.title = "Nome da região"

@@ -89,6 +89,9 @@ func _ready() -> void:
 	hud.mundo = mundo
 	hud.camera = camera
 	interface.add_child(hud)
+	var inter := Interacao.new()
+	inter.jogo = self
+	interface.add_child(inter)
 	Barramento.ouvir("dano", _numero_dano)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())

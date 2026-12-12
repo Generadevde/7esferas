@@ -1,0 +1,114 @@
+class_name Interacao
+extends Control
+## Interagir com o mundo (tecla F): portas, baús, camas, cadeiras, luzes,
+## alavancas, sinos. Mostra embaixo do centro o que a tecla faz.
+
+var jogo: Node
+var _alvo: PecaConstrucao
+var _t := 0.0
+var _texto: Label
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_texto = Label.new()
+	_texto.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_texto.position += Vector2(-120, 70)
+	_texto.custom_minimum_size = Vector2(240, 0)
+	_texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_texto.add_theme_color_override("font_color", Color("f0dfb0"))
+	_texto.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_texto.add_theme_constant_override("outline_size", 4)
+	add_child(_texto)
+	for ev: String in ["loot", "dormir", "sentar", "porta_trancada"]:
+		Barramento.ouvir(ev, _evento.bind(ev))
+
+
+func _exit_tree() -> void:
+	for ev: String in ["loot", "dormir", "sentar", "porta_trancada"]:
+		Barramento.parar(ev, _evento.bind(ev))
+
+
+func _jogador() -> Pessoa:
+	return jogo.get("jogador") as Pessoa if jogo else null
+
+
+func _process(delta: float) -> void:
+	_t -= delta
+	if _t > 0.0:
+		return
+	_t = 0.15
+	var j := _jogador()
+	_alvo = null
+	if j == null or not j.viva():
+		_texto.text = ""
+		return
+	var olho := j.global_position + Vector3(0, 1.2, 0)
+	var frente := -j.global_transform.basis.z
+	var melhor := 3.0
+	for n: Node in get_tree().get_nodes_in_group("pecas_construcao"):
+		var pc := n as PecaConstrucao
+		if pc == null or pc.acao_texto() == "":
+			continue
+		var cx := pc.caixa_mundo()
+		var perto := Vector3(clampf(olho.x, cx.position.x, cx.end.x), clampf(olho.y, cx.position.y, cx.end.y), clampf(olho.z, cx.position.z, cx.end.z))
+		var d := perto.distance_to(olho)
+		var dir := perto - olho
+		dir.y = 0
+		if d > 2.4 or (dir.length() > 0.3 and dir.normalized().dot(frente) < -0.2):
+			continue
+		if d < melhor:
+			melhor = d
+			_alvo = pc
+	if _alvo:
+		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _alvo.acao_texto(), _alvo.nome()]
+	else:
+		_texto.text = ""
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed("interagir") and _alvo != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if interagir():
+			get_viewport().set_input_as_handled()
+
+
+## Usa o que está na frente (porta, baú, cama…).
+func interagir() -> bool:
+	var j := _jogador()
+	if _alvo == null or not is_instance_valid(_alvo) or j == null:
+		return false
+	j.corpo.tocar("interagir", 0.15)
+	_alvo.interagir(j)
+	_t = 0.0
+	return true
+
+
+func _evento(d: Dictionary, ev: String) -> void:
+	var j := _jogador()
+	if d.get("quem") != null and d.get("quem") != j:
+		return
+	var hud: Variant = jogo.get("hud") if jogo else null
+	match ev:
+		"loot":
+			if d.get("quem") == j and hud:
+				hud.avisar("Você abriu o baú (os itens chegam com o inventário, na etapa 8)", 3.0)
+		"porta_trancada":
+			if hud:
+				hud.avisar("Está trancada", 2.0)
+		"dormir":
+			if j == null:
+				return
+			var h := Relogio.hora()
+			if h >= 19.0 or h < 5.0:
+				var ate := 6.0 + (24.0 if h >= 19.0 else 0.0)
+				Relogio.avancar((ate - h) / 24.0 * Relogio.mpd())
+				j.atributos.vida = j.atributos.valor("vida_max")
+				j.atributos.estamina = j.atributos.valor("estamina_max")
+				if hud:
+					hud.avisar("Você dormiu até de manhã", 3.0)
+			elif hud:
+				hud.avisar("Ainda não dá sono (dorme-se depois das 19h)", 2.5)
+		"sentar":
+			if j:
+				j.corpo.tocar("sentar", 0.3)

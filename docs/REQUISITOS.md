@@ -118,6 +118,24 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E5-18 | ESPEC 04 | Biblioteca natural (criador de árvores…) | — | falta (com a etapa 6) | — |
 | E5-19 | ESPEC 03 | Dimensões, relatório de orçamento, vazios e rotas | — | falta | — |
 
+## Etapa 6 — Construções e destruição
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E6-01 | ESPEC 06 | Peças modulares com encaixe, colisão e prévia | construcoes/forma_peca.gd, editores/ferramentas_construcao.gd | feito (sem oficina de módulo no editor) | teste: teste_malha_e_colisao; foto: construcoes (10) |
+| E6-02 | ESPEC 06 | Prefabs com paletas; construção vira prefab | dados/prefabs, construcao.gd (de_prefab) | feito | teste: teste_casa_fica_de_pe |
+| E6-03 | ESPEC 06 | Muros, cercas e torres por linha, adaptados ao relevo, portão | ferramentas_construcao.gd (criar_linha) | feito | foto: construcoes (10) |
+| E6-04 | ESPEC 06 / I-07 | Móveis com funções, interiores, reservas | peca_construcao.gd, construcao.gd (pontos, reservar) | feito | teste: teste_reservas; foto: construcoes (11) |
+| E6-05 | ESPEC 06 | Construir jogando (receitas, custos, fases, reparo) | construcao.gd (reparar) | parcial (sem itens ainda) | — |
+| E6-06 | ESPEC 23 | Vida estrutural, resistência por tipo de dano, fogo | peca_construcao.gd | feito | teste: teste_dano_por_material_e_explosao; foto: construcoes (15) |
+| E6-07 | ESPEC 23 | Suporte: torre perde apoio e cai; destroços | construcao.gd (apoiadas), destroco.gd | feito | teste: teste_torre_desaba_sem_os_pilares; foto: construcoes (13, 14) |
+| E6-08 | ESPEC 23 / I-07 | Loot uma vez só, salvar e carregar | construcao.gd, mundo.gd (estado_construcoes) | feito | teste: teste_loot_uma_vez_e_salvar |
+| E6-09 | ESPEC 23 | Árvores tombam e queimam | destruicao.gd, destroco.gd | feito | teste: teste_arvores_tombam |
+| E6-10 | I-07 | Mecanismos por conexão; portas com estado | construcao.gd (acionar) | feito | teste: teste_porta_e_alavanca |
+| E6-11 | ESPEC 23 | Pincel de destruição, restaurar, simular sem gravar | ferramentas_construcao.gd (destruir) | feito | roteiro: construcoes |
+| E6-12 | ESPEC 07 | Navegação que se atualiza | — | falta (etapa 7) | — |
+| E6-13 | ESPEC 07 | Cavernas por peças | dados/modulos (caverna_*) | feito | prefab caverna |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

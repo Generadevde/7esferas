@@ -1,0 +1,2965 @@
+{
+ "lista": [
+  {
+   "id": "fundacao",
+   "nome": "Fundação",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.6,
+      2
+     ],
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 300,
+   "chao": true
+  },
+  {
+   "id": "piso",
+   "nome": "Piso",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.2,
+      2
+     ],
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 100,
+   "chao": true
+  },
+  {
+   "id": "parede",
+   "nome": "Parede",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      3,
+      0.2
+     ],
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 160,
+   "chao": true
+  },
+  {
+   "id": "meia_parede",
+   "nome": "Meia parede",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      1.2,
+      0.2
+     ],
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 90,
+   "chao": true
+  },
+  {
+   "id": "parede_porta",
+   "nome": "Parede com vão de porta",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      3,
+      0.2
+     ],
+     "pos": [
+      -0.7,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      3,
+      0.2
+     ],
+     "pos": [
+      0.7,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.8,
+      0.8,
+      0.2
+     ],
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 130,
+   "chao": true
+  },
+  {
+   "id": "parede_janela",
+   "nome": "Parede com janela",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      1.0,
+      0.2
+     ],
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.8,
+      0.2
+     ],
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      1.2,
+      0.2
+     ],
+     "pos": [
+      -0.7,
+      1.6,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      1.2,
+      0.2
+     ],
+     "pos": [
+      0.7,
+      1.6,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 130,
+   "chao": true
+  },
+  {
+   "id": "pilar",
+   "nome": "Pilar",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.35,
+      3,
+      0.35
+     ],
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 140,
+   "chao": true
+  },
+  {
+   "id": "viga",
+   "nome": "Viga",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.25,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.125,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 80
+  },
+  {
+   "id": "escada",
+   "nome": "Escada",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.375,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.188,
+      -0.875
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.75,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.375,
+      -0.625
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      1.125,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.562,
+      -0.375
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      1.5,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.75,
+      -0.125
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      1.875,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.938,
+      0.125
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      2.25,
+      0.25
+     ],
+     "pos": [
+      0,
+      1.125,
+      0.375
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      2.625,
+      0.25
+     ],
+     "pos": [
+      0,
+      1.312,
+      0.625
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      3.0,
+      0.25
+     ],
+     "pos": [
+      0,
+      1.5,
+      0.875
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 120,
+   "chao": true
+  },
+  {
+   "id": "rampa",
+   "nome": "Rampa",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "cunha",
+     "tam": [
+      2,
+      1.5,
+      2
+     ],
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 200,
+   "chao": true
+  },
+  {
+   "id": "telhado",
+   "nome": "Telhado (água)",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "cunha",
+     "tam": [
+      2.2,
+      1.2,
+      2.2
+     ],
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "palha",
+   "vida": 70
+  },
+  {
+   "id": "telhado_plano",
+   "nome": "Laje",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2.2,
+      0.2,
+      2.2
+     ],
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 90
+  },
+  {
+   "id": "empena",
+   "nome": "Empena",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "cunha",
+     "tam": [
+      0.2,
+      1.2,
+      2
+     ],
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 80
+  },
+  {
+   "id": "empena_reta",
+   "nome": "Empena reta",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.2,
+      1.2,
+      2
+     ],
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 80
+  },
+  {
+   "id": "arco",
+   "nome": "Arco",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      3,
+      0.5
+     ],
+     "pos": [
+      -1.25,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      3,
+      0.5
+     ],
+     "pos": [
+      1.25,
+      1.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      3,
+      0.6,
+      0.5
+     ],
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 350,
+   "chao": true
+  },
+  {
+   "id": "ponte",
+   "nome": "Ponte",
+   "categoria": "estrutura",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.3,
+      4
+     ],
+     "pos": [
+      0,
+      0.15,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.8,
+      4
+     ],
+     "pos": [
+      -0.95,
+      0.7,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.8,
+      4
+     ],
+     "pos": [
+      0.95,
+      0.7,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 160
+  },
+  {
+   "id": "porta",
+   "nome": "Porta",
+   "categoria": "porta",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.78,
+      2.18,
+      0.08
+     ],
+     "pos": [
+      0.39,
+      1.09,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      0.08,
+      0.12
+     ],
+     "pos": [
+      0.68,
+      1.05,
+      0
+     ],
+     "mat": "ferro"
+    }
+   ],
+   "material": "madeira",
+   "vida": 60,
+   "funcao": "porta",
+   "pivo": [
+    -0.39,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "janela",
+   "nome": "Janela",
+   "categoria": "porta",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.78,
+      1.18,
+      0.06
+     ],
+     "pos": [
+      0.39,
+      0.59,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 30,
+   "funcao": "porta",
+   "pivo": [
+    -0.39,
+    1.0,
+    0
+   ]
+  },
+  {
+   "id": "portao",
+   "nome": "Portão",
+   "categoria": "porta",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.48,
+      2.8,
+      0.12
+     ],
+     "pos": [
+      0.74,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      0.12,
+      0.16
+     ],
+     "pos": [
+      0.74,
+      0.6,
+      0
+     ],
+     "mat": "ferro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      0.12,
+      0.16
+     ],
+     "pos": [
+      0.74,
+      2.2,
+      0
+     ],
+     "mat": "ferro"
+    }
+   ],
+   "material": "madeira",
+   "vida": 220,
+   "funcao": "porta",
+   "pivo": [
+    -0.74,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cerca",
+   "nome": "Cerca",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.14,
+      1.2,
+      0.14
+     ],
+     "pos": [
+      -0.93,
+      0.6,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.1,
+      0.06
+     ],
+     "pos": [
+      0,
+      0.45,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.1,
+      0.06
+     ],
+     "pos": [
+      0,
+      0.95,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 40,
+   "chao": true
+  },
+  {
+   "id": "cerca_estacas",
+   "nome": "Paliçada",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.6,
+      0.3
+     ],
+     "pos": [
+      -0.85,
+      1.3,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.8,
+      0.3
+     ],
+     "pos": [
+      -0.51,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.6,
+      0.3
+     ],
+     "pos": [
+      -0.17,
+      1.3,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.8,
+      0.3
+     ],
+     "pos": [
+      0.17,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.6,
+      0.3
+     ],
+     "pos": [
+      0.51,
+      1.3,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      2.8,
+      0.3
+     ],
+     "pos": [
+      0.85,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 150,
+   "chao": true
+  },
+  {
+   "id": "muro",
+   "nome": "Muro",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      3.5,
+      0.8
+     ],
+     "pos": [
+      0,
+      1.75,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 500,
+   "chao": true
+  },
+  {
+   "id": "muro_ameia",
+   "nome": "Muro com ameias",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      3.5,
+      0.8
+     ],
+     "pos": [
+      0,
+      1.75,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      0.6,
+      0.8
+     ],
+     "pos": [
+      -0.6,
+      3.8,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      0.6,
+      0.8
+     ],
+     "pos": [
+      0.6,
+      3.8,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 520,
+   "chao": true
+  },
+  {
+   "id": "torre",
+   "nome": "Torre",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "cilindro",
+     "raio": 2.4,
+     "alt": 8,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "lados": 10,
+     "mat": "base"
+    },
+    {
+     "forma": "cilindro",
+     "raio": 2.7,
+     "alt": 0.4,
+     "pos": [
+      0,
+      8,
+      0
+     ],
+     "lados": 10,
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      2.45,
+      8.8,
+      0.0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      1.732,
+      8.8,
+      1.732
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      0.0,
+      8.8,
+      2.45
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      -1.732,
+      8.8,
+      1.732
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -135,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      -2.45,
+      8.8,
+      0.0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -180,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      -1.732,
+      8.8,
+      -1.732
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -225,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      -0.0,
+      8.8,
+      -2.45
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -270,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.8,
+      0.5
+     ],
+     "pos": [
+      1.732,
+      8.8,
+      -1.732
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -315,
+      0
+     ]
+    }
+   ],
+   "material": "pedra",
+   "vida": 1400,
+   "chao": true
+  },
+  {
+   "id": "guarita",
+   "nome": "Guarita",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      3,
+      0.3
+     ],
+     "pos": [
+      -0.9,
+      1.5,
+      -0.9
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      3,
+      0.3
+     ],
+     "pos": [
+      -0.9,
+      1.5,
+      0.9
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      3,
+      0.3
+     ],
+     "pos": [
+      0.9,
+      1.5,
+      -0.9
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      3,
+      0.3
+     ],
+     "pos": [
+      0.9,
+      1.5,
+      0.9
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2.2,
+      0.2,
+      2.2
+     ],
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "cunha",
+     "tam": [
+      2.4,
+      1.0,
+      2.4
+     ],
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 200,
+   "chao": true
+  },
+  {
+   "id": "barricada",
+   "nome": "Barricada",
+   "categoria": "defesa",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2.2,
+      0.25,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      0,
+      12
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2.2,
+      0.25,
+      0.25
+     ],
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      0,
+      -10
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.25,
+      1.3,
+      0.25
+     ],
+     "pos": [
+      -0.9,
+      0.65,
+      0.2
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.25,
+      1.3,
+      0.25
+     ],
+     "pos": [
+      0.9,
+      0.65,
+      -0.2
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 90,
+   "chao": true
+  },
+  {
+   "id": "cama",
+   "nome": "Cama",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      0.35,
+      2.0
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.9,
+      0.12,
+      1.9
+     ],
+     "pos": [
+      0,
+      0.48,
+      0
+     ],
+     "mat": "tecido"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.7,
+      0.12,
+      0.35
+     ],
+     "pos": [
+      0,
+      0.58,
+      -0.75
+     ],
+     "mat": "tecido_claro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      0.7,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.35,
+      -0.98
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 50,
+   "funcao": "dormir",
+   "capacidade": 1
+  },
+  {
+   "id": "mesa",
+   "nome": "Mesa",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      0.08,
+      0.9
+     ],
+     "pos": [
+      0,
+      0.78,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      0.74,
+      0.08
+     ],
+     "pos": [
+      -0.72,
+      0.37,
+      -0.38
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      0.74,
+      0.08
+     ],
+     "pos": [
+      -0.72,
+      0.37,
+      0.38
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      0.74,
+      0.08
+     ],
+     "pos": [
+      0.72,
+      0.37,
+      -0.38
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      0.74,
+      0.08
+     ],
+     "pos": [
+      0.72,
+      0.37,
+      0.38
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 40,
+   "funcao": "comer",
+   "capacidade": 4
+  },
+  {
+   "id": "cadeira",
+   "nome": "Cadeira",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      0.06,
+      0.5
+     ],
+     "pos": [
+      0,
+      0.45,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      0.55,
+      0.06
+     ],
+     "pos": [
+      0,
+      0.72,
+      -0.22
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.05,
+      0.45,
+      0.05
+     ],
+     "pos": [
+      -0.2,
+      0.22,
+      -0.2
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.05,
+      0.45,
+      0.05
+     ],
+     "pos": [
+      -0.2,
+      0.22,
+      0.2
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.05,
+      0.45,
+      0.05
+     ],
+     "pos": [
+      0.2,
+      0.22,
+      -0.2
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.05,
+      0.45,
+      0.05
+     ],
+     "pos": [
+      0.2,
+      0.22,
+      0.2
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 20,
+   "funcao": "sentar",
+   "capacidade": 1
+  },
+  {
+   "id": "bau",
+   "nome": "Baú",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.9,
+      0.5,
+      0.55
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.92,
+      0.12,
+      0.57
+     ],
+     "pos": [
+      0,
+      0.56,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.14,
+      0.04
+     ],
+     "pos": [
+      0,
+      0.45,
+      0.29
+     ],
+     "mat": "ferro"
+    }
+   ],
+   "material": "madeira",
+   "vida": 60,
+   "funcao": "armazenar",
+   "capacidade": 1
+  },
+  {
+   "id": "barril",
+   "nome": "Barril",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "cilindro",
+     "raio": 0.38,
+     "alt": 1.0,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "lados": 10,
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 35,
+   "funcao": "armazenar"
+  },
+  {
+   "id": "caixote",
+   "nome": "Caixote",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 30,
+   "funcao": "armazenar"
+  },
+  {
+   "id": "estante",
+   "nome": "Estante",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      2.0,
+      0.08
+     ],
+     "pos": [
+      0,
+      1.0,
+      -0.2
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.05,
+      0.4
+     ],
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 40,
+   "funcao": "armazenar"
+  },
+  {
+   "id": "lanterna",
+   "nome": "Lanterna",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.08,
+      2.2,
+      0.08
+     ],
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "mat": "ferro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.25,
+      0.3,
+      0.25
+     ],
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "mat": "luz"
+    }
+   ],
+   "material": "ferro",
+   "vida": 30,
+   "funcao": "luz",
+   "luz": [
+    1.0,
+    0.75,
+    0.45
+   ]
+  },
+  {
+   "id": "lareira",
+   "nome": "Lareira",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      1.2,
+      0.6
+     ],
+     "pos": [
+      0,
+      0.6,
+      -0.1
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.9,
+      0.6,
+      0.5
+     ],
+     "pos": [
+      0,
+      0.3,
+      0.05
+     ],
+     "mat": "fogo"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      2.0,
+      0.5
+     ],
+     "pos": [
+      0,
+      2.2,
+      -0.15
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 250,
+   "funcao": "cozinhar",
+   "luz": [
+    1.0,
+    0.55,
+    0.25
+   ]
+  },
+  {
+   "id": "forja",
+   "nome": "Forja",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      0.9,
+      1.0
+     ],
+     "pos": [
+      0,
+      0.45,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.8,
+      0.12,
+      0.6
+     ],
+     "pos": [
+      0,
+      0.95,
+      0
+     ],
+     "mat": "fogo"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      0.35,
+      0.3
+     ],
+     "pos": [
+      1.1,
+      0.6,
+      0
+     ],
+     "mat": "ferro"
+    }
+   ],
+   "material": "pedra",
+   "vida": 260,
+   "funcao": "fabricar",
+   "luz": [
+    1.0,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "bancada",
+   "nome": "Bancada",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.8,
+      0.1,
+      0.8
+     ],
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.85,
+      0.1
+     ],
+     "pos": [
+      -0.8,
+      0.42,
+      -0.3
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.85,
+      0.1
+     ],
+     "pos": [
+      -0.8,
+      0.42,
+      0.3
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.85,
+      0.1
+     ],
+     "pos": [
+      0.8,
+      0.42,
+      -0.3
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.1,
+      0.85,
+      0.1
+     ],
+     "pos": [
+      0.8,
+      0.42,
+      0.3
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      0.15,
+      0.2
+     ],
+     "pos": [
+      0.4,
+      1.02,
+      0
+     ],
+     "mat": "ferro"
+    }
+   ],
+   "material": "madeira",
+   "vida": 50,
+   "funcao": "trabalhar",
+   "capacidade": 1
+  },
+  {
+   "id": "altar",
+   "nome": "Altar",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      1.0,
+      0.8
+     ],
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      0.12,
+      1.0
+     ],
+     "pos": [
+      0,
+      1.06,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "mat": "cristal"
+    }
+   ],
+   "material": "pedra",
+   "vida": 300,
+   "funcao": "rezar",
+   "luz": [
+    0.6,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "id": "estatua",
+   "nome": "Estátua",
+   "categoria": "decoracao",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      0.5,
+      1.0
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "cilindro",
+     "raio": 0.35,
+     "alt": 1.4,
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "lados": 8,
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 300
+  },
+  {
+   "id": "boneco_treino",
+   "nome": "Boneco de treino",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      1.8,
+      0.12
+     ],
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.5,
+      0.7,
+      0.3
+     ],
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "mat": "palha"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      0.1,
+      0.1
+     ],
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 80,
+   "funcao": "treinar",
+   "capacidade": 1
+  },
+  {
+   "id": "bebedouro",
+   "nome": "Bebedouro",
+   "categoria": "trabalho",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      0.5,
+      0.6
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      0.05,
+      0.45
+     ],
+     "pos": [
+      0,
+      0.46,
+      0
+     ],
+     "mat": "agua"
+    }
+   ],
+   "material": "madeira",
+   "vida": 50,
+   "funcao": "beber"
+  },
+  {
+   "id": "tronco_caido",
+   "nome": "Tronco caído",
+   "categoria": "obstaculo",
+   "partes": [
+    {
+     "forma": "cilindro",
+     "raio": 0.35,
+     "alt": 4,
+     "pos": [
+      0,
+      0.35,
+      0
+     ],
+     "lados": 8,
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 120,
+   "deitado": true
+  },
+  {
+   "id": "espinhos",
+   "nome": "Espinhos",
+   "categoria": "armadilha",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      0.1,
+      2
+     ],
+     "pos": [
+      0,
+      0.05,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.75,
+      0.3,
+      -0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.75,
+      0.3,
+      -0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.75,
+      0.3,
+      0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.75,
+      0.3,
+      0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.25,
+      0.3,
+      -0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.25,
+      0.3,
+      -0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.25,
+      0.3,
+      0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      -0.25,
+      0.3,
+      0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.25,
+      0.3,
+      -0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.25,
+      0.3,
+      -0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.25,
+      0.3,
+      0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.25,
+      0.3,
+      0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.75,
+      0.3,
+      -0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.75,
+      0.3,
+      -0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.75,
+      0.3,
+      0.25
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.12,
+      0.5,
+      0.12
+     ],
+     "pos": [
+      0.75,
+      0.3,
+      0.75
+     ],
+     "mat": "ferro",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    }
+   ],
+   "material": "madeira",
+   "vida": 60,
+   "funcao": "armadilha",
+   "dano": 12,
+   "chao": true
+  },
+  {
+   "id": "placa_pressao",
+   "nome": "Placa de pressão",
+   "categoria": "mecanismo",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      0.06,
+      1.0
+     ],
+     "pos": [
+      0,
+      0.03,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "pedra",
+   "vida": 80,
+   "funcao": "placa",
+   "chao": true
+  },
+  {
+   "id": "alavanca",
+   "nome": "Alavanca",
+   "categoria": "mecanismo",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "pos": [
+      0,
+      0.15,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.06,
+      0.7,
+      0.06
+     ],
+     "pos": [
+      0,
+      0.55,
+      0
+     ],
+     "mat": "ferro",
+     "rot": [
+      25,
+      0,
+      0
+     ]
+    }
+   ],
+   "material": "pedra",
+   "vida": 60,
+   "funcao": "alavanca",
+   "chao": true
+  },
+  {
+   "id": "sino",
+   "nome": "Sino",
+   "categoria": "mecanismo",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.15,
+      2.4,
+      0.15
+     ],
+     "pos": [
+      -0.6,
+      1.2,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.15,
+      2.4,
+      0.15
+     ],
+     "pos": [
+      0.6,
+      1.2,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      0.15,
+      0.15
+     ],
+     "pos": [
+      0,
+      2.45,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "cilindro",
+     "raio": 0.3,
+     "alt": 0.5,
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "lados": 8,
+     "mat": "ferro"
+    }
+   ],
+   "material": "madeira",
+   "vida": 80,
+   "funcao": "sino",
+   "chao": true
+  },
+  {
+   "id": "cristal_portal",
+   "nome": "Cristal de força",
+   "categoria": "mecanismo",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      0.4,
+      0.6
+     ],
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "mat": "pedra"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.35,
+      1.2,
+      0.35
+     ],
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "mat": "cristal",
+     "rot": [
+      0,
+      45,
+      0
+     ]
+    }
+   ],
+   "material": "cristal",
+   "vida": 150,
+   "funcao": "cristal",
+   "luz": [
+    0.6,
+    0.85,
+    1.0
+   ],
+   "chao": true
+  },
+  {
+   "id": "caverna_corredor",
+   "nome": "Caverna: corredor",
+   "categoria": "caverna",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      3.6,
+      4
+     ],
+     "pos": [
+      -2.0,
+      1.8,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.2,
+      3.6,
+      4
+     ],
+     "pos": [
+      2.0,
+      1.8,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      5.2,
+      1.2,
+      4
+     ],
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      1.0,
+      4
+     ],
+     "pos": [
+      -1.3,
+      3.2,
+      0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.0,
+      1.0,
+      4
+     ],
+     "pos": [
+      1.3,
+      3.2,
+      0
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    }
+   ],
+   "material": "rocha",
+   "vida": 2000,
+   "chao": true
+  },
+  {
+   "id": "caverna_sala",
+   "nome": "Caverna: sala",
+   "categoria": "caverna",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      4.4,
+      8
+     ],
+     "pos": [
+      -4.3,
+      2.2,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.4,
+      4.4,
+      8
+     ],
+     "pos": [
+      4.3,
+      2.2,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      8,
+      4.4,
+      1.4
+     ],
+     "pos": [
+      0,
+      2.2,
+      -4.3
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      10,
+      1.4,
+      10
+     ],
+     "pos": [
+      0,
+      5.0,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      1.4,
+      2
+     ],
+     "pos": [
+      -3,
+      4.2,
+      -3
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      30,
+      30
+     ]
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2,
+      1.4,
+      2
+     ],
+     "pos": [
+      3,
+      4.2,
+      3
+     ],
+     "mat": "base",
+     "rot": [
+      0,
+      -20,
+      30
+     ]
+    }
+   ],
+   "material": "rocha",
+   "vida": 4000,
+   "chao": true
+  },
+  {
+   "id": "caverna_entrada",
+   "nome": "Caverna: entrada",
+   "categoria": "caverna",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      2.4,
+      4.2,
+      4
+     ],
+     "pos": [
+      -2.4,
+      2.1,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      2.4,
+      4.2,
+      4
+     ],
+     "pos": [
+      2.4,
+      2.1,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "cunha",
+     "tam": [
+      7.2,
+      2.2,
+      4.6
+     ],
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "rocha",
+   "vida": 3000,
+   "chao": true
+  }
+ ]
+}

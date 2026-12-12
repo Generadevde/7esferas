@@ -14,8 +14,25 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 - Etapa 5 (editor de mundo) — pronta no essencial (12/12/2026); o que falta
   está no PLANO (carimbo/simetria, copiar área, pontes, mais materiais,
   criador de árvores, dimensões, relatório de orçamento).
-- Próximo: etapa 6 (construções e destruição).
+- Etapa 6 (construções e destruição) — pronta no essencial (12/12/2026); falta
+  construir jogando (com o craft, etapa 8), navegação (etapa 7) e oficina de módulo no editor.
+- Próximo: etapa 7 (pessoas).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 6 — o que existe
+
+- dados/modulos, materiais_construcao, prefabs: gerados por
+  ferramentas/gerar/modulos.py (rodar: python3 ferramentas/gerar/modulos.py .).
+- construcoes/forma_peca.gd (malha e colisão das partes, cache), peca_construcao.gd
+  (vida, dano por tipo, fogo, porta, luz, placa, armadilha), construcao.gd
+  (suporte por vizinhança, desabamento, loot uma vez, conexões, estado salvo,
+  reservas, de_prefab), destroco.gd (queda barata sem corpo rígido),
+  destruicao.gd (dano em área, árvores, peça no caminho de projétil).
+- Magia: explosão e projétil acertam construções (peca_explodir, peca_lancar).
+- Mundo: nó Construcoes, Registro "construcoes", coletor "construcoes".
+- Editor: grupo "Construir" (editores/ferramentas_construcao.gd).
+- Jogo: interface/interacao.gd (tecla F: abrir, dormir, sentar, acender, alavanca).
+- Testes: teste_construcoes.gd (8). Roteiro: construcoes (PARTE=a|b), projeto "fotos_construcao".
 
 ## Etapa 5 — o que existe (parte 2)
 

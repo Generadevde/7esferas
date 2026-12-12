@@ -191,6 +191,7 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Fluidos**: água, lava (queimadura, nado bem lento), ácido (veneno) e fluido mágico (só brilha, sem efeito, até ele dizer qual). Todos editáveis em dados/fluidos.
 - **Rio**: o criador clica da nascente até a foz; a água nunca sobe, e onde o chão sobe o leito é cavado (vira cânion). Onde cai rápido vira cachoeira.
 - **Editor de mundo salva sozinho ao sair** (lagos, rios, regiões e biomas já salvam na hora).
+- **Construções**: as peças são feitas de caixas, cunhas e cilindros com a cor do material (low poly puro). Vida = vida do módulo × vida do material; madeira e palha pegam fogo e o fogo pula para a peça vizinha; o que perde a ligação com o chão cai. Dormir só depois das 19h (acorda às 6h, vida e estamina cheias).
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

@@ -1,0 +1,3359 @@
+{
+ "lista": [
+  {
+   "id": "cabana",
+   "nome": "Cabana",
+   "categoria": "casa",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      0.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "porta",
+     "p": [
+      0.0,
+      0.6,
+      1.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -0.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -0.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -0.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -0.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -0.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      0.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -0.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      0.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "cama",
+     "p": [
+      0,
+      0.6,
+      -1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "bau",
+     "p": [
+      0.5,
+      0.6,
+      1.0
+     ],
+     "r": 180
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "casa",
+   "nome": "Casa",
+   "categoria": "casa",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -1.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      1.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "porta",
+     "p": [
+      1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      1.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -1.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      1.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -1.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -1.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -1.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      1.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      1.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -1.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      1.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -1.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      1.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "cama",
+     "p": [
+      -1.2,
+      0.6,
+      -0.8
+     ],
+     "r": 0
+    },
+    {
+     "m": "mesa",
+     "p": [
+      0.8,
+      0.6,
+      0.2
+     ],
+     "r": 0
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      0.8,
+      0.6,
+      1.0
+     ],
+     "r": 180
+    },
+    {
+     "m": "bau",
+     "p": [
+      -1.3,
+      0.6,
+      1.2
+     ],
+     "r": 90
+    },
+    {
+     "m": "lareira",
+     "p": [
+      1.2,
+      0.6,
+      -1.55
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "casa_grande",
+   "nome": "Casa de dois andares",
+   "categoria": "casa",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -2.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      0.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "porta",
+     "p": [
+      0.0,
+      0.6,
+      1.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -2.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "piso",
+     "p": [
+      -2.0,
+      3.4,
+      -1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "piso",
+     "p": [
+      -2.0,
+      3.4,
+      1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "piso",
+     "p": [
+      0.0,
+      3.4,
+      -1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "piso",
+     "p": [
+      0.0,
+      3.4,
+      1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "piso",
+     "p": [
+      2.0,
+      3.4,
+      -1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "piso",
+     "p": [
+      2.0,
+      3.4,
+      1.0
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.0,
+      3.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -2.0,
+      3.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      0.0,
+      3.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.0,
+      3.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.0,
+      3.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.0,
+      3.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.9,
+      3.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      3.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.9,
+      3.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -2.9,
+      3.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      3.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      3.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      3.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      3.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -2.0,
+      6.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      6.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      2.0,
+      6.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "tijolo"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      6.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      2.9,
+      6.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -2.0,
+      6.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      6.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      2.0,
+      6.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "tijolo"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      6.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      2.9,
+      6.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "mesa",
+     "p": [
+      0,
+      0.6,
+      0
+     ],
+     "r": 0
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      -1,
+      0.6,
+      0.7
+     ],
+     "r": 180
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      1,
+      0.6,
+      0.7
+     ],
+     "r": 180
+    },
+    {
+     "m": "lareira",
+     "p": [
+      -2.2,
+      0.6,
+      -1.55
+     ],
+     "r": 0
+    },
+    {
+     "m": "escada",
+     "p": [
+      2.2,
+      0.6,
+      -0.6
+     ],
+     "r": 0
+    },
+    {
+     "m": "cama",
+     "p": [
+      -1.5,
+      3.6,
+      -0.8
+     ],
+     "r": 0
+    },
+    {
+     "m": "cama",
+     "p": [
+      1.0,
+      3.6,
+      -0.8
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "taverna",
+   "nome": "Taverna",
+   "categoria": "comercio",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -3.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -3.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -3.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      3.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      3.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      3.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -3.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -3.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -1.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -1.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      1.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      1.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "porta",
+     "p": [
+      1.0,
+      0.6,
+      2.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      3.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      3.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      3.9,
+      0.6,
+      -2.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -3.9,
+      0.6,
+      -2.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      3.9,
+      0.6,
+      0.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -3.9,
+      0.6,
+      0.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      3.9,
+      0.6,
+      2.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -3.9,
+      0.6,
+      2.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -3.9,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -3.9,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      3.9,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      3.9,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -3.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      3.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -3.9,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      3.9,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -3.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -1.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      1.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      3.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena_reta",
+     "p": [
+      -3.9,
+      3.6,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena_reta",
+     "p": [
+      3.9,
+      3.6,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -3.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      3.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -3.9,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      3.9,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "mesa",
+     "p": [
+      -2,
+      0.6,
+      0
+     ],
+     "r": 0
+    },
+    {
+     "m": "mesa",
+     "p": [
+      1.5,
+      0.6,
+      0.5
+     ],
+     "r": 0
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      -2,
+      0.6,
+      0.8
+     ],
+     "r": 180
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      -2,
+      0.6,
+      -0.8
+     ],
+     "r": 0
+    },
+    {
+     "m": "cadeira",
+     "p": [
+      1.5,
+      0.6,
+      1.3
+     ],
+     "r": 180
+    },
+    {
+     "m": "barril",
+     "p": [
+      3.2,
+      0.6,
+      -2.2
+     ],
+     "r": 0
+    },
+    {
+     "m": "barril",
+     "p": [
+      2.4,
+      0.6,
+      -2.2
+     ],
+     "r": 0
+    },
+    {
+     "m": "lareira",
+     "p": [
+      -3.2,
+      0.6,
+      -2.55
+     ],
+     "r": 0
+    },
+    {
+     "m": "estante",
+     "p": [
+      0.5,
+      0.6,
+      -2.6
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "celeiro",
+   "nome": "Celeiro",
+   "categoria": "trabalho",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      -2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      0.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      2.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      0.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "porta",
+     "p": [
+      0.0,
+      0.6,
+      2.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.0,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.0,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.9,
+      0.6,
+      -2.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      0.6,
+      -2.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.9,
+      0.6,
+      0.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      0.6,
+      0.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.9,
+      0.6,
+      2.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      0.6,
+      2.0
+     ],
+     "r": 90,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      0.6,
+      -2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      0.6,
+      2.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -2.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      2.0,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena",
+     "p": [
+      2.9,
+      3.6,
+      -2.0
+     ],
+     "r": 180,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -2.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      0.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      2.0,
+      4.8,
+      0.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "empena_reta",
+     "p": [
+      -2.9,
+      3.6,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena_reta",
+     "p": [
+      2.9,
+      3.6,
+      0.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -2.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      0.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      2.0,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "palha"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena",
+     "p": [
+      2.9,
+      3.6,
+      2.0
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "caixote",
+     "p": [
+      -2,
+      0.6,
+      -1.5
+     ],
+     "r": 0
+    },
+    {
+     "m": "caixote",
+     "p": [
+      -2,
+      1.4,
+      -1.5
+     ],
+     "r": 15
+    },
+    {
+     "m": "barril",
+     "p": [
+      2,
+      0.6,
+      -2
+     ],
+     "r": 0
+    },
+    {
+     "m": "bebedouro",
+     "p": [
+      1.5,
+      0.6,
+      1.5
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "oficina",
+   "nome": "Oficina do ferreiro",
+   "categoria": "trabalho",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -1.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      1.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -1.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      1.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "porta",
+     "p": [
+      1.0,
+      0.6,
+      1.9
+     ],
+     "r": 0
+    },
+    {
+     "m": "parede",
+     "p": [
+      1.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -1.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      1.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      -1.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "madeira"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -1.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -1.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      1.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      1.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "tijolo"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -1.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      1.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "madeira"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      -1.0,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "tijolo"
+    },
+    {
+     "m": "telhado",
+     "p": [
+      1.0,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "tijolo"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -1.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "empena",
+     "p": [
+      1.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "madeira"
+    },
+    {
+     "m": "forja",
+     "p": [
+      -0.8,
+      0.6,
+      -1.2
+     ],
+     "r": 0
+    },
+    {
+     "m": "bancada",
+     "p": [
+      1.0,
+      0.6,
+      0.6
+     ],
+     "r": 90
+    },
+    {
+     "m": "barril",
+     "p": [
+      -1.4,
+      0.6,
+      1.2
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "templo",
+   "nome": "Templo",
+   "categoria": "religiao",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -2,
+      0,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2,
+      0,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2,
+      0,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      -2,
+      0,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0,
+      0,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0,
+      0,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0,
+      0,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2,
+      0,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2,
+      0,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2,
+      0,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2,
+      0,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.8,
+      0.6,
+      -3.8
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.8,
+      0.6,
+      -1.3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.8,
+      0.6,
+      1.3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.8,
+      0.6,
+      3.8
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.8,
+      0.6,
+      -3.8
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.8,
+      0.6,
+      -1.3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.8,
+      0.6,
+      1.3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.8,
+      0.6,
+      3.8
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -2,
+      3.6,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -2,
+      3.6,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -2,
+      3.6,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      -2,
+      3.6,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      0,
+      3.6,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      0,
+      3.6,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      0,
+      3.6,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      0,
+      3.6,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      2,
+      3.6,
+      -3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      2,
+      3.6,
+      -1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      2,
+      3.6,
+      1
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "telhado_plano",
+     "p": [
+      2,
+      3.6,
+      3
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "altar",
+     "p": [
+      0,
+      0.6,
+      -3
+     ],
+     "r": 0
+    },
+    {
+     "m": "estatua",
+     "p": [
+      -2,
+      0.6,
+      -3.5
+     ],
+     "r": 0
+    },
+    {
+     "m": "estatua",
+     "p": [
+      2,
+      0.6,
+      -3.5
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Pedra": {},
+    "Cristal": {
+     "pedra": "cristal"
+    }
+   }
+  },
+  {
+   "id": "torre_vigia",
+   "nome": "Torre de vigia",
+   "categoria": "defesa",
+   "pecas": [
+    {
+     "m": "torre",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Pedra": {},
+    "Tijolo": {
+     "pedra": "tijolo"
+    }
+   }
+  },
+  {
+   "id": "torre_madeira",
+   "nome": "Torre de madeira",
+   "categoria": "defesa",
+   "pecas": [
+    {
+     "m": "pilar",
+     "p": [
+      -0.85,
+      0,
+      -0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -0.85,
+      0,
+      0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.85,
+      0,
+      -0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.85,
+      0,
+      0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -0.85,
+      3,
+      -0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -0.85,
+      3,
+      0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.85,
+      3,
+      -0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      0.85,
+      3,
+      0.85
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "piso",
+     "p": [
+      0,
+      6.0,
+      0
+     ],
+     "r": 0
+    },
+    {
+     "m": "cerca",
+     "p": [
+      0,
+      6.2,
+      -0.95
+     ],
+     "r": 0
+    },
+    {
+     "m": "cerca",
+     "p": [
+      0,
+      6.2,
+      0.95
+     ],
+     "r": 0
+    },
+    {
+     "m": "cerca",
+     "p": [
+      -0.95,
+      6.2,
+      0
+     ],
+     "r": 90
+    },
+    {
+     "m": "cerca",
+     "p": [
+      0.95,
+      6.2,
+      0
+     ],
+     "r": 90
+    },
+    {
+     "m": "escada",
+     "p": [
+      0,
+      0,
+      2.0
+     ],
+     "r": 180
+    },
+    {
+     "m": "escada",
+     "p": [
+      0,
+      3.0,
+      2.0
+     ],
+     "r": 180
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "guarita",
+   "nome": "Guarita",
+   "categoria": "defesa",
+   "pecas": [
+    {
+     "m": "guarita",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "r": 0
+    },
+    {
+     "m": "sino",
+     "p": [
+      0,
+      0,
+      2.2
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "ruina",
+   "nome": "Ruína",
+   "categoria": "ruina",
+   "pecas": [
+    {
+     "m": "fundacao",
+     "p": [
+      -2.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      0.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "fundacao",
+     "p": [
+      2.0,
+      0,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede_porta",
+     "p": [
+      0.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      0.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      2.0,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.0,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede",
+     "p": [
+      -2.9,
+      0.6,
+      -1.0
+     ],
+     "r": 90,
+     "mat": "pedra"
+    },
+    {
+     "m": "parede_janela",
+     "p": [
+      2.9,
+      0.6,
+      1.0
+     ],
+     "r": 90,
+     "mat": "pedra"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      -1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      -2.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "pilar",
+     "p": [
+      2.9,
+      0.6,
+      1.9
+     ],
+     "r": 0,
+     "mat": "madeira_escura"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      3.6,
+      -1.0
+     ],
+     "r": 180,
+     "mat": "pedra"
+    },
+    {
+     "m": "empena",
+     "p": [
+      -2.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "empena",
+     "p": [
+      2.9,
+      3.6,
+      1.0
+     ],
+     "r": 0,
+     "mat": "pedra"
+    },
+    {
+     "m": "tronco_caido",
+     "p": [
+      2.0,
+      0.6,
+      3.0
+     ],
+     "r": 30
+    }
+   ],
+   "paletas": {
+    "Pedra": {},
+    "Tijolo": {
+     "pedra": "tijolo"
+    }
+   }
+  },
+  {
+   "id": "acampamento",
+   "nome": "Acampamento",
+   "categoria": "acampamento",
+   "pecas": [
+    {
+     "m": "barricada",
+     "p": [
+      -3,
+      0,
+      0
+     ],
+     "r": 90
+    },
+    {
+     "m": "barricada",
+     "p": [
+      3,
+      0,
+      0
+     ],
+     "r": 90
+    },
+    {
+     "m": "caixote",
+     "p": [
+      1,
+      0,
+      -2
+     ],
+     "r": 20
+    },
+    {
+     "m": "barril",
+     "p": [
+      -1,
+      0,
+      -2.4
+     ],
+     "r": 0
+    },
+    {
+     "m": "lareira",
+     "p": [
+      0,
+      0,
+      1.5
+     ],
+     "r": 0
+    },
+    {
+     "m": "cama",
+     "p": [
+      -2,
+      0,
+      3
+     ],
+     "r": 90
+    }
+   ],
+   "paletas": {
+    "Madeira e palha": {},
+    "Pedra e telha": {
+     "madeira": "pedra",
+     "palha": "tijolo"
+    },
+    "Madeira escura": {
+     "madeira": "madeira_escura",
+     "palha": "madeira_escura"
+    }
+   }
+  },
+  {
+   "id": "caverna",
+   "nome": "Caverna pequena",
+   "categoria": "caverna",
+   "pecas": [
+    {
+     "m": "caverna_entrada",
+     "p": [
+      0,
+      0,
+      6
+     ],
+     "r": 0
+    },
+    {
+     "m": "caverna_corredor",
+     "p": [
+      0,
+      0,
+      2
+     ],
+     "r": 0
+    },
+    {
+     "m": "caverna_sala",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0
+    },
+    {
+     "m": "bau",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0
+    }
+   ],
+   "paletas": {
+    "Rocha": {}
+   }
+  }
+ ]
+}

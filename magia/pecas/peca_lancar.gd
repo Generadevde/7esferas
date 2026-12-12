@@ -163,6 +163,17 @@ func _mover(pr: Dictionary, dt: float) -> void:
 			PecaBarreira.levar(b, dano_b, novo)
 			_impacto(pr, novo, null, false)
 			return
+	# construções (paredes, portas…) no caminho
+	if inst.mundo and inst.is_inside_tree():
+		var bate := Destruicao.peca_no_caminho(inst.get_world_3d(), antes, novo)
+		if not bate.is_empty():
+			var ponto_c: Vector3 = bate["ponto"]
+			(bate["peca"] as PecaConstrucao).receber_dano(float(pr["dano"]) * inst.mult_dano(), Destruicao.tipo_da_magia(p), inst.dono)
+			pr["pos"] = ponto_c
+			if is_instance_valid(n):
+				n.global_position = ponto_c
+			_impacto(pr, ponto_c, null, false)
+			return
 	# choque com projéteis de outras magias (pelo caminho do quadro)
 	for q: Dictionary in InstanciaMagia.projeteis.duplicate():
 		if q["inst"] == inst or not q["vivo"] or not pr["vivo"]:
