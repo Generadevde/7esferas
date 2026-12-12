@@ -51,6 +51,59 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 	return false
 
 
+## Afinidade de `a` por `b` (-100 a 100). Sobe lutando junto, conversando e
+## ajudando; cai com o tempo e quando um ataca o outro. É o que permite a sincronia.
+static func afinidade(a: Pessoa, b: Pessoa) -> float:
+	return afinidade_f(a.ficha, _id_de(b))
+
+
+static func afinidade_f(f: Dictionary, id: String) -> float:
+	return float(((f.get("relacoes", {}) as Dictionary).get(id, {}) as Dictionary).get("afinidade", 0.0))
+
+
+static func _id_de(p: Pessoa) -> String:
+	return "jogador" if p.eh_jogador else str(p.ficha.get("id", ""))
+
+
+static func mudar_afinidade(a: Pessoa, b: Pessoa, quanto: float) -> void:
+	mudar_afinidade_f(a.ficha, _id_de(b), quanto)
+
+
+static func mudar_afinidade_f(f: Dictionary, id: String, quanto: float) -> void:
+	if id == "" or id == str(f.get("id", "")):
+		return
+	var rs: Dictionary = f.get("relacoes", {})
+	var r: Dictionary = rs.get(id, {})
+	r["afinidade"] = snappedf(clampf(float(r.get("afinidade", 0.0)) + quanto, -100.0, 100.0), 0.1)
+	r["visto"] = Relogio.dia()
+	if float(r["afinidade"]) >= 60.0 and str(r.get("tipo", "")) in ["", "conhecido"]:
+		r["tipo"] = "amigo"
+	elif float(r["afinidade"]) <= -50.0 and str(r.get("tipo", "")) in ["", "conhecido", "amigo"]:
+		r["tipo"] = "inimigo"
+	elif str(r.get("tipo", "")) == "":
+		r["tipo"] = "conhecido"
+	rs[id] = r
+	f["relacoes"] = rs
+
+
+## Laço fixo (família, mestre, discípulo, rival…).
+static func ligar(f: Dictionary, id: String, tipo: String) -> void:
+	var rs: Dictionary = f.get("relacoes", {})
+	var r: Dictionary = rs.get(id, {})
+	r["tipo"] = tipo
+	rs[id] = r
+	f["relacoes"] = rs
+
+
+## Um dia passa: a afinidade volta um pouco para o zero.
+static func esquecer_um_dia(f: Dictionary) -> void:
+	var rs: Dictionary = f.get("relacoes", {})
+	for id: String in rs:
+		var r: Dictionary = rs[id]
+		var a := float(r.get("afinidade", 0.0))
+		r["afinidade"] = snappedf(move_toward(a, 0.0, maxf(0.2, absf(a) * 0.01)), 0.1)
+
+
 static func tornar_hostis(a: Pessoa, b: Pessoa) -> void:
 	for par: Array in [[a, b], [b, a]]:
 		var x: Pessoa = par[0]

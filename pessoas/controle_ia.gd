@@ -18,6 +18,7 @@ var _lado := 1.0
 var _decidiu_sobre: Dictionary = {}   # derrotados já decididos
 var _t_magia := 1.0
 var _rng := RandomNumberGenerator.new()
+var mente: Mente
 
 
 func _init(p: Pessoa) -> void:
@@ -58,7 +59,11 @@ func _physics_process(delta: float) -> void:
 		if not outros.is_empty():
 			alvo = outros[_rng.randi() % outros.size()]
 	if alvo == null or not is_instance_valid(alvo):
-		_parado()
+		if mente == null:
+			_parado()
+		else:
+			pessoa.mirando = false
+			pessoa.luta.parar_defesa()
 		return
 	var d := alvo.global_position - pessoa.global_position
 	d.y = 0
@@ -250,6 +255,8 @@ func _procurar_alvo() -> void:
 		if o.estado == "caido" and _decidiu_sobre.has(str(o.ficha.get("id", ""))):
 			continue
 		if not Relacoes.hostil(pessoa, o):
+			continue
+		if mente and not mente.vai_lutar(o):
 			continue
 		var dd := o.global_position.distance_to(pessoa.global_position)
 		if dd < melhor:

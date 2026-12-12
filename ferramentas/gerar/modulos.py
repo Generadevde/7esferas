@@ -50,9 +50,9 @@ mod("empena_reta", "Empena reta", "estrutura", [caixa([0.2, 1.2, 2], [0, 0.6, 0]
 mod("arco", "Arco", "estrutura", [caixa([0.5, 3, 0.5], [-1.25, 1.5, 0]), caixa([0.5, 3, 0.5], [1.25, 1.5, 0]), caixa([3, 0.6, 0.5], [0, 3.3, 0])], "pedra", 350, chao=True)
 mod("ponte", "Ponte", "estrutura", [caixa([2, 0.3, 4], [0, 0.15, 0]), caixa([0.1, 0.8, 4], [-0.95, 0.7, 0]), caixa([0.1, 0.8, 4], [0.95, 0.7, 0])], "madeira", 160)
 # portas e janelas
-mod("porta", "Porta", "porta", [caixa([0.78, 2.18, 0.08], [0.39, 1.09, 0]), caixa([0.08, 0.08, 0.12], [0.68, 1.05, 0], "ferro")], "madeira", 60, funcao="porta", pivo=[-0.39, 0, 0])
-mod("janela", "Janela", "porta", [caixa([0.78, 1.18, 0.06], [0.39, 0.59, 0])], "madeira", 30, funcao="porta", pivo=[-0.39, 1.0, 0])
-mod("portao", "Portão", "porta", [caixa([1.48, 2.8, 0.12], [0.74, 1.4, 0]), caixa([1.4, 0.12, 0.16], [0.74, 0.6, 0], "ferro"), caixa([1.4, 0.12, 0.16], [0.74, 2.2, 0], "ferro")], "madeira", 220, funcao="porta", pivo=[-0.74, 0, 0])
+mod("porta", "Porta", "porta", [caixa([0.78, 2.18, 0.08], [0, 1.09, 0]), caixa([0.08, 0.08, 0.12], [0.29, 1.05, 0], "ferro")], "madeira", 60, funcao="porta", pivo=[-0.39, 0, 0])
+mod("janela", "Janela", "porta", [caixa([0.78, 1.18, 0.06], [0, 0.59, 0])], "madeira", 30, funcao="porta", pivo=[-0.39, 0, 0])
+mod("portao", "Portão", "porta", [caixa([1.96, 2.8, 0.12], [0, 1.4, 0]), caixa([1.9, 0.12, 0.16], [0, 0.6, 0], "ferro"), caixa([1.9, 0.12, 0.16], [0, 2.2, 0], "ferro")], "madeira", 220, funcao="porta", pivo=[-0.98, 0, 0])
 # defesa
 mod("cerca", "Cerca", "defesa", [caixa([0.14, 1.2, 0.14], [-0.93, 0.6, 0]), caixa([2, 0.1, 0.06], [0, 0.45, 0]), caixa([2, 0.1, 0.06], [0, 0.95, 0])], "madeira", 40, chao=True)
 mod("cerca_estacas", "Paliçada", "defesa", [caixa([0.3, 2.6 + 0.2 * (k % 2), 0.3], [-0.85 + 0.34 * k, (2.6 + 0.2 * (k % 2)) / 2, 0]) for k in range(6)], "madeira", 150, chao=True)
@@ -181,7 +181,7 @@ PALETAS = {
     "Pedra e telha": {"madeira": "pedra", "palha": "tijolo"},
     "Madeira escura": {"madeira": "madeira_escura", "palha": "madeira_escura"},
 }
-pref("cabana", "Cabana", "casa", mobiliar(casa(1, 2, janelas=False), [("cama", 0, 0.6, -1.0, 0), ("bau", 0.5, 0.6, 1.0, 180)]), paletas=PALETAS)
+pref("cabana", "Cabana", "casa", mobiliar(casa(1, 2, janelas=False), [("cama", 0, 0.6, -1.0, 0), ("bau", -0.6, 0.6, 1.3, 90)]), paletas=PALETAS)
 pref("casa", "Casa", "casa", mobiliar(casa(2, 2), [("cama", -1.2, 0.6, -0.8, 0), ("mesa", 0.8, 0.6, 0.2, 0), ("cadeira", 0.8, 0.6, 1.0, 180), ("bau", -1.3, 0.6, 1.2, 90), ("lareira", 1.2, 0.6, -1.55, 0)]), paletas=PALETAS)
 pref("casa_grande", "Casa de dois andares", "casa", mobiliar(casa(3, 2, andares=2, telhado_mat="tijolo", parede_mat="madeira"), [("mesa", 0, 0.6, 0, 0), ("cadeira", -1, 0.6, 0.7, 180), ("cadeira", 1, 0.6, 0.7, 180), ("lareira", -2.2, 0.6, -1.55, 0), ("escada", 2.2, 0.6, -0.6, 0), ("cama", -1.5, 3.6, -0.8, 0), ("cama", 1.0, 3.6, -0.8, 0)]), paletas=PALETAS)
 pref("taverna", "Taverna", "comercio", mobiliar(casa(4, 3, telhado_mat="madeira_escura", parede_mat="madeira"), [("mesa", -2, 0.6, 0, 0), ("mesa", 1.5, 0.6, 0.5, 0), ("cadeira", -2, 0.6, 0.8, 180), ("cadeira", -2, 0.6, -0.8, 0), ("cadeira", 1.5, 0.6, 1.3, 180), ("barril", 3.2, 0.6, -2.2, 0), ("barril", 2.4, 0.6, -2.2, 0), ("lareira", -3.2, 0.6, -2.55, 0), ("estante", 0.5, 0.6, -2.6, 0)]), paletas=PALETAS)

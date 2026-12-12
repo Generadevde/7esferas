@@ -1,0 +1,16 @@
+{
+	"lista": [
+		{"id": "ambicao", "nome": "Ambição", "ordem": 1, "media": 0.5, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Quer subir, juntar poder e nome."},
+		{"id": "coragem", "nome": "Coragem", "ordem": 2, "media": 0.55, "desvio": 0.2, "min": 0.05, "max": 0.98, "descricao": "Encara perigo e gente mais forte."},
+		{"id": "crueldade", "nome": "Crueldade", "ordem": 3, "media": 0.25, "desvio": 0.18, "min": 0.0, "max": 0.95, "descricao": "Acaba com o derrotado; machuca sem precisar."},
+		{"id": "honestidade", "nome": "Honestidade", "ordem": 4, "media": 0.6, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Não rouba nem mente, a não ser no desespero."},
+		{"id": "lealdade", "nome": "Lealdade", "ordem": 5, "media": 0.55, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Fica do lado de quem confia nele."},
+		{"id": "ganancia", "nome": "Ganância", "ordem": 6, "media": 0.4, "desvio": 0.2, "min": 0.0, "max": 0.98, "descricao": "Quer mais ouro e coisas."},
+		{"id": "curiosidade", "nome": "Curiosidade", "ordem": 7, "media": 0.5, "desvio": 0.22, "min": 0.02, "max": 0.98, "descricao": "Medita, explora, quer descobrir funções."},
+		{"id": "orgulho", "nome": "Orgulho", "ordem": 8, "media": 0.45, "desvio": 0.2, "min": 0.0, "max": 0.98, "descricao": "Não aceita ser diminuído; desafia."},
+		{"id": "sociabilidade", "nome": "Sociabilidade", "ordem": 9, "media": 0.55, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Gosta de conversar e de companhia."},
+		{"id": "agressividade", "nome": "Agressividade", "ordem": 10, "media": 0.45, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Parte para a briga e ataca sem parar."},
+		{"id": "compaixao", "nome": "Compaixão", "ordem": 11, "media": 0.55, "desvio": 0.2, "min": 0.0, "max": 0.98, "descricao": "Ajuda e poupa quem está mal."},
+		{"id": "prudencia", "nome": "Prudência", "ordem": 12, "media": 0.5, "desvio": 0.2, "min": 0.02, "max": 0.98, "descricao": "Pensa antes, mede o risco, recua a tempo."}
+	]
+}

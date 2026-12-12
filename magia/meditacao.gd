@@ -42,7 +42,8 @@ static func tentar(p: Pessoa, sequencia: Array) -> Dictionary:
 			r["descobriu"] = str(d["id"])
 			Barramento.emitir("descobriu_magia", {"alvo": str(p.ficha.get("id", "")), "magia": d["id"], "posicao": p.global_position})
 			Cronica.registrar("descoberta", "%s descobriu %s meditando." % [p.ficha.get("nome", ""), d.get("nome", "")],
-				[str(p.ficha.get("id", ""))], "", "local" if str(d.get("raridade", "")) != "lendaria" else "reino")
+				[str(p.ficha.get("id", ""))], p.mundo.nome_lugar(p.global_position) if p.mundo else "", "local" if str(d.get("raridade", "")) != "lendaria" else "reino",
+				{"posicao": p.global_position, "magia": str(d.get("nome", ""))})
 			return r
 		var certas := 0
 		for i in mini(senha.size(), sequencia.size()):

@@ -16,8 +16,30 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   criador de árvores, dimensões, relatório de orçamento).
 - Etapa 6 (construções e destruição) — pronta no essencial (12/12/2026); falta
   construir jogando (com o craft, etapa 8), navegação (etapa 7) e oficina de módulo no editor.
-- Próximo: etapa 7 (pessoas).
+- Etapa 7 (pessoas) — em andamento. Parte 1 pronta: 12 traços, necessidades,
+  profissões, Mente (decisão por pontuação com motivo), rotina pela hora e
+  profissão, casa e trabalho, caminho com portas, degraus, lutar ou fugir,
+  memória com testemunhas e boatos, afinidade, população perto/longe,
+  moradores pelo editor, inspeção F3. Próximo: diálogos (banco de 2.100
+  falas, 4 opções), companheiros, sincronia, renome, criador de pessoas,
+  culturas, espécies.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 7 — o que existe (parte 1)
+
+- dados/personalidade (12 traços com média/desvio), necessidades, profissoes, especies.
+- pessoas/mente.gd (Mente: _pontuar, _decidir com histerese, destinos com
+  reserva, rota com portas, desvio quando preso, dormir deitado na cama,
+  conversar a dois, meditar de verdade, treinar no boneco, diagnostico()).
+- pessoas/memoria.gd (lembrar, testemunhas, contar como boato), Relacoes
+  (afinidade, ligar, esquecer_um_dia), Cronica cria memórias de quem viu.
+- mundo/populacao.gd (perto com corpo, longe como registro, salva o que muda),
+  mundo/moradores.gd (uma pessoa por cama, família, ofício pelo lugar de trabalho).
+- Pessoa sobe degraus de até 0,7 m (_subir_degrau). Terreno cria colisão das
+  âncoras mesmo sem câmera.
+- Editor: grupo "Pessoas" (editores/ferramentas_pessoas.gd). Jogo: F3 mostra
+  o que cada um faz e por quê (interface/interacao.gd).
+- Testes: teste_pessoas_vida.gd (8). Roteiro: vila_viva (projeto "fotos_vila").
 
 ## Etapa 6 — o que existe
 

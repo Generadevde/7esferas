@@ -92,6 +92,11 @@ func _ready() -> void:
 	var inter := Interacao.new()
 	inter.jogo = self
 	interface.add_child(inter)
+	if modo == "jogo":
+		mundo.populacao = Populacao.new()
+		mundo.populacao.mundo = mundo
+		mundo.populacao.alvo = jogador
+		mundo.add_child(mundo.populacao)
 	Barramento.ouvir("dano", _numero_dano)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
@@ -204,6 +209,8 @@ func _nova_vida(f: Dictionary, perto: bool, antigo: Pessoa) -> void:
 	camera.alvo = jogador
 	camera.braco.clear_excluded_objects()
 	camera.braco.add_excluded_object(jogador.get_rid())
+	if mundo.populacao:
+		mundo.populacao.alvo = jogador
 	hud.pessoa = jogador
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Cronica.registrar("nova_vida", "%s começa a sua história." % f.get("nome", ""), [str(f["id"])], mundo.nome_lugar(pos))

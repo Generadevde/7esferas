@@ -45,6 +45,7 @@ func _exit_tree() -> void:
 func _process(_d: float) -> void:
 	_receber()
 	if alvo == null:
+		_colisoes_perto()
 		return
 	var p := alvo.global_position
 	var centro := dados.pedaco_de(p.x, p.z)

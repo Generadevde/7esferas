@@ -189,7 +189,8 @@ func _derrubar_soltas() -> void:
 			pj.queue_free()
 			caiu = true
 	if caiu:
-		Barramento.emitir("construcao_desabou", {"construcao": def.get("id", "")})
+		Barramento.emitir("construcao_desabou", {"construcao": def.get("id", ""), "nome": def.get("nome", ""), "posicao": global_transform * area_interna().get_center() if area_interna().size != Vector3.ZERO else global_position,
+			"local": mundo.nome_lugar(global_position) if mundo else ""})
 
 
 func _soltar_conteudo(i: int, pc: PecaConstrucao) -> void:
@@ -308,6 +309,75 @@ func pontos(funcao := "") -> Array:
 		if p.funcao() != "" and (funcao == "" or p.funcao() == funcao):
 			r.append({"peca": p.indice, "funcao": p.funcao(), "posicao": p.global_position, "capacidade": int(p.modulo.get("capacidade", 1)), "construcao": def.get("id", "")})
 	return r
+
+
+## Área de dentro (no espaço da construção): as fundações e pisos do térreo.
+func area_interna() -> AABB:
+	var a := AABB()
+	var tem := false
+	for pc: Variant in pecas:
+		if pc == null:
+			continue
+		var p := pc as PecaConstrucao
+		if str(p.modulo.get("id", "")) in ["fundacao", "piso"] and p.base.origin.y < 1.2:
+			var cx := p.base * p.malha.mesh.get_aabb()
+			a = cx if not tem else a.merge(cx)
+			tem = true
+	return a if tem else AABB()
+
+
+## Um ponto do mundo está dentro (embaixo do teto, entre as paredes)?
+func dentro(pos: Vector3, margem := 0.08) -> bool:
+	var a := area_interna()
+	if a.size == Vector3.ZERO:
+		return false
+	var l := transform.affine_inverse() * pos
+	return l.x > a.position.x + margem and l.x < a.end.x - margem and l.z > a.position.z + margem and l.z < a.end.z - margem and l.y > a.position.y - 1.5 and l.y < a.end.y + 9.0
+
+
+## Portas e portões: [{peca, fora, dentro}] (pontos 1,1 m de cada lado, no mundo).
+func portas() -> Array:
+	var r: Array = []
+	var a := area_interna()
+	var meio := transform * a.get_center() if a.size != Vector3.ZERO else global_position
+	for pc: Variant in pecas:
+		if pc == null or (pc as PecaConstrucao).funcao() != "porta" or str((pc as PecaConstrucao).modulo.get("id", "")) == "janela":
+			continue
+		var p := pc as PecaConstrucao
+		var t := global_transform * p.base
+		var n := t.basis.z.normalized()
+		var c := t.origin + Vector3(0, 0.1, 0)
+		var x := c + n * 1.1
+		var y := c - n * 1.1
+		var fora := x if x.distance_to(meio) > y.distance_to(meio) else y
+		var dentro_p := y if fora == x else x
+		r.append({"peca": p.indice, "fora": fora, "dentro": dentro_p})
+	return r
+
+
+## Onde ficar para usar uma peça (cama, bancada…) e para onde olhar.
+func ponto_uso(i: int) -> Dictionary:
+	var pc := peca(i)
+	if pc == null:
+		return {}
+	var t := global_transform * pc.base
+	var caixa := pc.malha.mesh.get_aabb()
+	var frente := t.basis.z.normalized()
+	match pc.funcao():
+		"sentar":
+			return {"pos": t.origin, "olhar": frente}
+		"dormir":
+			# do lado da cama onde cabe gente (numa cabana estreita, nos pés)
+			var lado := t.basis.x.normalized()
+			var opcoes := [[t.origin + lado * (caixa.size.x * 0.5 + 0.45), -lado], [t.origin - lado * (caixa.size.x * 0.5 + 0.45), lado],
+				[t.origin + frente * (caixa.end.z + 0.45), -frente]]
+			var tem_dentro := area_interna().size != Vector3.ZERO
+			for o: Array in opcoes:
+				if not tem_dentro or dentro(o[0], 0.55):
+					return {"pos": o[0], "olhar": o[1], "cama": t}
+			return {"pos": opcoes[2][0], "olhar": opcoes[2][1], "cama": t}
+	var pos := t.origin + frente * (caixa.end.z + 0.55)
+	return {"pos": pos, "olhar": -frente}
 
 
 ## Reservas dos pontos de uso (cama, cadeira, bancada…) para NPCs: "cid|i" -> [ids].

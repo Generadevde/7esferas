@@ -14,6 +14,7 @@ var _seq := 0
 func _ready() -> void:
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("subiu_nivel", _ao_subir)
+	Barramento.ouvir("construcao_desabou", _ao_desabar)
 	Projeto.aberto.connect(_ao_abrir)
 
 
@@ -36,6 +37,12 @@ func registrar(tipo: String, texto: String, participantes: Array = [], local := 
 		"alcance": alcance, "dia": Relogio.dia(), "hora": Relogio.texto_hora(), "data": Relogio.texto_data()}
 	for k: String in extra:
 		e[k] = extra[k]
+	if e.has("posicao") and e["posicao"] is Vector3:
+		var pos: Vector3 = e["posicao"]
+		e["posicao"] = [pos.x, pos.y, pos.z]
+		if is_inside_tree():
+			Memoria.testemunhas(get_tree(), pos, {"tipo": tipo, "evento": e["id"], "texto": texto, "local": local,
+				"participantes": participantes, "peso": 3.0 if tipo in ["morte", "destruicao", "descoberta"] else 1.5}, participantes.slice(0, 1) if tipo == "morte" else [])
 	entradas.append(e)
 	registrou.emit(e)
 	return e
@@ -52,7 +59,16 @@ func _ao_morrer(d: Dictionary) -> void:
 	var quem := str(d.get("alvo", ""))
 	var por := str(d.get("origem", ""))
 	var texto := "%s morreu." % nome
-	registrar("morte", texto, [quem, por] if por != "" else [quem], str(d.get("local", "")), "regiao")
+	var local := str(d.get("local", ""))
+	var mundos := get_tree().get_nodes_in_group("mundo") if is_inside_tree() else []
+	if local == "" and not mundos.is_empty() and d.get("posicao") is Vector3:
+		local = (mundos[0] as Mundo).nome_lugar(d["posicao"])
+	registrar("morte", texto, [quem, por] if por != "" else [quem], local, "regiao", {"posicao": d.get("posicao", null)} if d.get("posicao") is Vector3 else {})
+
+
+func _ao_desabar(d: Dictionary) -> void:
+	var extra := {"posicao": d["posicao"]} if d.get("posicao") is Vector3 else {}
+	registrar("destruicao", "%s desabou." % str(d.get("nome", "Uma construção")), [], str(d.get("local", "")), "regiao", extra)
 
 
 func _ao_subir(d: Dictionary) -> void:

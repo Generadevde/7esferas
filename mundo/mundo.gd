@@ -30,8 +30,12 @@ var alvo: Node3D:
 			agua.alvo = v
 
 
+var populacao: Populacao
+
+
 func _init() -> void:
 	name = "Mundo"
+	add_to_group("mundo")
 
 
 ## Monta o mundo do projeto aberto (ou um mundo de teste, sem projeto).

@@ -1,0 +1,8 @@
+{
+	"lista": [
+		{"id": "fome", "nome": "Fome", "ordem": 1, "horas_para_esvaziar": 120, "acao": "comer", "aperta_em": 40, "descricao": "Sempre existe. Esvazia em 5 dias do mundo (mais rápido correndo e lutando)."},
+		{"id": "sono", "nome": "Sono", "ordem": 2, "horas_para_esvaziar": 20, "acao": "dormir", "aperta_em": 30},
+		{"id": "social", "nome": "Companhia", "ordem": 3, "horas_para_esvaziar": 14, "acao": "conversar", "aperta_em": 45},
+		{"id": "lazer", "nome": "Lazer", "ordem": 4, "horas_para_esvaziar": 30, "acao": "passear", "aperta_em": 35}
+	]
+}

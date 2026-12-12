@@ -414,8 +414,6 @@ func criar_linha(pts: Array) -> Dictionary:
 			if portao and k == 0 and i == qtd / 2 and qtd >= 3 and linha_mod in ["muro", "muro_ameia", "cerca_estacas"]:
 				m = "portao"
 			var pd := {"m": m, "p": [x - p0.x, y - p0.y, z - p0.z], "r": ang}
-			if m == "portao":
-				pd["p"] = [x - p0.x - v.normalized().x * 0.74, y - p0.y, z - p0.z - v.normalized().y * 0.74]
 			if material != "" and m != "portao":
 				pd["mat"] = material
 			pecas.append(pd)

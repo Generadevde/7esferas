@@ -1,0 +1,7 @@
+{
+	"lista": [
+		{"id": "humano", "nome": "Humano", "corpo": "humano_quaternius", "necessidades": ["fome", "sono", "social", "lazer"],
+			"locomocao": ["andar", "correr", "nadar"], "vida_anos": [60, 90], "maioridade": 17, "escala": 1.0,
+			"descricao": "Por enquanto, a única espécie. Outras entram depois com corpo e necessidades próprios."}
+	]
+}

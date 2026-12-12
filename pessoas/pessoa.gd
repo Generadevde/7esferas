@@ -116,6 +116,7 @@ func _ready() -> void:
 
 func _novo_dia(_d: int) -> void:
 	Idade.aplicar(self)
+	Relacoes.esquecer_um_dia(ficha)
 
 
 static func ficha_padrao() -> Dictionary:
@@ -194,6 +195,28 @@ func _physics_process(delta: float) -> void:
 	_nao_afundar()
 	_pedido_pulo = false
 	_pedido_esquiva = false
+
+
+const DEGRAU := 0.7
+
+
+## Sobe degraus baixos (fundação de casa, calçada, pedra) andando, sem pular.
+func _subir_degrau() -> void:
+	if not is_on_wall() or querer_dir.length() < 0.2 or not (is_on_floor() or no_chao_antes):
+		return
+	var dir := Vector3(querer_dir.x, 0, querer_dir.z).normalized() * 0.35
+	var t := global_transform
+	if test_move(t, Vector3.UP * DEGRAU):
+		return
+	var em_cima := t.translated(Vector3.UP * DEGRAU)
+	if test_move(em_cima, dir):
+		return
+	var adiante := em_cima.translated(dir)
+	var col := KinematicCollision3D.new()
+	if test_move(adiante, Vector3.DOWN * (DEGRAU + 0.05), col) and col.get_normal().y > 0.7:
+		var subir := DEGRAU - col.get_travel().length() + 0.02
+		if subir > 0.05:
+			global_position += Vector3.UP * subir + dir * 0.5
 
 
 ## Se por algum motivo a pessoa ficou dentro do chão, volta para cima dele.
@@ -290,6 +313,7 @@ func _mover_normal(dt: float) -> void:
 		_vel_queda = maxf(_vel_queda, -velocity.y)
 	_aplicar_empurroes(dt)
 	move_and_slide()
+	_subir_degrau()
 	var agora_chao := is_on_floor()
 	if agora_chao and not no_chao_antes:
 		if _vel_queda > 7.0:
@@ -571,7 +595,10 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	em_combate = 6.0
 	if de is Pessoa:
 		(de as Pessoa).em_combate = 6.0
+		if ultimo_agressor != de:
+			Memoria.lembrar(ficha, {"tipo": "atacado", "quem": Relacoes._id_de(de as Pessoa), "nome": str((de as Pessoa).ficha.get("nome", "")), "peso": 2.0})
 		ultimo_agressor = de
+		Relacoes.mudar_afinidade(self, de as Pessoa, -clampf(float(info.get("dano", 5.0)) * 0.4, 0.5, 15.0))
 	var dir: Vector3 = info.get("dir", Vector3.ZERO)
 	var ponto: Vector3 = info.get("ponto", global_position + Vector3(0, 1.2 * _esc, 0))
 	# caído: quem bate num derrotado escolhe terminar

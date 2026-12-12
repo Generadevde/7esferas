@@ -34,6 +34,7 @@ var _arfagem := -0.5
 var _de_cima := false
 var _sujo := false
 var _cons: FerramentasConstrucao
+var _pes: FerramentasPessoas
 var _bioma_pincel := ""
 var largura_rio := 6.0
 var profundidade_rio := 1.8
@@ -118,6 +119,9 @@ func _ready() -> void:
 	_cons = FerramentasConstrucao.new()
 	_cons.ed = self
 	add_child(_cons)
+	_pes = FerramentasPessoas.new()
+	_pes.ed = self
+	add_child(_pes)
 	_escolher("elevar")
 	Comandos.limpar()
 
@@ -139,6 +143,7 @@ func _ferramentas() -> Control:
 	var grupos := [["Esculpir", PincelTerreno.ESCULPIR], ["Pintar o chão", PincelTerreno.PINTAR.keys() + ["bioma"]],
 		["Natureza", ["tirar_plantas", "devolver_plantas"]], ["Linhas e áreas", ["estrada", "rio", "regiao", "lago"]],
 		["Construir", FerramentasConstrucao.FERRAMENTAS],
+		["Pessoas", FerramentasPessoas.FERRAMENTAS],
 		["Mundo", ["biomas", "materiais", "gerador", "agua", "ceu"]]]
 	var nomes := {"tirar_plantas": "Tirar plantas", "devolver_plantas": "Devolver plantas", "estrada": "Estrada", "regiao": "Região com nome",
 		"lago": "Lago", "rio": "Rio (curva)", "bioma": "Bioma", "biomas": "Biomas (editar)", "materiais": "Materiais do chão", "gerador": "Gerador (semente)", "agua": "Nível do mar", "ceu": "Céu, clima e tempo"}
@@ -149,7 +154,7 @@ func _ferramentas() -> Control:
 		v.add_child(l)
 		for id: String in g[1]:
 			var b := Button.new()
-			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, FerramentasConstrucao.NOMES.get(id, id)))
+			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, FerramentasConstrucao.NOMES.get(id, FerramentasPessoas.NOMES.get(id, id))))
 			b.toggle_mode = true
 			b.focus_mode = Control.FOCUS_NONE
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -178,6 +183,9 @@ func _montar_props() -> void:
 	_props.add_child(Config.titulo(str(_botoes[ferramenta].text) if _botoes.has(ferramenta) else ferramenta, 18))
 	if _cons and _cons.ativa(ferramenta):
 		_cons.props(ferramenta, _props)
+		return
+	if _pes and _pes.ativa(ferramenta):
+		_pes.props(ferramenta, _props)
 		return
 	if ferramenta in PincelTerreno.ESCULPIR or PincelTerreno.PINTAR.has(ferramenta) or ferramenta in ["tirar_plantas", "devolver_plantas", "bioma"]:
 		if ferramenta == "bioma":
@@ -608,6 +616,9 @@ func _entrada_vista(e: InputEvent) -> void:
 func _clique() -> void:
 	if _cons and _cons.ativa(ferramenta):
 		_cons.clique(_mira)
+		return
+	if _pes and _pes.ativa(ferramenta):
+		_pes.clique(_mira)
 		return
 	if _mira == Vector3.INF:
 		return

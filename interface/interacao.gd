@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 	if _t > 0.0:
 		return
 	_t = 0.15
+	_inspecionar()
 	var j := _jogador()
 	_alvo = null
 	if j == null or not j.viva():
@@ -67,7 +68,49 @@ func _process(delta: float) -> void:
 		_texto.text = ""
 
 
+## Inspeção (F3): o que cada pessoa perto está fazendo e por quê.
+var inspecao := false
+var _etiquetas := {}
+
+
+func _inspecionar() -> void:
+	var j := _jogador()
+	var vistos := {}
+	if inspecao and j:
+		for n: Node in get_tree().get_nodes_in_group("pessoas"):
+			var p := n as Pessoa
+			if p == null or p == j or p.global_position.distance_to(j.global_position) > 30.0:
+				continue
+			var m := p.get_node_or_null("Mente") as Mente
+			if m == null:
+				continue
+			var id := p.get_instance_id()
+			vistos[id] = true
+			var l: Label3D = _etiquetas.get(id)
+			if l == null or not is_instance_valid(l):
+				l = Label3D.new()
+				l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+				l.font_size = 30
+				l.pixel_size = 0.0055
+				l.outline_size = 6
+				l.no_depth_test = true
+				l.position = Vector3(0, 2.3, 0)
+				p.add_child(l)
+				_etiquetas[id] = l
+			l.text = "%s · %s\n%s" % [p.ficha.get("nome", ""), str(Registro.obter("profissoes", str(p.ficha.get("profissao", ""))).get("nome", "")) if Registro.existe("profissoes", str(p.ficha.get("profissao", ""))) else "", m.diagnostico()]
+	for id2: int in _etiquetas.keys():
+		if not vistos.has(id2):
+			if is_instance_valid(_etiquetas[id2]):
+				(_etiquetas[id2] as Node).queue_free()
+			_etiquetas.erase(id2)
+
+
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and (e as InputEventKey).keycode == KEY_F3:
+		inspecao = not inspecao
+		_inspecionar()
+		get_viewport().set_input_as_handled()
+		return
 	if e.is_action_pressed("interagir") and _alvo != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if interagir():
 			get_viewport().set_input_as_handled()

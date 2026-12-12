@@ -51,11 +51,10 @@ static func gerar(semente: int, opcoes := {}) -> Dictionary:
 		"reino": str(cultura.get("id", "")), "nascimento": Idade.nascimento_para(idade), "idade": int(idade),
 		"nivel": 1, "xp": 0.0,
 		"aparencia": {"sexo": sexo, "traje": traje, "partes": pecas.duplicate(), "cabelo": cabelo, "cor_cabelo": cor},
-		"personalidade": {
-			"coragem": snappedf(rng.randf_range(0.15, 0.95), 0.01),
-			"crueldade": snappedf(rng.randf_range(0.0, 0.7), 0.01),
-			"agressividade": snappedf(rng.randf_range(0.2, 0.9), 0.01),
-		},
+		"personalidade": personalidade(rng, opcoes.get("personalidade", {})),
+		"especie": str(opcoes.get("especie", "humano")),
+		"profissao": str(opcoes.get("profissao", "sem_oficio")),
+		"necessidades": {"sono": snappedf(rng.randf_range(60, 100), 1.0), "social": snappedf(rng.randf_range(40, 100), 1.0), "lazer": snappedf(rng.randf_range(40, 100), 1.0)},
 		"semente": semente,
 	}
 	if opcoes.has("hostis"):
@@ -70,6 +69,27 @@ static func gerar(semente: int, opcoes := {}) -> Dictionary:
 		f["nivel"] = nivel
 		f["atributos_base"] = at.base.duplicate()
 	return f
+
+
+## Os 12 traços (dados/personalidade): sorteio pela distribuição de cada um.
+## `fixos` sobrescreve traços (o editor de pessoas).
+static func personalidade(rng: RandomNumberGenerator, fixos := {}) -> Dictionary:
+	var r := {}
+	for t: Dictionary in Registro.todos("personalidade"):
+		var id := str(t["id"])
+		if fixos.has(id):
+			r[id] = float(fixos[id])
+			continue
+		var v := rng.randfn(float(t.get("media", 0.5)), float(t.get("desvio", 0.2)))
+		r[id] = snappedf(clampf(v, float(t.get("min", 0.0)), float(t.get("max", 1.0))), 0.01)
+	return r
+
+
+## Muda um traço um pouco durante a vida (o que acontece marca a pessoa).
+static func marcar_traco(ficha: Dictionary, traco: String, quanto: float) -> void:
+	var p: Dictionary = ficha.get("personalidade", {})
+	p[traco] = snappedf(clampf(float(p.get(traco, 0.5)) + quanto, 0.0, 1.0), 0.01)
+	ficha["personalidade"] = p
 
 
 ## Aplica os atributos de base gerados (se houver) numa pessoa já criada.

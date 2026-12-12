@@ -1,0 +1,14 @@
+{
+	"lista": [
+		{"id": "lavrador", "nome": "Lavrador", "ordem": 1, "acao": "trabalhar", "estacoes": ["beber", "armazenar"], "horario": [6, 16], "perfil_fala": "Adulto"},
+		{"id": "ferreiro", "nome": "Ferreiro", "ordem": 2, "acao": "trabalhar", "estacoes": ["fabricar"], "horario": [7, 17], "perfil_fala": "Adulto"},
+		{"id": "artesao", "nome": "Artesão", "ordem": 3, "acao": "trabalhar", "estacoes": ["trabalhar"], "horario": [8, 17], "perfil_fala": "Adulto"},
+		{"id": "taverneiro", "nome": "Taverneiro", "ordem": 4, "acao": "trabalhar", "estacoes": ["cozinhar", "comer"], "horario": [10, 23], "perfil_fala": "Comerciante"},
+		{"id": "comerciante", "nome": "Comerciante", "ordem": 5, "acao": "trabalhar", "estacoes": ["armazenar", "trabalhar"], "horario": [8, 18], "perfil_fala": "Comerciante"},
+		{"id": "guarda", "nome": "Guarda", "ordem": 6, "acao": "patrulhar", "estacoes": ["sino"], "horario": [6, 22], "perfil_fala": "Soldado", "luta": true},
+		{"id": "soldado", "nome": "Soldado", "ordem": 7, "acao": "treinar", "estacoes": ["treinar"], "horario": [7, 17], "perfil_fala": "Soldado", "luta": true},
+		{"id": "sacerdote", "nome": "Sacerdote", "ordem": 8, "acao": "trabalhar", "estacoes": ["rezar"], "horario": [6, 19], "perfil_fala": "Adulto"},
+		{"id": "aventureiro", "nome": "Aventureiro", "ordem": 9, "acao": "treinar", "estacoes": ["treinar"], "horario": [8, 16], "perfil_fala": "Adulto", "luta": true},
+		{"id": "sem_oficio", "nome": "Sem ofício", "ordem": 10, "acao": "", "estacoes": [], "horario": [0, 0], "perfil_fala": "Adulto"}
+	]
+}
