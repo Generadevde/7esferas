@@ -7,7 +7,7 @@ manual atualizado. Marque `[x]` só quando estiver feito **e testado** no jogo
 criador: docs/ITENS_OBJETOS_ANIMAIS_ECONOMIA.md (seções I-01 a I-19),
 docs/CULTURAS.md (culturas dos sete reinos; pode ser simples) e o banco de
 2.100 falas em importar/banco_falas_2100.json, docs/RENOME_FACCOES_EXERCITOS.md
-(seções R-01 a R-07) e docs/DIRETRIZ_MESTRA.md (como trabalhar: qualidade,
+(seções R-01 a R-07), docs/IA_MUNDO_VIVO.md (IA e mundo vivo) e docs/DIRETRIZ_MESTRA.md (como trabalhar: qualidade,
 autonomia, matriz de requisitos, duas revisões, entrega). Os nomes dos reinos
 são exemplos editáveis.
 
@@ -125,6 +125,14 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [ ] Testes e diagnóstico (objetivo atual, motivo, caminho)
 - [ ] Renome, reputação e poder separados; faixas de renome; feitos com testemunhas e notícias; títulos conquistados (R-02); áreas Renome e Legado no editor de Pessoas
 - [ ] Crônica automática (registro histórico por ID, data, participantes, local, ação, alcance) usada por diálogos e legado (R-06)
+- [ ] IA do mundo vivo (docs/IA_MUNDO_VIVO.md, seções 3, 4, 5, 10, 11, 12, 13): personalidade com 12 traços (ambição, coragem, crueldade, honestidade, lealdade, ganância, curiosidade, orgulho, sociabilidade, agressividade, compaixão, prudência) que pesam mas não decidem sozinhos; distribuições e pesos editáveis; mudam durante a vida
+- [ ] Decisão por pontuação a intervalos (não a cada quadro): necessidades, personalidade, objetivos, recursos, perigo, relações, oportunidades, obrigações, poder próprio × poder estimado do outro, situação do reino, acontecimentos recentes; ações com duração, interrupção, prioridade e resultado; sem trocar de objetivo toda hora
+- [ ] Caminhos de vida sem classes fixas: trabalhar, procurar emprego, comerciar, ser soldado, mercenário, aventureiro, criminoso, caçador de recompensas, procurar mestre, treinar, meditar, descobrir funções, fundar facção, recrutar, assumir cargo, largar profissão, mudar de cidade ou reino, aposentar, largar o crime
+- [ ] Luta da IA: atacar, defender, aparar, esquivar, usar funções e Marcas pelo executor (lendo alcance, custo, recarga e condições), cuidar de energia e estamina, proteger companheiros, sincronizar, recuar, fugir, render-se, poupar, pedir ajuda; sem conhecimento impossível sobre o jogador
+- [ ] Relações com consequência: amizade, inimizade, rivalidade, família, cooperação, mestre e discípulo, lealdade, vingança, traição, aliança, sincronia
+- [ ] Evolução dos NPCs pelas mesmas regras do jogador (treinar, meditar, descobrir, aprender com outros, títulos, renome, desafiar, virar mestre)
+- [ ] Atividades do dia a dia simplificadas (conversar, trabalhar, treinar, crianças brincando, idosos descansando, viajantes, taverna, lojas, festas, caravanas, mudar de casa, reconstruir)
+- [ ] Inspeção de decisões (objetivo, motivo, pontuações) e indicadores de desempenho
 
 ## Etapa 8 — Sociedade e mundo vivo (Regras: Sociedade; 07, 16, 19, 27)
 
@@ -145,6 +153,12 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [ ] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes
 - [ ] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19)
 - [ ] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15)
+- [ ] Crimes que surgem das decisões (furto, roubo, agressão, assassinato, invasão, saque, destruição, ataque a comerciante, caravana ou autoridade, traição, função proibida); leis, crimes e punições por reino; testemunhas, identificação, contexto; sem testemunha o culpado não fica conhecido; vale igual para o jogador (IA_MUNDO_VIVO 6)
+- [ ] Procurados: nome, retrato quando conhecido, esfera, crimes, reino, recompensa em ouro, perigo, última posição conhecida (não a real), facção, situação; níveis de procura; quadros de aviso, diálogos, listas e missões; perdão, cancelamento, punição cumprida; ligado ao renome (IA_MUNDO_VIVO 7)
+- [ ] Bandidos tirados da população (sem infinitos): sozinhos, grupos, acampamentos, recrutar, atacar viajantes e caravanas, esconder, fugir, rivalidade, organização criminosa que vira facção e conquista território (IA_MUNDO_VIVO 8)
+- [ ] Guardas (patrulhar, proteger, investigar o que sabem, interceptar, pedir rendição, lutar, pedir reforço, recuar) e caçadores de recompensa; captura, derrota ou rendição; pagamento uma vez só (IA_MUNDO_VIVO 9)
+- [ ] Simulação em três níveis: perto completa; região simplificada (sem corpo); longe agregada; pessoas importantes com registro leve; materializar sem duplicar pessoas, perder equipamento, restaurar o destruído ou mudar o registrado (IA_MUNDO_VIVO 16)
+- [ ] Configurações da IA nos editores que já existem (pessoas, culturas, facções, eventos): personalidades, comportamentos, probabilidades, leis, punições, recompensas, frequências, limites e distâncias (IA_MUNDO_VIVO 17)
 
 ## Etapa 9 — Eventos, missões e poderes globais (15, 16, 17, 24, 25)
 
@@ -156,6 +170,8 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [ ] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14
 - [ ] Dimensões e portais completos
 - [ ] Ferramentas de teste e log
+- [ ] Acontecimentos emergentes da IA ligados ao editor de eventos (nascimento, morte, crime, descoberta, profissão, facção, guerra, conquista, destruição, rivalidade, título, liderança, migração, cataclismo) e às falas: NPCs comentam só o que sabem; boato marcado como boato (IA_MUNDO_VIVO 14, 15)
+- [ ] Os 15 testes da IA (IA_MUNDO_VIVO 19): cidadão vira criminoso, vira procurado, NPC aceita recompensa, criminoso forma grupo, NPC descobre função, dois NPCs sincronizam, larga profissão, facção recruta, guerreiro ganha título, fuga de região destruída, NPC vira mestre, muda de reino, morte de figura importante com consequências, sair e voltar da região, salvar e carregar tudo
 
 ## Etapa 10 — Catálogo, revisão e acabamento (21, 22, 28)
 

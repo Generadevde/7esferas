@@ -52,3 +52,30 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E2-21 | Pedido 12/12 (HUD) | Mapa do mundo só com o explorado | interface/tela_mapa.gd, mundo/exploracao.gd, imagem_mundo.gd | feito | teste: teste_exploracao_revela_e_salva, teste_imagem_do_mundo; foto: mapa |
 | E2-22 | Pedido 12/12 (HUD) | Tirar a tela de carregar da Godot; telas do próprio jogo | assets/splash.png, interface/tela_carregando.gd | feito | foto: hud (01) |
 | E2-23 | Pedido 12/12 (HUD) | Missões do mundo (que aparecem no rastreador) | nucleo/missoes.gd | parcial (as missões chegam com os eventos, etapa 9; hoje mostra a ambição) | teste: teste_missao_mostra_ambicao_sem_missoes |
+
+## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
+
+Já existe e foi preservado: personalidade com coragem, crueldade e
+agressividade (pessoas/gerador_pessoas.gd), IA de luta que poupa ou acaba
+com o derrotado e foge (pessoas/controle_ia.gd), relações hostis
+(pessoas/relacoes.gd), crônica (nucleo/cronica.gd). O resto entra nas etapas
+do plano:
+
+| ID | Seção | Requisito | Etapa | Estado |
+| -- | ----- | --------- | ----- | ------ |
+| IA-03 | 3 | 12 traços de personalidade, editáveis, mudam na vida | 7 | parcial (3 de 12) |
+| IA-04 | 4 | Decisão por pontuação a intervalos, ações com duração e interrupção | 7 | falta |
+| IA-05 | 5 | Caminhos de vida sem classe fixa | 7 | falta |
+| IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | falta |
+| IA-07 | 7 | Procurados e recompensas | 8 | falta |
+| IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | falta |
+| IA-09 | 9 | Guardas e caçadores de recompensa | 8 | falta |
+| IA-10 | 10 | Relações com consequência | 7 | parcial (hostilidade) |
+| IA-11 | 11 | NPC evolui pelas mesmas regras | 7 | parcial (XP e treino por uso já valem para NPC) |
+| IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |
+| IA-13 | 13 | Atividades do dia a dia | 7, 8 | falta |
+| IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | falta |
+| IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | falta |
+| IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | falta |
+| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | falta |
+| IA-19 | 19 | Os 15 testes | 9, 10 | falta |

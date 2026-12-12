@@ -12,7 +12,8 @@ decidiu sozinho.
 3. A especificação completa é `docs/ESPECIFICACAO.md` (o documento "New Begins"
    dele). Segue inteira, com as exceções que estão em REGRAS.md. Os
    complementos: ITENS_OBJETOS_ANIMAIS_ECONOMIA.md, CULTURAS.md,
-   RENOME_FACCOES_EXERCITOS.md e o banco de falas em importar/.
+   RENOME_FACCOES_EXERCITOS.md, IA_MUNDO_VIVO.md (IA e mundo vivo, último documento)
+   e o banco de falas em importar/.
 4. `docs/DIRETRIZ_MESTRA.md` diz como trabalhar enquanto ele viaja: seguir
    sozinho por todas as etapas sem pedir aprovação técnica, não inventar
    conteúdo definitivo, manter a matriz de requisitos (docs/REQUISITOS.md),
