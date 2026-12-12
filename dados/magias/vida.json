@@ -86,6 +86,104 @@
     }
    ],
    "fonte": "Catálogo 064"
+  },
+  {
+   "id": "marca_de_elite",
+   "nome": "Marca de elite",
+   "esfera": "vida",
+   "tipo": "marca",
+   "descricao": "Quem tem a marca dobra os seus atributos.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "meditacao",
+   "inicial": false,
+   "custo": 40,
+   "recarga": 10,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "mao",
+     "visual": "natureza",
+     "duracao": 0.8,
+     "tamanho": 0.3,
+     "circulo": true
+    },
+    {
+     "tipo": "marcar",
+     "alvo": "alvo_mira",
+     "comportamento": "passiva",
+     "atributo1": "todos",
+     "op1": "multiplicar",
+     "valor1": 2.0,
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 12,
+     "simbolo": "peito",
+     "visual": "natureza"
+    }
+   ],
+   "fonte": "REGRAS: exemplos de técnicas"
+  },
+  {
+   "id": "antidoto_universal",
+   "nome": "Antídoto Universal",
+   "esfera": "vida",
+   "tipo": "funcao",
+   "descricao": "Tira os estados ruins e dá um tempo de regeneração.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 18,
+   "recarga": 8,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "efeito",
+     "origem": "si",
+     "visual": "natureza",
+     "cor2": "B8FFC8",
+     "alvo": "si",
+     "cura": 10,
+     "estado": "regenerar",
+     "duracao": 5,
+     "limpar": true
+    }
+   ],
+   "fonte": "Catálogo 065 (sem a resistência temporária)"
+  },
+  {
+   "id": "raizes_famintas",
+   "nome": "Raízes Famintas",
+   "esfera": "vida",
+   "tipo": "funcao",
+   "descricao": "Raízes prendem os inimigos (deixam lentos) e drenam a vida devagar.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 24,
+   "recarga": 10,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "campo",
+     "origem": "mira",
+     "visual": "natureza",
+     "cor": "5C8A3A",
+     "cor2": "C8E89A",
+     "raio": 3.5,
+     "duracao": 5,
+     "intervalo": 0.5,
+     "dano": 4,
+     "estado": "lentidao",
+     "alvos": "inimigos",
+     "cupula": false
+    }
+   ],
+   "fonte": "Catálogo 078"
   }
  ]
 }

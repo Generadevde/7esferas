@@ -11,6 +11,7 @@ var nevoa_base := 0.0024
 var nublado := 0.0           # clima: 0 céu limpo, 1 fechado
 var tinta := Color.WHITE     # magias e eventos globais tingem o céu
 var forca_tinta := 0.0
+var escuridao := 0.0          # magias de ambiente escurecem o mundo
 
 
 func _init() -> void:
@@ -89,19 +90,19 @@ func atualizar() -> void:
 	_apontar(lua, dir_lua)
 	var altura_sol := maxf(dir_sol.y, 0.0)
 	var crep := clampf(1.0 - altura_sol * 3.0, 0.0, 1.0) * clampf(dir_sol.y * 6.0 + 1.0, 0.0, 1.0)
-	sol.light_energy = lerpf(0.0, 1.2, smoothstep(-0.05, 0.25, dir_sol.y)) * (1.0 - nublado * 0.6)
+	sol.light_energy = lerpf(0.0, 1.2, smoothstep(-0.05, 0.25, dir_sol.y)) * (1.0 - nublado * 0.6) * (1.0 - escuridao * 0.85)
 	sol.light_color = Color("ffd9a6").lerp(Color("ff9a5a"), crep * 0.8)
 	sol.visible = sol.light_energy > 0.01
 	lua.light_energy = (1.0 - dia) * 0.28
 	lua.visible = lua.light_energy > 0.01
-	ceu_mat.set_shader_parameter("dia", dia * (1.0 - nublado * 0.35))
+	ceu_mat.set_shader_parameter("dia", dia * (1.0 - nublado * 0.35) * (1.0 - escuridao * 0.8))
 	ceu_mat.set_shader_parameter("crepusculo", crep)
 	ceu_mat.set_shader_parameter("dir_sol", dir_sol)
 	ceu_mat.set_shader_parameter("dir_lua", dir_lua)
 	ceu_mat.set_shader_parameter("nuvens", lerpf(0.3, 0.95, nublado))
 	ceu_mat.set_shader_parameter("tinta_magica", tinta)
 	ceu_mat.set_shader_parameter("forca_tinta", forca_tinta)
-	env.ambient_light_energy = lerpf(0.15, 0.5, dia)
+	env.ambient_light_energy = lerpf(0.15, 0.5, dia) * (1.0 - escuridao * 0.7)
 	env.fog_light_color = Color("eccfa0").lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4)
 	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia)
 	env.glow_intensity = lerpf(0.8, 0.55, dia)

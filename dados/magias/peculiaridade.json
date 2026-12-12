@@ -1,0 +1,271 @@
+{
+ "lista": [
+  {
+   "id": "marca_do_dragao",
+   "nome": "Marca do Dragão",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Dá superforça.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "meditacao",
+   "inicial": false,
+   "custo": 35,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "passiva",
+     "atributo1": "forca",
+     "op1": "multiplicar",
+     "valor1": 3.0,
+     "atributo2": "resistencia",
+     "op2": "multiplicar",
+     "valor2": 1.5,
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 8,
+     "simbolo": "peito",
+     "visual": "fogo",
+     "cor": "E55A2E"
+    }
+   ],
+   "fonte": "REGRAS: exemplos de técnicas; Catálogo 117"
+  },
+  {
+   "id": "marca_da_fenix",
+   "nome": "Marca da Fênix",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Ao morrer, renasce uma vez com metade da vida, numa explosão de fogo.",
+   "raridade": "lendaria",
+   "escala": "area",
+   "aprender": "meditacao",
+   "inicial": false,
+   "custo": 60,
+   "recarga": 600,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "reativa",
+     "gatilho": "ao_morrer",
+     "especial": "renascer",
+     "atributo1": "",
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 4,
+     "simbolo": "aura",
+     "visual": "fogo",
+     "cor": "FF7A2E"
+    }
+   ],
+   "fonte": "Catálogo 118; Seção 26 (Fênix)"
+  },
+  {
+   "id": "pele_de_espelho",
+   "nome": "Pele de Espelho",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Devolve os projéteis que acertariam quem tem a marca.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 30,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "passiva",
+     "especial": "refletir_projeteis",
+     "atributo1": "",
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 20,
+     "dreno": 10,
+     "simbolo": "peito",
+     "visual": "cristal",
+     "cor": "C8E0FF"
+    }
+   ],
+   "fonte": "Catálogo 120; Seção 26 (Espelho)"
+  },
+  {
+   "id": "marca_do_guardiao",
+   "nome": "Marca do Guardião",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Protege os aliados perto: mais defesa e resistência para quem está em volta.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 25,
+   "recarga": 15,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "aura",
+     "atributo1": "defesa",
+     "op1": "multiplicar",
+     "valor1": 1.6,
+     "atributo2": "resistencia",
+     "op2": "multiplicar",
+     "valor2": 1.3,
+     "atributo3": "",
+     "aura_raio": 7,
+     "aura_em": "aliados",
+     "duracao": 0,
+     "dreno": 6,
+     "simbolo": "aura",
+     "visual": "espiritual"
+    }
+   ],
+   "fonte": "Seção 26 (Guardião)"
+  },
+  {
+   "id": "ultima_chama",
+   "nome": "Última Chama",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Com a vida baixa, a força e a agilidade sobem muito.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 20,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "condicional",
+     "quando_vale": "vida_baixa",
+     "quando_valor": 30,
+     "atributo1": "forca",
+     "op1": "multiplicar",
+     "valor1": 1.8,
+     "atributo2": "agilidade",
+     "op2": "multiplicar",
+     "valor2": 1.5,
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 3,
+     "simbolo": "peito",
+     "visual": "fogo",
+     "cor": "FF5A2E"
+    }
+   ],
+   "fonte": "Seção 26 (Última Chama)"
+  },
+  {
+   "id": "devorador",
+   "nome": "Devorador",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Absorve parte do dano de magia recebido como energia.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 25,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "passiva",
+     "especial": "absorver_energia",
+     "atributo1": "",
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 5,
+     "simbolo": "aura",
+     "visual": "vazio"
+    }
+   ],
+   "fonte": "Seção 26 (Devorador)"
+  },
+  {
+   "id": "sangue_de_cristal",
+   "nome": "Sangue de Cristal",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Ao receber dano, ergue uma cúpula de cristal (tem recarga).",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "reativa",
+     "gatilho": "ao_receber_dano",
+     "magia_gatilho": "barreira_prismatica",
+     "recarga_interna": 15,
+     "chance": 100,
+     "atributo1": "",
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 0,
+     "dreno": 6,
+     "simbolo": "peito",
+     "visual": "cristal"
+    }
+   ],
+   "fonte": "Seção 26 (Sangue de Cristal)"
+  },
+  {
+   "id": "pacto_do_inverno",
+   "nome": "Pacto do Inverno",
+   "esfera": "peculiaridade",
+   "tipo": "marca",
+   "descricao": "Uma aura fria deixa os inimigos perto mais lentos.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 25,
+   "recarga": 15,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "marcar",
+     "alvo": "si",
+     "comportamento": "aura",
+     "atributo1": "velocidade",
+     "op1": "multiplicar",
+     "valor1": 0.6,
+     "atributo2": "agilidade",
+     "op2": "multiplicar",
+     "valor2": 0.75,
+     "atributo3": "",
+     "aura_raio": 6,
+     "aura_em": "inimigos",
+     "duracao": 0,
+     "dreno": 7,
+     "simbolo": "aura",
+     "visual": "gelo",
+     "cor": "8FD8FF"
+    }
+   ],
+   "fonte": "Seção 26 (Pacto do Inverno)"
+  }
+ ]
+}

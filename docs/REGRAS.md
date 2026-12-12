@@ -181,6 +181,10 @@ O criador pediu que o Claude decidisse estes pontos (12/12). Ele pode trocar qua
 - **Domínio**: limita o tamanho das áreas (explosão, onda, campo, barreira) conforme a escala da magia; não limita o alcance de projéteis, feixes e teleporte.
 - **Fluxo e carga**: multiplicam o dano. **Força funcional**: decide os choques (projétil contra projétil, feixe contra feixe, contra barreira).
 - **Golpes contínuos** (feixe, campo) machucam sem travar a pessoa a cada toque; golpes de magia não podem ser aparados, só defendidos.
+- **Marca sem energia**: a marca gasta a energia de quem criou; quando essa energia acaba, a marca se desfaz (não passa a gastar a vida, para ninguém morrer sem perceber).
+- **Mente contra vontade**: medo, confusão, controle, provocação, sono e silêncio comparam a força funcional de quem lança com a vontade do alvo (força funcional e percepção). Vontade maior diminui o tempo; muito maior, resiste.
+- **Meditação**: cada tentativa passa 15 minutos no mundo e gasta 5 de energia; com percepção 16 ou mais a pessoa vê quantas peças estão certas. Descobre só magias da própria esfera.
+- **Magias iniciais das outras esferas**: Ancestralidade (Guardião Ancestral, Sussurro do Medo) e Peculiaridade (Marca do Guardião).
 - **Decisões menores da conversa**: um modo só em todos os editores (os documentos falam em três); as 4 opções do jogador na conversa são ações (conversar sobre o lugar, comerciar, chamar para seguir, despedir-se), as falas do NPC vêm do banco; a moeda começa como "Ouro"; barra de magias 1 2 3 4 Q E R.
 
 ## As 10 etapas

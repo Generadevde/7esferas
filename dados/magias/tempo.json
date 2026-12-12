@@ -37,6 +37,145 @@
     }
    ],
    "fonte": "Catálogo 192"
+  },
+  {
+   "id": "prisao_temporal",
+   "nome": "Prisão Temporal",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "Congela o tempo dos inimigos e dos projéteis no campo; quem lança fica de fora.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 40,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "origem": "mira",
+     "visual": "temporal",
+     "raio": 4.5,
+     "fator": 0.0,
+     "duracao": 3.5,
+     "quem": "inimigos",
+     "projeteis": true
+    }
+   ],
+   "fonte": "Catálogo 173"
+  },
+  {
+   "id": "campo_de_lentidao",
+   "nome": "Campo de Lentidão",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "Desacelera o tempo de quem está na área.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 26,
+   "recarga": 14,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "origem": "si",
+     "visual": "temporal",
+     "raio": 7,
+     "fator": 0.4,
+     "duracao": 6,
+     "quem": "inimigos",
+     "projeteis": true
+    }
+   ],
+   "fonte": "Catálogo 181"
+  },
+  {
+   "id": "aceleracao_pessoal",
+   "nome": "Aceleração Pessoal",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "O relógio de quem lança corre mais rápido por um tempo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 22,
+   "recarga": 18,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "visual": "temporal",
+     "fator": 1.6,
+     "duracao": 6,
+     "quem": "si",
+     "projeteis": false
+    }
+   ],
+   "fonte": "Catálogo 179"
+  },
+  {
+   "id": "retorno_de_dez_segundos",
+   "nome": "Retorno de Dez Segundos",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "Guarda o lugar e a vida agora e volta a eles dez segundos depois.",
+   "raridade": "rara",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 35,
+   "recarga": 40,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "tempo",
+     "visual": "temporal",
+     "fator": 1.0,
+     "duracao": 10,
+     "quem": "si",
+     "projeteis": false,
+     "gravar": true
+    }
+   ],
+   "fonte": "Catálogo 174 (lugar e vida; sem desfazer outras coisas)"
+  },
+  {
+   "id": "ataque_do_amanha",
+   "nome": "Ataque do Amanhã",
+   "esfera": "tempo",
+   "tipo": "funcao",
+   "descricao": "Marca o lugar da mira; o golpe acontece ali alguns segundos depois.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 26,
+   "recarga": 8,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "esperar",
+     "origem": "mira",
+     "visual": "temporal",
+     "segundos": 3,
+     "runas": true,
+     "raio_runas": 2.2
+    },
+    {
+     "tipo": "explodir",
+     "visual": "temporal",
+     "cor2": "FFF3C4",
+     "raio": 3.5,
+     "dano": 45,
+     "empurrao": 8,
+     "tremor": 0.8
+    }
+   ],
+   "fonte": "Catálogo 175"
   }
  ]
 }

@@ -34,6 +34,7 @@ var mundo: Mundo
 var luta: Luta
 var estados: Estados
 var conjurador: Conjurador
+var marcas: MarcasPessoa
 var eh_jogador := false
 var raio_alvo := 0.32
 
@@ -99,6 +100,8 @@ func _ready() -> void:
 	add_child(estados)
 	conjurador = Conjurador.new(self)
 	add_child(conjurador)
+	marcas = MarcasPessoa.new(self)
+	add_child(marcas)
 	if ficha.has("atributos"):
 		atributos.restaurar(ficha["atributos"])
 	else:
@@ -517,7 +520,8 @@ func comer(q: float) -> void:
 
 ## Um golpe chegou (soco, chute, magia física…). Devolve o que aconteceu.
 func receber_golpe(info: Dictionary) -> Dictionary:
-	var de: Node = info.get("de")
+	var de_v: Variant = info.get("de")
+	var de: Node = de_v if de_v != null and is_instance_valid(de_v) else null
 	if estado == "morto":
 		return {"resultado": "nada"}
 	if invencivel:
@@ -651,6 +655,12 @@ func _derrotar(por: Node) -> void:
 func morrer(de: Node = null) -> void:
 	if estado == "morto":
 		return
+	# a Marca da Fênix (e parecidas) impede a morte uma vez
+	if marcas and marcas.impedir_morte():
+		atributos.vida = atributos.valor("vida_max") * 0.5
+		_mudar("normal")
+		corpo.tocar("deitado_levantar", 0.1, 1.2, true)
+		return
 	atributos.vida = 0.0
 	if luta:
 		luta.cancelar()
@@ -663,6 +673,10 @@ func morrer(de: Node = null) -> void:
 	remove_from_group("alvos")
 	Barramento.emitir("morte", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": global_position,
 		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1)})
+	if marcas:
+		marcas.limpar_tudo()
+	if estados:
+		estados.limpar()
 	morreu.emit(self)
 
 

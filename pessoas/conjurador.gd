@@ -111,6 +111,8 @@ func motivo(id: String) -> String:
 		return "recarregando"
 	if not pessoa.estado in ["normal", "ar"]:
 		return "ocupado"
+	if pessoa.estados and pessoa.estados.tem("silencio"):
+		return "silenciado"
 	if conjurando():
 		return "conjurando"
 	return ""

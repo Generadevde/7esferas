@@ -41,7 +41,7 @@ func comecar() -> void:
 		no.scale = Vector3.ONE * 0.1
 		no.create_tween().tween_property(no, "scale", Vector3.ONE * raio * 2.0, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	b = {"inst": inst, "tipo": forma, "centro": centro, "raio": raio, "normal": normal, "largura": raio * 2.0, "altura": 3.2,
-		"vida": vida, "vida_max": vida, "no": no, "mat": mat}
+		"vida": vida, "vida_max": vida, "no": no, "mat": mat, "reflete": bool(p.get("reflete", false)), "absorve": float(p.get("absorve", 0.0))}
 	InstanciaMagia.barreiras.append(b)
 	VisualMagia.anel_chao(inst.no_chao(centro), raio * 1.2, inst.cor2(p), 0.5, 0.1, 2.0)
 	inst.som("defesa", centro, 0.0, 0.7)

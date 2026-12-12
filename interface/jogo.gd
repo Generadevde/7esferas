@@ -92,6 +92,11 @@ func _ready() -> void:
 	Barramento.ouvir("dano", _numero_dano)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
+		Projeto.coletor("marcas_lugar", func() -> Array: return MarcaLugar.estado_todas())
+		for dl: Dictionary in Projeto.estado.get("marcas_lugar", []):
+			var ml := MarcaLugar.new()
+			ml.dados = dl.duplicate(true)
+			mundo.entidades.add_child(ml)
 		Projeto.salvo.connect(_ao_salvar)
 	# espera o chão para não cair
 	carregando.definir("Desenhando o chão…", 0.34)
@@ -243,6 +248,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		hud.avisar("O inventário chega junto com os itens", 2.0)
 	elif e.is_action_pressed("grimorio"):
 		abrir_tela("grimorio")
+	elif e.is_action_pressed("meditar"):
+		abrir_tela("meditacao")
 	elif e.is_action_pressed("editor") and pronto and modo == "jogo":
 		Projeto.salvar_jogo()
 		TelaEditores.voltar_para_jogo = true
@@ -278,6 +285,13 @@ func abrir_tela(tipo: String) -> void:
 			var p := TelaPersonagem.new()
 			p.jogador = jogador
 			t = p
+		"meditacao":
+			if jogador.estado != "normal" or not jogador.is_on_floor() or jogador.em_combate > 0.0:
+				hud.avisar("Não dá para meditar agora", 1.5)
+				return
+			var md := TelaMeditacao.new()
+			md.jogador = jogador
+			t = md
 		"grimorio":
 			var g := TelaGrimorio.new()
 			g.jogador = jogador

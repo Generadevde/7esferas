@@ -68,14 +68,14 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 4 — Marcas, meditação e efeitos avançados (11, 12, 26)
 
-- [ ] Aba Marcas: passiva, condicional, reativa, acumulativa, aura, transformadora, vinculada, híbrida; slot, permanência, transferência, evolução, herança; modificadores por fonte
-- [ ] Marcas em si, em outros e em lugares; gastam energia do criador; somem quando ele morre
-- [ ] Marca de elite, Marca do dragão e os exemplos da seção 26
-- [ ] Meditação: tela, tentar ordens de peças, custo de tempo, dica com 2 peças certas no lugar (com mais percepção mostra quantas estão certas), descobrir; ensinar; tomos
-- [ ] Cancelar marca à distância pela tela de magias
-- [ ] Efeitos: temporal (relógios locais, congelar, acelerar, gravar/restaurar, ecos, ataques futuros, desfazer ataque), espacial (teleporte, portal, troca, gravidade, buraco negro), mental (medo, confusão, controle, ilusão por observador), invocação (criaturas, clones, armas, estruturas), atributos (fórmulas), sobre poderes (copiar, bloquear, roubar, refletir, absorver, cancelar), ambiente (clima, luz, névoa, temperatura)
-- [ ] Gatilhos e condições (E/OU/NÃO), encadeamento com limites, interações (barreira, absorção, fusão, reflexão, conversão)
-- [ ] Poderes do catálogo que esses módulos permitem
+- [x] Marcas (tipo "marca" no editor de magias, peça Marcar): passiva, condicional, reativa, acumulativa, aura, transformadora; permanente ou com duração; modificadores por fonte — falta: vinculada, híbrida, slot, transferência, evolução e herança
+- [x] Marcas em si, em outros e em lugares; gastam energia do criador; somem quando ele morre
+- [x] Marca de elite, Marca do dragão e os exemplos da seção 26 (Fênix, Espelho, Guardião, Devorador, Última Chama, Sangue de Cristal, Pacto do Inverno)
+- [x] Meditação: tela, tentar ordens de peças, custo de tempo, dica com 2 peças certas no lugar (com mais percepção mostra quantas estão certas), descobrir; ensinar (Meditacao.ensinar; pelo diálogo na etapa 7) — tomos com os itens (etapa 8)
+- [x] Cancelar marca à distância pela tela de magias
+- [x] Efeitos: temporal (relógios locais, congelar, acelerar, gravar/restaurar, ecos, ataques futuros, desfazer ataque), espacial (teleporte, portal, troca, gravidade, buraco negro), mental (medo, confusão, controle, ilusão por observador), invocação (criaturas, clones, armas, estruturas), atributos (fórmulas), sobre poderes (copiar, bloquear, roubar, refletir, absorver, cancelar), ambiente (clima, luz, névoa, temperatura) — feito: relógios locais, congelar/acelerar, gravar/restaurar, ataque futuro, portal, troca, gravidade, buraco negro, medo, confusão, controle, provocação, sono, silêncio, invocação (espírito, cópia, guerreiro, ilusão), atributos por tempo, refletir, absorver, anular, céu/luz/nuvens; falta: ecos de batalha, desfazer ataque, ilusão por observador, copiar/roubar poder
+- [x] Gatilhos e condições (E/OU/NÃO), encadeamento com limites, interações (barreira, absorção, reflexão, choque) — falta: fusão e conversão
+- [x] Poderes do catálogo que esses módulos permitem (52 magias no total)
 
 ## Etapa 5 — Editor de mundo: terra, água e céu (03, 04, 05, 07 parte, 08)
 

@@ -38,6 +38,9 @@ var _ativas: Array = []
 var _grupos: Array = []
 var _acabou := false
 var _rng := RandomNumberGenerator.new()
+## Limite de peças por magia (ramos e repetições não podem crescer sem fim).
+const LIMITE_PECAS := 300
+var _pecas_iniciadas := 0
 
 
 static func lancar(quem: Node3D, definicao: Dictionary, ponto: Vector3, alvo: Node3D = null) -> InstanciaMagia:
@@ -115,7 +118,9 @@ func _comecar_grupo(i: int, ctx: Dictionary) -> void:
 	_grupos.append(grupo)
 	for k in range(i, int(grupo["fim"]) + 1):
 		grupo["restantes"] = int(grupo["restantes"]) + 1
-		var peca := PecaMagia.criar(str(pecas[k]["tipo"]))
+		_pecas_iniciadas += 1
+		var ok := _pecas_iniciadas <= LIMITE_PECAS and condicao_ok(pecas[k], ctx)
+		var peca := PecaMagia.criar(str(pecas[k]["tipo"])) if ok else PecaMagia.new()
 		peca.inst = self
 		peca.p = pecas[k]
 		peca.indice = k
@@ -215,6 +220,44 @@ func presa_ao_dono() -> bool:
 
 # ---------------------------------------------------------------- ajuda para as peças
 
+## As condições da peça (E/OU/NÃO). Sem condição, sempre vale.
+func condicao_ok(p: Dictionary, ctx: Dictionary) -> bool:
+	var c1 := str(p.get("condicao", ""))
+	if c1 == "":
+		return true
+	var r := _condicao(c1, float(p.get("condicao_valor", 0.0)), str(p.get("condicao_estado", "")), ctx)
+	var c2 := str(p.get("condicao2", ""))
+	if c2 != "":
+		var r2 := _condicao(c2, float(p.get("condicao2_valor", 0.0)), str(p.get("condicao_estado", "")), ctx)
+		r = (r and r2) if str(p.get("combinar", "e")) == "e" else (r or r2)
+	return not r if bool(p.get("negar", false)) else r
+
+
+func _condicao(tipo: String, valor: float, estado: String, ctx: Dictionary) -> bool:
+	var pe := dono as Pessoa
+	var alvo: Node3D = ctx.get("alvo") if ctx.get("alvo") != null and is_instance_valid(ctx.get("alvo")) else alvo_mira
+	match tipo:
+		"vida_baixa":
+			return pe != null and pe.atributos.vida / maxf(1.0, pe.atributos.valor("vida_max")) * 100.0 < valor
+		"energia_baixa":
+			return pe != null and pe.atributos.energia / maxf(1.0, pe.atributos.valor("energia_max")) * 100.0 < valor
+		"noite":
+			return Relogio.claridade() < 0.3
+		"dia":
+			return Relogio.claridade() >= 0.3
+		"em_combate":
+			return pe != null and pe.em_combate > 0.0
+		"chance":
+			return _rng.randf() * 100.0 < valor
+		"alvo_com_estado":
+			return alvo is Pessoa and (alvo as Pessoa).estados.tem(estado)
+		"alvo_perto":
+			return alvo != null and is_instance_valid(alvo) and alvo.global_position.distance_to(dono.global_position) <= valor
+		"alvo_longe":
+			return alvo != null and is_instance_valid(alvo) and alvo.global_position.distance_to(dono.global_position) > valor
+	return true
+
+
 func cor(p: Dictionary) -> Color:
 	return Magias.cor(def, p, "cor")
 
@@ -302,6 +345,8 @@ func alvos_em_raio(centro: Vector3, raio: float, quem := "inimigos", incluir_don
 			continue
 		if a == dono and not incluir_dono and quem != "aliados":
 			continue
+		if a is Pessoa and dono is Pessoa and a != dono and Relacoes.lider(a as Pessoa) == dono and quem == "inimigos":
+			continue
 		if a is Pessoa and not (a as Pessoa).viva():
 			continue
 		if quem == "aliados" and a != dono:
@@ -318,9 +363,14 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 	if a == null or not is_instance_valid(a) or not a.has_method("receber_golpe"):
 		return false
 	var d := dano * mult_dano()
-	var info := {"de": dono, "dano": d, "dir": dir, "empurrao": empurrao, "tipo": "magia", "efeito": "nenhum",
+	var info := {"de": dono if is_instance_valid(dono) else null, "dano": d, "dir": dir, "empurrao": empurrao, "tipo": "magia", "efeito": "nenhum",
 		"forte": d > 18.0, "magia": true, "ponto": ponto, "leve": leve}
 	var r: Dictionary = a.call("receber_golpe", info)
+	if a is Pessoa and (a as Pessoa).marcas:
+		var absorve := (a as Pessoa).marcas.especial("absorver_energia")
+		if not absorve.is_empty():
+			var pa0 := a as Pessoa
+			pa0.atributos.energia = minf(pa0.atributos.valor("energia_max"), pa0.atributos.energia + float(r.get("dano", d)) * 0.4)
 	var res := str(r.get("resultado", ""))
 	if res in ["esquivou", "nada"]:
 		return false
@@ -339,11 +389,11 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 
 ## Quem o segmento de a até b atravessa (projéteis rápidos não passam por dentro
 ## sem acertar). Devolve [[distância desde a, alvo, ponto], …] em ordem.
-func alvos_no_segmento(a: Vector3, b: Vector3, raio: float) -> Array:
+func alvos_no_segmento(a: Vector3, b: Vector3, raio: float, incluir_dono := false) -> Array:
 	var r: Array = []
 	for n: Node in get_tree().get_nodes_in_group("alvos"):
 		var al := n as Node3D
-		if al == null or al == dono or (al is Pessoa and not (al as Pessoa).viva()):
+		if al == null or (al == dono and not incluir_dono) or (al is Pessoa and not (al as Pessoa).viva()):
 			continue
 		var ra := float(al.get("raio_alvo")) if al.get("raio_alvo") != null else 0.3
 		var esc := (al as Pessoa).escala() if al is Pessoa else 1.0

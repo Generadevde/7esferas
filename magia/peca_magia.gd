@@ -39,6 +39,24 @@ static func criar(tipo: String) -> PecaMagia:
 			return PecaCorrente.new()
 		"efeito":
 			return PecaEfeito.new()
+		"marcar":
+			return PecaMarcar.new()
+		"esperar":
+			return PecaEsperar.new()
+		"tempo":
+			return PecaTempo.new()
+		"portal":
+			return PecaPortal.new()
+		"trocar":
+			return PecaTrocar.new()
+		"gravidade":
+			return PecaGravidade.new()
+		"invocar":
+			return PecaInvocar.new()
+		"anular":
+			return PecaAnular.new()
+		"ambiente":
+			return PecaAmbiente.new()
 	return PecaMagia.new()
 
 

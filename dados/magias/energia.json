@@ -494,6 +494,106 @@
     }
    ],
    "fonte": "Catálogo 028"
+  },
+  {
+   "id": "reflexo_radiante",
+   "nome": "Reflexo Radiante",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Um escudo que devolve os projéteis para quem lançou.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 22,
+   "recarga": 10,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "barreira",
+     "origem": "si",
+     "visual": "cristal",
+     "cor2": "FFF3C4",
+     "forma": "parede",
+     "raio": 1.6,
+     "duracao": 4,
+     "vida": 200,
+     "segue": false,
+     "reflete": true
+    }
+   ],
+   "fonte": "Catálogo 025"
+  },
+  {
+   "id": "escudo_de_absorcao",
+   "nome": "Escudo de Absorção",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Converte parte do dano de magia que bate na cúpula em energia.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 20,
+   "recarga": 14,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "barreira",
+     "origem": "si",
+     "visual": "plasma",
+     "cor2": "clara",
+     "forma": "cupula",
+     "raio": 2.3,
+     "duracao": 6,
+     "vida": 120,
+     "segue": true,
+     "absorve": 50
+    }
+   ],
+   "fonte": "Catálogo 012"
+  },
+  {
+   "id": "eclipse_negro",
+   "nome": "Eclipse Negro",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Escurece a região e cria uma aura escura em quem lança.",
+   "raridade": "rara",
+   "escala": "regiao",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 45,
+   "recarga": 40,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "ambiente",
+     "visual": "sombra",
+     "cor": "2A1F3A",
+     "tinta": 0.7,
+     "escurecer": 0.75,
+     "nuvens": 0.4,
+     "duracao": 12
+    },
+    {
+     "tipo": "marcar",
+     "quando": "junto",
+     "alvo": "si",
+     "comportamento": "passiva",
+     "atributo1": "agilidade",
+     "op1": "multiplicar",
+     "valor1": 1.2,
+     "atributo2": "",
+     "atributo3": "",
+     "duracao": 12,
+     "dreno": 0,
+     "simbolo": "aura",
+     "visual": "sombra",
+     "cor": "3A2A5A"
+    }
+   ],
+   "fonte": "Catálogo 010 (sem reduzir a visão dos inimigos)"
   }
  ]
 }

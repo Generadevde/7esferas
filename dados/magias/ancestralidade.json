@@ -1,0 +1,156 @@
+{
+ "lista": [
+  {
+   "id": "guardiao_ancestral",
+   "nome": "Guardião Ancestral",
+   "esfera": "ancestralidade",
+   "tipo": "funcao",
+   "descricao": "Conjura um espírito que protege quem lançou por um tempo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 30,
+   "recarga": 35,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "chao",
+     "visual": "espiritual",
+     "duracao": 0.6,
+     "tamanho": 0.4,
+     "circulo": true,
+     "particulas": true
+    },
+    {
+     "tipo": "invocar",
+     "visual": "espiritual",
+     "quantidade": 1,
+     "forma": "espirito",
+     "forca_relativa": 0.8,
+     "duracao": 30,
+     "distancia": 2.5
+    }
+   ],
+   "fonte": "Catálogo 090"
+  },
+  {
+   "id": "sussurro_do_medo",
+   "nome": "Sussurro do Medo",
+   "esfera": "ancestralidade",
+   "tipo": "funcao",
+   "descricao": "Quem é pego fica com medo e foge.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": true,
+   "custo": 22,
+   "recarga": 12,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "onda",
+     "origem": "chao",
+     "visual": "sombra",
+     "cor": "8E7CC3",
+     "cor2": "D8C8FF",
+     "raio": 8,
+     "velocidade": 14,
+     "dano": 2,
+     "empurrao": 1,
+     "altura": 1.6,
+     "estado": "medo"
+    }
+   ],
+   "fonte": "Catálogo 095"
+  },
+  {
+   "id": "copia_ilusoria",
+   "nome": "Cópia Ilusória",
+   "esfera": "ancestralidade",
+   "tipo": "funcao",
+   "descricao": "Uma cópia sem força que distrai os inimigos e some no primeiro golpe.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 18,
+   "recarga": 15,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "invocar",
+     "visual": "espiritual",
+     "quantidade": 2,
+     "forma": "ilusao",
+     "duracao": 12,
+     "distancia": 2
+    }
+   ],
+   "fonte": "Catálogo 097"
+  },
+  {
+   "id": "silencio_mental",
+   "nome": "Silêncio Mental",
+   "esfera": "ancestralidade",
+   "tipo": "funcao",
+   "descricao": "O alvo não consegue usar magia por um tempo.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 20,
+   "recarga": 10,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "lancar",
+     "origem": "mao",
+     "visual": "sombra",
+     "cor": "9B6CD8",
+     "cor2": "E8D8FF",
+     "velocidade": 34,
+     "alcance": 40,
+     "tamanho": 0.25,
+     "dano": 2,
+     "empurrao": 0,
+     "estado": "silencio"
+    }
+   ],
+   "fonte": "Catálogo 110"
+  },
+  {
+   "id": "comando_do_soberano",
+   "nome": "Comando do Soberano",
+   "esfera": "ancestralidade",
+   "tipo": "funcao",
+   "descricao": "Assume o controle de quem está na mira: ele luta do seu lado por um tempo.",
+   "raridade": "lendaria",
+   "escala": "area",
+   "aprender": "meditacao",
+   "inicial": false,
+   "custo": 60,
+   "recarga": 45,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "condensar",
+     "origem": "olhos",
+     "visual": "espiritual",
+     "cor": "9B6CD8",
+     "duracao": 0.8,
+     "tamanho": 0.15
+    },
+    {
+     "tipo": "efeito",
+     "visual": "espiritual",
+     "alvo": "alvo_mira",
+     "estado": "controlado",
+     "duracao": 8
+    }
+   ],
+   "fonte": "Catálogo 094"
+  }
+ ]
+}

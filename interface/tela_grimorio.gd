@@ -16,6 +16,7 @@ var _slots: Array = []
 var _sel := ""
 var _todas := false
 var _grupo := ButtonGroup.new()
+var _marcas_box: VBoxContainer
 
 
 func _init() -> void:
@@ -64,6 +65,13 @@ func montar() -> void:
 	_detalhe.bbcode_enabled = true
 	_detalhe.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dir.add_child(_detalhe)
+	var lm := Label.new()
+	lm.text = "Marcas que você pôs (cancelar de qualquer distância):"
+	lm.add_theme_color_override("font_color", Config.DOURADO)
+	dir.add_child(lm)
+	_marcas_box = VBoxContainer.new()
+	dir.add_child(_marcas_box)
+	_mostrar_marcas()
 	_aprender = Button.new()
 	_aprender.text = "Aprender (teste)"
 	_aprender.visible = false
@@ -98,6 +106,37 @@ func montar() -> void:
 	else:
 		_nome.text = "Nenhuma magia ainda"
 		_detalhe.text = "[color=#b8b0a0]As magias se aprendem com alguém que ensina ou se descobrem meditando.[/color]"
+
+
+func _mostrar_marcas() -> void:
+	for c: Node in _marcas_box.get_children():
+		c.queue_free()
+	var lista := MarcasPessoa.criadas_por(str(jogador.ficha.get("id", "")))
+	if lista.is_empty():
+		var l := Label.new()
+		l.text = "nenhuma"
+		l.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
+		_marcas_box.add_child(l)
+		return
+	for it: Dictionary in lista:
+		var m: Dictionary = it["marca"]
+		var h := HBoxContainer.new()
+		var l2 := Label.new()
+		var onde := "num lugar" if it.has("lugar") else ("em você" if it.get("portador") == jogador else "em " + str((it["portador"] as Pessoa).ficha.get("nome", "")))
+		l2.text = "%s — %s" % [m.get("nome", ""), onde]
+		l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l2)
+		var b := Button.new()
+		b.text = "Cancelar"
+		b.pressed.connect(func() -> void:
+			if it.has("lugar"):
+				(it["lugar"] as MarcaLugar).desfazer()
+			else:
+				(it["portador"] as Pessoa).marcas.remover(str(m["uid"]), "cancelada")
+			Sons.tocar("fechar")
+			_mostrar_marcas.call_deferred())
+		h.add_child(b)
+		_marcas_box.add_child(h)
 
 
 func _ids() -> Array:

@@ -9,8 +9,23 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 - Etapa 2 (luta, atributos, morte, fome e HUD novo) — pronta e testada em 12/12/2026.
 - Etapa 3 (magia e editor de funções) — quase toda pronta (12/12/2026); falta a
   linha do tempo com scrub e o som escolhido por fase (ver PLANO).
-- Próximo: etapa 4 (Marcas, meditação, efeitos avançados).
+- Etapa 4 (Marcas, meditação, efeitos avançados) — pronta no essencial (12/12/2026);
+  o que falta está anotado no PLANO.
+- Próximo: etapa 5 (editor de mundo: terra, água e céu).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 4 — o que existe
+
+- Peças novas: Marcar, Esperar, Tempo, Portal, Trocar lugar, Gravidade,
+  Invocar, Anular, Ambiente; condições em todas as peças (E/OU/NÃO) e limite
+  de 300 peças por magia.
+- magia/marcas.gd (MarcasPessoa: na ficha "marcas", mods por fonte
+  "marca_<uid>", dreno do criador, gatilhos, aura, Fênix, espelho, absorver),
+  magia/marca_lugar.gd (salva no coletor "marcas_lugar").
+- magia/meditacao.gd + interface/tela_meditacao.gd (tecla T).
+- Estados de mente com vontade; Relacoes.lider (invocados e controlados).
+- Tempo: PecaTempo.zonas (projéteis consultam), Relogio.locais.
+- Testes: teste_marcas.gd (10). Roteiro de fotos: etapa4 (PARTE=…).
 
 ## Etapa 3 — o que existe
 

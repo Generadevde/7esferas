@@ -1,5 +1,8 @@
 class_name PecaEfeito
 extends PecaMagia
+
+const RUINS := ["queimadura", "veneno", "gelo", "atordoar", "fraqueza", "lentidao", "sangramento", "medo", "confuso",
+	"controlado", "provocado", "sono", "silencio"]
 ## Efeito direto: cura, devolve energia ou põe um estado (bom ou ruim) em si
 ## mesmo, nos aliados perto ou em quem está na mira.
 
@@ -29,8 +32,20 @@ func comecar() -> void:
 			inst.curar(pa, cura)
 		if energia > 0.0:
 			pa.atributos.energia = minf(pa.atributos.valor("energia_max"), pa.atributos.energia + energia)
+		if bool(p.get("limpar", false)) and pa.estados:
+			for e: String in pa.estados.ativos.keys():
+				if e in PecaEfeito.RUINS:
+					pa.estados.tirar(e)
 		if est != "" and pa.estados:
 			pa.estados.por(est, inst.dono, float(p.get("duracao", 8.0)))
+		var atr := str(p.get("atributo", ""))
+		if atr != "":
+			var fonte := "efeito_%d_%d" % [inst.get_instance_id(), indice]
+			pa.atributos.por_mod(fonte, atr, str(p.get("op", "multiplicar")), float(p.get("valor", 1.5)))
+			var alvo_ref := pa
+			pa.get_tree().create_timer(float(p.get("duracao", 8.0)), false).timeout.connect(func() -> void:
+				if is_instance_valid(alvo_ref):
+					alvo_ref.atributos.tirar_mod(fonte))
 		acertou = true
 		VisualMagia.coluna(pa.global_position, inst.cor2(p), 2.2, 0.5)
 		var sobe := VisualMagia.particulas(24, 1.0, 0.12, inst.cor2(p).lerp(Color.WHITE, 0.4), Color(inst.cor(p), 0))

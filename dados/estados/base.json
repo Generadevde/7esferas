@@ -126,6 +126,95 @@
    "dano_por_segundo": 3,
    "acumula": 4,
    "mods": []
+  },
+  {
+   "id": "medo",
+   "nome": "Medo",
+   "cor": "8E7CC3",
+   "duracao": 4,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "mental": true
+  },
+  {
+   "id": "confuso",
+   "nome": "Confuso",
+   "cor": "D6409F",
+   "duracao": 4,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "precisao",
+     "op": "multiplicar",
+     "valor": 0.5
+    }
+   ],
+   "mental": true
+  },
+  {
+   "id": "controlado",
+   "nome": "Controlado",
+   "cor": "9B6CD8",
+   "duracao": 6,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "mental": true
+  },
+  {
+   "id": "provocado",
+   "nome": "Provocado",
+   "cor": "E5484D",
+   "duracao": 5,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "mental": true
+  },
+  {
+   "id": "sono",
+   "nome": "Sono",
+   "cor": "7FA8D8",
+   "duracao": 4,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "mental": true,
+   "atordoa": true,
+   "acorda_com_dano": true
+  },
+  {
+   "id": "silencio",
+   "nome": "Silêncio",
+   "cor": "B0B0B0",
+   "duracao": 4,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [],
+   "mental": true,
+   "silencia": true
+  },
+  {
+   "id": "pressa",
+   "nome": "Pressa",
+   "cor": "D4B13A",
+   "duracao": 6,
+   "dano_por_segundo": 0,
+   "acumula": 1,
+   "mods": [
+    {
+     "atributo": "velocidade",
+     "op": "multiplicar",
+     "valor": 1.5
+    },
+    {
+     "atributo": "agilidade",
+     "op": "multiplicar",
+     "valor": 1.4
+    }
+   ]
   }
  ]
 }

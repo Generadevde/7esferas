@@ -221,7 +221,8 @@ func _botao_esfera(id: String, nome: String, cor: Color) -> void:
 
 
 func _pecas_ordenadas() -> Array:
-	var ordem := ["condensar", "lancar", "explodir", "feixe", "onda", "campo", "barreira", "avancar", "orbitais", "corrente", "efeito"]
+	var ordem := ["condensar", "lancar", "explodir", "feixe", "onda", "campo", "barreira", "avancar", "orbitais", "corrente", "efeito",
+		"marcar", "esperar", "tempo", "portal", "trocar", "gravidade", "invocar", "anular", "ambiente"]
 	var r: Array = []
 	for id: String in ordem:
 		var pd := Magias.peca_def(id)
@@ -492,6 +493,14 @@ func _props_peca(i: int) -> void:
 				_campo_bool(str(prm["nome"]), id, i)
 			"cor":
 				_campo_cor(str(prm["nome"]), id, i, str(prm.get("dica", "")))
+			"magia":
+				var ids: Array = [""]
+				var nomes: Array = ["nenhuma"]
+				for dm: Dictionary in Registro.todos("magias"):
+					if str(dm["id"]) != str(def.get("id", "")):
+						ids.append(str(dm["id"]))
+						nomes.append(str(dm.get("nome", dm["id"])))
+				_campo_escolha(str(prm["nome"]), id, ids, nomes, i, str(prm.get("dica", "")))
 
 
 func _nome_opcao(o: String) -> String:

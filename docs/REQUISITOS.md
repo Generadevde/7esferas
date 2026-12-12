@@ -74,6 +74,26 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E3-15 | Catálogo | Poderes que os módulos permitem: 001, 002, 003, 004, 005 (parcial), 008, 009, 013, 015, 024 (parcial), 028, 031, 032, 045 (parcial), 061, 062, 064, 145, 146, 151, 161, 192 | dados/magias | feito | teste: todas válidas |
 | E3-16 | ESPEC 12 | Barreira segura projéteis e feixes | magia/pecas/peca_barreira.gd | feito | teste: teste_barreira_segura_projetil |
 
+## Etapa 4 — Marcas, meditação e efeitos avançados
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E4-01 | REGRAS (marca) | Marca em si, em outros, em lugares; gasta energia do criador; some quando ele morre | magia/marcas.gd, marca_lugar.gd, pecas/peca_marcar.gd | feito | teste: teste_marca_de_elite_dobra_e_some_quando_o_criador_morre |
+| E4-02 | ESPEC 26 | Tipos: passiva, condicional, reativa, acumulativa, aura, transformadora | magia/marcas.gd | feito | teste: teste_marca_condicional_e_fenix; foto: etapa4 |
+| E4-03 | ESPEC 26 | Vinculada, híbrida, slot, transferência, evolução, herança | — | falta | — |
+| E4-04 | ESPEC 26 | Salvar e carregar sem duplicar bônus | marcas.gd (mods por fonte) | feito | teste: teste_marca_salva_sem_duplicar |
+| E4-05 | REGRAS (decisões) | Cancelar marca de qualquer distância | interface/tela_grimorio.gd | feito | tela K |
+| E4-06 | REGRAS (meditação) | Tentar ordens; vibra com 2 certas; percepção mostra quantas; descobre | magia/meditacao.gd, tela_meditacao.gd | feito | teste: teste_meditacao_descobre_e_da_pista; foto: etapa4 (09) |
+| E4-07 | ESPEC 11/12 | Tempo local: congelar/desacelerar pessoas e projéteis, acelerar, gravar/restaurar, ataque futuro | pecas/peca_tempo.gd, peca_esperar.gd | feito | teste: teste_tempo_congela_projeteis_e_pessoas; foto: etapa4 (02) |
+| E4-08 | ESPEC 11/12 | Ecos de batalha, desfazer ataque | — | falta | — |
+| E4-09 | ESPEC 11 | Espacial: portal, troca, gravidade | pecas/peca_portal.gd, peca_trocar.gd, peca_gravidade.gd | feito | foto: etapa4 (06, 07) |
+| E4-10 | ESPEC 11 / REGRAS | Mente (medo, confusão, controle, provocação, sono, silêncio) contra a vontade | magia/estados.gd, controle_ia.gd, relacoes.gd | feito | teste: teste_mente_vontade_resiste |
+| E4-11 | ESPEC 11 | Invocação (espírito, cópia, guerreiro, ilusão) do lado de quem chamou | pecas/peca_invocar.gd | feito | teste: teste_invocacao_luta_do_lado_de_quem_chamou; foto: etapa4 (03) |
+| E4-12 | ESPEC 11/12 | Sobre poderes: anular, refletir, absorver | peca_anular.gd, peca_lancar.gd, peca_barreira.gd, marcas.gd | feito | testes: teste_anular_desfaz_o_mais_fraco, teste_espelho_devolve_o_projetil |
+| E4-13 | ESPEC 11 | Copiar, roubar, fusão, conversão | — | falta | — |
+| E4-14 | ESPEC 11 | Ambiente: céu, luz, nuvens | pecas/peca_ambiente.gd, mundo/ceu.gd | feito | foto: etapa4 (08) |
+| E4-15 | ESPEC 12 | Condições E/OU/NÃO; limite de execuções | instancia_magia.gd (condicao_ok, LIMITE_PECAS) | feito | teste: teste_condicao_e_nao |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

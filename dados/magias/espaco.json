@@ -140,6 +140,107 @@
     }
    ],
    "fonte": "Catálogo 161"
+  },
+  {
+   "id": "portal_gemeo",
+   "nome": "Portal Gêmeo",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Duas entradas ligadas que levam pessoas e projéteis de uma para a outra.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 18,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "portal",
+     "visual": "cosmica",
+     "cor2": "clara",
+     "duracao": 10,
+     "raio": 1.3,
+     "distancia_frente": 3
+    }
+   ],
+   "fonte": "Catálogo 147"
+  },
+  {
+   "id": "troca_instantanea",
+   "nome": "Troca Instantânea",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Troca de lugar com quem está na mira.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 16,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "trocar",
+     "visual": "vazio",
+     "alcance": 30
+    }
+   ],
+   "fonte": "Catálogo 148"
+  },
+  {
+   "id": "gravidade_invertida",
+   "nome": "Gravidade Invertida",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Numa área, a gravidade puxa para cima.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 24,
+   "recarga": 10,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "gravidade",
+     "origem": "mira",
+     "visual": "cosmica",
+     "raio": 4,
+     "forca": 9,
+     "duracao": 3,
+     "dano": 0,
+     "quem": "todos"
+    }
+   ],
+   "fonte": "Catálogo 149"
+  },
+  {
+   "id": "pressao_gravitacional",
+   "nome": "Pressão Gravitacional",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Força para baixo numa área: prende e machuca.",
+   "raridade": "comum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 28,
+   "recarga": 12,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "gravidade",
+     "origem": "mira",
+     "visual": "vazio",
+     "raio": 4.5,
+     "forca": -14,
+     "duracao": 3.5,
+     "dano": 8,
+     "quem": "inimigos"
+    }
+   ],
+   "fonte": "Catálogo 160"
   }
  ]
 }

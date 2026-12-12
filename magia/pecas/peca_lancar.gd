@@ -99,6 +99,10 @@ func processar(dt: float) -> void:
 
 
 func _mover(pr: Dictionary, dt: float) -> void:
+	# zonas de tempo de outras magias desaceleram (ou param) o projétil
+	dt *= PecaTempo.fator_em(pr["pos"], inst)
+	if dt <= 0.0001:
+		return
 	pr["t"] = float(pr["t"]) + dt
 	var mov := str(p.get("movimento", "reto"))
 	var vel: Vector3 = pr["vel"]
@@ -149,7 +153,14 @@ func _mover(pr: Dictionary, dt: float) -> void:
 		if b["inst"] == inst or float(b["vida"]) <= 0.0:
 			continue
 		if PecaBarreira.dentro(b, novo, float(pr["raio"])) != PecaBarreira.dentro(b, antes, float(pr["raio"])) or PecaBarreira.cruza(b, antes, novo):
-			PecaBarreira.levar(b, float(pr["dano"]) * inst.mult_dano(), novo)
+			var dano_b := float(pr["dano"]) * inst.mult_dano()
+			if float(b.get("absorve", 0.0)) > 0.0 and (b["inst"] as InstanciaMagia).dono is Pessoa:
+				var dono_b := (b["inst"] as InstanciaMagia).dono as Pessoa
+				dono_b.atributos.energia = minf(dono_b.atributos.valor("energia_max"), dono_b.atributos.energia + dano_b * float(b["absorve"]) / 100.0)
+			if bool(b.get("reflete", false)):
+				_refletir(pr, antes, (b["inst"] as InstanciaMagia).dono)
+				return
+			PecaBarreira.levar(b, dano_b, novo)
 			_impacto(pr, novo, null, false)
 			return
 	# choque com projéteis de outras magias (pelo caminho do quadro)
@@ -163,12 +174,17 @@ func _mover(pr: Dictionary, dt: float) -> void:
 				return
 	# pessoas (pelo caminho todo do quadro)
 	var atingidos: Dictionary = pr["atingidos"]
-	for par: Array in inst.alvos_no_segmento(antes, novo, float(pr["raio"])):
+	for par: Array in inst.alvos_no_segmento(antes, novo, float(pr["raio"]), pr.has("refletido_por")):
 		var a: Node3D = par[1]
 		if atingidos.has(a.get_instance_id()):
 			continue
 		atingidos[a.get_instance_id()] = true
 		var ponto: Vector3 = par[2]
+		if a is Pessoa and (a as Pessoa).marcas and not (a as Pessoa).marcas.especial("refletir_projeteis").is_empty():
+			_refletir(pr, antes, a)
+			return
+		if pr.has("refletido_por") and a == pr["refletido_por"]:
+			continue
 		var ok := inst.acertar(a, float(pr["dano"]), vel.normalized(), float(p.get("empurrao", 2.0)), p, ponto)
 		if ok:
 			acertou = true
@@ -180,6 +196,21 @@ func _mover(pr: Dictionary, dt: float) -> void:
 			return
 	if float(pr["dist"]) >= float(p.get("alcance", 60.0)):
 		_impacto(pr, novo, null, false, true)
+
+
+## Uma barreira-espelho ou a Marca do Espelho devolve o projétil: ele volta e
+## passa a não acertar quem refletiu (mas acerta quem lançou).
+func _refletir(pr: Dictionary, onde: Vector3, quem: Node3D) -> void:
+	pr["vel"] = -(pr["vel"] as Vector3)
+	pr["pos"] = onde
+	pr["base"] = onde
+	pr["refletido_por"] = quem
+	pr["atingidos"] = {quem.get_instance_id(): true}
+	pr["dist"] = 0.0
+	pr["alvo"] = inst.dono
+	VisualMagia.clarao(onde, Color(0.85, 0.95, 1.0), 0.8, 0.12)
+	inst.som("aparar", onde, 0.0, 1.2)
+	Barramento.emitir("refletiu", {"origem": InstanciaMagia._id(quem), "posicao": onde})
 
 
 ## Dois projéteis se encontram: o de mais força segue com a diferença.

@@ -38,6 +38,25 @@ func _physics_process(delta: float) -> void:
 	if _t_busca <= 0.0:
 		_t_busca = 0.4
 		_procurar_alvo()
+	# mente: medo faz fugir de quem assustou; provocação muda o alvo
+	if pessoa.estados.tem("medo"):
+		var de: Variant = pessoa.estados.ativos["medo"].get("de")
+		if de is Node3D and is_instance_valid(de):
+			var fuga := pessoa.global_position - (de as Node3D).global_position
+			fuga.y = 0
+			pessoa.querer_dir = fuga.normalized() if fuga.length() > 0.1 else Vector3.FORWARD
+			pessoa.querer_correr = true
+			pessoa.querer_olhar = Vector3.ZERO
+			pessoa.luta.parar_defesa()
+			return
+	if pessoa.estados.tem("provocado"):
+		var quem: Variant = pessoa.estados.ativos["provocado"].get("de")
+		if quem is Pessoa and is_instance_valid(quem) and (quem as Pessoa).viva():
+			alvo = quem
+	if pessoa.estados.tem("confuso") and _rng.randf() < delta * 0.8:
+		var outros := pessoa.get_tree().get_nodes_in_group("pessoas").filter(func(n: Node) -> bool: return n != pessoa and (n as Pessoa).viva())
+		if not outros.is_empty():
+			alvo = outros[_rng.randi() % outros.size()]
 	if alvo == null or not is_instance_valid(alvo):
 		_parado()
 		return
