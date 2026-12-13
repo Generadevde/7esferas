@@ -22,6 +22,8 @@ func por(id: String, de: Node = null, duracao := -1.0) -> void:
 	var def := Registro.obter("estados", id)
 	if def.is_empty() or pessoa.estado == "morto":
 		return
+	if (pessoa.ficha.get("imune", []) as Array).has(id):
+		return
 	var dur := duracao if duracao > 0.0 else float(def.get("duracao", 4.0))
 	# efeito na mente: a força funcional de quem lança contra a vontade do alvo
 	# (força funcional + percepção). Mais vontade, menos tempo; muito mais, resiste.

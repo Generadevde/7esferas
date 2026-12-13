@@ -47,6 +47,15 @@ static func nova_ficha(esp_id: String, rng: RandomNumberGenerator, extra: Dictio
 		"fome": rng.randf_range(60.0, 100.0), "dom": {"estado": "selvagem", "confianca": 0, "dono": "", "conhecidos": []},
 		"ordem": "solto", "inventario": [],
 	}
+	# criaturas fantásticas: magias da espécie, imunidades e fases de chefe
+	if e.has("magias"):
+		f["magias"] = (e["magias"] as Array).duplicate()
+		f["esfera"] = str(e.get("esfera", ""))
+	if e.has("imune"):
+		f["imune"] = (e["imune"] as Array).duplicate()
+	if e.has("chefe"):
+		f["chefe"] = (e["chefe"] as Dictionary).duplicate(true)
+		f["nivel"] = int(e.get("nivel", 20))
 	for l: Array in e.get("loot", []):
 		var q := rng.randi_range(int(l[1]), int(l[2]))
 		if q > 0:
@@ -66,6 +75,34 @@ func _ready() -> void:
 	atualizar_sela()
 	if not ficha.has("nome") or str(ficha["nome"]) == "":
 		ficha["nome"] = str(especie.get("nome", "Bicho"))
+	if ficha.has("chefe"):
+		levou_golpe.connect(_fase_de_chefe)
+
+
+## Chefe: ao passar de cada limite de vida, uma fase nova (magia, evento,
+## aviso). Cada fase acontece uma vez; o que já passou fica salvo na ficha.
+func _fase_de_chefe(_p: Pessoa, _dano: float, de: Node) -> void:
+	var ch: Dictionary = ficha.get("chefe", {})
+	var fases: Array = ch.get("fases", [])
+	var feitas := int(ficha.get("chefe_fase", 0))
+	var rel := atributos.vida / maxf(1.0, atributos.valor("vida_max"))
+	while feitas < fases.size() and rel <= float((fases[feitas] as Dictionary).get("vida", 0.0)):
+		var fz: Dictionary = fases[feitas]
+		feitas += 1
+		ficha["chefe_fase"] = feitas
+		var alvo := de as Node3D if de is Node3D else null
+		var mira := alvo.global_position + Vector3(0, 1, 0) if alvo else global_position + frente() * 8.0
+		var mid := str(fz.get("magia", ""))
+		if mid != "" and Registro.existe("magias", mid):
+			conjurador.aprender(mid)
+			conjurador.recargas.erase(mid)
+			atributos.energia = atributos.valor("energia_max")
+			conjurador.usar(mid, mira, alvo)
+		var ev := str(fz.get("evento", ""))
+		if ev != "" and Registro.existe("eventos", ev):
+			Eventos.enfileirar(Registro.obter("eventos", ev), {"sujeito": str(ficha.get("id", "")), "forcar": true, "posicao": global_position})
+		Barramento.emitir("chefe_fase", {"alvo": str(ficha.get("id", "")), "nome": str(ficha.get("nome", "")), "fase": feitas,
+			"aviso": str(fz.get("aviso", "")), "titulo": str(ch.get("titulo", "")), "posicao": global_position})
 
 
 func _criar_corpo() -> Corpo:

@@ -1,5 +1,5 @@
 extends Node
-## Os 12 bichos comuns lado a lado, num estúdio, em várias poses.
+## Bichos lado a lado num estúdio (FOCO=ids). FANTASTICOS=1: os 12 fantásticos.
 
 func rodar() -> void:
 	var F := Fotografo
@@ -46,12 +46,22 @@ func rodar() -> void:
 		x += c.comprimento + 0.7
 		c.rotation.y = PI * 0.5
 		corpos.append(c)
+	if OS.get_environment("FANTASTICOS") != "":
+		# os grandes atrás, mais espaçados
+		var xs := [-9.0, -9.0]
+		for i2 in corpos.size():
+			var c3: CorpoBicho = corpos[i2]
+			var fila2 := 0 if i2 < 6 else 1
+			c3.position = Vector3(xs[fila2] + c3.comprimento * 0.5, 0, -fila2 * 7.0)
+			xs[fila2] += c3.comprimento + (0.9 if fila2 == 0 else 1.6)
 	var cam := Camera3D.new()
 	cena.add_child(cam)
 	cam.fov = 40
 	cam.look_at_from_position(Vector3(-1.0, 4.2, 9.5), Vector3(-1.0, 0.6, -1.6))
-	if foco != "":
+	if foco != "" and OS.get_environment("FANTASTICOS") == "":
 		cam.look_at_from_position(Vector3(-6.0, 1.3, 2.2), Vector3(-6.4, 0.25, 0.0))
+	elif OS.get_environment("FANTASTICOS") != "":
+		cam.look_at_from_position(Vector3(2.0, 7.5, 17.0), Vector3(2.0, 1.0, -3.0))
 	cam.current = true
 	var poses := OS.get_environment("POSES") if OS.get_environment("POSES") != "" else "parado:0.3,andar:0.3,correr:0.55,comer:0.5,deitado:0.5,morrer:1.0,morder:0.6,voar:0.25"
 	for txt: String in poses.split(","):

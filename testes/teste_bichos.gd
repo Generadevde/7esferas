@@ -262,3 +262,35 @@ func teste_fauna_por_bioma_e_salva() -> void:
 		f._novo_dia(Relogio.dia() + Fauna.DIAS_FILHOTE + 1)
 		r.igual(f.registros.size(), n0 + 1, "nasceu um filhote no bando")
 	m.free()
+
+
+func teste_fauna_fantastica_e_chefe() -> void:
+	var fant := Registro.todos("especies").filter(func(e: Dictionary) -> bool: return bool(e.get("fantastico", false)))
+	r.igual(fant.size(), 12, "os 12 exemplos da fauna fantástica")
+	r.checar(fant.all(func(e: Dictionary) -> bool: return not bool(e.get("comum", true))), "não nascem sozinhos no mundo")
+	var m := _mundo()
+	var dr := _bicho(m, "dracono", Vector3(100, 6, 100))
+	dr.estados.por("queimadura")
+	r.checar(not dr.estados.tem("queimadura"), "o dracono não queima")
+	var cervo := _bicho(m, "cervo_luminoso", Vector3(110, 6, 100))
+	r.checar(cervo.conjurador.conhecidas().has("circulo_de_regeneracao"), "o cervo luminoso usa magia de cura (o mesmo conjurador)")
+	var dragao := _bicho(m, "dragao_de_tempestade", Vector3(130, 6, 100))
+	r.checar(dragao.ficha.has("chefe"), "o dragão de tempestade é chefe")
+	var fases: Array = []
+	var ouvir := func(d: Dictionary) -> void: fases.append(d)
+	Barramento.ouvir("chefe_fase", ouvir)
+	var p := _pessoa(m, Vector3(140, 6, 100))
+	var vm := dragao.atributos.valor("vida_max")
+	dragao.receber_dano(vm * 0.45, p, "magia")
+	r.igual(fases.size(), 1, "passou de 60%: primeira fase")
+	dragao.receber_dano(vm * 0.05, p, "magia")
+	r.igual(fases.size(), 1, "a mesma fase não repete")
+	dragao.receber_dano(vm * 0.25, p, "magia")
+	r.igual(fases.size(), 2, "passou de 30%: segunda fase")
+	r.igual(int(dragao.ficha.get("chefe_fase", 0)), 2, "a fase fica na ficha (vai no save)")
+	Barramento.parar("chefe_fase", ouvir)
+	for n: Node in m.get_children():
+		if n is PoderGlobal:
+			for id: String in (n as PoderGlobal).ativos.keys():
+				(n as PoderGlobal).terminar(id)
+	m.free()

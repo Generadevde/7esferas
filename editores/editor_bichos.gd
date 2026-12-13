@@ -7,7 +7,7 @@ extends HSplitContainer
 ## no mundo pelo bioma; os outros só onde o criador põe (editor de mundo →
 ## Pessoas → Pôr bichos). Cada mudança vale na hora e se desfaz com Ctrl+Z.
 
-const GRUPOS := ["Identidade", "Corpo", "Cores", "Atributos", "Comportamento", "Ataques", "Produção e loot", "Domesticação e montaria", "Vida"]
+const GRUPOS := ["Identidade", "Corpo", "Cores", "Atributos", "Comportamento", "Ataques", "Poderes e chefe", "Produção e loot", "Domesticação e montaria", "Vida"]
 const ANIMS := ["parado", "andar", "trotar", "correr", "comer", "deitado", "morder", "investir", "patada", "rugir", "morrer", "nadar", "voar", "planar"]
 const CORES := [["corpo", "Corpo"], ["barriga", "Barriga"], ["detalhe", "Detalhes e manchas"], ["pernas", "Pernas"], ["cascos", "Cascos e patas"],
 	["focinho", "Focinho"], ["nariz", "Nariz"], ["olhos", "Olhos"], ["chifre", "Chifres"], ["bico", "Bico"], ["crista", "Crista"],
@@ -195,21 +195,31 @@ func mudar(caminho: String, valor: Variant) -> void:
 	var antes := _def().duplicate(true)
 	var depois := antes.duplicate(true)
 	var partes := caminho.split("/")
-	var no: Dictionary = depois
+	var no: Variant = depois
 	for i in partes.size() - 1:
-		if not no.has(partes[i]) or not no[partes[i]] is Dictionary:
-			no[partes[i]] = {}
-		no = no[partes[i]]
-	if valor == null:
-		no.erase(partes[partes.size() - 1])
+		var k := partes[i]
+		if no is Array and k.is_valid_int():
+			no = (no as Array)[int(k)]
+			continue
+		if not (no as Dictionary).has(k) or not ((no as Dictionary)[k] is Dictionary or (no as Dictionary)[k] is Array):
+			(no as Dictionary)[k] = {}
+		no = (no as Dictionary)[k]
+	var ult := partes[partes.size() - 1]
+	if no is Array and ult.is_valid_int():
+		(no as Array)[int(ult)] = valor
+	elif valor == null:
+		(no as Dictionary).erase(ult)
 	else:
-		no[partes[partes.size() - 1]] = valor
+		(no as Dictionary)[ult] = valor
 	Comandos.executar("Editar bicho", func() -> void: Registro.registrar("especies", depois, true), func() -> void: Registro.registrar("especies", antes, true))
 
 
 func _ler(caminho: String, padrao: Variant) -> Variant:
 	var no: Variant = _def()
 	for p: String in caminho.split("/"):
+		if no is Array and p.is_valid_int() and int(p) < (no as Array).size():
+			no = (no as Array)[int(p)]
+			continue
 		if not no is Dictionary or not (no as Dictionary).has(p):
 			return padrao
 		no = no[p]
@@ -243,6 +253,7 @@ func _montar_dir() -> void:
 		"Atributos": _g_atributos()
 		"Comportamento": _g_comportamento()
 		"Ataques": _g_ataques()
+		"Poderes e chefe": _g_poderes()
 		"Produção e loot": _g_producao()
 		"Domesticação e montaria": _g_domesticacao()
 		"Vida": _g_vida()
@@ -598,3 +609,58 @@ func _g_vida() -> void:
 	_num("maioridade", "Adulto com (anos)", 1.0, 0.05, 200.0, 0.05)
 	_num_lista("vida_anos", 0, "Vive: de (anos)", [10, 12], 0.1, 5000, 0.5)
 	_num_lista("vida_anos", 1, "Vive: até (anos)", [10, 12], 0.1, 5000, 0.5)
+
+
+
+## Magias (o mesmo executor das pessoas), imunidades e o modo chefe com fases.
+func _g_poderes() -> void:
+	var esferas: Array = [["", "Nenhuma (criatura sem esfera)"]]
+	for e: Dictionary in Registro.todos("esferas"):
+		esferas.append([str(e["id"]), str(e.get("nome", e["id"]))])
+	_opcao("esfera", "Esfera", esferas, "")
+	var esf := str(_ler("esfera", ""))
+	var mags: Array = []
+	for d: Dictionary in Registro.todos("magias"):
+		if (esf == "" or str(d.get("esfera", "")) == esf) and not d.has("cataclismo"):
+			mags.append([str(d["id"]), str(d.get("nome", d["id"]))])
+	_marcas("magias", "Magias que usa na luta (da esfera escolhida)", mags)
+	var ests: Array = Registro.todos("estados").map(func(d2: Dictionary) -> Array: return [str(d2["id"]), str(d2.get("nome", d2["id"]))])
+	_marcas("imune", "Imune a", ests)
+	_sub("Chefe")
+	var eh := not (_ler("chefe", {}) as Dictionary).is_empty()
+	var cb := CheckBox.new()
+	cb.text = "É chefe (fases quando a vida cai)"
+	cb.button_pressed = eh
+	cb.toggled.connect(func(on: bool) -> void: mudar("chefe", {"titulo": str(_ler("nome", "")), "fases": [{"vida": 0.5, "magia": "", "evento": "", "aviso": ""}]} if on else null))
+	_dir.add_child(cb)
+	if not eh:
+		return
+	_texto("chefe/titulo", "Título que aparece na luta")
+	var fases: Array = (_ler("chefe/fases", []) as Array).duplicate(true)
+	var todas_m: Array = [["", "— nenhuma —"]]
+	for d3: Dictionary in Registro.todos("magias"):
+		todas_m.append([str(d3["id"]), str(d3.get("nome", d3["id"]))])
+	var evs: Array = [["", "— nenhum —"]]
+	for d4: Dictionary in Registro.todos("eventos"):
+		evs.append([str(d4["id"]), str(d4.get("nome", d4["id"]))])
+	for i in fases.size():
+		_rot("Fase %d" % (i + 1))
+		_num("chefe/fases/%d/vida" % i, "Começa com a vida em (fração)", 0.5, 0.0, 1.0, 0.05)
+		_opcao("chefe/fases/%d/magia" % i, "Usa a magia", todas_m, "")
+		_opcao("chefe/fases/%d/evento" % i, "Dispara o evento", evs, "")
+		_texto("chefe/fases/%d/aviso" % i, "Aviso na tela")
+		var tira := Button.new()
+		tira.text = "Tirar a fase %d" % (i + 1)
+		var idx := i
+		tira.pressed.connect(func() -> void:
+			var fs: Array = (_ler("chefe/fases", []) as Array).duplicate(true)
+			fs.remove_at(idx)
+			mudar("chefe/fases", fs))
+		_dir.add_child(tira)
+	var mais := Button.new()
+	mais.text = "+ Fase"
+	mais.pressed.connect(func() -> void:
+		var fs2: Array = (_ler("chefe/fases", []) as Array).duplicate(true)
+		fs2.append({"vida": 0.25, "magia": "", "evento": "", "aviso": ""})
+		mudar("chefe/fases", fs2))
+	_dir.add_child(mais)

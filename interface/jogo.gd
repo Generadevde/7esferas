@@ -110,6 +110,7 @@ func _ready() -> void:
 		add_child(objetivos)
 		_preparar_ambicao()
 	Barramento.ouvir("dano", _numero_dano)
+	Barramento.ouvir("chefe_fase", _aviso_chefe)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
 		Projeto.coletor("marcas_lugar", func() -> Array: return MarcaLugar.estado_todas())
@@ -152,6 +153,7 @@ func _exit_tree() -> void:
 	if Eventos.pediu_cena.is_connected(_cena_evento):
 		Eventos.pediu_cena.disconnect(_cena_evento)
 	Barramento.parar("dano", _numero_dano)
+	Barramento.parar("chefe_fase", _aviso_chefe)
 	if imagem_mundo:
 		imagem_mundo.esperar()
 
@@ -257,6 +259,12 @@ func _preparar_ambicao() -> void:
 		var gp := jogador.global_position
 		f["posicao"] = [gp.x, gp.y, gp.z]
 		Objetivos.criar_algoz(Sociedade.atual, f)
+
+
+func _aviso_chefe(d: Dictionary) -> void:
+	if hud and jogador and d.get("posicao") is Vector3 and (d["posicao"] as Vector3).distance_to(jogador.global_position) < 80.0:
+		var t := str(d.get("aviso", ""))
+		hud.avisar("%s — %s" % [d.get("titulo", d.get("nome", "")), t] if t != "" else str(d.get("titulo", "")), 3.0)
 
 
 func _numero_dano(d: Dictionary) -> void:
