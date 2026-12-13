@@ -51,6 +51,16 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 		return true
 	if a.ultimo_agressor == b and b.em_combate > 0.0:
 		return true
+	# fora da lei atacam quem não é do bando; guardas vão atrás de fora da lei e procurados
+	if hs.has("viajantes") and not bool(b.ficha.get("fora_da_lei", false)) and str(b.ficha.get("grupo", "")) != str(a.ficha.get("grupo", "-")):
+		return true
+	if str(a.ficha.get("profissao", "")) == "guarda":
+		if bool(b.ficha.get("fora_da_lei", false)) and a.global_position.distance_to(b.global_position) < 30.0:
+			return true
+		if Sociedade.atual and not Sociedade.atual.procurado(b).is_empty():
+			var reino := str(Sociedade.atual.procurado(b).get("reino", ""))
+			if reino == "" or reino == Sociedade.atual.reino_em(a.global_position) or reino == str(a.ficha.get("reino", "")):
+				return true
 	return false
 
 

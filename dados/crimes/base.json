@@ -1,0 +1,92 @@
+{
+ "lista": [
+  {
+   "id": "furto",
+   "nome": "Furto",
+   "gravidade": 1,
+   "multa": 30,
+   "recompensa": 20,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "roubo",
+   "nome": "Roubo",
+   "gravidade": 2,
+   "multa": 80,
+   "recompensa": 60,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "agressao",
+   "nome": "Agressão",
+   "gravidade": 1,
+   "multa": 40,
+   "recompensa": 30,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "assassinato",
+   "nome": "Assassinato",
+   "gravidade": 4,
+   "multa": 400,
+   "recompensa": 250,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "invasao",
+   "nome": "Invasão",
+   "gravidade": 1,
+   "multa": 20,
+   "recompensa": 15,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "saque",
+   "nome": "Saque",
+   "gravidade": 2,
+   "multa": 100,
+   "recompensa": 80,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "destruicao",
+   "nome": "Destruição de propriedade",
+   "gravidade": 2,
+   "multa": 120,
+   "recompensa": 70,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "ataque_comerciante",
+   "nome": "Ataque a comerciante",
+   "gravidade": 2,
+   "multa": 90,
+   "recompensa": 70,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "ataque_autoridade",
+   "nome": "Ataque a autoridade",
+   "gravidade": 3,
+   "multa": 200,
+   "recompensa": 150,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "traicao",
+   "nome": "Traição",
+   "gravidade": 4,
+   "multa": 500,
+   "recompensa": 300,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "funcao_proibida",
+   "nome": "Uso de função proibida",
+   "gravidade": 2,
+   "multa": 150,
+   "recompensa": 100,
+   "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  }
+ ]
+}

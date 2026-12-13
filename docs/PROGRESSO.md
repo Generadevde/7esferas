@@ -23,9 +23,37 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   (com os 20 exemplos dele), inventário, equipar, arma no golpe, Marca de
   armadura, usar, loot (baús, quem morre), pegar do chão, comércio com ouro
   de verdade, craft nas estações, cortar árvore e quebrar pedra, editor de
-  itens. Próximo: reinos, leis, crimes, procurados, guardas, bandidos,
-  facções, bichos, gerar vilas, simulação por distância.
+  itens. Parte B pronta: 7 reinos simulados (tesouro, comida, exército,
+  população, ânimo, imposto), leis e crimes por reino, testemunhas,
+  procurados com recompensa paga uma vez, multa, guardas, bandidos tirados da
+  população e acampamentos, facções (fundar, recrutar, cargos, tesouro,
+  salário, lealdade, deserção, ordens), tela de Organização e quadro de
+  procurados. Próximo: bichos comuns, gerar vilas, simulação por distância.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 8 — o que existe (parte B: sociedade)
+
+- dados/reinos (os 7, das culturas; números editáveis), dados/crimes (11).
+- mundo/sociedade.gd (Sociedade.atual): simular_dia dos reinos, reino_em pela
+  região (campo "reino", escolhido no editor de mundo), crime(autor, tipo,
+  onde, vítima) com testemunhas a 25 m (cúmplices não contam), crônica,
+  reputação, renome, procurados (crimes, recompensa, multa, última posição
+  vista, nível, situação), guardas que viram hostis, recompensa paga uma vez
+  na morte ou derrota, pagar_multa, golpe → agressão/ataque a comerciante/
+  autoridade, morte → assassinato, bandidos (vira_bandido por necessidade e
+  personalidade; grupo "viajantes"; acampamento por prefab), facções salvas.
+- pessoas/faccoes.gd: fundar, vontade de entrar, recrutar, sair (desertar),
+  dia (salário uma vez por dia; atraso tira lealdade; abaixo de 0.2 deserta),
+  tipos, cargos, ordens (livre, seguir, defender, patrulhar, treinar, voltar).
+- Mente: ordens da facção entram nas notas; "defender" vai para ordem_pos;
+  NPC ambicioso funda facção; bando de 3+ vira facção.
+- Construção: abrir baú na casa de outro é furto; danificar é destruição.
+- Conversa reorganizada em 4 opções: Conversar…, Negócios… (comerciar, pagar
+  a multa ao guarda), Juntos… (companheiro, sincronia, entrar na sua facção),
+  Despedir-se.
+- interface/tela_faccao.gd (Organização + Procurados), aberta da tela do
+  personagem. Roteiro de foto `sociedade`.
+- Testes: testes/teste_sociedade.gd (6).
 
 ## Etapa 8 — o que existe (parte A: itens)
 

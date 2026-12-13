@@ -432,6 +432,21 @@ func _lista_regioes() -> void:
 			d4["clima_fixo"] = "" if i == 0 else Clima.TIPOS[i - 1]
 			Registro.registrar("regioes", d4, true))
 		h2.add_child(tf)
+		var rn := OptionButton.new()
+		rn.add_item("Sem reino")
+		rn.set_item_metadata(0, "")
+		var sel_r := 0
+		for rd: Dictionary in Registro.todos("reinos"):
+			rn.add_item(str(rd.get("nome", rd["id"])))
+			rn.set_item_metadata(rn.item_count - 1, str(rd["id"]))
+			if str(rd["id"]) == str(r.get("reino", "")):
+				sel_r = rn.item_count - 1
+		rn.select(sel_r)
+		rn.item_selected.connect(func(i: int) -> void:
+			var d7 := def.duplicate(true)
+			d7["reino"] = str(rn.get_item_metadata(i))
+			Registro.registrar("regioes", d7, true))
+		h2.add_child(rn)
 		var so := OptionButton.new()
 		var sons := ["", "campo", "floresta", "vento", "pantano", "mar", "nenhum"]
 		for s: String in sons:

@@ -31,6 +31,7 @@ var alvo: Node3D:
 
 
 var populacao: Populacao
+var sociedade: Sociedade
 
 
 func _init() -> void:
@@ -106,6 +107,9 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	ceu.nublado = float(cl.get("nublado", ceu.nublado))
 	ceu.nevoa_base = float(cl.get("nevoa", ceu.nevoa_base))
 	aplicar_materiais()
+	sociedade = Sociedade.new()
+	sociedade.mundo = self
+	add_child(sociedade)
 	clima = Clima.new()
 	clima.mundo = self
 	add_child(clima)

@@ -135,27 +135,27 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 8 — Sociedade e mundo vivo (Regras: Sociedade; 07, 16, 19, 27)
 
-- [ ] 7 reinos, facções, cargos, territórios, leis, reputação
-- [ ] Fundar facção (tipos), recrutar (NPC avalia), cargos e nomeações, grupos e exércitos separados dos 3 companheiros (R-03)
-- [ ] Tesouro da facção, salário diário em ouro sem cobrança duplicada, atrasos, lealdade e deserção, loot coletivo, tela de organização (R-04)
-- [ ] Ordens (seguir, mover, defender, patrulhar, atacar, saquear, conquistar, escoltar, recuar, treinar, voltar), posturas, estados da ordem (R-05)
-- [ ] NPCs fundam facções; diplomacia e território; sucessão e legado (R-06)
-- [ ] Simulação leve: tesouro, comida, exército, população, ânimo, relações (editáveis)
+- [~] 7 reinos, facções, cargos, territórios, leis, reputação — território = regiões com reino; falta mudar de dono por conquista
+- [x] Fundar facção (tipos), recrutar (NPC avalia), cargos e nomeações, grupos e exércitos separados dos 3 companheiros (R-03)
+- [~] Tesouro da facção, salário diário em ouro sem cobrança duplicada, atrasos, lealdade e deserção, loot coletivo, tela de organização (R-04) — falta loot coletivo
+- [~] Ordens (seguir, mover, defender, patrulhar, atacar, saquear, conquistar, escoltar, recuar, treinar, voltar), posturas, estados da ordem (R-05) — feitas: livre, seguir, defender, patrulhar, treinar, voltar
+- [~] NPCs fundam facções; diplomacia e território; sucessão e legado (R-06) — NPCs fundam; falta diplomacia e sucessão
+- [x] Simulação leve: tesouro, comida, exército, população, ânimo, relações (editáveis)
 - [ ] Profissões, economia real, comércio
-- [ ] Fora da lei que viram facção
+- [x] Fora da lei que viram facção
 - [ ] Animais comuns
 - [ ] Povoamento: áreas de moradia/trabalho/comércio, gerar vilas por peças
 - [ ] Simulação por distância (perto, região, longe), milhares de pessoas, salvar só o que mudou
-- [ ] Editor de itens (I-01 a I-05): componentes opcionais, consumíveis, armas com editor de ataques, armaduras por slots, conjuntos, encantamentos, poderes em armas, substâncias fictícias
-- [ ] Inventário, equipamentos, loot, baús, tabelas de loot com prévia de probabilidade (I-06)
-- [ ] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06)
+- [x] Editor de itens (I-01 a I-05): componentes opcionais, consumíveis, armas com editor de ataques, armaduras por slots, conjuntos, encantamentos, poderes em armas, substâncias fictícias
+- [x] Inventário, equipamentos, loot, baús, tabelas de loot com prévia de probabilidade (I-06)
+- [~] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06) — falta reparo e desmontagem
 - [ ] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes
 - [ ] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19)
 - [ ] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15)
-- [ ] Crimes que surgem das decisões (furto, roubo, agressão, assassinato, invasão, saque, destruição, ataque a comerciante, caravana ou autoridade, traição, função proibida); leis, crimes e punições por reino; testemunhas, identificação, contexto; sem testemunha o culpado não fica conhecido; vale igual para o jogador (IA_MUNDO_VIVO 6)
-- [ ] Procurados: nome, retrato quando conhecido, esfera, crimes, reino, recompensa em ouro, perigo, última posição conhecida (não a real), facção, situação; níveis de procura; quadros de aviso, diálogos, listas e missões; perdão, cancelamento, punição cumprida; ligado ao renome (IA_MUNDO_VIVO 7)
-- [ ] Bandidos tirados da população (sem infinitos): sozinhos, grupos, acampamentos, recrutar, atacar viajantes e caravanas, esconder, fugir, rivalidade, organização criminosa que vira facção e conquista território (IA_MUNDO_VIVO 8)
-- [ ] Guardas (patrulhar, proteger, investigar o que sabem, interceptar, pedir rendição, lutar, pedir reforço, recuar) e caçadores de recompensa; captura, derrota ou rendição; pagamento uma vez só (IA_MUNDO_VIVO 9)
+- [~] Crimes que surgem das decisões (furto, roubo, agressão, assassinato, invasão, saque, destruição, ataque a comerciante, caravana ou autoridade, traição, função proibida); leis, crimes e punições por reino; testemunhas, identificação, contexto; sem testemunha o culpado não fica conhecido; vale igual para o jogador (IA_MUNDO_VIVO 6) — falta invasão, saque, caravana, traição e função proibida
+- [~] Procurados: nome, retrato quando conhecido, esfera, crimes, reino, recompensa em ouro, perigo, última posição conhecida (não a real), facção, situação; níveis de procura; quadros de aviso, diálogos, listas e missões; perdão, cancelamento, punição cumprida; ligado ao renome (IA_MUNDO_VIVO 7) — falta retrato e missões
+- [~] Bandidos tirados da população (sem infinitos): sozinhos, grupos, acampamentos, recrutar, atacar viajantes e caravanas, esconder, fugir, rivalidade, organização criminosa que vira facção e conquista território (IA_MUNDO_VIVO 8) — falta atacar caravanas e conquistar
+- [~] Guardas (patrulhar, proteger, investigar o que sabem, interceptar, pedir rendição, lutar, pedir reforço, recuar) e caçadores de recompensa; captura, derrota ou rendição; pagamento uma vez só (IA_MUNDO_VIVO 9) — falta rendição, reforço e caçador de recompensa
 - [ ] Simulação em três níveis: perto completa; região simplificada (sem corpo); longe agregada; pessoas importantes com registro leve; materializar sem duplicar pessoas, perder equipamento, restaurar o destruído ou mudar o registrado (IA_MUNDO_VIVO 16)
 - [ ] Configurações da IA nos editores que já existem (pessoas, culturas, facções, eventos): personalidades, comportamentos, probabilidades, leis, punições, recompensas, frequências, limites e distâncias (IA_MUNDO_VIVO 17)
 

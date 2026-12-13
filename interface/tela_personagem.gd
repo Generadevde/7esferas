@@ -102,6 +102,14 @@ func montar() -> void:
 			var s := Sincronia.de(n as Pessoa)
 			return str((n as Pessoa).ficha.get("nome", "")) + (" (em sincronia)" if s and (s.a == jogador or s.b == jogador) else "")))
 		v.add_child(cl)
+	var org := Button.new()
+	org.text = "Organização e procurados"
+	org.pressed.connect(func() -> void:
+		var jogo := get_tree().current_scene
+		fechar()
+		if jogo.has_method("abrir_faccao"):
+			jogo.abrir_faccao.call_deferred())
+	v.add_child(org)
 	v.add_child(HSeparator.new())
 	var a := jogador.atributos
 	var pc := Label.new()

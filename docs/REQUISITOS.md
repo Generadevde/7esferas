@@ -171,10 +171,10 @@ do plano:
 | IA-03 | 3 | 12 traços de personalidade, editáveis, mudam na vida | 7 | feito (E7-07) |
 | IA-04 | 4 | Decisão por pontuação a intervalos, ações com duração e interrupção | 7 | feito (E7-04) |
 | IA-05 | 5 | Caminhos de vida sem classe fixa | 7 | falta |
-| IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | falta |
-| IA-07 | 7 | Procurados e recompensas | 8 | falta |
-| IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | falta |
-| IA-09 | 9 | Guardas e caçadores de recompensa | 8 | falta |
+| IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | parcial (6 de 11 crimes surgem sozinhos; teste_sociedade) |
+| IA-07 | 7 | Procurados e recompensas | 8 | parcial (sem retrato e missões; teste_sociedade) |
+| IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | parcial (sem caravanas; teste_sociedade) |
+| IA-09 | 9 | Guardas e caçadores de recompensa | 8 | parcial (guarda persegue; falta caçador) |
 | IA-10 | 10 | Relações com consequência | 7 | parcial (afinidade, família, amigo/inimigo, sincronia; falta vingança e traição) |
 | IA-11 | 11 | NPC evolui pelas mesmas regras | 7 | parcial (XP e treino por uso já valem para NPC) |
 | IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |

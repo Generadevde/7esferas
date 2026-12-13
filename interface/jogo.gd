@@ -283,6 +283,15 @@ func abrir_comercio(npc: Pessoa) -> void:
 	interface.add_child.call_deferred(t)
 
 
+func abrir_faccao() -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta) and not tela_aberta.is_queued_for_deletion()):
+		return
+	var t := TelaFaccao.new()
+	t.jogador = jogador
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
 func abrir_craft(funcao: String) -> void:
 	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)):
 		return

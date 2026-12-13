@@ -601,6 +601,8 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		(de as Pessoa).em_combate = 6.0
 		if ultimo_agressor != de:
 			Memoria.lembrar(ficha, {"tipo": "atacado", "quem": Relacoes._id_de(de as Pessoa), "nome": str((de as Pessoa).ficha.get("nome", "")), "peso": 2.0})
+		if ultimo_agressor != de and Sociedade.atual:
+			Sociedade.atual.golpe(de as Pessoa, self)
 		ultimo_agressor = de
 		Relacoes.mudar_afinidade(self, de as Pessoa, -clampf(float(info.get("dano", 5.0)) * 0.4, 0.5, 15.0))
 		# quem bate no mesmo inimigo junto vai ganhando afinidade

@@ -83,19 +83,25 @@ func _menu(nivel: String) -> void:
 		c.queue_free()
 	var companheiro := str(npc.ficha.get("companheiro_de", "")) == str(jogador.ficha.get("id", ""))
 	var itens: Array = []
+	var guarda := str(npc.ficha.get("profissao", "")) == "guarda"
+	var procurado := Sociedade.atual != null and not Sociedade.atual.procurado(jogador).is_empty()
+	var minha := Faccoes.de(jogador.ficha)
 	match nivel:
 		"raiz":
-			itens.append(["Conversar sobre o lugar", func() -> void: _menu("lugar")])
-			var sinc := Sincronia.de(jogador)
-			if companheiro and sinc and (sinc.a == npc or sinc.b == npc):
-				itens.append(["Encerrar a sincronia", func() -> void:
-					sinc.encerrar("encerrou")
-					_dizer(_linha(["relacoes", "social"]), "A sincronia acabou.")
+			itens.append(["Conversar…", func() -> void: _menu("lugar")])
+			itens.append(["Negócios…", func() -> void: _menu("negocios")])
+			itens.append(["Juntos…", func() -> void: _menu("juntos")])
+			itens.append(["Despedir-se", func() -> void:
+				_dizer(_linha(["social"]), "")
+				fechar()])
+		"negocios":
+			itens.append(["Comerciar", _comerciar])
+			if guarda and procurado:
+				itens.append(["Pagar a multa (%d de ouro)" % int(Sociedade.atual.procurado(jogador).get("multa", 0)), func() -> void:
+					_dizer(_linha(["perigo", "social"]), Sociedade.atual.pagar_multa(jogador))
 					_menu("raiz")])
-			elif companheiro:
-				itens.append(["Sincronizar as energias", _sincronizar])
-			else:
-				itens.append(["Comerciar", _comerciar])
+			itens.append(["Voltar", func() -> void: _menu("raiz")])
+		"juntos":
 			if companheiro:
 				itens.append(["Pode ir, obrigado", func() -> void:
 					Companheiros.dispensar(npc)
@@ -103,9 +109,20 @@ func _menu(nivel: String) -> void:
 					_menu("raiz")])
 			else:
 				itens.append(["Venha comigo", _chamar])
-			itens.append(["Despedir-se", func() -> void:
-				_dizer(_linha(["social"]), "")
-				fechar()])
+			var sinc := Sincronia.de(jogador)
+			if sinc and (sinc.a == npc or sinc.b == npc):
+				itens.append(["Encerrar a sincronia", func() -> void:
+					sinc.encerrar("encerrou")
+					_dizer(_linha(["relacoes", "social"]), "A sincronia acabou.")
+					_menu("raiz")])
+			else:
+				itens.append(["Sincronizar as energias", _sincronizar])
+			if not minha.is_empty() and str(npc.ficha.get("faccao", "")) != str(minha.get("id", "")):
+				itens.append(["Entrar em %s" % minha.get("nome", ""), func() -> void:
+					var erro := Faccoes.recrutar(npc.ficha, minha, jogador.ficha)
+					_dizer(_linha(["relacoes", "oficio"]), erro if erro != "" else "%s agora é de %s." % [npc.ficha.get("nome", ""), minha.get("nome", "")])
+					_menu("raiz")])
+			itens.append(["Voltar", func() -> void: _menu("raiz")])
 		"lugar":
 			itens.append(["Alguma notícia?", func() -> void:
 				var n := Falas.noticia(npc.ficha, _rng)
@@ -140,6 +157,10 @@ func _comerciar() -> void:
 
 
 func _chamar() -> void:
+	if Companheiros.de(jogador).size() >= Companheiros.MAX:
+		_dizer(_linha(["social"]), "Você já tem %d companheiros." % Companheiros.MAX)
+		_menu("raiz")
+		return
 	var erro := Companheiros.chamar(npc, jogador)
 	if erro == "":
 		_dizer(_linha(["relacoes", "social"]), "%s agora segue você." % npc.ficha.get("nome", ""))

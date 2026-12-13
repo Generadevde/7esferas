@@ -150,10 +150,12 @@ func peca(i: int) -> PecaConstrucao:
 	return pecas[i] if i >= 0 and i < pecas.size() else null
 
 
-func ao_danificar(i: int, _de: Node) -> void:
+func ao_danificar(i: int, de: Node) -> void:
 	var pc := peca(i)
 	if pc:
 		estado["vida"][str(i)] = pc.vida
+	if de is Pessoa and Sociedade.atual and not simulacao and str(def.get("id", "")).begins_with("acampamento") == false:
+		Sociedade.atual.crime(de as Pessoa, "destruicao", global_position)
 	mudou.emit()
 
 
@@ -228,6 +230,8 @@ func interagir(i: int, quem: Node) -> void:
 				return
 			_alternar_porta(i)
 		"armazenar":
+			if not saqueada(i) and quem is Pessoa and Sociedade.atual and _de_outro(quem as Pessoa):
+				Sociedade.atual.crime(quem as Pessoa, "furto", pc.global_position)
 			if not saqueada(i):
 				estado["saqueadas"][str(i)] = true
 				var tabela := str((def.get("loot", {}) as Dictionary).get(str(i), pc.modulo.get("loot", "")))
@@ -245,6 +249,17 @@ func interagir(i: int, quem: Node) -> void:
 		"alavanca", "sino":
 			acionar(i, quem)
 	mudou.emit()
+
+
+## A construção é casa de alguém que não é quem mexe (para saber se é furto).
+func _de_outro(p: Pessoa) -> bool:
+	var meu := str(def.get("id", ""))
+	if str((p.ficha.get("casa", {}) as Dictionary).get("c", "")) == meu:
+		return false
+	for h: Dictionary in Registro.todos("habitantes"):
+		if str((h.get("casa", {}) as Dictionary).get("c", "")) == meu:
+			return true
+	return false
 
 
 func _tem_chave(quem: Node, chave: String) -> bool:

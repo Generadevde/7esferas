@@ -180,6 +180,26 @@ func _pontuar() -> Dictionary:
 		s["voltar_casa"] = 30.0 + traco("prudencia") * 10.0
 	if perigo != null and is_instance_valid(perigo) and perigo.viva():
 		s["fugir"] = 120.0
+	# ordens da facção
+	var fa := Faccoes.de(pessoa.ficha)
+	if not fa.is_empty() and str(fa.get("lider", "")) != _id():
+		match str(fa.get("ordem", "livre")):
+			"seguir":
+				var l := MarcasPessoa.achar_pessoa(str(fa["lider"]))
+				if l == null and str(fa["lider"]).begins_with("jogador"):
+					for n2: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+						if (n2 as Pessoa).eh_jogador:
+							l = n2
+				if l:
+					lider = l
+			"treinar":
+				s["treinar"] = 70.0
+			"patrulhar":
+				s["patrulhar"] = 70.0
+			"voltar":
+				s["voltar_casa"] = 75.0
+			"defender":
+				s["defender"] = 80.0
 	if lider != null and is_instance_valid(lider) and lider.viva():
 		s["seguir"] = 95.0
 	if s.has(acao):
@@ -318,6 +338,9 @@ func _perto_de_casa(raio: float) -> Vector3:
 	var c := _cons(str(casa.get("c", "")))
 	if c:
 		base = c.global_position
+	elif pessoa.ficha.has("acampamento"):
+		var a: Array = pessoa.ficha["acampamento"]
+		base = Vector3(float(a[0]), float(a[1]), float(a[2]))
 	var ang := _rng.randf() * TAU
 	var r := _rng.randf_range(raio * 0.3, raio)
 	var p := base + Vector3(cos(ang) * r, 0, sin(ang) * r)
@@ -391,6 +414,12 @@ func _escolher_destino(a: String) -> Dictionary:
 		"seguir":
 			_dur = 99999.0
 			return {"pos": lider.global_position}
+		"defender":
+			_dur = 99999.0
+			var fa2 := Faccoes.de(pessoa.ficha)
+			var dp: Array = fa2.get("ordem_pos", [pessoa.global_position.x, pessoa.global_position.y, pessoa.global_position.z])
+			var alvo_d := Vector3(float(dp[0]), float(dp[1]), float(dp[2])) + Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-3, 3))
+			return {"pos": alvo_d}
 	_dur = _rng.randf_range(4.0, 10.0)
 	return {}
 
