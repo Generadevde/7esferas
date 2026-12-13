@@ -75,6 +75,8 @@ static func _fantasma(n: Pessoa, cor: Color, transparencia := 0.45) -> void:
 
 func processar(dt: float) -> void:
 	t += dt
+	# quem já foi tirado do mundo por outra coisa sai da lista
+	_invocados = _invocados.filter(func(x: Variant) -> bool: return is_instance_valid(x))
 	if t >= float(p.get("duracao", 20.0)) or not is_instance_valid(inst.dono):
 		for n: Pessoa in _invocados:
 			_sumir(n)
@@ -87,7 +89,7 @@ func processar(dt: float) -> void:
 				_sumir(n)
 
 
-func _sumir(n: Pessoa) -> void:
+func _sumir(n: Variant) -> void:
 	if not is_instance_valid(n) or n.is_queued_for_deletion():
 		return
 	VisualMagia.coluna(n.global_position, inst.cor2(p), 2.0, 0.4)
@@ -96,6 +98,7 @@ func _sumir(n: Pessoa) -> void:
 
 
 func cancelar() -> void:
-	for n: Pessoa in _invocados:
-		_sumir(n)
+	for n: Variant in _invocados:
+		if is_instance_valid(n):
+			_sumir(n)
 	terminou = true

@@ -221,7 +221,9 @@
 					"dano": 16,
 					"visual": "sombra",
 					"tamanho": 0.6,
-					"estado": "fraqueza"
+					"estado": "fraqueza",
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "explodir",
@@ -230,7 +232,9 @@
 					"quando": "ao_acertar",
 					"condicao": "alvo_com_estado",
 					"condicao_estado": "fraqueza",
-					"visual": "sombra"
+					"visual": "sombra",
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				}
 			],
 			"catalogo": {
@@ -270,7 +274,9 @@
 					"largura": 1.2,
 					"visual": "eletricidade",
 					"seguir_mira": false,
-					"estado": "atordoar"
+					"estado": "atordoar",
+					"cor": "7AD0FF",
+					"cor2": "FFFFFF"
 				},
 				{
 					"tipo": "corrente",
@@ -278,7 +284,9 @@
 					"alcance_salto": 10,
 					"dano": 18,
 					"queda": 25,
-					"visual": "eletricidade"
+					"visual": "eletricidade",
+					"cor": "7AD0FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -351,7 +359,9 @@
 					"intervalo": 0.4,
 					"estado": "lentidao",
 					"visual": "eletricidade",
-					"cupula": false
+					"cupula": false,
+					"cor": "7AD0FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -493,7 +503,9 @@
 					"empurrao": 3,
 					"altura": 0.5,
 					"estado": "fraqueza",
-					"visual": "sombra"
+					"visual": "sombra",
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "ambiente",
@@ -590,7 +602,9 @@
 					"dano": 6,
 					"velocidade": 26,
 					"intervalo": 0.9,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				},
 				{
 					"tipo": "barreira",
@@ -602,7 +616,9 @@
 					"vida": 70,
 					"segue": true,
 					"absorve": 30,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -628,12 +644,27 @@
 			"pecas": [
 				{
 					"tipo": "condensar",
-					"origem": "ceu",
-					"duracao": 1.5,
-					"tamanho": 2.4,
+					"origem": "si",
+					"duracao": 1.2,
+					"tamanho": 1.4,
 					"forma": "anel",
 					"circulo": true,
-					"brilho": 2.4
+					"brilho": 2.4,
+					"cor": "FFC94A",
+					"cor2": "FFF3C0"
+				},
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 9,
+					"dano": 0,
+					"velocidade": 8,
+					"empurrao": 0,
+					"altura": 0.4,
+					"visual": "plasma",
+					"brilho": 1.8,
+					"cor": "FFC94A",
+					"cor2": "FFF3C0"
 				},
 				{
 					"tipo": "onda",
@@ -642,14 +673,16 @@
 					"dano": 0,
 					"velocidade": 10,
 					"empurrao": 0,
-					"altura": 2.0,
+					"altura": 0.3,
 					"visual": "plasma",
-					"brilho": 2.0
+					"brilho": 1.4,
+					"cor": "FF9A4A",
+					"cor2": "FFF3C0"
 				},
 				{
 					"tipo": "ambiente",
 					"origem": "si",
-					"tinta": 0.5,
+					"tinta": 0.35,
 					"escurecer": 0.0,
 					"duracao": 6
 				}
@@ -690,7 +723,9 @@
 					"empurrao": 4,
 					"levantar": true,
 					"visual": "gelo",
-					"estado": "gelo"
+					"estado": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				}
 			],
 			"catalogo": {
@@ -723,7 +758,8 @@
 					"vida": 400,
 					"segue": false,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -753,7 +789,9 @@
 					"alcance": 60,
 					"dano": 6,
 					"visual": "gelo",
-					"estado": "gelo"
+					"estado": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				},
 				{
 					"tipo": "campo",
@@ -764,7 +802,9 @@
 					"quando": "ao_acertar",
 					"intervalo": 0.5,
 					"estado": "gelo",
-					"visual": "gelo"
+					"visual": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				}
 			],
 			"catalogo": {
@@ -796,7 +836,9 @@
 					"velocidade": 16,
 					"empurrao": 22,
 					"altura": 2.5,
-					"visual": "agua"
+					"visual": "agua",
+					"cor": "3A9BE0",
+					"cor2": "BFEFFF"
 				}
 			],
 			"catalogo": {
@@ -835,7 +877,8 @@
 					"dreno": 3,
 					"simbolo": "peito",
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -871,7 +914,9 @@
 					"duracao": 30,
 					"dreno": 3,
 					"simbolo": "mao",
-					"visual": "lava"
+					"visual": "lava",
+					"cor": "E0461A",
+					"cor2": "FFB050"
 				}
 			],
 			"catalogo": {
@@ -905,7 +950,8 @@
 					"estado": "lentidao",
 					"visual": "natureza",
 					"cor": "C9A46A",
-					"cupula": false
+					"cupula": false,
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "ambiente",
@@ -945,7 +991,9 @@
 					"duracao": 25,
 					"vida": 300,
 					"segue": false,
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -976,7 +1024,9 @@
 					"dano": 14,
 					"visual": "agua",
 					"movimento": "rasteiro",
-					"quantidade": 1
+					"quantidade": 1,
+					"cor": "3A9BE0",
+					"cor2": "BFEFFF"
 				},
 				{
 					"tipo": "lancar",
@@ -988,7 +1038,9 @@
 					"visual": "agua",
 					"movimento": "espiral",
 					"quantidade": 2,
-					"dispersao": 40
+					"dispersao": 40,
+					"cor": "3A9BE0",
+					"cor2": "BFEFFF"
 				}
 			],
 			"catalogo": {
@@ -1021,7 +1073,9 @@
 					"empurrao": 8,
 					"altura": 0.8,
 					"estado": "gelo",
-					"visual": "gelo"
+					"visual": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				}
 			],
 			"catalogo": {
@@ -1056,7 +1110,9 @@
 					"dano": 12,
 					"velocidade": 30,
 					"intervalo": 0.9,
-					"visual": "gelo"
+					"visual": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				}
 			],
 			"catalogo": {
@@ -1096,7 +1152,9 @@
 					"intervalo": 0.3,
 					"estado": "queimadura",
 					"visual": "fogo",
-					"cupula": false
+					"cupula": false,
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				},
 				{
 					"tipo": "feixe",
@@ -1107,7 +1165,9 @@
 					"quando": "junto",
 					"largura": 1.4,
 					"visual": "fogo",
-					"seguir_mira": false
+					"seguir_mira": false,
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				}
 			],
 			"catalogo": {
@@ -1140,7 +1200,8 @@
 					"cratera": 6,
 					"tremor": 0.6,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1175,7 +1236,8 @@
 					"estado": "lentidao",
 					"visual": "natureza",
 					"cor": "8A6A4A",
-					"cupula": false
+					"cupula": false,
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1208,7 +1270,9 @@
 					"quantidade": 3,
 					"dispersao": 8,
 					"tamanho": 0.2,
-					"perfura": false
+					"perfura": false,
+					"cor": "9AA3AD",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1240,7 +1304,9 @@
 					"duracao": 8,
 					"vida": 120,
 					"segue": false,
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -1274,14 +1340,18 @@
 					"movimento": "arco",
 					"quantidade": 6,
 					"dispersao": 30,
-					"tamanho": 0.8
+					"tamanho": 0.8,
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				},
 				{
 					"tipo": "explodir",
 					"raio": 3,
 					"dano": 18,
 					"empurrao": 14,
-					"visual": "gelo"
+					"visual": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				}
 			],
 			"catalogo": {
@@ -1312,7 +1382,9 @@
 					"tamanho": 1.8,
 					"forma": "anel",
 					"circulo": true,
-					"visual": "fogo"
+					"visual": "fogo",
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				},
 				{
 					"tipo": "onda",
@@ -1322,7 +1394,9 @@
 					"velocidade": 12,
 					"empurrao": 6,
 					"visual": "fogo",
-					"estado": "queimadura"
+					"estado": "queimadura",
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				},
 				{
 					"tipo": "onda",
@@ -1331,7 +1405,9 @@
 					"dano": 10,
 					"velocidade": 12,
 					"empurrao": 6,
-					"visual": "fogo"
+					"visual": "fogo",
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				},
 				{
 					"tipo": "onda",
@@ -1340,7 +1416,9 @@
 					"dano": 8,
 					"velocidade": 12,
 					"empurrao": 6,
-					"visual": "fogo"
+					"visual": "fogo",
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
 				}
 			],
 			"catalogo": {
@@ -1373,7 +1451,8 @@
 					"vida": 300,
 					"segue": false,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1414,7 +1493,9 @@
 					"intervalo": 1,
 					"estado": "confuso",
 					"visual": "agua",
-					"cupula": false
+					"cupula": false,
+					"cor": "3A9BE0",
+					"cor2": "BFEFFF"
 				}
 			],
 			"catalogo": {
@@ -1444,7 +1525,9 @@
 					"duracao": 0.8,
 					"tamanho": 0.9,
 					"forma": "cubo",
-					"visual": "lava"
+					"visual": "lava",
+					"cor": "E0461A",
+					"cor2": "FFB050"
 				},
 				{
 					"tipo": "avancar",
@@ -1461,7 +1544,9 @@
 					"empurrao": 14,
 					"cratera": 1.5,
 					"tremor": 1.2,
-					"visual": "lava"
+					"visual": "lava",
+					"cor": "E0461A",
+					"cor2": "FFB050"
 				}
 			],
 			"catalogo": {
@@ -1495,7 +1580,9 @@
 					"puxar": 3,
 					"estado": "lentidao",
 					"visual": "agua",
-					"cupula": true
+					"cupula": true,
+					"cor": "3A9BE0",
+					"cor2": "BFEFFF"
 				}
 			],
 			"catalogo": {
@@ -1525,7 +1612,9 @@
 					"alcance": 60,
 					"dano": 8,
 					"visual": "metal",
-					"estado": "lentidao"
+					"estado": "lentidao",
+					"cor": "9AA3AD",
+					"cor2": "E6EBF0"
 				},
 				{
 					"tipo": "campo",
@@ -1537,7 +1626,9 @@
 					"intervalo": 0.4,
 					"puxar": 10,
 					"visual": "metal",
-					"cupula": false
+					"cupula": false,
+					"cor": "9AA3AD",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1569,7 +1660,8 @@
 					"empurrao": 4,
 					"cratera": 0.5,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1602,7 +1694,9 @@
 					"intervalo": 0.4,
 					"estado": "lentidao",
 					"visual": "gelo",
-					"cupula": false
+					"cupula": false,
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
 				},
 				{
 					"tipo": "efeito",
@@ -1644,7 +1738,9 @@
 					"dano": 6,
 					"velocidade": 10,
 					"intervalo": 1.5,
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				},
 				{
 					"tipo": "barreira",
@@ -1655,7 +1751,9 @@
 					"duracao": 20,
 					"vida": 160,
 					"segue": false,
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -1688,7 +1786,8 @@
 					"vida": 900,
 					"segue": false,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				},
 				{
 					"tipo": "barreira",
@@ -1700,7 +1799,8 @@
 					"vida": 600,
 					"segue": false,
 					"visual": "metal",
-					"cor": "8A7A66"
+					"cor": "8A7A66",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -1733,7 +1833,9 @@
 					"largura": 0.25,
 					"empurrao": 0,
 					"visual": "natureza",
-					"seguir_mira": true
+					"seguir_mira": true,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "efeito",
@@ -1783,7 +1885,9 @@
 					"duracao": 25,
 					"dreno": 5,
 					"simbolo": "aura",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1819,7 +1923,9 @@
 					"duracao": 30,
 					"dreno": 2,
 					"simbolo": "peito",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1849,7 +1955,9 @@
 					"duracao": 0.5,
 					"tamanho": 0.3,
 					"forma": "cristal",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "campo",
@@ -1861,7 +1969,9 @@
 					"cura": 6,
 					"alvos": "aliados",
 					"visual": "natureza",
-					"cupula": false
+					"cupula": false,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1899,7 +2009,9 @@
 					"duracao": 30,
 					"dreno": 6,
 					"simbolo": "aura",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1963,7 +2075,9 @@
 					"cura": 1,
 					"alvos": "aliados",
 					"visual": "natureza",
-					"cupula": false
+					"cupula": false,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -1993,7 +2107,9 @@
 					"alcance": 60,
 					"dano": 0,
 					"visual": "natureza",
-					"movimento": "arco"
+					"movimento": "arco",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "campo",
@@ -2004,7 +2120,9 @@
 					"intervalo": 1.0,
 					"estado": "sono",
 					"visual": "natureza",
-					"cupula": false
+					"cupula": false,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2035,7 +2153,8 @@
 					"dano": 4,
 					"visual": "sombra",
 					"cor": "5A6A3A",
-					"estado": "veneno"
+					"estado": "veneno",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "efeito",
@@ -2124,7 +2243,9 @@
 					"duracao": 20,
 					"dreno": 4,
 					"simbolo": "aura",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2188,7 +2309,9 @@
 					"forca_relativa": 0.2,
 					"duracao": 25,
 					"distancia": 1.5,
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2227,7 +2350,9 @@
 					"duracao": 20,
 					"dreno": 3,
 					"simbolo": "nenhum",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2265,7 +2390,9 @@
 					"duracao": 60,
 					"dreno": 2,
 					"simbolo": "peito",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2296,7 +2423,9 @@
 					"dano": 0,
 					"velocidade": 20,
 					"empurrao": 0,
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "efeito",
@@ -2342,7 +2471,9 @@
 					"duracao": 0,
 					"dreno": 4,
 					"simbolo": "peito",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2373,7 +2504,8 @@
 					"dano": 4,
 					"visual": "natureza",
 					"cor": "9AB04A",
-					"estado": "fraqueza"
+					"estado": "fraqueza",
+					"cor2": "D8FFB0"
 				},
 				{
 					"tipo": "efeito",
@@ -2427,7 +2559,9 @@
 					"cura": 10,
 					"alvos": "aliados",
 					"visual": "natureza",
-					"cupula": false
+					"cupula": false,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2457,7 +2591,8 @@
 					"alcance": 60,
 					"dano": 2,
 					"visual": "sombra",
-					"cor": "6A4A9A"
+					"cor": "6A4A9A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "efeito",
@@ -2508,7 +2643,9 @@
 					"dano": 20,
 					"visual": "sombra",
 					"condicao": "alvo_perto",
-					"condicao_valor": 20
+					"condicao_valor": 20,
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "explodir",
@@ -2517,7 +2654,9 @@
 					"quando": "ao_acertar",
 					"empurrao": 0,
 					"levantar": false,
-					"visual": "sombra"
+					"visual": "sombra",
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				}
 			],
 			"catalogo": {
@@ -2553,7 +2692,9 @@
 					"duracao": 0,
 					"dreno": 3,
 					"simbolo": "aura",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2595,7 +2736,9 @@
 					"duracao": 30,
 					"dreno": 6,
 					"simbolo": "aura",
-					"visual": "natureza"
+					"visual": "natureza",
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -2626,7 +2769,9 @@
 					"forma": "guerreiro",
 					"forca_relativa": 0.5,
 					"duracao": 40,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2658,7 +2803,9 @@
 					"forca_relativa": 0.35,
 					"duracao": 30,
 					"distancia": 3,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "esperar",
@@ -2673,7 +2820,9 @@
 					"forca_relativa": 0.35,
 					"duracao": 25,
 					"distancia": 4,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2704,7 +2853,9 @@
 					"forma": "ilusao",
 					"duracao": 15,
 					"distancia": 1,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2734,7 +2885,9 @@
 					"alcance": 60,
 					"dano": 0,
 					"visual": "espiritual",
-					"estado": "confuso"
+					"estado": "confuso",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "campo",
@@ -2746,7 +2899,9 @@
 					"intervalo": 1,
 					"estado": "confuso",
 					"visual": "espiritual",
-					"cupula": false
+					"cupula": false,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2777,7 +2932,9 @@
 					"forma": "espirito",
 					"forca_relativa": 0.4,
 					"duracao": 12,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "campo",
@@ -2789,7 +2946,9 @@
 					"intervalo": 1,
 					"estado": "provocado",
 					"visual": "espiritual",
-					"cupula": false
+					"cupula": false,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2819,7 +2978,9 @@
 					"alcance": 60,
 					"dano": 0,
 					"visual": "espiritual",
-					"estado": "controlado"
+					"estado": "controlado",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2850,7 +3011,9 @@
 					"forma": "espirito",
 					"forca_relativa": 0.1,
 					"duracao": 20,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2879,7 +3042,9 @@
 					"velocidade": 36,
 					"alcance": 60,
 					"dano": 6,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "campo",
@@ -2892,7 +3057,9 @@
 					"puxar": 6,
 					"estado": "fraqueza",
 					"visual": "espiritual",
-					"cupula": false
+					"cupula": false,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2933,7 +3100,9 @@
 					"intervalo": 1,
 					"estado": "confuso",
 					"visual": "espiritual",
-					"cupula": false
+					"cupula": false,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -2965,7 +3134,9 @@
 					"velocidade": 26,
 					"empurrao": 12,
 					"estado": "medo",
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "anular",
@@ -3004,7 +3175,9 @@
 					"forca_relativa": 0.5,
 					"duracao": 300,
 					"distancia": 1.5,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3037,7 +3210,9 @@
 					"largura": 0.15,
 					"empurrao": 0,
 					"estado": "controlado",
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3067,7 +3242,9 @@
 					"alcance": 60,
 					"dano": 0,
 					"visual": "espiritual",
-					"estado": "controlado"
+					"estado": "controlado",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "efeito",
@@ -3108,7 +3285,9 @@
 					"intervalo": 1,
 					"estado": "medo",
 					"visual": "sombra",
-					"cupula": false
+					"cupula": false,
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "efeito",
@@ -3150,7 +3329,9 @@
 					"forca_relativa": 0.3,
 					"duracao": 20,
 					"distancia": 3,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "barreira",
@@ -3161,7 +3342,9 @@
 					"duracao": 20,
 					"vida": 200,
 					"segue": false,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3192,7 +3375,9 @@
 					"forma": "espirito",
 					"forca_relativa": 0.6,
 					"duracao": 30,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3222,7 +3407,9 @@
 					"alcance": 60,
 					"dano": 0,
 					"visual": "espiritual",
-					"estado": "confuso"
+					"estado": "confuso",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3254,7 +3441,9 @@
 					"forca_relativa": 0.4,
 					"duracao": 30,
 					"distancia": 2.5,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3286,7 +3475,9 @@
 					"forca_relativa": 0.3,
 					"duracao": 40,
 					"distancia": 4,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3318,7 +3509,9 @@
 					"forca_relativa": 0.3,
 					"duracao": 120,
 					"distancia": 6,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3351,7 +3544,9 @@
 					"intervalo": 1,
 					"estado": "sono",
 					"visual": "espiritual",
-					"cupula": true
+					"cupula": true,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				},
 				{
 					"tipo": "ambiente",
@@ -3390,7 +3585,9 @@
 					"forca_relativa": 0.2,
 					"duracao": 20,
 					"distancia": 2,
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3424,7 +3621,9 @@
 					"duracao": 45,
 					"distancia": 2.5,
 					"visual": "espiritual",
-					"brilho": 2.0
+					"brilho": 2.0,
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3647,7 +3846,9 @@
 					"duracao": 40,
 					"dreno": 2,
 					"simbolo": "pes",
-					"visual": "espiritual"
+					"visual": "espiritual",
+					"cor": "9AC8FF",
+					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
@@ -3683,7 +3884,9 @@
 					"duracao": 60,
 					"dreno": 3,
 					"simbolo": "peito",
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -3719,7 +3922,9 @@
 					"duracao": 60,
 					"dreno": 2,
 					"simbolo": "mao",
-					"visual": "vazio"
+					"visual": "vazio",
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -3758,7 +3963,9 @@
 					"duracao": 40,
 					"dreno": 4,
 					"simbolo": "mao",
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -3794,7 +4001,9 @@
 					"duracao": 30,
 					"dreno": 3,
 					"simbolo": "mao",
-					"visual": "metal"
+					"visual": "metal",
+					"cor": "9AA3AD",
+					"cor2": "E6EBF0"
 				}
 			],
 			"catalogo": {
@@ -3863,7 +4072,9 @@
 					"tipo": "trocar",
 					"origem": "olhos",
 					"alcance": 40,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4095,7 +4306,9 @@
 					"duracao": 0,
 					"dreno": 4,
 					"simbolo": "aura",
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4208,7 +4421,9 @@
 					"velocidade": 40,
 					"alcance": 60,
 					"dano": 0,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				},
 				{
 					"tipo": "anular",
@@ -4289,7 +4504,9 @@
 					"vida": 160,
 					"segue": true,
 					"absorve": 40,
-					"visual": "sombra"
+					"visual": "sombra",
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				},
 				{
 					"tipo": "efeito",
@@ -4381,7 +4598,9 @@
 					"duracao": 20,
 					"dreno": 8,
 					"simbolo": "aura",
-					"visual": "vazio"
+					"visual": "vazio",
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -4450,7 +4669,9 @@
 					"puxar": 8,
 					"estado": "lentidao",
 					"visual": "vazio",
-					"cupula": true
+					"cupula": true,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -4475,14 +4696,17 @@
 			"cargas": 1,
 			"pecas": [
 				{
-					"tipo": "gravidade",
+					"tipo": "campo",
 					"origem": "mira",
 					"raio": 7,
-					"forca": 10,
 					"duracao": 5,
 					"dano": 3,
-					"quem": "inimigos",
-					"visual": "vazio"
+					"intervalo": 0.5,
+					"puxar": 10,
+					"visual": "vazio",
+					"cupula": false,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				},
 				{
 					"tipo": "orbitais",
@@ -4496,7 +4720,9 @@
 					"dano": 6,
 					"velocidade": 20,
 					"intervalo": 0.6,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4526,7 +4752,9 @@
 					"alcance": 30,
 					"dano": 0,
 					"visual": "cosmica",
-					"empurrao": -10
+					"empurrao": -10,
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4588,7 +4816,9 @@
 					"intervalo": 0.2,
 					"puxar": -14,
 					"visual": "vazio",
-					"cupula": false
+					"cupula": false,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -4618,7 +4848,9 @@
 					"duracao": 1.0,
 					"tamanho": 0.6,
 					"forma": "anel",
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4728,7 +4960,9 @@
 					"intervalo": 0.5,
 					"puxar": 12,
 					"visual": "vazio",
-					"cupula": true
+					"cupula": true,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				},
 				{
 					"tipo": "tempo",
@@ -4770,7 +5004,9 @@
 					"vida": 200,
 					"segue": false,
 					"reflete": true,
-					"visual": "cristal"
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
@@ -4800,7 +5036,9 @@
 					"alcance": 50,
 					"dano": 4,
 					"visual": "vazio",
-					"empurrao": -24
+					"empurrao": -24,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -4840,7 +5078,9 @@
 					"intervalo": 1,
 					"estado": "lentidao",
 					"visual": "vazio",
-					"cupula": false
+					"cupula": false,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -4874,13 +5114,17 @@
 					"quantidade": 8,
 					"dispersao": 40,
 					"movimento": "arco",
-					"tamanho": 0.35
+					"tamanho": 0.35,
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				},
 				{
 					"tipo": "explodir",
 					"raio": 2,
 					"dano": 10,
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -4911,7 +5155,9 @@
 					"dano": 0,
 					"visual": "vazio",
 					"movimento": "espiral",
-					"tamanho": 0.8
+					"tamanho": 0.8,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				},
 				{
 					"tipo": "gravidade",
@@ -4960,7 +5206,9 @@
 					"duracao": 20,
 					"dreno": 4,
 					"simbolo": "nenhum",
-					"visual": "cosmica"
+					"visual": "cosmica",
+					"cor": "6A5ACD",
+					"cor2": "E0D8FF"
 				}
 			],
 			"catalogo": {
@@ -5065,7 +5313,9 @@
 					"origem": "mira",
 					"empurrao": 24,
 					"tremor": 2,
-					"visual": "vazio"
+					"visual": "vazio",
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -5090,14 +5340,17 @@
 			"cargas": 1,
 			"pecas": [
 				{
-					"tipo": "gravidade",
+					"tipo": "campo",
 					"origem": "mira",
 					"raio": 7,
-					"forca": 12,
 					"duracao": 6,
 					"dano": 4,
-					"quem": "inimigos",
-					"visual": "vazio"
+					"intervalo": 0.5,
+					"puxar": 12,
+					"visual": "vazio",
+					"cupula": false,
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				},
 				{
 					"tipo": "orbitais",
@@ -5111,7 +5364,9 @@
 					"dano": 10,
 					"velocidade": 14,
 					"intervalo": 0.8,
-					"visual": "vazio"
+					"visual": "vazio",
+					"cor": "1A1030",
+					"cor2": "8A6CFF"
 				}
 			],
 			"catalogo": {
@@ -5143,7 +5398,9 @@
 					"forca_relativa": 1.0,
 					"duracao": 25,
 					"distancia": 2,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5183,7 +5440,9 @@
 					"forma": "copia",
 					"forca_relativa": 0.4,
 					"duracao": 10,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5251,7 +5510,9 @@
 					"velocidade": 34,
 					"alcance": 60,
 					"dano": 4,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				},
 				{
 					"tipo": "efeito",
@@ -5338,7 +5599,9 @@
 					"duracao": 20,
 					"dreno": 2,
 					"simbolo": "mao",
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5419,7 +5682,9 @@
 					"duracao": 10,
 					"dreno": 3,
 					"simbolo": "peito",
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				},
 				{
 					"tipo": "efeito",
@@ -5466,7 +5731,9 @@
 					"duracao": 40,
 					"dreno": 2,
 					"simbolo": "peito",
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5503,7 +5770,9 @@
 					"dano": 45,
 					"origem": "anterior",
 					"empurrao": 8,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5534,7 +5803,9 @@
 					"forma": "ilusao",
 					"duracao": 8,
 					"distancia": 0.5,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5599,7 +5870,9 @@
 					"cura": 0,
 					"alvos": "aliados",
 					"visual": "natureza",
-					"cupula": false
+					"cupula": false,
+					"cor": "5CC46A",
+					"cor2": "D8FFB0"
 				}
 			],
 			"catalogo": {
@@ -5633,7 +5906,9 @@
 					"cura": 4,
 					"alvos": "aliados",
 					"visual": "temporal",
-					"cupula": true
+					"cupula": true,
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				},
 				{
 					"tipo": "efeito",
@@ -5722,7 +5997,9 @@
 					"forma": "copia",
 					"forca_relativa": 0.2,
 					"duracao": 5,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5753,7 +6030,9 @@
 					"forma": "espirito",
 					"forca_relativa": 0.1,
 					"duracao": 20,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5804,7 +6083,9 @@
 					"origem": "si",
 					"empurrao": 20,
 					"tremor": 1.5,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5835,7 +6116,9 @@
 					"origem": "mira",
 					"empurrao": 0,
 					"levantar": false,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5898,7 +6181,9 @@
 					"forca_relativa": 0.4,
 					"duracao": 30,
 					"distancia": 3,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				},
 				{
 					"tipo": "esperar",
@@ -5913,7 +6198,9 @@
 					"forca_relativa": 0.4,
 					"duracao": 25,
 					"distancia": 4,
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
@@ -5949,7 +6236,9 @@
 					"duracao": 0,
 					"dreno": 3,
 					"simbolo": "peito",
-					"visual": "temporal"
+					"visual": "temporal",
+					"cor": "D8C27A",
+					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {

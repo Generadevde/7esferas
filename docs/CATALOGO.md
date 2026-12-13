@@ -44,7 +44,7 @@ registra dano total, cura total e duração.
 | 027 | fusao_de_nucleos | Fusão de Núcleos | energia | funcao | condensar, condensar, condensar, lancar, explodir | aprovado |  |
 | 028 | chuva_de_fagulhas | Chuva de Fagulhas | energia | funcao | lancar | aprovado | já existia (etapas 3 e 4) |
 | 029 | constelacao_guardia | Constelação Guardiã | energia | funcao | orbitais, barreira | parcial | interceptar ataques usa a barreira; as estrelas atacam quem chega perto |
-| 030 | coroa_do_alvorecer | Coroa do Alvorecer | energia | funcao | condensar, onda, ambiente | aprovado |  |
+| 030 | coroa_do_alvorecer | Coroa do Alvorecer | energia | funcao | condensar, onda, onda, ambiente | aprovado |  |
 | 031 | bola_de_fogo | Bola de Fogo | materia | funcao | condensar, lancar, explodir | aprovado | já existia (etapas 3 e 4) |
 | 032 | chuva_de_meteoros | Chuva de Meteoros | materia | funcao | lancar, explodir | aprovado | já existia (etapas 3 e 4) |
 | 033 | lancas_de_gelo | Lanças de Gelo | materia | funcao | esperar, explodir | aprovado |  |
@@ -167,7 +167,7 @@ registra dano total, cura total e duração.
 | 150 | passo_dimensional | Passo Dimensional | espaco | funcao | portal, avancar | parcial | some e reaparece à frente; ir para a dimensão de verdade é ação de evento (portal) e do poder global |
 | 151 | corte_espacial | Corte Espacial | espaco | funcao | feixe | aprovado | já existia (etapas 3 e 4) |
 | 152 | prisao_de_distancia | Prisão de Distância | espaco | funcao | campo | aprovado |  |
-| 153 | orbita_forcada | Órbita Forçada | espaco | funcao | gravidade, orbitais | parcial | puxa para o centro com esferas girando; trajetória orbital exata ainda não acontece |
+| 153 | orbita_forcada | Órbita Forçada | espaco | funcao | campo, orbitais | parcial | puxa para o centro com esferas girando; trajetória orbital exata ainda não acontece |
 | 154 | mao_distante | Mão Distante | espaco | funcao | lancar | parcial | puxa o que acerta; usar objetos (portas, alavancas) de longe pede ligação com interagir |
 | 155 | encurtar_caminho | Encurtar Caminho | espaco | funcao | portal | aprovado |  |
 | 156 | gravidade_lateral | Gravidade Lateral | espaco | funcao | campo | parcial | empurra para fora do centro; uma direção fixa pede vetor na peça |
@@ -186,7 +186,7 @@ registra dano total, cura total e duração.
 | 169 | corredor_espelhado | Corredor Espelhado | espaco | funcao | portal | parcial | liga dois pontos perto; entre regiões e dimensões é o portal de evento |
 | 170 | salto_coletivo | Salto Coletivo | espaco | funcao | avancar, efeito | parcial | você salta e os aliados ganham pressa; levar o grupo pede teleporte em área |
 | 171 | colapso_de_dimensao | Colapso de Dimensão | espaco | funcao | gravidade, explodir | parcial | o colapso visual e o dano; encerrar uma dimensão de verdade é do poder global |
-| 172 | constelacao_de_singularidades | Constelação de Singularidades | espaco | funcao | gravidade, orbitais | aprovado |  |
+| 172 | constelacao_de_singularidades | Constelação de Singularidades | espaco | funcao | campo, orbitais | aprovado |  |
 | 173 | prisao_temporal | Prisão Temporal | tempo | funcao | tempo | aprovado | já existia (etapas 3 e 4) |
 | 174 | retorno_de_dez_segundos | Retorno de Dez Segundos | tempo | funcao | tempo | aprovado | já existia (etapas 3 e 4) |
 | 175 | ataque_do_amanha | Ataque do Amanhã | tempo | funcao | esperar, explodir | aprovado | já existia (etapas 3 e 4) |

@@ -47,6 +47,13 @@ def ambiente(**k): return P("ambiente", **{"origem": "si", **k})
 
 M = {}
 
+## Cor de cada aparência quando a peça não diz a sua: gelo é azul em qualquer
+## esfera, fogo é laranja etc. (plasma fica com a cor da esfera).
+CORES = {"fogo": ("FF6A2A", "FFD27A"), "gelo": ("8FD8FF", "EFFBFF"), "agua": ("3A9BE0", "BFEFFF"), "natureza": ("5CC46A", "D8FFB0"),
+         "metal": ("9AA3AD", "E6EBF0"), "lava": ("E0461A", "FFB050"), "sombra": ("3A2A5A", "9A7ACA"), "vazio": ("1A1030", "8A6CFF"),
+         "cosmica": ("6A5ACD", "E0D8FF"), "espiritual": ("9AC8FF", "F0F8FF"), "temporal": ("D8C27A", "FFF4C8"), "eletricidade": ("7AD0FF", "FFFFFF"),
+         "cristal": ("A0E8FF", "FFFFFF")}
+
 def m(num, nome, pecas, tipo="funcao", rar="comum", custo=20, recarga=6, sit="aprovado", nota="", escala="area", aprender=None, cargas=1):
     M[num] = {"nome": nome, "pecas": pecas, "tipo": tipo, "raridade": rar, "custo": custo, "recarga": recarga,
               "situacao": sit, "nota": nota, "escala": escala,
@@ -90,8 +97,9 @@ m(27, "Fusão de Núcleos", [condensar(tamanho=0.35, duracao=0.4), condensar(qua
 m(29, "Constelação Guardiã", [orbitais(quantidade=7, forma="cristal", raio_orbita=1.8, duracao=18, alcance_busca=6, dano=6, velocidade=26, intervalo=0.9, visual="cosmica"),
   barreira(quando="junto", forma="cupula", raio=1.9, duracao=18, vida=70, segue=True, absorve=30, visual="cosmica")], custo=30, recarga=22,
   sit="parcial", nota="interceptar ataques usa a barreira; as estrelas atacam quem chega perto")
-m(30, "Coroa do Alvorecer", [condensar(origem="ceu", forma="anel", tamanho=2.4, duracao=1.5, circulo=True, brilho=2.4),
-  onda(origem="si", raio=14, velocidade=10, dano=0, empurrao=0, altura=2.0, visual="plasma", brilho=2.0), ambiente(tinta=0.5, escurecer=0.0, duracao=6)],
+m(30, "Coroa do Alvorecer", [condensar(origem="si", forma="anel", tamanho=1.4, duracao=1.2, circulo=True, brilho=2.4, cor="FFC94A", cor2="FFF3C0"),
+  onda(origem="si", raio=9, velocidade=8, dano=0, empurrao=0, altura=0.4, visual="plasma", brilho=1.8, cor="FFC94A", cor2="FFF3C0"),
+  onda(origem="si", raio=14, velocidade=10, dano=0, empurrao=0, altura=0.3, visual="plasma", brilho=1.4, cor="FF9A4A", cor2="FFF3C0"), ambiente(tinta=0.35, escurecer=0.0, duracao=6)],
   custo=10, recarga=10, rar="rara")
 
 # ================================================================ Matéria
@@ -293,7 +301,7 @@ m(144, "Nome Proibido", [marcar(alvo="si", comportamento="passiva", atributo1="t
 m(150, "Passo Dimensional", [portal(duracao=6, raio=1.3, distancia_frente=3), avancar(quando="junto", modo="teleporte", distancia=25)], rar="rara", custo=34, recarga=30,
   sit="parcial", nota="some e reaparece à frente; ir para a dimensão de verdade é ação de evento (portal) e do poder global")
 m(152, "Prisão de Distância", [campo(raio=6, duracao=8, intervalo=0.5, dano=0, puxar=8, estado="lentidao", visual="vazio", cupula=True)], custo=24, recarga=16)
-m(153, "Órbita Forçada", [gravidade(raio=7, forca=10, duracao=5, dano=3, quem="inimigos", visual="vazio"), orbitais(quando="junto", origem="mira", quantidade=4, forma="esfera", raio_orbita=4, duracao=5, alcance_busca=7, dano=6, velocidade=20, intervalo=0.6, visual="cosmica")],
+m(153, "Órbita Forçada", [campo(raio=7, duracao=5, intervalo=0.5, dano=3, puxar=10, visual="vazio", cupula=False), orbitais(quando="junto", origem="mira", quantidade=4, forma="esfera", raio_orbita=4, duracao=5, alcance_busca=7, dano=6, velocidade=20, intervalo=0.6, visual="cosmica")],
   custo=30, recarga=18, sit="parcial", nota="puxa para o centro com esferas girando; trajetória orbital exata ainda não acontece")
 m(154, "Mão Distante", [lancar(visual="cosmica", velocidade=60, dano=0, empurrao=-10, alcance=30)], custo=12, recarga=4,
   sit="parcial", nota="puxa o que acerta; usar objetos (portas, alavancas) de longe pede ligação com interagir")
@@ -325,7 +333,7 @@ m(170, "Salto Coletivo", [avancar(modo="teleporte", distancia=20), efeito(quando
   sit="parcial", nota="você salta e os aliados ganham pressa; levar o grupo pede teleporte em área")
 m(171, "Colapso de Dimensão", [gravidade(origem="mira", raio=10, forca=14, duracao=2.5, dano=8, quem="todos"), explodir(origem="mira", raio=12, dano=50, empurrao=24, tremor=2, visual="vazio")],
   rar="lendaria", custo=70, recarga=120, sit="parcial", nota="o colapso visual e o dano; encerrar uma dimensão de verdade é do poder global")
-m(172, "Constelação de Singularidades", [gravidade(origem="mira", raio=7, forca=12, duracao=6, dano=4, quem="inimigos", visual="vazio"),
+m(172, "Constelação de Singularidades", [campo(origem="mira", raio=7, duracao=6, intervalo=0.5, dano=4, puxar=12, visual="vazio", cupula=False),
   orbitais(quando="junto", origem="mira", quantidade=3, forma="esfera", raio_orbita=5, duracao=6, alcance_busca=8, dano=10, velocidade=14, intervalo=0.8, visual="vazio")],
   rar="lendaria", custo=70, recarga=90)
 
@@ -409,6 +417,11 @@ for n, nome, esf, desc in catalogo:
         continue
     r = M[n]
     assert r["nome"] == nome, (n, r["nome"], nome)
+    for pc in r["pecas"]:
+        vis = pc.get("visual", "")
+        if vis in CORES:
+            pc.setdefault("cor", CORES[vis][0])
+            pc.setdefault("cor2", CORES[vis][1])
     d = {"id": sid, "nome": nome, "esfera": esf, "tipo": r["tipo"], "descricao": desc, "raridade": r["raridade"], "escala": r["escala"],
          "aprender": r["aprender"], "inicial": False, "custo": r["custo"], "recarga": r["recarga"], "cargas": r["cargas"], "pecas": r["pecas"],
          "catalogo": {"numero": n, "situacao": r["situacao"], "nota": r["nota"]}, "fonte": "Catálogo %03d (peças do Claude, editáveis)" % n}
