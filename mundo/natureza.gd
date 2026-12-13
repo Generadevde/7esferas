@@ -144,7 +144,7 @@ func posicoes(c: Vector2i) -> Dictionary:
 				continue
 			if float(regras.get("evita_areia", 0.0)) > 0.0 and pint[2] > float(regras["evita_areia"]):
 				continue
-			if pint[3] > 0.5 and str(def.get("forma")) != "pedra":
+			if pint[3] > 0.5 and not str(def.get("forma")) in ["pedra", "cristal"]:
 				continue
 			if tirar.has(indice):
 				continue
@@ -236,7 +236,7 @@ func _colisoes_perto() -> void:
 				var cil := CylinderShape3D.new()
 				var esc := float(it["esc"])
 				cil.radius = float(def.get("raio_tronco", 0.3)) * esc
-				cil.height = 3.0 * esc if str(def.get("forma")) != "pedra" else 1.0 * esc
+				cil.height = 3.0 * esc if not str(def.get("forma")) in ["pedra", "cristal"] else (1.0 if str(def.get("forma")) == "pedra" else 1.4) * esc
 				cs.shape = cil
 				var t: Transform3D = it["t"]
 				cs.position = t.origin + Vector3(0, cil.height * 0.5, 0)

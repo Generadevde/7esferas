@@ -1,14 +1,14 @@
 class_name TelaEditores
 extends Control
 ## Os editores do jogo, com as abas no topo (Mundo, Magias, Eventos, Pessoas,
-## Itens, Sistema). Cada editor tem um modo só, fácil de entender e completo.
+## Itens, Natureza, Sistema). Cada editor tem um modo só, fácil de entender e completo.
 ## Editam o mundo aberto (o principal, se nenhum estiver aberto).
 
 ## Quando veio do jogo (F2), "Voltar" volta para o jogo.
 static var voltar_para_jogo := false
 
 const ABAS := [["mundo", "Mundo", 5], ["magias", "Magias", 0], ["eventos", "Eventos", 9], ["pessoas", "Pessoas", 7],
-	["itens", "Itens", 8], ["sistema", "Sistema", 10]]
+	["itens", "Itens", 8], ["natureza", "Natureza", 16], ["sistema", "Sistema", 10]]
 
 var _conteudo: Control
 var _botoes := {}
@@ -86,6 +86,8 @@ func _abrir(id: String) -> void:
 			ed = EditorEventos.new()
 		"sistema":
 			ed = EditorSistema.new()
+		"natureza":
+			ed = EditorNatureza.new()
 		_:
 			var etapa := 0
 			for a: Array in ABAS:

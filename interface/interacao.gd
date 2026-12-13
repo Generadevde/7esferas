@@ -247,7 +247,12 @@ func _planta_na_frente(j: Pessoa, ferr: String) -> Dictionary:
 	for id: String in nat.posicoes(c):
 		var def := Registro.obter("plantas", id)
 		var forma := str(def.get("forma", ""))
-		if (quer == "pedra" and forma != "pedra") or (quer == "" and not forma in ["pinheiro", "copa"]):
+		# o criador de plantas pode dizer com que ferramenta se colhe
+		var col: Dictionary = def.get("colheita", {})
+		if not col.is_empty():
+			if str(col.get("ferramenta", "")) != ferr:
+				continue
+		elif (quer == "pedra" and not forma in ["pedra", "cristal"]) or (quer == "" and not forma in ["pinheiro", "copa"]):
 			continue
 		for it: Dictionary in nat.posicoes(c)[id]:
 			var t: Transform3D = it["t"]
@@ -265,7 +270,15 @@ func _cortar() -> void:
 	Sons.tocar_3d("acerto", (a["t"] as Transform3D).origin + Vector3(0, 1, 0), -2.0)
 	j.mundo.natureza.remover(a["c"], str(a["i"]))
 	var hud: Variant = jogo.get("hud")
-	if str(a["ferr"]) == "machado":
+	var col: Dictionary = (a["def"] as Dictionary).get("colheita", {})
+	if not col.is_empty() and Registro.existe("itens", str(col.get("item", ""))):
+		var qn := maxi(1, int(roundf(float(col.get("qtd", 1)) * maxf(0.5, float(a["esc"])))))
+		Inventario.dar(j.ficha, str(col["item"]), qn)
+		if str(a["ferr"]) == "machado":
+			Destroco.de_arvore(Formas.planta(a["def"], (a["c"] as Vector2i).x * 7 + (a["c"] as Vector2i).y), a["t"], j.mundo, j.global_position, false, j.mundo.natureza._material)
+		if hud:
+			hud.avisar("+%d %s" % [qn, str(Registro.obter("itens", str(col["item"])).get("nome", col["item"]))], 2.0)
+	elif str(a["ferr"]) == "machado":
 		Destroco.de_arvore(Formas.planta(a["def"], (a["c"] as Vector2i).x * 7 + (a["c"] as Vector2i).y), a["t"], j.mundo, j.global_position, false, j.mundo.natureza._material)
 		var n := maxi(1, int(roundf(3.0 * float(a["esc"]))))
 		Inventario.dar(j.ficha, "tora", n)

@@ -35,6 +35,7 @@ var _de_cima := false
 var _sujo := false
 var _cons: FerramentasConstrucao
 var _pes: FerramentasPessoas
+var _ter: FerramentasTerreno
 var _bioma_pincel := ""
 var largura_rio := 6.0
 var profundidade_rio := 1.8
@@ -122,6 +123,9 @@ func _ready() -> void:
 	_pes = FerramentasPessoas.new()
 	_pes.ed = self
 	add_child(_pes)
+	_ter = FerramentasTerreno.new()
+	_ter.ed = self
+	add_child(_ter)
 	_escolher("elevar")
 	Comandos.limpar()
 
@@ -140,7 +144,7 @@ func _ferramentas() -> Control:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rol.add_child(v)
-	var grupos := [["Esculpir", PincelTerreno.ESCULPIR], ["Pintar o chão", PincelTerreno.PINTAR.keys() + ["bioma"]],
+	var grupos := [["Esculpir", PincelTerreno.ESCULPIR + FerramentasTerreno.FERRAMENTAS], ["Pintar o chão", PincelTerreno.PINTAR.keys() + ["bioma"]],
 		["Natureza", ["tirar_plantas", "devolver_plantas"]], ["Linhas e áreas", ["estrada", "rio", "regiao", "lago"]],
 		["Construir", FerramentasConstrucao.FERRAMENTAS],
 		["Pessoas", FerramentasPessoas.FERRAMENTAS],
@@ -154,7 +158,7 @@ func _ferramentas() -> Control:
 		v.add_child(l)
 		for id: String in g[1]:
 			var b := Button.new()
-			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, FerramentasConstrucao.NOMES.get(id, FerramentasPessoas.NOMES.get(id, id))))
+			b.text = PincelTerreno.NOMES.get(id, nomes.get(id, FerramentasConstrucao.NOMES.get(id, FerramentasPessoas.NOMES.get(id, FerramentasTerreno.NOMES.get(id, id)))))
 			b.toggle_mode = true
 			b.focus_mode = Control.FOCUS_NONE
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -167,6 +171,8 @@ func _ferramentas() -> Control:
 func _escolher(id: String) -> void:
 	if _cons:
 		_cons.sair()
+	if _ter:
+		_ter.sair()
 	ferramenta = id
 	for k: String in _botoes:
 		(_botoes[k] as Button).button_pressed = k == id
@@ -187,6 +193,9 @@ func _montar_props() -> void:
 	if _pes and _pes.ativa(ferramenta):
 		_pes.props(ferramenta, _props)
 		return
+	if _ter and _ter.ativa(ferramenta):
+		_ter.props(ferramenta, _props)
+		return
 	if ferramenta in PincelTerreno.ESCULPIR or PincelTerreno.PINTAR.has(ferramenta) or ferramenta in ["tirar_plantas", "devolver_plantas", "bioma"]:
 		if ferramenta == "bioma":
 			_escolha_bioma()
@@ -197,6 +206,8 @@ func _montar_props() -> void:
 		if ferramenta == "terracear":
 			_num("Altura dos degraus (m)", degrau, 0.25, 20, 0.25, func(v: float) -> void: degrau = v)
 		_dica("Clique e arraste no mundo. As regiões marcadas como intocáveis não mudam.")
+		if ferramenta != "bioma" and not ferramenta in ["tirar_plantas", "devolver_plantas"]:
+			_ter.props_extra(_props)
 	match ferramenta:
 		"estrada":
 			_num("Largura (m)", largura_estrada, 1, 20, 0.5, func(v: float) -> void: largura_estrada = v)
@@ -539,6 +550,8 @@ func _process(delta: float) -> void:
 		_cons.atualizar(_mira)
 		if ferramenta == "destruir":
 			_cursor.scale = Vector3.ONE * _cons.raio_dano
+	if _ter and _ter.ativa(ferramenta):
+		_ter.atualizar(_mira)
 	if _pintando and _mira != Vector3.INF:
 		_pincelar(delta)
 
@@ -608,12 +621,17 @@ func _entrada_vista(e: InputEvent) -> void:
 				_clique()
 			elif _pintando:
 				_terminar_pincelada()
+			elif _ter and _ter.ativa(ferramenta):
+				_ter.soltar(_mira)
 	elif e is InputEventMouseMotion and _girando:
 		var m := e as InputEventMouseMotion
 		_guinada -= m.relative.x * 0.005
 		_arfagem = clampf(_arfagem - m.relative.y * 0.005, -1.55, 0.6)
 	elif e is InputEventKey and e.pressed and (e as InputEventKey).keycode == KEY_R and not (e as InputEventKey).ctrl_pressed:
-		_cons.girar(15.0 if (e as InputEventKey).shift_pressed else 90.0)
+		if _ter.ativa(ferramenta):
+			_ter.girar_tecla(15.0)
+		else:
+			_cons.girar(15.0 if (e as InputEventKey).shift_pressed else 90.0)
 	elif e is InputEventKey and e.pressed and (e as InputEventKey).keycode in [KEY_ENTER, KEY_KP_ENTER] and not _pontos.is_empty():
 		_terminar_linha()
 	elif e is InputEventKey and e.pressed and (e as InputEventKey).ctrl_pressed:
@@ -637,6 +655,9 @@ func _clique() -> void:
 		return
 	if _pes and _pes.ativa(ferramenta):
 		_pes.clique(_mira)
+		return
+	if _ter and _ter.ativa(ferramenta):
+		_ter.clique(_mira)
 		return
 	if _mira == Vector3.INF:
 		return
@@ -676,7 +697,11 @@ func _pincelar(dt: float) -> void:
 			if not (_registro["plantas"] as Dictionary).has(k):
 				_registro["plantas"][k] = mud[k]
 		return
-	var chunks := PincelTerreno.aplicar(d, ferramenta, _mira, raio, forca, queda, minf(dt, 0.1), _alvo_h, degrau, _registro, _protegido)
+	# máscara e simetria (FerramentasTerreno) valem para todos os pincéis
+	var prot := _ter.protecao(_protegido)
+	var chunks: Array = []
+	for p: Vector3 in _ter.pontos(_mira):
+		chunks.append_array(PincelTerreno.aplicar(d, ferramenta, p, raio, forca, queda, minf(dt, 0.1), _alvo_h, degrau, _registro, prot))
 	for c: Vector2i in chunks:
 		_mexidos[c] = true
 	mundo.terreno.refazer(chunks)

@@ -21,6 +21,10 @@ var _zoom := 19.0
 var _arrastando := false
 var atual: InstanciaMagia
 var _soltar_em := -1.0
+## Ir a um instante (linha do tempo): roda de novo 4 vezes mais rápido, com 4
+## vezes mais passos de física (o resultado é o mesmo de rodar normal), e para lá.
+var _parar_em := -1.0
+var _ticks_antes := 0
 
 
 func _ready() -> void:
@@ -184,7 +188,42 @@ func testar(def: Dictionary, segurar := 0.0) -> InstanciaMagia:
 	return atual
 
 
+func ir_para(def: Dictionary, segurar: float, t: float) -> void:
+	parar_corrida()
+	testar(def, segurar)
+	_parar_em = t
+	_ticks_antes = Engine.physics_ticks_per_second
+	Engine.physics_ticks_per_second = _ticks_antes * 4
+	Engine.max_physics_steps_per_frame = 16
+	Engine.time_scale = 1.0
+	if t <= 0.001:
+		_parar_em = 0.0
+
+
+## Chegou no instante pedido? (uma vez: depois volta a física normal)
+func chegou_no_ponto() -> bool:
+	if _parar_em < 0.0 or atual == null or not is_instance_valid(atual):
+		return false
+	if atual.duracao_total >= _parar_em - 0.02 or atual.acabou():
+		parar_corrida()
+		return true
+	return false
+
+
+func parar_corrida() -> void:
+	if _ticks_antes > 0:
+		Engine.physics_ticks_per_second = _ticks_antes
+		Engine.max_physics_steps_per_frame = 8
+		_ticks_antes = 0
+	_parar_em = -1.0
+
+
 func _process(delta: float) -> void:
+	# indo a um instante: acelera, mas sem passar dele (quadro lento = passo menor)
+	if _parar_em >= 0.0 and atual and is_instance_valid(atual):
+		var real := delta / maxf(Engine.time_scale, 0.0001)
+		var falta := _parar_em - atual.duracao_total
+		Engine.time_scale = clampf(falta / maxf(real, 1.0 / 240.0), 0.05, 4.0)
 	if _soltar_em > 0.0:
 		_soltar_em -= delta
 		if _soltar_em <= 0.0 and atual and is_instance_valid(atual):

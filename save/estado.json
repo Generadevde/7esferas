@@ -1,0 +1,35 @@
+{
+	"natureza": {
+		"removidas": {}
+	},
+	"relogio": {
+		"minutos": 495.757994666667,
+		"escala": 1.0,
+		"calendario": {
+			"minutos_por_dia": 1440,
+			"dias_por_mes": 30,
+			"meses": [
+				"Mês 1",
+				"Mês 2",
+				"Mês 3",
+				"Mês 4",
+				"Mês 5",
+				"Mês 6",
+				"Mês 7",
+				"Mês 8",
+				"Mês 9",
+				"Mês 10",
+				"Mês 11",
+				"Mês 12"
+			],
+			"estacoes": [
+				"Primavera",
+				"Verão",
+				"Outono",
+				"Inverno"
+			],
+			"nascer": 6.0,
+			"por": 18.5
+		}
+	}
+}

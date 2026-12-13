@@ -516,6 +516,29 @@ func somar_altura(vx: int, vz: int, dh: float) -> void:
 	versao += 1
 
 
+## O que foi pintado num vértice por cima do gerador (8 canais; os 4
+## primeiros são diferenças com sinal, os 4 da segunda camada são o valor).
+func pintura_guardada(vx: int, vz: int) -> PackedFloat32Array:
+	var r := PackedFloat32Array()
+	r.resize(CANAIS + CANAIS2)
+	var c := Vector2i(clampi(vx / PEDACO, 0, pedacos - 1), clampi(vz / PEDACO, 0, pedacos - 1))
+	var i := vx - c.x * PEDACO
+	var j := vz - c.y * PEDACO
+	if i < 0 or j < 0 or i >= RES or j >= RES:
+		return r
+	_mutex.lock()
+	var pp: Variant = pintura.get(c)
+	var pp2: Variant = pintura2.get(c)
+	_mutex.unlock()
+	if pp != null:
+		for ch in CANAIS:
+			r[ch] = (pp as PackedByteArray).decode_s8((j * RES + i) * CANAIS + ch) / 127.0
+	if pp2 != null:
+		for ch2 in CANAIS2:
+			r[CANAIS + ch2] = (pp2 as PackedByteArray).decode_s8((j * RES + i) * CANAIS2 + ch2) / 127.0
+	return r
+
+
 func somar_pintura(vx: int, vz: int, canal: int, valor: float) -> void:
 	var camada := pintura if canal < CANAIS else pintura2
 	var n := CANAIS if canal < CANAIS else CANAIS2

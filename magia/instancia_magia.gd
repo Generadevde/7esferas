@@ -40,6 +40,8 @@ var dano_total := 0.0
 var cura_total := 0.0
 var atingidos := {}
 var duracao_total := 0.0
+## Linha do tempo (editor): índice da peça -> [começou, terminou] em segundos.
+var linha_tempo := {}
 var _ativas: Array = []
 var _grupos: Array = []
 var _acabou := false
@@ -137,6 +139,12 @@ func _comecar_grupo(i: int, ctx: Dictionary) -> void:
 		peca.grupo = grupo
 		peca.ctx = ctx.duplicate()
 		_ativas.append(peca)
+		if not linha_tempo.has(k):
+			linha_tempo[k] = [duracao_total, -1.0]
+		# som ao começar (escolhido no editor, por peça)
+		var sp := str(pecas[k].get("som", ""))
+		if ok and sp != "":
+			som(sp, dono.global_position if dono and is_instance_valid(dono) else global_position, float(pecas[k].get("som_volume", 0.0)))
 		peca.comecar()
 
 
@@ -175,6 +183,8 @@ func _process(delta: float) -> void:
 
 
 func _peca_terminou(peca: PecaMagia) -> void:
+	if linha_tempo.has(peca.indice):
+		linha_tempo[peca.indice][1] = maxf(float(linha_tempo[peca.indice][1]), duracao_total)
 	var g: Dictionary = peca.grupo
 	g["restantes"] = int(g["restantes"]) - 1
 	if peca.acertou:

@@ -154,10 +154,10 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Ponte por linha (editor, ferramenta "Muro e cerca", tipo Ponte): duas pontas; o tabuleiro sobe em arco para passar acima da água e ganha pilares até o fundo a cada 8 m onde fica alta.
 - [x] Mais materiais de chão: lama (mais lenta, deixa pegada), cascalho (som de pedra), musgo e cinzas, numa segunda camada de pintura; aparecem no pincel "Pintar o chão" e o capim não nasce em cima.
 
-### 16. Editores
-- [ ] Linha do tempo da magia com scrub e som por fase.
-- [ ] Pincéis: carimbo, máscara, simetria; selecionar área, copiar, colar, girar; regenerar só a seleção.
-- [ ] Criador de árvores, arbustos, rochas e cristais.
+### 16. Editores — feito em 13/12
+- [x] Linha do tempo da magia (editor de magias, embaixo da prévia): uma faixa por peça, de quando começou a quando acabou no último teste, com a agulha do tempo; clicar ou arrastar na régua roda a magia de novo depressa (com mais passos de física, o resultado é o mesmo) e para naquele instante; ▶/⏸ continua e para. Som por fase: cada peça tem "Som ao começar" (com ▶ ouvir), e o ♪ aparece na faixa.
+- [x] Pincéis no editor de mundo: Carimbo (morro, cratera, platô, duna, vale ou o que foi copiado; tamanho, altura e giro, R gira); Máscara para todos os pincéis (só no plano, só no declive, acima/abaixo de uma altura, só dentro da seleção); Simetria para todos os pincéis (espelho lado a lado, frente e trás, quatro lados, giro em 4, com centro escolhido); Selecionar área (arrastar) com copiar (relevo e pintura), girar 90°, colar com um clique (a borda se mistura) e regenerar só a seleção (volta ao chão do gerador). Tudo desfaz.
+- [x] Criador de árvores, arbustos, pedras e cristais (aba nova "Natureza" nos editores): forma nova "cristal"; ajustes de cada forma (bolas e tamanho da copa, achatar, altura e grossura do tronco, inclinação; camadas e largura do pinheiro; pedaços e aspereza da pedra; pontas, altura, abertura e base do cristal), cores, tamanho, onde nasce (quantidade, mata, altitude, inclinação, evitar terra/areia) e o que dá ao colher (ferramenta, item, quantidade); prévia com três tamanhos e uma pessoa de 1,8 m. As plantas novas entram nos biomas e nascem no mundo.
 
 ### 17. Fator replay
 - [ ] Começos diferentes por esfera, ofício e ambição (lugar e kit).
@@ -245,3 +245,8 @@ e povoados de 7, 17 e 32 moradores.
   estradas e territórios), mundo/nomes_lugar.gd, ponte por linha
   (FerramentasConstrucao.def_ponte), segunda camada de pintura do chão
   (dados_terreno, malha_terreno CUSTOM0, chao.gdshader). Testes: teste_mapa (8).
+- 13/12 — Editores: editores/linha_tempo_magia.gd + ir_para na prévia,
+  "som" por peça no executor; editores/ferramentas_terreno.gd (carimbo,
+  máscara, simetria, seleção); editores/editor_natureza.gd + formas com
+  ajustes e cristal (mundo/formas.gd); colheita pela definição da planta.
+  Testes: teste_editores (5).

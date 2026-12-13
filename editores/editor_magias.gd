@@ -22,6 +22,13 @@ var _dist: HSlider
 var _titulo: Label
 var _sujo := false
 var _esferas_bar: HBoxContainer
+var _linha: LinhaTempoMagia
+var _lento: CheckBox
+## Sons que dá para escolher em cada peça (os do jogo; arquivos novos em
+## assets/sons entram pelo nome).
+const SONS_FASE := [["", "nenhum"], ["magia_carga", "carga (zumbido subindo)"], ["magia_lancar", "lançar"], ["magia_explosao", "explosão"],
+	["magia_feixe", "feixe"], ["trovao", "trovão"], ["chamado", "chamado"], ["acerto_forte", "pancada"], ["defesa", "metal"],
+	["aparar", "metal agudo"], ["esquiva", "sopro"], ["queda", "baque"]]
 
 
 func _init() -> void:
@@ -121,8 +128,24 @@ func _ready() -> void:
 	testes.add_child(_dist)
 	var lento := CheckBox.new()
 	lento.text = "Lento"
-	lento.toggled.connect(func(v: bool) -> void: Engine.time_scale = 0.3 if v else 1.0)
+	lento.toggled.connect(func(v: bool) -> void:
+		if not _linha.parado:
+			Engine.time_scale = 0.3 if v else 1.0)
 	testes.add_child(lento)
+	_lento = lento
+	# linha do tempo: uma faixa por peça; clique para ir ao instante
+	_linha = LinhaTempoMagia.new()
+	_linha.ir_para.connect(func(t: float) -> void:
+		if Magias.validar(def).is_empty():
+			_linha.marcar_parado(true)
+			_previa.ir_para(def, _segurar.value, t))
+	_linha.pausar.connect(func(v: bool) -> void:
+		if v:
+			Engine.time_scale = 0.0
+		else:
+			_previa.parar_corrida()
+			Engine.time_scale = 0.3 if _lento.button_pressed else 1.0)
+	meio.add_child(_linha)
 	_balanco = Label.new()
 	_balanco.add_theme_color_override("font_color", Color("c9b98a"))
 	_balanco.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -175,8 +198,23 @@ func _ready() -> void:
 		_abrir(str(primeira[0]["id"]))
 
 
+func _process(_dt: float) -> void:
+	if _linha == null:
+		return
+	if (def.get("pecas", []) as Array).size() != int((_linha.def.get("pecas", []) as Array).size()) or _linha.def != def:
+		_linha.definir(def)
+	var inst := _previa.atual
+	if inst and is_instance_valid(inst):
+		_linha.atualizar(inst.linha_tempo, inst.duracao_total, inst.duracao_total if not inst.acabou() else inst.duracao_total)
+		if _previa.chegou_no_ponto():
+			Engine.time_scale = 0.0
+			_linha.marcar_parado(true)
+
+
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
+	if _previa:
+		_previa.parar_corrida()
 	if Comandos.mudou.is_connected(_ao_mudar_historico):
 		Comandos.mudou.disconnect(_ao_mudar_historico)
 
@@ -787,6 +825,19 @@ func _props_peca(i: int) -> void:
 				_campo_bool(str(prm["nome"]), id, i)
 			"cor":
 				_campo_cor(str(prm["nome"]), id, i, str(prm.get("dica", "")))
+			"som":
+				var sids: Array = SONS_FASE.map(func(a: Array) -> String: return a[0])
+				var snomes: Array = SONS_FASE.map(func(a: Array) -> String: return a[1])
+				_campo_escolha(str(prm["nome"]), id, sids, snomes, i, str(prm.get("dica", "")))
+				var ouvir := Button.new()
+				ouvir.text = "▶ ouvir"
+				ouvir.focus_mode = Control.FOCUS_NONE
+				var pi := i
+				ouvir.pressed.connect(func() -> void:
+					var s := str(_alvo_dict(pi).get("som", ""))
+					if s != "":
+						Sons.tocar(s))
+				_props.add_child(ouvir)
 			"magia":
 				var ids: Array = [""]
 				var nomes: Array = ["nenhuma"]
@@ -907,6 +958,9 @@ func _testar() -> void:
 		_balanco.text = "Não dá para testar: " + " ".join(problemas)
 		return
 	_balanco.text = "Testando…"
+	_linha.marcar_parado(false)
+	_previa.parar_corrida()
+	Engine.time_scale = 0.3 if _lento.button_pressed else 1.0
 	_previa.testar(def, _segurar.value)
 
 
