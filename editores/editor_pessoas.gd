@@ -1,13 +1,13 @@
 class_name EditorPessoas
 extends Control
 ## Editor de pessoas (um modo só). No topo escolhe o que editar: Pessoas,
-## Culturas, Personalidade, Falas, Profissões e Espécies.
+## Culturas, Personalidade, Falas, Profissões, Espécies e Bichos.
 ## Pessoas: lista à esquerda, o corpo em 3D no meio (frente, lado, costas) e
 ## as abas à direita: Aparência, Identidade, Comportamento, Habilidades,
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -73,6 +73,9 @@ func _montar() -> void:
 			_montar_simples("profissoes", [["nome", "Nome", "texto"], ["acao", "O que faz no turno (trabalhar, patrulhar, treinar)", "texto"],
 				["estacoes", "Onde trabalha (funções das peças, separadas por vírgula)", "lista"], ["horario", "Horário (de, até)", "faixa"],
 				["perfil_fala", "Voz nas falas (Adulto, Soldado, Comerciante)", "texto"], ["luta", "Encara briga", "bool"]])
+		"bichos":
+			var eb := EditorBichos.new()
+			_secao_box.add_child(eb)
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -777,6 +780,8 @@ func _montar_simples(tipo: String, campos: Array) -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rol.add_child(v)
 	for d: Dictionary in Registro.todos(tipo):
+		if bool(d.get("bicho", false)):
+			continue
 		var caixa := VBoxContainer.new()
 		v.add_child(Config.titulo(str(d.get("nome", d["id"])), 17))
 		v.add_child(caixa)

@@ -34,7 +34,7 @@ static func testemunhas(arvore: SceneTree, pos: Vector3, m: Dictionary, exceto: 
 	var n := 0
 	for o: Node in arvore.get_nodes_in_group("pessoas"):
 		var p := o as Pessoa
-		if p == null or not p.viva() or exceto.has(str(p.ficha.get("id", ""))):
+		if p == null or not p.viva() or p.eh_bicho() or exceto.has(str(p.ficha.get("id", ""))):
 			continue
 		if p.global_position.distance_to(pos) <= RAIO_TESTEMUNHA:
 			var c := m.duplicate(true)

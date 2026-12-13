@@ -158,6 +158,27 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E7-16 | ESPEC 19 | População perto/longe, salvar só o que muda | mundo/populacao.gd | feito | teste: teste_populacao_perto_e_longe |
 | E7-17 | ESPEC 06/19 | Portas e degraus no caminho | mente.gd (_planejar), pessoa.gd (_subir_degrau) | feito | teste: teste_vai_para_a_cama_pela_porta |
 
+## Etapa 8 — Sociedade e mundo vivo
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E8-01 | I-01..05 | Editor de itens com componentes, armas, armaduras, poderes | editores/editor_itens.gd | feito | foto: itens (29) |
+| E8-02 | I-06 | Inventário, equipar, loot, baús, chão | pessoas/inventario.gd, loot.gd, item_no_chao.gd | feito | teste_itens |
+| E8-03 | I-06 | Craft por estação e receitas | pessoas/craft.gd, tela_craft.gd | parcial (sem reparo) | teste_itens |
+| E8-04 | I-14 | Os 20 itens de exemplo | ferramentas/gerar/itens.py | feito | teste_itens |
+| E8-05 | I-16, I-17 | Ouro e lojas com afinidade | pessoas/loja.gd, tela_comercio.gd | parcial (uma moeda) | foto: itens (28) |
+| E8-06 | Sociedade | 7 reinos simulados, editáveis | dados/reinos, mundo/sociedade.gd | feito | teste_reino_simula_um_dia |
+| E8-07 | IA-06 | Crimes, leis, testemunhas | sociedade.gd (crime) | parcial | teste_crime_com_e_sem_testemunha |
+| E8-08 | IA-07 | Procurados, recompensa uma vez, multa | sociedade.gd | parcial (sem retrato) | teste_recompensa_uma_vez_e_multa |
+| E8-09 | IA-08 | Bandidos da população, acampamento, bando vira facção | sociedade.gd | parcial (sem caravanas) | teste_bandido_sai_da_populacao |
+| E8-10 | R-03..06 | Facções: fundar, recrutar, cargos, tesouro, salário, deserção, ordens | pessoas/faccoes.gd, tela_faccao.gd | parcial (sem diplomacia) | teste_faccao_salario_e_desercao, foto 30 |
+| E8-11 | I-15 | Os 12 bichos comuns | dados/especies/bichos.json | feito | teste_doze_especies_montam, foto bichos_poses |
+| E8-12 | I-09 | Corpo componível, atributos, locomoção, ações | bichos/corpo_bicho.gd, bicho.gd | parcial (sem escalar e cavar) | teste_tamanho_e_golpe_da_especie |
+| E8-13 | I-10 | Comportamento, bando, fuga, caça, território, sono, população e filhotes, produção | bichos/mente_bicho.gd, mundo/fauna.gd | feito | teste_lobo_caca_ovelha_e_come, teste_fauna_por_bioma_e_salva, teste_producao_leite_la_e_ovo |
+| E8-14 | I-11 | Domesticação, ordens, sela, montar | bicho.gd, tela_bicho.gd, pessoa.gd (montar) | parcial (sem treino do bicho) | teste_domesticar_dando_comida, teste_montar_com_sela, foto 32 e 33 |
+| E8-15 | I-09..12 | Editor de bichos com prévia e "Pôr bichos" | editores/editor_bichos.gd, ferramentas_pessoas.gd | feito | foto: editor_bichos (34–36) |
+| E8-16 | I-12 | Criaturas fantásticas e chefes | — | falta (editor já cria; catálogo na etapa 10) | — |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

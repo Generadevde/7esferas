@@ -4,13 +4,16 @@ extends Node
 ## (uma pessoa por cama) e pôr uma pessoa num ponto. A lista mostra quem mora
 ## no mundo; cada um se edita na aba Pessoas.
 
-const FERRAMENTAS := ["moradores", "pessoa_solta"]
-const NOMES := {"moradores": "Moradores de uma casa", "pessoa_solta": "Pôr uma pessoa"}
+const FERRAMENTAS := ["moradores", "pessoa_solta", "bichos"]
+const NOMES := {"moradores": "Moradores de uma casa", "pessoa_solta": "Pôr uma pessoa", "bichos": "Pôr bichos"}
 
 var ed: EditorMundo
 var cultura := ""
 var profissao := "sem_oficio"
 var idade := 30.0
+var especie := "cavalo"
+var quantos := 1
+var manso := false
 
 
 func ativa(f: String) -> bool:
@@ -18,6 +21,9 @@ func ativa(f: String) -> bool:
 
 
 func props(f: String, caixa: VBoxContainer) -> void:
+	if f == "bichos":
+		_props_bichos(caixa)
+		return
 	if cultura == "" and not Registro.todos("culturas").is_empty():
 		cultura = str(Registro.todos("culturas")[0]["id"])
 	var lc := Label.new()
@@ -82,6 +88,12 @@ func _lista(caixa: VBoxContainer) -> void:
 func clique(mira: Vector3) -> void:
 	if mira == Vector3.INF:
 		return
+	if ed.ferramenta == "bichos":
+		var d := {"id": Registro.novo_id("bichos_postos", especie), "especie": especie, "n": quantos, "manso": manso, "pos": [mira.x, mira.y, mira.z]}
+		Comandos.executar("Pôr bichos", func() -> void: Registro.registrar("bichos_postos", d, true), func() -> void: Registro.remover("bichos_postos", str(d["id"])))
+		ed._status.text = "%d %s aqui." % [quantos, Registro.obter("especies", especie).get("nome", especie)]
+		ed._montar_props()
+		return
 	if ed.ferramenta == "moradores":
 		var c := _construcao_perto(mira)
 		if c == null:
@@ -129,3 +141,50 @@ func _construcao_perto(p: Vector3) -> Construcao:
 					md = d
 					melhor = c
 	return melhor
+
+
+## Bichos: qualquer espécie (comuns e fantásticas), num ponto, em bando.
+func _props_bichos(caixa: VBoxContainer) -> void:
+	var lp := Label.new()
+	lp.text = "Espécie (as ✦ só aparecem onde você põe)"
+	caixa.add_child(lp)
+	var op := OptionButton.new()
+	var sel := 0
+	for e: Dictionary in Registro.todos("especies"):
+		if not bool(e.get("bicho", false)):
+			continue
+		op.add_item("%s%s" % [e.get("nome", e["id"]), "" if bool(e.get("comum", false)) else " ✦"])
+		op.set_item_metadata(op.item_count - 1, str(e["id"]))
+		if str(e["id"]) == especie:
+			sel = op.item_count - 1
+	op.select(sel)
+	op.item_selected.connect(func(i: int) -> void: especie = str(op.get_item_metadata(i)))
+	caixa.add_child(op)
+	ed._num("Quantos (um bando)", quantos, 1, 30, 1, func(v: float) -> void: quantos = int(v))
+	var m := CheckBox.new()
+	m.text = "Mansos (não fogem de ninguém)"
+	m.button_pressed = manso
+	m.toggled.connect(func(on: bool) -> void: manso = on)
+	caixa.add_child(m)
+	ed._dica("Clique no chão para pôr. Bichos comuns já nascem sozinhos pelo bioma; aqui é para pôr um rebanho numa fazenda ou uma criatura num lugar certo.")
+	caixa.add_child(HSeparator.new())
+	var todos := Registro.todos("bichos_postos")
+	var l := Label.new()
+	l.text = "Postos pelo criador (%d)" % todos.size()
+	l.add_theme_color_override("font_color", Config.DOURADO)
+	caixa.add_child(l)
+	for d: Dictionary in todos.slice(0, 60):
+		var h := HBoxContainer.new()
+		var nome := Label.new()
+		var p: Array = d.get("pos", [0, 0, 0])
+		nome.text = "%d %s · (%d, %d)" % [int(d.get("n", 1)), Registro.obter("especies", str(d.get("especie", ""))).get("nome", d.get("especie", "")), int(p[0]), int(p[2])]
+		nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(nome)
+		var x := Button.new()
+		x.text = "✕"
+		var def := d
+		x.pressed.connect(func() -> void:
+			Comandos.executar("Tirar bichos", func() -> void: Registro.remover("bichos_postos", str(def["id"])), func() -> void: Registro.registrar("bichos_postos", def, true))
+			ed._montar_props())
+		h.add_child(x)
+		caixa.add_child(h)

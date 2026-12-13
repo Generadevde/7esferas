@@ -43,6 +43,13 @@ static func partes(forma: String) -> Array:
 			return [{"forma": "caixa", "tam": [0.025, 0.14, 0.01], "pos": [0, 0.07, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.06, 0.06, 0.012], "pos": [0, 0.16, 0], "mat": "base"}]
 		"anel":
 			return [{"forma": "cilindro", "raio": 0.03, "alt": 0.012, "pos": [0, 0, 0], "lados": 8, "mat": "base"}]
+		"ovo_comum":
+			return [{"forma": "cilindro", "raio": 0.035, "alt": 0.08, "pos": [0, 0, 0], "lados": 6, "mat": "base"}]
+		"pena":
+			return [{"forma": "caixa", "tam": [0.04, 0.005, 0.2], "pos": [0, 0.003, 0], "mat": "base", "rot": [0, 25, 0]}]
+		"sela":
+			return [{"forma": "caixa", "tam": [0.4, 0.08, 0.5], "pos": [0, 0.04, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.3, 0.1, 0.08], "pos": [0, 0.12, 0.2], "mat": "base"},
+				{"forma": "caixa", "tam": [0.03, 0.3, 0.06], "pos": [0.22, -0.1, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.03, 0.3, 0.06], "pos": [-0.22, -0.1, 0], "mat": "base"}]
 		"ovo":
 			return [{"forma": "cilindro", "raio": 0.08, "alt": 0.2, "pos": [0, 0, 0], "lados": 6, "mat": "cristal"}]
 	return [{"forma": "caixa", "tam": [0.22, 0.18, 0.22], "pos": [0, 0.09, 0], "mat": "base"}]

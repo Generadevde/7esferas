@@ -109,7 +109,7 @@ func motivo(id: String) -> String:
 		return "não conhece"
 	if recargas.has(id) and not livre:
 		return "recarregando"
-	if not pessoa.estado in ["normal", "ar"]:
+	if not pessoa.estado in ["normal", "ar", "montado"]:
 		return "ocupado"
 	if pessoa.estados and pessoa.estados.tem("silencio"):
 		return "silenciado"

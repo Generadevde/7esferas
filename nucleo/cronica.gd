@@ -56,7 +56,7 @@ func sobre(id: String) -> Array:
 
 func _ao_morrer(d: Dictionary) -> void:
 	var nome := str(d.get("nome", ""))
-	if nome == "" or nome == "Boneco de treino":
+	if nome == "" or nome == "Boneco de treino" or bool(d.get("bicho", false)):
 		return
 	var quem := str(d.get("alvo", ""))
 	var por := str(d.get("origem", ""))

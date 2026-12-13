@@ -1,0 +1,172 @@
+{
+	"lista": [
+		{
+			"id": "mordida",
+			"nome": "Mordida",
+			"ordem": 20,
+			"tipo": "soco",
+			"anim": "morder",
+			"velocidade": 1.0,
+			"duracao": 0.5,
+			"janela": [
+				0.38,
+				0.5
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 8,
+			"alcance": 1.3,
+			"angulo": 60,
+			"empurrao": 0.6,
+			"estamina": 6,
+			"risco": 0.0,
+			"som": "soco",
+			"efeito": "faisca",
+			"avanco": 0.4,
+			"bicho": true
+		},
+		{
+			"id": "mordida_forte",
+			"nome": "Mordida forte",
+			"ordem": 21,
+			"tipo": "chute",
+			"anim": "morder",
+			"velocidade": 0.8,
+			"duracao": 0.7,
+			"janela": [
+				0.48,
+				0.62
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 13,
+			"alcance": 1.5,
+			"angulo": 50,
+			"empurrao": 1.2,
+			"estamina": 10,
+			"risco": 0.15,
+			"som": "soco",
+			"efeito": "faisca_forte",
+			"avanco": 0.9,
+			"bicho": true
+		},
+		{
+			"id": "bicada",
+			"nome": "Bicada",
+			"ordem": 22,
+			"tipo": "soco",
+			"anim": "morder",
+			"velocidade": 1.3,
+			"duracao": 0.4,
+			"janela": [
+				0.26,
+				0.36
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 2,
+			"alcance": 0.6,
+			"angulo": 60,
+			"empurrao": 0.1,
+			"estamina": 3,
+			"risco": 0.0,
+			"som": "soco",
+			"efeito": "faisca",
+			"avanco": 0.1,
+			"bicho": true
+		},
+		{
+			"id": "investida",
+			"nome": "Investida",
+			"ordem": 23,
+			"tipo": "soco",
+			"anim": "investir",
+			"velocidade": 1.0,
+			"duracao": 0.6,
+			"janela": [
+				0.42,
+				0.56
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 10,
+			"alcance": 1.6,
+			"angulo": 50,
+			"empurrao": 3.0,
+			"estamina": 10,
+			"risco": 0.2,
+			"som": "soco",
+			"efeito": "faisca_forte",
+			"avanco": 1.2,
+			"bicho": true
+		},
+		{
+			"id": "patada",
+			"nome": "Patada",
+			"ordem": 24,
+			"tipo": "soco",
+			"anim": "patada",
+			"velocidade": 1.0,
+			"duracao": 0.7,
+			"janela": [
+				0.45,
+				0.6
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 16,
+			"alcance": 1.8,
+			"angulo": 70,
+			"empurrao": 3.5,
+			"estamina": 12,
+			"risco": 0.25,
+			"som": "soco",
+			"efeito": "faisca_forte",
+			"avanco": 0.6,
+			"bicho": true
+		},
+		{
+			"id": "garra",
+			"nome": "Garra",
+			"ordem": 25,
+			"tipo": "soco",
+			"anim": "morder",
+			"velocidade": 1.1,
+			"duracao": 0.45,
+			"janela": [
+				0.3,
+				0.42
+			],
+			"combo": [
+				9,
+				9
+			],
+			"proximo": "",
+			"dano": 6,
+			"alcance": 1.1,
+			"angulo": 70,
+			"empurrao": 0.5,
+			"estamina": 5,
+			"risco": 0.0,
+			"som": "soco",
+			"efeito": "faisca",
+			"avanco": 0.3,
+			"bicho": true
+		}
+	]
+}

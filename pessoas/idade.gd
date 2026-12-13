@@ -45,6 +45,9 @@ static func nome_faixa(ficha: Dictionary) -> String:
 ## Aplica a idade: modificadores (fonte "idade") e o tamanho do corpo.
 static func aplicar(p: Pessoa) -> void:
 	var a := anos(p.ficha)
+	if p.eh_bicho():
+		_aplicar_bicho(p, a)
+		return
 	p.ficha["idade"] = int(a)
 	var f := faixa(a)
 	p.atributos.tirar_mod("idade")
@@ -57,3 +60,17 @@ static func aplicar(p: Pessoa) -> void:
 		esc = clampf(0.5 + a / 17.0 * 0.48, 0.5, 0.98)
 	if p.corpo:
 		p.definir_escala(esc)
+
+
+## Bicho cresce até a maioridade da espécie (filhote menor e mais fraco).
+static func _aplicar_bicho(p: Pessoa, a: float) -> void:
+	p.ficha["idade"] = snappedf(a, 0.01)
+	var e := Registro.obter("especies", str(p.ficha.get("especie", "")))
+	var maior := maxf(float(e.get("maioridade", 1.0)), 0.05)
+	var k := clampf(a / maior, 0.0, 1.0)
+	p.atributos.tirar_mod("idade")
+	if k < 1.0:
+		for at: String in ["forca", "vida_max", "resistencia"]:
+			p.atributos.por_mod("idade", at, "multiplicar", 0.35 + 0.65 * k)
+	if p.corpo:
+		p.definir_escala(0.45 + 0.55 * k)

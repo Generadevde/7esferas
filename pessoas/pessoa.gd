@@ -37,6 +37,7 @@ var conjurador: Conjurador
 var marcas: MarcasPessoa
 var eh_jogador := false
 var raio_alvo := 0.32
+var montaria: Pessoa = null        # bicho em que está montado
 
 # intenções (o controle preenche)
 var querer_dir := Vector3.ZERO     # direção no mundo, tamanho 0..1
@@ -91,7 +92,7 @@ func _ready() -> void:
 	if ficha.is_empty():
 		ficha = ficha_padrao()
 	name = "Pessoa_" + str(ficha.get("id", "x"))
-	corpo = Corpo.criar(ficha.get("aparencia", {}))
+	corpo = _criar_corpo()
 	corpo.rotation.y = PI      # o modelo olha para +Z; a pessoa olha para -Z
 	add_child(corpo)
 	luta = Luta.new(self)
@@ -114,6 +115,73 @@ func _ready() -> void:
 	if not ficha.has("atributos"):
 		atributos.encher()
 	Relogio.dia_mudou.connect(_novo_dia)
+
+
+## O corpo visível. Bichos trocam por um corpo de peças (CorpoBicho).
+func _criar_corpo() -> Corpo:
+	return Corpo.criar(ficha.get("aparencia", {}))
+
+
+## Bicho ou gente: os sistemas sociais (crime, conversa, testemunha) só valem para gente.
+func eh_bicho() -> bool:
+	return false
+
+
+## A que distância fica para atacar com as mãos.
+func distancia_luta() -> float:
+	return 1.15 * escala()
+
+
+## Monta num bicho (o bicho passa a obedecer às intenções de quem monta).
+func montar(b: Pessoa) -> void:
+	if b == null or montaria != null or not b.has_method("pode_montar"):
+		return
+	montaria = b
+	b.set("cavaleiro", self)
+	if luta:
+		luta.cancelar()
+	_mudar("montado")
+	set_meta("camadas", [collision_layer, collision_mask])
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector3.ZERO
+	Barramento.emitir("montou", {"origem": ficha.get("id", ""), "alvo": b.ficha.get("id", ""), "posicao": global_position})
+
+
+func desmontar() -> void:
+	var b := montaria
+	montaria = null
+	if b and is_instance_valid(b):
+		b.set("cavaleiro", null)
+		var lado := b.global_transform.basis.x.normalized()
+		var pos := b.global_position + lado * (b.raio_alvo + 0.7)
+		if mundo:
+			pos.y = mundo.altura(pos.x, pos.z) + 0.1
+		global_position = pos
+	if has_meta("camadas"):
+		var cm: Array = get_meta("camadas")
+		collision_layer = int(cm[0])
+		collision_mask = int(cm[1])
+	if estado == "montado":
+		_mudar("normal")
+	corpo.tocar("parado", 0.2)
+
+
+func _mover_montado(_dt: float) -> void:
+	var b := montaria
+	if b == null or not is_instance_valid(b) or not b.viva():
+		desmontar()
+		return
+	var cb := b.corpo as CorpoBicho
+	global_position = cb.assento() + Vector3(0, -0.98 * escala(), 0) if cb else b.global_position + Vector3(0, 1.0, 0)
+	rotation.y = b.rotation.y
+	velocity = Vector3.ZERO
+	corpo.tocar("montado", 0.25)
+
+
+## Até onde a água pode subir antes de nadar (gente: 1,25 m; bicho: pela altura dele).
+func fundo_nado() -> float:
+	return 1.25
 
 
 func _novo_dia(_d: int) -> void:
@@ -190,6 +258,8 @@ func _physics_process(delta: float) -> void:
 			_mover_atordoado(dt)
 		"meditando":
 			_mover_parado(dt)
+		"montado":
+			_mover_montado(dt)
 		_:
 			_mover_normal(dt)
 	_regenerar(dt)
@@ -337,7 +407,7 @@ func _mover_normal(dt: float) -> void:
 	if olhar.length() > 0.2:
 		_virar_para(olhar, dt, 12.0 if mirando or defendendo else 9.0)
 	# água
-	if mundo and global_position.y < mundo.nivel_agua(global_position.x, global_position.z) - 1.25:
+	if mundo and global_position.y < mundo.nivel_agua(global_position.x, global_position.z) - fundo_nado():
 		if luta:
 			luta.cancelar()
 		_mudar("nadando")
@@ -425,7 +495,7 @@ func _mover_esquiva(dt: float) -> void:
 func _mover_nadando(dt: float) -> void:
 	var ag := mundo.agua_em(global_position.x, global_position.z) if mundo else {"nivel": 0.0, "corrente": Vector3.ZERO, "fluido": "agua"}
 	var nivel: float = ag["nivel"]
-	var alvo_y := nivel - 1.15
+	var alvo_y := nivel - fundo_nado() + 0.1
 	velocity.y = lerpf(velocity.y, (alvo_y - global_position.y) * 3.0, clampf(4.0 * dt, 0.0, 1.0))
 	var fl := Registro.obter("fluidos", str(ag["fluido"])) if Registro.existe("fluidos", str(ag["fluido"])) else {}
 	var vh := querer_dir * VEL_NADAR * velocidade_mult() * float(fl.get("nado", 1.0)) + (ag["corrente"] as Vector3)
@@ -438,7 +508,7 @@ func _mover_nadando(dt: float) -> void:
 	else:
 		corpo.tocar("boiar", 0.3)
 	gastar_estamina(3.0 * dt * querer_dir.length())
-	if mundo and mundo.dados.altura(global_position.x, global_position.z) > nivel - 1.0:
+	if mundo and mundo.dados.altura(global_position.x, global_position.z) > nivel - fundo_nado() + 0.25:
 		_mudar("normal")
 
 
@@ -753,7 +823,7 @@ func morrer(de: Node = null) -> void:
 	collision_layer = 0
 	remove_from_group("alvos")
 	Barramento.emitir("morte", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": global_position,
-		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1)})
+		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1), "bicho": eh_bicho()})
 	if marcas:
 		marcas.limpar_tudo()
 	if estados:

@@ -143,15 +143,15 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Simulação leve: tesouro, comida, exército, população, ânimo, relações (editáveis)
 - [ ] Profissões, economia real, comércio
 - [x] Fora da lei que viram facção
-- [ ] Animais comuns
+- [x] Animais comuns
 - [ ] Povoamento: áreas de moradia/trabalho/comércio, gerar vilas por peças
 - [ ] Simulação por distância (perto, região, longe), milhares de pessoas, salvar só o que mudou
 - [x] Editor de itens (I-01 a I-05): componentes opcionais, consumíveis, armas com editor de ataques, armaduras por slots, conjuntos, encantamentos, poderes em armas, substâncias fictícias
 - [x] Inventário, equipamentos, loot, baús, tabelas de loot com prévia de probabilidade (I-06)
 - [~] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06) — falta reparo e desmontagem
-- [ ] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes
+- [~] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes — falta chefes, escalar e cavar, treino do bicho e catálogo fantástico (etapa 10)
 - [ ] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19)
-- [ ] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15)
+- [~] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15) — feitos os 20 itens e os 12 animais; faltam os 12 objetos
 - [~] Crimes que surgem das decisões (furto, roubo, agressão, assassinato, invasão, saque, destruição, ataque a comerciante, caravana ou autoridade, traição, função proibida); leis, crimes e punições por reino; testemunhas, identificação, contexto; sem testemunha o culpado não fica conhecido; vale igual para o jogador (IA_MUNDO_VIVO 6) — falta invasão, saque, caravana, traição e função proibida
 - [~] Procurados: nome, retrato quando conhecido, esfera, crimes, reino, recompensa em ouro, perigo, última posição conhecida (não a real), facção, situação; níveis de procura; quadros de aviso, diálogos, listas e missões; perdão, cancelamento, punição cumprida; ligado ao renome (IA_MUNDO_VIVO 7) — falta retrato e missões
 - [~] Bandidos tirados da população (sem infinitos): sozinhos, grupos, acampamentos, recrutar, atacar viajantes e caravanas, esconder, fugir, rivalidade, organização criminosa que vira facção e conquista território (IA_MUNDO_VIVO 8) — falta atacar caravanas e conquistar

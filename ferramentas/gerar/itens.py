@@ -24,6 +24,12 @@ item("carne_crua", "Carne crua", "consumivel", "carne", "a8443a", 3, 0.5, pilha=
 item("carne_assada", "Carne assada", "consumivel", "carne", "7a3a1c", 8, 0.5, pilha=20, consumivel={"fome": 45, "vida": 10})
 item("trigo", "Trigo", "recurso", "feixe", "d8b860", 1, 0.5, pilha=50)
 item("ouro_pepita", "Pepita de ouro", "recurso", "pedra", "e2c27a", 25, 0.3, pilha=50)
+# o que vem dos bichos (I-10: ovos, leite, lã, penas)
+item("ovo", "Ovo", "consumivel", "ovo_comum", "efe6d4", 2, 0.1, pilha=20, consumivel={"fome": 10})
+item("leite", "Leite", "consumivel", "frasco", "f4f0e6", 3, 0.5, pilha=10, consumivel={"fome": 15, "estamina": 20})
+item("la", "Lã", "recurso", "pano", "ece6d6", 4, 0.4, pilha=50)
+item("pena", "Pena", "recurso", "pena", "e8e2d4", 1, 0.05, pilha=50)
+item("sela", "Sela", "equipamento", "sela", "6a4026", 40, 6.0, slot="sela", descricao="Põe num bicho de montaria domesticado para poder montar.")
 # ferramentas e armas simples
 item("machado", "Machado", "arma", "machado", "8d8a84", 18, 2.5, slot="arma", ferramenta="machado", ataque={"dano": 11, "alcance": 1.6, "tipo": "corte", "velocidade": 0.9})
 item("picareta", "Picareta", "arma", "picareta", "8d8a84", 18, 3.0, slot="arma", ferramenta="picareta", ataque={"dano": 10, "alcance": 1.5, "tipo": "impacto", "velocidade": 0.85})
@@ -79,6 +85,8 @@ REC = [
     {"id": "bastao", "nome": "Fazer bastão", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 1}], "saida": {"id": "bastao", "qtd": 1}, "minutos": 20},
     {"id": "roupa_couro", "nome": "Costurar roupa de couro", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 3}, {"id": "tecido", "qtd": 1}], "saida": {"id": "roupa_couro", "qtd": 1}, "minutos": 60},
     {"id": "pao", "nome": "Assar pão", "estacao": "cozinhar", "entradas": [{"id": "trigo", "qtd": 2}], "saida": {"id": "pao_rustico", "qtd": 2}, "minutos": 30},
+    {"id": "fiar", "nome": "Fiar lã em tecido", "estacao": "trabalhar", "entradas": [{"id": "la", "qtd": 2}], "saida": {"id": "tecido", "qtd": 1}, "minutos": 30},
+    {"id": "sela", "nome": "Fazer sela", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "sela", "qtd": 1}, "minutos": 90},
     {"id": "carne", "nome": "Assar carne", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}], "saida": {"id": "carne_assada", "qtd": 1}, "minutos": 15},
     {"id": "consertar", "nome": "Desmontar espada (volta ferro)", "estacao": "fabricar", "entradas": [{"id": "espada_ferro", "qtd": 1}], "saida": {"id": "lingote_ferro", "qtd": 2}, "minutos": 30},
 ]

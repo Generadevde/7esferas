@@ -28,8 +28,45 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   procurados com recompensa paga uma vez, multa, guardas, bandidos tirados da
   população e acampamentos, facções (fundar, recrutar, cargos, tesouro,
   salário, lealdade, deserção, ordens), tela de Organização e quadro de
-  procurados. Próximo: bichos comuns, gerar vilas, simulação por distância.
+  procurados. Parte C pronta: bichos — os 12 comuns do catálogo (corpo low
+  poly por peças com animação feita por código), mente própria (pastar,
+  bando, fuga, caça, território, sono, voo), fauna por bioma com filhotes,
+  produção (ovo, leite, lã), domesticar dando comida, ordens, sela e montar,
+  editor de bichos e "Pôr bichos" no editor de mundo. Próximo: gerar vilas,
+  simulação por distância, economia nas lojas.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 8 — o que existe (parte C: bichos)
+
+- dados/especies/bichos.json e dados/golpes/bichos.json (gerados por
+  ferramentas/gerar/bichos.py): as 12 espécies comuns do I-15 e 6 ataques.
+- bichos/corpo_bicho.gd (CorpoBicho extends Corpo): monta tronco, pernas com
+  joelho, pescoço, cabeça, boca, focinho, bico, orelhas, chifres, crina,
+  crista, barba, lã, manchas, cauda, asas e sela; uma malha por articulação
+  com cor por vértice. Animações por código para qualquer forma: parado,
+  andar (sequência lateral), trotar (diagonais), correr (galope), comer,
+  deitado, morrer (tomba de lado), golpes, morder, investir, patada, rugir,
+  pulos, nadar, voar, planar. Aliases para as animações das pessoas.
+- bichos/bicho.gd (Bicho extends Pessoa): mesma luta, estados, marcas,
+  morte; cápsula do tamanho do bicho; voo; montaria (o bicho segue as
+  intenções de quem monta); domesticar (alimentar), colher, botar, sela.
+- bichos/mente_bicho.gd: fugir, dono e ordens, território, caçar (o bando
+  junto), comer a caça, dormir de noite (noturnos ao contrário), bando,
+  pastar, vagar, voar; não entra em água funda.
+- mundo/fauna.gd: células de 128 m geradas uma vez pelo bioma (densidade da
+  espécie), materializa perto (100 m, até 40), salva, filhote a cada 6 dias
+  no bando que perdeu bicho, bandos postos pelo criador (bichos_postos).
+- Pessoa: _criar_corpo, eh_bicho, fundo_nado, distancia_luta, montar,
+  desmontar, estado "montado" (com pose própria em AnimacoesExtras).
+- Caçar não é crime; bicho não é testemunha nem lembra; guarda defende gente
+  de bicho; bicho do dono que segue fica do lado do dono.
+- interface/tela_bicho.gd (F perto do bicho): dar comida, tirar leite,
+  tosquiar, ordens, sela, montar. F montado = desmontar.
+- editores/editor_bichos.gd (aba Bichos do editor de pessoas) e "Pôr bichos"
+  em editor de mundo → Pessoas.
+- Itens novos: ovo, leite, lã, pena, sela; receitas: fiar lã, fazer sela.
+- Testes: testes/teste_bichos.gd (9). Roteiros de foto: bichos_poses,
+  bichos_mundo, editor_bichos.
 
 ## Etapa 8 — o que existe (parte B: sociedade)
 

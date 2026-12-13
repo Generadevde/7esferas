@@ -31,6 +31,7 @@ var alvo: Node3D:
 
 
 var populacao: Populacao
+var fauna: Fauna
 var sociedade: Sociedade
 
 

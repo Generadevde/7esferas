@@ -34,6 +34,11 @@ static func lider(p: Pessoa) -> Pessoa:
 	var cid := str(p.ficha.get("companheiro_de", ""))
 	if cid != "":
 		return MarcasPessoa.achar_pessoa(cid)
+	# bicho domesticado que anda com o dono fica do lado dele
+	if p.eh_bicho() and str(p.ficha.get("ordem", "")) == "seguir":
+		var dn := str((p.ficha.get("dom", {}) as Dictionary).get("dono", ""))
+		if dn != "":
+			return MarcasPessoa.achar_pessoa(dn)
 	return null
 
 
@@ -54,6 +59,11 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 	# fora da lei atacam quem não é do bando; guardas vão atrás de fora da lei e procurados
 	if hs.has("viajantes") and not bool(b.ficha.get("fora_da_lei", false)) and str(b.ficha.get("grupo", "")) != str(a.ficha.get("grupo", "-")):
 		return true
+	# guarda e soldado defendem gente de bicho que está atacando alguém
+	if b.eh_bicho() and str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] and a.global_position.distance_to(b.global_position) < 25.0:
+		var iab := b.get_node_or_null("ControleIA") as ControleIA
+		if iab and iab.alvo and is_instance_valid(iab.alvo) and not iab.alvo.eh_bicho():
+			return true
 	if str(a.ficha.get("profissao", "")) == "guarda":
 		if bool(b.ficha.get("fora_da_lei", false)) and a.global_position.distance_to(b.global_position) < 30.0:
 			return true

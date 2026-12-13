@@ -43,6 +43,7 @@ static func todas(lib: AnimationLibrary) -> Array[Animation]:
 	r.append(_chute(ctx, "chute_forte", 0.95, true))
 	r.append(_meditar(ctx))
 	r.append(_guarda(ctx))
+	r.append(_montado(ctx))
 	cena.free()
 	return r
 
@@ -155,3 +156,12 @@ static func _guarda(ctx: Dictionary) -> Animation:
 	var p2 := pose.duplicate()
 	p2["spine_01"] = _rx(8)
 	return _montar(ctx, "guarda", 1.6, [[0.0, pose], [0.8, p2], [1.6, pose]], true)
+
+
+## Montado: pernas abertas dos lados do bicho, mãos na frente (rédea).
+static func _montado(ctx: Dictionary) -> Animation:
+	var pose := {"thigh_r": _rz(28) * _rx(-48), "calf_r": _rz(8) * _rx(12), "thigh_l": _rz(-28) * _rx(-48), "calf_l": _rz(-8) * _rx(12),
+		"upperarm_l": _rx(-38) * _rz(-12), "lowerarm_l": _rx(-70), "upperarm_r": _rx(-38) * _rz(12), "lowerarm_r": _rx(-70), "spine_01": _rx(6)}
+	var p2 := pose.duplicate()
+	p2["spine_01"] = _rx(9)
+	return _montar(ctx, "montado", 1.2, [[0.0, pose], [0.6, p2], [1.2, pose]], true)

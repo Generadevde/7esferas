@@ -118,6 +118,64 @@
    "pilha": 50
   },
   {
+   "id": "ovo",
+   "nome": "Ovo",
+   "tipo": "consumivel",
+   "forma": "ovo_comum",
+   "cor": "efe6d4",
+   "valor": 2,
+   "peso": 0.1,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 10
+   }
+  },
+  {
+   "id": "leite",
+   "nome": "Leite",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "f4f0e6",
+   "valor": 3,
+   "peso": 0.5,
+   "pilha": 10,
+   "consumivel": {
+    "fome": 15,
+    "estamina": 20
+   }
+  },
+  {
+   "id": "la",
+   "nome": "Lã",
+   "tipo": "recurso",
+   "forma": "pano",
+   "cor": "ece6d6",
+   "valor": 4,
+   "peso": 0.4,
+   "pilha": 50
+  },
+  {
+   "id": "pena",
+   "nome": "Pena",
+   "tipo": "recurso",
+   "forma": "pena",
+   "cor": "e8e2d4",
+   "valor": 1,
+   "peso": 0.05,
+   "pilha": 50
+  },
+  {
+   "id": "sela",
+   "nome": "Sela",
+   "tipo": "equipamento",
+   "forma": "sela",
+   "cor": "6a4026",
+   "valor": 40,
+   "peso": 6.0,
+   "slot": "sela",
+   "descricao": "Põe num bicho de montaria domesticado para poder montar."
+  },
+  {
    "id": "machado",
    "nome": "Machado",
    "tipo": "arma",

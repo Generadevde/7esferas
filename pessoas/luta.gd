@@ -107,6 +107,9 @@ func _tipo_de(acao: String) -> String:
 
 
 func _primeiro(acao: String) -> String:
+	var proprios: Dictionary = pessoa.ficha.get("golpes", {})
+	if proprios.has(acao):
+		return str(proprios[acao])
 	match acao:
 		"soco": return "soco_1"
 		"chute": return "chute_1"

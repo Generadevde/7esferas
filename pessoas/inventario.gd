@@ -94,6 +94,8 @@ static func equipar(p: Pessoa, id: String) -> String:
 	var slot := str(d.get("slot", ""))
 	if slot == "":
 		return "Isso não se veste."
+	if slot == "sela" and not p.eh_bicho():
+		return "A sela vai num bicho de montaria."
 	if quantos(p.ficha, id) <= 0:
 		return "Não tem esse item."
 	var eq: Dictionary = p.ficha.get("equip", {})

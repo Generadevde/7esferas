@@ -68,6 +68,7 @@ Push: `git -c push.negotiate=true push -q origin main`.
 - `dados/` definições base em JSON (esferas, peças, magias, itens…).
 - `mundo/` terreno, natureza, água, céu.
 - `pessoas/` corpo, animação, controle, câmera, atributos, luta, IA.
+- `bichos/` corpo por peças, bicho (uma Pessoa com outro corpo) e a mente dele.
 - `magia/` executor, peças, efeitos visuais.
 - `editores/` mundo, magias, eventos, pessoas, itens, sistema.
 - `interface/` HUD, menus, tema.

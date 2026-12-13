@@ -19,6 +19,7 @@ var _decidiu_sobre: Dictionary = {}   # derrotados já decididos
 var _t_magia := 1.0
 var _rng := RandomNumberGenerator.new()
 var mente: Mente
+var mente_bicho: Node                 # MenteBicho, quando é um bicho
 
 
 func _init(p: Pessoa) -> void:
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		if not outros.is_empty():
 			alvo = outros[_rng.randi() % outros.size()]
 	if alvo == null or not is_instance_valid(alvo):
-		if mente == null:
+		if mente == null and mente_bicho == null:
 			_parado()
 		else:
 			pessoa.mirando = false
@@ -115,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	pessoa.luta.parar_defesa()
 	# distância e ataque
 	_t_ataque -= delta
-	var ideal := 1.15 * pessoa.escala()
+	var ideal := pessoa.distancia_luta()
 	if dist > ideal + 0.35:
 		pessoa.querer_dir = dir
 	elif dist < ideal - 0.45:
@@ -210,7 +211,7 @@ func _atacar(dist: float) -> void:
 		return
 	if alvo.luta and alvo.luta.defendendo and _rng.randf() < 0.55:
 		pessoa.luta.pedir("empurrao")
-	elif dist > 1.25 * pessoa.escala() or _rng.randf() < 0.3:
+	elif dist > ideal_ataque() + 0.1 or _rng.randf() < 0.3:
 		pessoa.luta.pedir("chute")
 	else:
 		pessoa.luta.pedir("soco")
@@ -247,6 +248,9 @@ func _procurar_alvo() -> void:
 		if not (alvo.estado == "caido" and _decidiu_sobre.has(str(alvo.ficha.get("id", ""))) and not _decidiu_sobre[str(alvo.ficha.get("id", ""))]):
 			return
 	alvo = null
+	# bicho calmo (sem inimigos, ninguém batendo, sem dono por perto): nem procura
+	if pessoa.eh_bicho() and (pessoa.ficha.get("hostis", []) as Array).is_empty() and pessoa.em_combate <= 0.0 and Relacoes.lider(pessoa) == null:
+		return
 	var melhor := 25.0
 	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
 		var o := n as Pessoa
@@ -258,7 +262,13 @@ func _procurar_alvo() -> void:
 			continue
 		if mente and not mente.vai_lutar(o):
 			continue
+		if mente_bicho and not mente_bicho.vai_lutar(o):
+			continue
 		var dd := o.global_position.distance_to(pessoa.global_position)
 		if dd < melhor:
 			melhor = dd
 			alvo = o
+
+
+func ideal_ataque() -> float:
+	return pessoa.distancia_luta() + 0.1

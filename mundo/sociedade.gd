@@ -96,6 +96,8 @@ func fichas_todas() -> Dictionary:
 			r[id] = mundo.populacao.registros[id]
 	for n: Node in get_tree().get_nodes_in_group("pessoas"):
 		var p := n as Pessoa
+		if p.eh_bicho():
+			continue
 		r[str(p.ficha.get("id", ""))] = p.ficha
 	return r
 
@@ -179,7 +181,7 @@ func crime(autor: Pessoa, tipo: String, onde: Vector3, vitima: Pessoa = null) ->
 	var viram: Array = []
 	for n: Node in get_tree().get_nodes_in_group("pessoas"):
 		var t := n as Pessoa
-		if t == autor or not t.viva() or t.global_position.distance_to(onde) > RAIO_TESTEMUNHA:
+		if t == autor or not t.viva() or t.eh_bicho() or t.global_position.distance_to(onde) > RAIO_TESTEMUNHA:
 			continue
 		if Relacoes.lider(t) == autor or (str(t.ficha.get("grupo", "")) != "" and t.ficha.get("grupo") == autor.ficha.get("grupo")):
 			continue
@@ -265,6 +267,8 @@ func _ao_morrer(d: Dictionary) -> void:
 	# matar quem não era inimigo é assassinato
 	var vitima := MarcasPessoa.achar_pessoa(str(d.get("alvo", "")))
 	var autor := MarcasPessoa.achar_pessoa(str(d.get("origem", "")))
+	if vitima and autor and (vitima.eh_bicho() or autor.eh_bicho()):
+		return
 	if vitima and autor and autor != vitima and procurado(vitima).is_empty() and not bool(vitima.ficha.get("fora_da_lei", false)) and not Relacoes._hostil_base(vitima, autor):
 		crime(autor, "assassinato", vitima.global_position, vitima)
 
@@ -275,6 +279,8 @@ func _ao_derrota(d: Dictionary) -> void:
 
 ## Um golpe em quem não era inimigo: agressão (ou ataque a guarda/comerciante).
 func golpe(autor: Pessoa, vitima: Pessoa) -> void:
+	if autor.eh_bicho() or vitima.eh_bicho():
+		return
 	if autor == vitima or not procurado(vitima).is_empty() or bool(vitima.ficha.get("fora_da_lei", false)):
 		return
 	if Relacoes._hostil_base(vitima, autor) and vitima.ultimo_agressor != autor:

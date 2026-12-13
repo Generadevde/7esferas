@@ -97,6 +97,10 @@ func _ready() -> void:
 		mundo.populacao.mundo = mundo
 		mundo.populacao.alvo = jogador
 		mundo.add_child(mundo.populacao)
+		mundo.fauna = Fauna.new()
+		mundo.fauna.mundo = mundo
+		mundo.fauna.alvo = jogador
+		mundo.add_child(mundo.fauna)
 	Barramento.ouvir("dano", _numero_dano)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
@@ -211,6 +215,8 @@ func _nova_vida(f: Dictionary, perto: bool, antigo: Pessoa) -> void:
 	camera.braco.add_excluded_object(jogador.get_rid())
 	if mundo.populacao:
 		mundo.populacao.alvo = jogador
+	if mundo.fauna:
+		mundo.fauna.alvo = jogador
 	hud.pessoa = jogador
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Cronica.registrar("nova_vida", "%s começa a sua história." % f.get("nome", ""), [str(f["id"])], mundo.nome_lugar(pos))
@@ -279,6 +285,16 @@ func abrir_comercio(npc: Pessoa) -> void:
 	var t := TelaComercio.new()
 	t.jogador = jogador
 	t.npc = npc
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
+func abrir_bicho(b: Bicho) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta) and not tela_aberta.is_queued_for_deletion()):
+		return
+	var t := TelaBicho.new()
+	t.jogador = jogador
+	t.bicho = b
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
 

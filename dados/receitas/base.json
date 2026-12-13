@@ -129,6 +129,42 @@
    "minutos": 30
   },
   {
+   "id": "fiar",
+   "nome": "Fiar lã em tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "la",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "tecido",
+    "qtd": 1
+   },
+   "minutos": 30
+  },
+  {
+   "id": "sela",
+   "nome": "Fazer sela",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 4
+    },
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "sela",
+    "qtd": 1
+   },
+   "minutos": 90
+  },
+  {
    "id": "carne",
    "nome": "Assar carne",
    "estacao": "cozinhar",

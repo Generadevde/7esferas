@@ -663,7 +663,7 @@ func _sincronizar_na_luta() -> void:
 		return
 	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
 		var o := n as Pessoa
-		if o == pessoa or o.eh_jogador or o.em_combate <= 0.0:
+		if o == pessoa or o.eh_jogador or o.eh_bicho() or o.em_combate <= 0.0:
 			continue
 		if Sincronia.pode(pessoa, o) == "" and not Relacoes.hostil(pessoa, o):
 			Sincronia.iniciar(pessoa, o)

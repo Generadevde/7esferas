@@ -6,12 +6,13 @@ extends Control
 var jogo: Node
 var _alvo: PecaConstrucao
 var _pessoa: Pessoa
+var _bicho: Bicho
 var _t := 0.0
 var _texto: Label
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_texto = Label.new()
 	_texto.anchor_left = 0.5
@@ -93,6 +94,26 @@ func _process(delta: float) -> void:
 		if dd < mp and (dv.length() < 0.3 or dv.normalized().dot(frente) > 0.2):
 			mp = dd
 			_pessoa = o
+	# bicho na frente (que não esteja brigando com você)
+	_bicho = null
+	var mb := 2.6
+	for n4: Node in get_tree().get_nodes_in_group("bichos"):
+		var b := n4 as Bicho
+		if b == null or not b.de_pe() or Relacoes.hostil(b, j):
+			continue
+		var dvb := b.global_position - j.global_position
+		dvb.y = 0
+		var ddb := dvb.length() - b.raio_alvo
+		if ddb < mb and (dvb.length() < 0.3 or dvb.normalized().dot(frente) > 0.2):
+			mb = ddb
+			_bicho = b
+	if j.montaria:
+		_alvo = null
+		_pessoa = null
+		_bicho = null
+		_chao = null
+		_texto.text = "%s — Desmontar" % Config.nome_tecla("interagir")
+		return
 	if _chao:
 		_alvo = null
 		_pessoa = null
@@ -103,7 +124,11 @@ func _process(delta: float) -> void:
 		_pessoa = null
 		_texto.text = "%s — %s" % [Config.nome_tecla("interagir"), "Cortar a árvore" if str(_arvore["ferr"]) == "machado" else "Quebrar a pedra"]
 		return
-	if _pessoa and (_alvo == null or mp < melhor):
+	if _bicho and (_pessoa == null or mb < mp) and (_alvo == null or mb < melhor):
+		_alvo = null
+		_pessoa = null
+		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _bicho.ficha.get("nome", ""), _bicho.dom().get("estado", "")]
+	elif _pessoa and (_alvo == null or mp < melhor):
 		_alvo = null
 		_texto.text = "%s — Conversar (%s)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]
 	elif _alvo:
@@ -201,6 +226,15 @@ func _cortar() -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("interagir") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var jj := _jogador()
+		if jj and jj.montaria:
+			jj.desmontar()
+			get_viewport().set_input_as_handled()
+			return
+		if _bicho and is_instance_valid(_bicho) and _texto.text.contains(str(_bicho.ficha.get("nome", "-"))) and jogo.has_method("abrir_bicho"):
+			jogo.abrir_bicho(_bicho)
+			get_viewport().set_input_as_handled()
+			return
 		if _chao and is_instance_valid(_chao):
 			var hud2: Variant = jogo.get("hud")
 			var txt := _chao.pegar(_jogador())
