@@ -17,7 +17,8 @@ def loja(id, nome, profs, estoque, caixa, horario=(7, 19), compra=(), revenda=0.
 L = [
     loja("ferreiro", "Ferraria", ["ferreiro"], [["machado", 1], ["picareta", 1], ["espada_ferro", 1], ["lingote_ferro", 5], ["bastao", 2],
          ["elmo_ferro", 1], ["peitoral_ferro", 1], ["escudo_ferro", 1]], 220, compra=["recurso", "arma", "ferramenta", "armadura"], servicos=["consertar"]),
-    loja("armeiro", "Armeiro", [], [["espada_ferro", 2], ["roupa_couro", 2], ["capuz", 2], ["bastao", 2], ["elmo_ferro", 1], ["peitoral_ferro", 1],
+    loja("armeiro", "Armeiro", [], [["espada_ferro", 2], ["adaga_ferro", 2], ["lanca_ferro", 1], ["martelo_guerra", 1], ["arco_caca", 1], ["besta", 1],
+        ["flecha", 40], ["virote", 20], ["faca_arremesso", 10], ["escudo_madeira", 1], ["chicote", 1], ["garras_ferro", 1], ["roupa_couro", 2], ["capuz", 2], ["bastao", 2], ["elmo_ferro", 1], ["peitoral_ferro", 1],
          ["grevas_ferro", 1], ["manoplas_ferro", 1], ["botas_ferro", 1], ["ombreiras_ferro", 1], ["escudo_ferro", 1]], 260, compra=["arma", "armadura"],
          servicos=["consertar"]),
     loja("alfaiate", "Alfaiate", ["artesao"], [["tecido", 5], ["roupa_couro", 1], ["capuz", 2], ["couro", 3], ["bastao", 2], ["tunica_tecido", 2],

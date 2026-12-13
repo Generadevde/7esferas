@@ -39,6 +39,8 @@ var eh_jogador := false
 var raio_alvo := 0.32
 ## Armadura gigante projetada (peça Colosso) em volta desta pessoa, se tiver.
 var colosso: ColossoMagia
+## Para onde está mirando (jogador: câmera; NPC: o alvo). INF = para a frente.
+var mira_ponto := Vector3.INF
 var montaria: Pessoa = null        # bicho em que está montado
 
 # intenções (o controle preenche)
@@ -140,6 +142,12 @@ func eh_bicho() -> bool:
 
 ## A que distância fica para atacar com as mãos.
 func distancia_luta() -> float:
+	# arco e besta com munição: luta de longe
+	if luta and Armas.a_distancia(self) and not bool(Armas.familia(self).get("arremesso", false)) and Armas.tem_municao(self):
+		return 11.0
+	var at := Armas.ataque(self)
+	if not at.is_empty():
+		return maxf(1.15, float(at.get("alcance", 1.3)) * 0.8) * escala()
 	return 1.15 * escala()
 
 
@@ -808,12 +816,16 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		Barramento.emitir("aparou", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": ponto})
 		return {"resultado": "aparado", "dano": 0.0}
 	var dano := float(r["dano"])
-	# defesa e resistência
-	var def := atributos.valor("defesa") + atributos.valor("resistencia") * 0.5
+	# postura (ITENS 03): golpe enche; cheia, cambaleia
+	if luta and float(info.get("postura", 0.0)) > 0.0 and res != "aparado":
+		luta.receber_postura(float(info["postura"]))
+	# defesa e resistência (rompe-armadura ignora parte)
+	var rompe := clampf(float(info.get("perfura_armadura", 0.0)), 0.0, 1.0)
+	var def := (atributos.valor("defesa") + atributos.valor("resistencia") * 0.5) * (1.0 - rompe)
 	dano *= 1.0 - def / (def + 60.0)
 	# o que está vestido: defesa por tipo de dano e absorção (ITENS 04)
 	var tipo_dano := Equipamento.tipo_do_golpe(info)
-	dano = Equipamento.reduzir(self, dano, tipo_dano)
+	dano = lerpf(Equipamento.reduzir(self, dano, tipo_dano), dano, rompe)
 	if not bool(info.get("leve", false)):
 		Equipamento.desgastar(self, dano)
 	var dano_real := minf(dano, maxf(atributos.vida, 0.0))
@@ -830,7 +842,9 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		_empurrao += dir * float(info.get("empurrao", 0.0)) * 0.5
 	else:
 		var forte := bool(info.get("forte", false))
-		Sons.tocar_3d("acerto_forte" if forte else "acerto", ponto, 0.0)
+		# o som muda com o material do golpe (corte agudo, impacto grave)
+		var tom := {"corte": 1.25, "perfura": 1.4, "impacto": 0.85}.get(tipo_dano, 1.0) as float
+		Sons.tocar_3d("acerto_forte" if forte else "acerto", ponto, 0.0, tom)
 		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
 		var emp := float(info.get("empurrao", 1.0)) / clampf(atributos.valor("resistencia") / 10.0, 0.6, 3.0)
 		emp *= 1.0 - float(Equipamento.calc(self).get("impacto", 0.0)) / 100.0

@@ -35,23 +35,37 @@ item("machado", "Machado", "arma", "machado", "8d8a84", 18, 2.5, slot="arma", fe
 item("picareta", "Picareta", "arma", "picareta", "8d8a84", 18, 3.0, slot="arma", ferramenta="picareta", ataque={"dano": 10, "alcance": 1.5, "tipo": "impacto", "velocidade": 0.85})
 item("espada_ferro", "Espada de ferro", "arma", "espada", "b8bcc4", 40, 2.0, slot="arma", ataque={"dano": 14, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0})
 item("bastao", "Bastão", "arma", "cajado", "6e4c33", 6, 1.5, slot="arma", ataque={"dano": 8, "alcance": 1.9, "tipo": "impacto", "velocidade": 1.1})
+# famílias de armas (ITENS 03): uma de cada, mais munição e arremessáveis
+item("adaga_ferro", "Adaga de ferro", "arma", "adaga", "b8bcc4", 22, 0.6, slot="arma", familia="adaga", critico=0.08, ataque={"dano": 8, "alcance": 1.2, "tipo": "corte", "velocidade": 1.3})
+item("lanca_ferro", "Lança de ferro", "arma", "lanca", "b8bcc4", 35, 2.5, slot="arma", familia="lanca", maos="duas", ataque={"dano": 12, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95})
+item("martelo_guerra", "Martelo de guerra", "arma", "martelo", "8d8a84", 48, 5.0, slot="arma", familia="martelo", maos="duas", ataque={"dano": 18, "alcance": 1.7, "tipo": "impacto", "velocidade": 0.75, "estrutural": 2.0})
+item("foice", "Foice", "arma", "foice", "9a9ea6", 30, 3.0, slot="arma", familia="foice", maos="duas", ferramenta="foice", ataque={"dano": 12, "alcance": 2.0, "tipo": "corte", "velocidade": 0.9})
+item("chicote", "Chicote", "arma", "chicote", "6a4026", 18, 0.8, slot="arma", familia="chicote", ataque={"dano": 6, "alcance": 3.2, "tipo": "corte", "velocidade": 1.1})
+item("garras_ferro", "Garras de ferro", "arma", "garras", "7a7e86", 28, 0.8, slot="arma", familia="garras", critico=0.1, ataque={"dano": 7, "alcance": 1.1, "tipo": "corte", "velocidade": 1.4})
+item("arco_caca", "Arco de caça", "arma", "arco", "8a6440", 30, 1.2, slot="arma", familia="arco", maos="duas", municao="flecha", ataque={"dano": 12, "alcance": 1.2, "tipo": "perfura", "velocidade": 1.0})
+item("besta", "Besta", "arma", "besta", "6a4a2a", 60, 3.5, slot="arma", familia="besta", maos="duas", municao="virote", perfura_alvos=2, ataque={"dano": 20, "alcance": 1.2, "tipo": "perfura", "velocidade": 1.0})
+item("flecha", "Flecha", "municao", "flecha", "8a6a46", 1, 0.05, pilha=50)
+item("virote", "Virote", "municao", "virote", "5a4632", 2, 0.08, pilha=50)
+item("faca_arremesso", "Faca de arremesso", "arma", "faca", "b8bcc4", 6, 0.2, slot="arma", familia="arremesso", pilha=10, ataque={"dano": 7, "alcance": 1.0, "tipo": "perfura", "velocidade": 1.3})
+item("machadinha", "Machadinha", "arma", "machadinha", "8d8a84", 10, 0.7, slot="arma", familia="arremesso", pilha=5, ataque={"dano": 10, "alcance": 1.2, "tipo": "corte", "velocidade": 1.0})
+item("escudo_madeira", "Escudo de madeira", "armadura", "escudo", "8a6440", 20, 3.0, slot="mao_esquerda", familia="escudo", atributos={"defesa": 3}, material="madeira")
 # (roupa de couro e capuz: viraram peças do conjunto de couro, lá embaixo)
 # os 20 exemplos do documento (I-14)
-item("espada_orbital", "Espada orbital", "arma", "espada", "ff8a3a", 300, 2.0, slot="arma", raridade="rara", ataque={"dano": 16, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0},
+item("espada_orbital", "Espada orbital", "arma", "espada", "ff8a3a", 300, 2.0, slot="arma", raridade="rara", poder_carregado="corte_espacial", recarga_poder=6, cor_trilha="ffb070", ataque={"dano": 16, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0},
      poder={"magia": "espadas_do_sentinela", "quando": "usar", "recarga": 20}, descricao="Invoca lâminas que atacam inimigos próximos.")
-item("machado_ferramar", "Machado de Ferramar", "arma", "machado", "6a6e76", 220, 3.0, slot="arma", raridade="rara", ferramenta="machado",
+item("machado_ferramar", "Machado de Ferramar", "arma", "machado", "6a6e76", 220, 3.0, slot="arma", raridade="rara", perfura_armadura=0.5, ferramenta="machado",
      ataque={"dano": 18, "alcance": 1.7, "tipo": "corte", "velocidade": 0.85, "quebra_guarda": True}, descricao="Corta madeira e rompe armaduras.")
-item("arco_eco", "Arco do Eco", "arma", "arco", "8a6440", 240, 1.5, slot="arma", raridade="rara", ataque={"dano": 9, "alcance": 1.4, "tipo": "impacto", "velocidade": 1.0},
+item("arco_eco", "Arco do Eco", "arma", "arco", "8a6440", 240, 1.5, slot="arma", raridade="rara", familia="arco", maos="duas", municao="flecha", retorna=True, ataque={"dano": 9, "alcance": 1.4, "tipo": "impacto", "velocidade": 1.0},
      poder={"magia": "pulso_arcano", "quando": "usar", "recarga": 4}, descricao="Projéteis retornam ao dono (o retorno entra com o editor de ataques à distância).")
 item("cajado_vital", "Cajado vital", "arma", "cajado", "6ab06a", 260, 2.0, slot="arma", raridade="rara", ataque={"dano": 7, "alcance": 1.9, "tipo": "impacto", "velocidade": 1.0},
      poder={"magia": "toque_restaurador", "quando": "usar", "recarga": 8}, descricao="Alterna cura e dano.")
-item("escudo_horizonte", "Escudo do Horizonte", "armadura", "escudo", "d9a441", 280, 4.0, slot="mao_esquerda", raridade="rara", atributos={"defesa": 6},
+item("escudo_horizonte", "Escudo do Horizonte", "armadura", "escudo", "d9a441", 280, 4.0, slot="mao_esquerda", raridade="rara", familia="escudo", atributos={"defesa": 6},
      poder={"magia": "reflexo_radiante", "quando": "usar", "recarga": 25}, descricao="Reflete magias elegíveis.")
 item("martelo_tectonico", "Martelo tectônico", "arma", "martelo", "6f6a62", 320, 5.0, slot="arma", raridade="rara", ataque={"dano": 20, "alcance": 1.7, "tipo": "impacto", "velocidade": 0.75, "estrutural": 3.0},
      poder={"magia": "terremoto_local", "quando": "usar", "recarga": 30}, descricao="Gera impacto e dano estrutural.")
 item("adaga_ocular", "Adaga ocular", "arma", "adaga", "9a6cff", 300, 0.8, slot="arma", raridade="rara", ataque={"dano": 9, "alcance": 1.2, "tipo": "corte", "velocidade": 1.35},
      poder={"magia": "teleporte_ocular", "quando": "usar", "recarga": 12}, descricao="Teleporta ao alvo visado válido.")
-item("lanca_estelar", "Lança estelar", "arma", "lanca", "c8ecff", 300, 2.5, slot="arma", raridade="rara", ataque={"dano": 13, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95, "perfura": True},
+item("lanca_estelar", "Lança estelar", "arma", "lanca", "c8ecff", 300, 2.5, slot="arma", raridade="rara", perfura_alvos=4, ataque={"dano": 13, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95, "perfura": True},
      descricao="Penetra múltiplos alvos.")
 item("manto_ancestral", "Manto ancestral", "armadura", "manto", "4a3a6a", 200, 1.5, slot="capa", raridade="rara", atributos={"percepcao": 4}, material="tecido",
      cor2="b89ad8", durabilidade=140, clima={"frio": 0.15}, descricao="Revela espíritos.")
@@ -236,6 +250,19 @@ REC = [
     {"id": "fiar", "nome": "Fiar lã em tecido", "estacao": "trabalhar", "entradas": [{"id": "la", "qtd": 2}], "saida": {"id": "tecido", "qtd": 1}, "minutos": 30},
     {"id": "sela", "nome": "Fazer sela", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "sela", "qtd": 1}, "minutos": 90},
     {"id": "carne", "nome": "Assar carne", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}], "saida": {"id": "carne_assada", "qtd": 1}, "minutos": 15},
+    # armas novas (ITENS 03)
+    {"id": "flechas", "nome": "Fazer flechas", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "pena", "qtd": 2}], "saida": {"id": "flecha", "qtd": 10}, "minutos": 30},
+    {"id": "virotes", "nome": "Fazer virotes", "estacao": "fabricar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "virote", "qtd": 10}, "minutos": 40},
+    {"id": "adaga", "nome": "Forjar adaga", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}, {"id": "couro", "qtd": 1}], "saida": {"id": "adaga_ferro", "qtd": 1}, "minutos": 45},
+    {"id": "lanca", "nome": "Forjar lança", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}, {"id": "tora", "qtd": 2}], "saida": {"id": "lanca_ferro", "qtd": 1}, "minutos": 60},
+    {"id": "martelo", "nome": "Forjar martelo de guerra", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "martelo_guerra", "qtd": 1}, "minutos": 120},
+    {"id": "foice", "nome": "Forjar foice", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 2}], "saida": {"id": "foice", "qtd": 1}, "minutos": 75},
+    {"id": "garras", "nome": "Forjar garras", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "couro", "qtd": 1}], "saida": {"id": "garras_ferro", "qtd": 1}, "minutos": 60},
+    {"id": "facas", "nome": "Forjar facas de arremesso", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "faca_arremesso", "qtd": 4}, "minutos": 40},
+    {"id": "arco", "nome": "Fazer arco", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 2}, {"id": "couro", "qtd": 1}], "saida": {"id": "arco_caca", "qtd": 1}, "minutos": 60},
+    {"id": "besta", "nome": "Fazer besta", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 2}, {"id": "lingote_ferro", "qtd": 2}], "saida": {"id": "besta", "qtd": 1}, "minutos": 120},
+    {"id": "chicote", "nome": "Trançar chicote", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 3}], "saida": {"id": "chicote", "qtd": 1}, "minutos": 45},
+    {"id": "escudo", "nome": "Fazer escudo de madeira", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 3}, {"id": "couro", "qtd": 1}], "saida": {"id": "escudo_madeira", "qtd": 1}, "minutos": 50},
     {"id": "consertar", "nome": "Desmontar espada (volta ferro)", "estacao": "fabricar", "entradas": [{"id": "espada_ferro", "qtd": 1}], "saida": {"id": "lingote_ferro", "qtd": 2}, "minutos": 30},
 ]
 # raridade em todo item (ITENS 06): quem não disse, ganha pelo valor
@@ -247,6 +274,10 @@ def raridade_auto(d):
     return "epica"
 for d in I:
     d.setdefault("raridade", raridade_auto(d))
+# armas gastam (ITENS 03): durabilidade pelo valor; arremessável e munição não
+for d in I:
+    if d["tipo"] == "arma" and d.get("familia") != "arremesso":
+        d.setdefault("durabilidade", 120 if d["valor"] < 50 else (200 if d["valor"] < 250 else 320))
 # relíquias: uma só no mundo
 for d in I:
     if d["id"] in ("armadura_dragao", "tomo_vortice", "ovo_cristalino"):

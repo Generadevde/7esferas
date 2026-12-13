@@ -27,6 +27,26 @@ static func partes(forma: String) -> Array:
 			return [{"forma": "caixa", "tam": [0.03, 1.1, 0.03], "pos": [0, 0.3, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.006, 1.0, 0.006], "pos": [0, 0.3, -0.08], "mat": "tecido_claro"}]
 		"escudo":
 			return [{"forma": "cilindro", "raio": 0.32, "alt": 0.05, "pos": [0, 0, 0], "lados": 10, "mat": "base"}]
+		"foice":
+			return [{"forma": "caixa", "tam": [0.035, 1.4, 0.035], "pos": [0, 0.5, 0], "mat": "madeira"}, {"forma": "caixa", "tam": [0.5, 0.05, 0.012], "pos": [0.22, 1.17, 0], "mat": "base", "rot": [0, 0, -18]},
+				{"forma": "cunha", "tam": [0.12, 0.08, 0.012], "pos": [0.48, 1.08, 0], "mat": "base", "rot": [0, 0, -60]}]
+		"chicote":
+			return [{"forma": "caixa", "tam": [0.035, 0.2, 0.035], "pos": [0, 0.07, 0], "mat": "madeira_escura"}, {"forma": "caixa", "tam": [0.014, 0.5, 0.014], "pos": [0, 0.42, 0], "mat": "base"},
+				{"forma": "caixa", "tam": [0.01, 0.4, 0.01], "pos": [0.05, 0.85, 0], "mat": "base", "rot": [0, 0, -14]}]
+		"garras":
+			return [{"forma": "caixa", "tam": [0.1, 0.06, 0.08], "pos": [0, 0.03, 0], "mat": "base"}, {"forma": "cunha", "tam": [0.02, 0.2, 0.01], "pos": [-0.035, 0.15, 0], "mat": "ferro"},
+				{"forma": "cunha", "tam": [0.02, 0.22, 0.01], "pos": [0, 0.16, 0], "mat": "ferro"}, {"forma": "cunha", "tam": [0.02, 0.2, 0.01], "pos": [0.035, 0.15, 0], "mat": "ferro"}]
+		"besta":
+			return [{"forma": "caixa", "tam": [0.05, 0.6, 0.06], "pos": [0, 0.2, 0], "mat": "madeira"}, {"forma": "caixa", "tam": [0.6, 0.04, 0.03], "pos": [0, 0.42, 0], "mat": "base"},
+				{"forma": "caixa", "tam": [0.004, 0.004, 0.36], "pos": [0, 0.42, -0.02], "mat": "tecido_claro", "rot": [0, 90, 0]}]
+		"faca":
+			return [{"forma": "cunha", "tam": [0.04, 0.2, 0.008], "pos": [0, 0.17, 0], "mat": "ferro"}, {"forma": "caixa", "tam": [0.025, 0.09, 0.025], "pos": [0, 0.04, 0], "mat": "madeira_escura"}]
+		"machadinha":
+			return [{"forma": "caixa", "tam": [0.03, 0.42, 0.03], "pos": [0, 0.2, 0], "mat": "madeira"}, {"forma": "caixa", "tam": [0.15, 0.11, 0.02], "pos": [0.06, 0.37, 0], "mat": "base"}]
+		"flecha", "virote":
+			var comp := 0.75 if forma == "flecha" else 0.45
+			return [{"forma": "caixa", "tam": [0.015, comp, 0.015], "pos": [0, comp * 0.5, 0], "mat": "madeira"}, {"forma": "cunha", "tam": [0.04, 0.07, 0.01], "pos": [0, comp + 0.03, 0], "mat": "ferro"},
+				{"forma": "caixa", "tam": [0.04, 0.08, 0.004], "pos": [0, 0.06, 0], "mat": "tecido_claro"}]
 		"frasco":
 			return [{"forma": "cilindro", "raio": 0.07, "alt": 0.16, "pos": [0, 0, 0], "lados": 8, "mat": "base"}, {"forma": "caixa", "tam": [0.04, 0.06, 0.04], "pos": [0, 0.19, 0], "mat": "madeira"}]
 		"pao":

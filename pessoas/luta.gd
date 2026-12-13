@@ -3,6 +3,10 @@ extends Node
 ## Luta corpo a corpo de uma Pessoa (jogador e NPC iguais).
 ## Golpes vêm do Registro (tipo "golpes"): animação, janela de acerto, combo,
 ## dano, alcance, empurrão, estamina e risco. Também cuida de defender e aparar.
+## Com arma (ITENS 03), a família da arma escolhe os golpes: apertar = leve
+## (encadeia), segurar = forte; acerto múltiplo, área, perfuração, crítico,
+## postura, sangrar, puxar, poder incorporado no golpe forte; arco, besta e
+## arremesso atiram de verdade (ProjetilFisico).
 
 signal acertou(alvo: Node, info: Dictionary)
 signal errou(golpe: String)
@@ -21,6 +25,18 @@ var defendendo := false
 var _t_defesa := 99.0            # há quanto tempo começou a defender
 var aberto := 0.0                # tempo restante com a guarda aberta (errou chute, foi aparado)
 var combo := 0
+## Segurando o ataque: vira golpe forte (corpo a corpo) ou puxa a corda (arco).
+var segurando_ataque := false
+var _t_seg := 0.0
+var _forte_feito := false
+var mirando_arco := false
+var tensao := 0.0
+var recarga_besta := 0.0
+var _poder_neste := false
+## Postura: golpes enchem; cheia, a pessoa cambaleia (abre a guarda).
+var postura := 0.0
+var _t_postura := 99.0
+var _t_sem_luta := 0.0
 
 
 func _init(p: Pessoa) -> void:
@@ -28,7 +44,25 @@ func _init(p: Pessoa) -> void:
 	name = "Luta"
 
 
-## Pede um golpe: "soco", "chute" ou "empurrao".
+## Apertou o ataque (jogador): golpe leve ou começa a puxar o arco.
+func apertar_ataque() -> void:
+	segurando_ataque = true
+	_t_seg = 0.0
+	_forte_feito = false
+	if Armas.a_distancia(pessoa):
+		comecar_mira()
+	else:
+		pedir("soco")
+
+
+## Soltou o ataque: no arco, atira na mira.
+func soltar_ataque(mira: Vector3) -> void:
+	segurando_ataque = false
+	if mirando_arco:
+		atirar(mira)
+
+
+## Pede um golpe: "soco", "chute", "empurrao" ou "forte".
 func pedir(acao: String) -> void:
 	_pedido = acao
 	_t_pedido = 0.35
@@ -63,6 +97,31 @@ func fase() -> String:
 func processar(dt: float) -> void:
 	_t_defesa += dt
 	aberto = maxf(0.0, aberto - dt)
+	recarga_besta = maxf(0.0, recarga_besta - dt)
+	_t_postura += dt
+	if _t_postura > 1.5:
+		postura = maxf(0.0, postura - 14.0 * dt)
+	if mirando_arco:
+		var fam := Armas.familia(pessoa)
+		var tt := float(fam.get("tensao", 1.0))
+		tensao = 1.0 if tt <= 0.0 else minf(1.0, tensao + dt / tt)
+		if pessoa.estado != "acao":
+			mirando_arco = false
+	# fora da luta a arma vai para as costas ou a cintura
+	if golpe.is_empty() and not defendendo and not mirando_arco and pessoa.em_combate <= 0.0 and pessoa.estado == "normal":
+		_t_sem_luta += dt
+	else:
+		_t_sem_luta = 0.0
+	if pessoa.corpo is Corpo and pessoa.corpo.has_meta("arma_no"):
+		var quer := _t_sem_luta > 2.5
+		if quer != bool(pessoa.corpo.get_meta("arma_guardada", false)):
+			VisualEquipamento.guardar_arma(pessoa.corpo as Corpo, quer)
+	# segurando o ataque: o golpe forte da família
+	if segurando_ataque:
+		_t_seg += dt
+		if _t_seg > 0.42 and not _forte_feito and not mirando_arco:
+			_forte_feito = true
+			pedir("forte")
 	if _t_pedido > 0.0:
 		_t_pedido -= dt
 		if _t_pedido <= 0.0:
@@ -103,18 +162,15 @@ func processar(dt: float) -> void:
 
 
 func _tipo_de(acao: String) -> String:
-	return {"soco": "soco", "chute": "chute", "empurrao": "empurrao"}.get(acao, acao)
+	return {"soco": "soco", "chute": "chute", "empurrao": "empurrao", "forte": "forte"}.get(acao, acao)
 
 
 func _primeiro(acao: String) -> String:
 	var proprios: Dictionary = pessoa.ficha.get("golpes", {})
 	if proprios.has(acao):
 		return str(proprios[acao])
-	match acao:
-		"soco": return "soco_1"
-		"chute": return "chute_1"
-		"empurrao": return "empurrao"
-	return acao
+	# a família da arma escolhe (sem arma: os punhos)
+	return Armas.golpe_para(pessoa, acao)
 
 
 func _comecar(id: String) -> void:
@@ -128,7 +184,11 @@ func _comecar(id: String) -> void:
 	golpe = g
 	t = 0.0
 	_acertou_neste = false
+	_poder_neste = false
 	defendendo = false
+	_t_sem_luta = 0.0
+	if pessoa.corpo is Corpo:
+		VisualEquipamento.guardar_arma(pessoa.corpo as Corpo, false)
 	combo += 1
 	pessoa.entrar_acao()
 	_virar_para_alvo()
@@ -145,6 +205,7 @@ func _comecar(id: String) -> void:
 	golpe["combo"] = [float(cc[0]) / pessoa.velocidade_golpe(), float(cc[1]) / pessoa.velocidade_golpe()]
 	pessoa.corpo.tocar(anim, 0.06, vel, true)
 	Sons.tocar_3d(str(g.get("som", "soco")), pessoa.global_position + Vector3(0, 1.2, 0), -4.0, 1.0 + randf_range(-0.05, 0.05))
+	_trilha()
 	pessoa.acao_comecou.emit(pessoa, id)
 	Barramento.emitir("golpe_comecou", {"origem": pessoa.ficha.get("id", ""), "golpe": id, "posicao": pessoa.global_position})
 
@@ -197,10 +258,29 @@ func _tentar_acertar() -> void:
 			_acertou_neste = true
 			pessoa.colosso.golpear(self)
 		return
+	# arremesso: a arma sai voando
+	if str(golpe.get("familia", "")) == "arremesso":
+		if not _acertou_neste:
+			_acertou_neste = true
+			arremessar(ponto_mira())
+		return
+	# golpe forte com poder incorporado (a espada solta a lâmina, o martelo a onda…)
+	if bool(golpe.get("poder", false)) and not _poder_neste:
+		_poder_neste = true
+		_soltar_poder()
 	var alcance := float(golpe.get("alcance", 1.3)) * pessoa.escala()
 	var arma := Inventario.arma(pessoa)
-	if not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
+	if str(golpe.get("familia", "")) != "" and not arma.is_empty():
+		# golpe de família: o alcance é o da arma vezes o do golpe
+		alcance = float((arma.get("ataque", {}) as Dictionary).get("alcance", 1.3)) * float(golpe.get("alcance", 1.0)) * pessoa.escala()
+	elif not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
 		alcance = maxf(alcance, float((arma.get("ataque", {}) as Dictionary).get("alcance", 1.3)) * pessoa.escala())
+	# a arma pode atravessar mais gente (Lança estelar)
+	if int(arma.get("perfura_alvos", 0)) > int(golpe.get("perfura", 0)) and str(golpe.get("familia", "")) == "lanca":
+		golpe["perfura"] = int(arma["perfura_alvos"])
+	if golpe.has("area") or bool(golpe.get("multiplo", false)) or int(golpe.get("perfura", 0)) > 1:
+		_acertar_varios(alcance)
+		return
 	var angulo := deg_to_rad(float(golpe.get("angulo", 70)))
 	var frente := pessoa.frente()
 	var melhor: Node3D = null
@@ -225,9 +305,7 @@ func _tentar_acertar() -> void:
 	if melhor == null:
 		return
 	_acertou_neste = true
-	var info := calcular(melhor)
-	var resultado: Dictionary = melhor.call("receber_golpe", info)
-	acertou.emit(melhor, resultado)
+	var resultado := _aplicar(melhor)
 	# Marca do Titã: o golpe vira força estrutural e onda de choque
 	if bool(pessoa.ficha.get("tita", false)) and pessoa.mundo:
 		var ponto := (melhor as Node3D).global_position + Vector3(0, 1, 0)
@@ -250,22 +328,64 @@ func _tentar_acertar() -> void:
 func calcular(alvo: Node3D) -> Dictionary:
 	var a := pessoa.atributos
 	var base := float(golpe.get("dano", 6))
-	# com arma na mão, o soco vira golpe da arma (o chute continua chute)
+	# com arma na mão, o soco vira golpe da arma (o chute continua chute);
+	# golpe de família: o dano da arma vezes o do golpe
 	var arma := Inventario.arma(pessoa)
-	if not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
-		var at: Dictionary = arma.get("ataque", {})
+	var at: Dictionary = arma.get("ataque", {}) if not arma.is_empty() else {}
+	var de_familia := str(golpe.get("familia", "")) != "" and str(golpe.get("familia", "")) != "escudo"
+	if not arma.is_empty() and de_familia:
+		base = float(at.get("dano", base)) * float(golpe.get("mult", 1.0))
+	elif not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
 		base = float(at.get("dano", base))
+	elif str(golpe.get("familia", "")) == "escudo":
+		var esc := Armas.arma_esquerda(pessoa)
+		base = float((esc.get("atributos", {}) as Dictionary).get("defesa", 4)) * 2.0 * float(golpe.get("mult", 1.0))
 	var forca := a.valor("forca")
 	var dano := base * (0.55 + forca / 22.0) * randf_range(0.92, 1.08)
 	var dir := alvo.global_position - pessoa.global_position
 	dir.y = 0
 	dir = dir.normalized() if dir.length() > 0.01 else pessoa.frente()
-	return {
+	# crítico: do golpe, da arma e da percepção
+	var chance_crit := float(golpe.get("critico", 0.0)) + float(arma.get("critico", 0.0)) + a.valor("percepcao") / 400.0
+	var critico := randf() < chance_crit
+	if critico:
+		dano *= float(arma.get("critico_mult", 1.6))
+	# multiplicadores por condição (pelas costas, contra bicho, caído, defendendo)
+	var contra: Dictionary = (golpe.get("contra", {}) as Dictionary).duplicate()
+	contra.merge(arma.get("contra", {}), true)
+	for k: String in contra:
+		if _condicao_contra(k, alvo, dir):
+			dano *= float(contra[k])
+	var info := {
 		"dano": dano, "de": pessoa, "dir": dir, "empurrao": float(golpe.get("empurrao", 1.0)) * (0.7 + forca / 33.0),
-		"tipo": str(golpe.get("tipo", "soco")), "golpe": str(golpe.get("id", "")), "forte": bool(golpe.get("forte", false)),
-		"quebra_guarda": bool(golpe.get("quebra_guarda", false)), "efeito": str(golpe.get("efeito", "faisca")),
+		"tipo": str(golpe.get("tipo", "soco")), "golpe": str(golpe.get("id", "")), "forte": bool(golpe.get("forte", false)) or critico,
+		"quebra_guarda": bool(golpe.get("quebra_guarda", false)) or bool(at.get("quebra_guarda", false)), "efeito": ("faisca_forte" if critico else str(golpe.get("efeito", "faisca"))),
 		"ponto": pessoa.global_position + Vector3(0, 1.25 * pessoa.escala(), 0) + dir * 0.6,
+		"critico": critico, "postura": float(golpe.get("postura", 6.0)) * (0.6 + forca / 25.0),
+		"perfura_armadura": float(golpe.get("perfura_armadura", 0.0)) + float(arma.get("perfura_armadura", 0.0)),
 	}
+	if de_familia and not at.is_empty():
+		info["tipo_dano"] = str(at.get("tipo", "impacto"))
+	elif str(golpe.get("familia", "")) == "escudo":
+		info["tipo_dano"] = "impacto"
+	return info
+
+
+func _condicao_contra(k: String, alvo: Node3D, dir: Vector3) -> bool:
+	match k:
+		"costas":
+			return alvo is Pessoa and (alvo as Pessoa).frente().dot(dir) > 0.5
+		"bicho":
+			return alvo is Pessoa and (alvo as Pessoa).eh_bicho()
+		"pessoa":
+			return alvo is Pessoa and not (alvo as Pessoa).eh_bicho()
+		"caido":
+			return alvo is Pessoa and (alvo as Pessoa).estado == "caido"
+		"defendendo":
+			return alvo is Pessoa and (alvo as Pessoa).luta != null and (alvo as Pessoa).luta.defendendo
+		"construcao":
+			return not alvo is Pessoa
+	return false
 
 
 ## Defesa de quem recebe. Devolve o dano que passa e o resultado.
@@ -284,10 +404,226 @@ func defender_golpe(info: Dictionary) -> Dictionary:
 	if info.get("quebra_guarda", false):
 		defendendo = false
 		return {"dano": float(info["dano"]) * 0.6, "resultado": "guarda_quebrada"}
-	var custo := float(info["dano"]) * 1.6
+	# com escudo: segura mais e cansa menos
+	var escudo := Armas.tem_escudo(pessoa)
+	var custo := float(info["dano"]) * (1.0 if escudo else 1.6)
 	if pessoa.atributos.estamina < custo:
 		defendendo = false
 		pessoa.gastar_estamina(pessoa.atributos.estamina)
 		return {"dano": float(info["dano"]) * 0.6, "resultado": "guarda_quebrada"}
 	pessoa.gastar_estamina(custo)
-	return {"dano": float(info["dano"]) * REDUCAO_DEFESA, "resultado": "defendido"}
+	return {"dano": float(info["dano"]) * (0.1 if escudo else REDUCAO_DEFESA), "resultado": "defendido"}
+
+
+# ---------------------------------------------------------------- armas (ITENS 03)
+
+## Onde a pessoa mira (jogador: a câmera; NPC: o alvo).
+func ponto_mira() -> Vector3:
+	if pessoa.mira_ponto != Vector3.INF:
+		return pessoa.mira_ponto
+	return pessoa.global_position + pessoa.frente() * 20.0 + Vector3(0, 1.3, 0)
+
+
+## Dá o golpe num alvo: acertos (duas armas), sangrar, atordoar, puxar,
+## desgaste da arma. Devolve o resultado do último acerto.
+func _aplicar(alvo: Node3D) -> Dictionary:
+	var resultado := {}
+	var n := maxi(1, int(golpe.get("acertos", 1)))
+	for k in n:
+		if not is_instance_valid(alvo):
+			break
+		var info := calcular(alvo)
+		if n > 1 and k > 0:
+			info["ponto"] = (info["ponto"] as Vector3) + Vector3(randf_range(-0.2, 0.2), randf_range(-0.2, 0.2), 0)
+		resultado = alvo.call("receber_golpe", info)
+		acertou.emit(alvo, resultado)
+		if bool(info.get("critico", false)):
+			Barramento.emitir("critico", {"origem": str(pessoa.ficha.get("id", "")), "alvo": Pessoa._id_de(alvo), "posicao": info["ponto"]})
+	var res := str(resultado.get("resultado", ""))
+	if alvo is Pessoa and res in ["acerto", "guarda_quebrada"] and (alvo as Pessoa).viva():
+		var pa := alvo as Pessoa
+		if randf() < float(golpe.get("sangrar", 0.0)) and pa.estados:
+			pa.estados.por("sangramento", pessoa)
+		if float(golpe.get("atordoar", 0.0)) > 0.0:
+			pa.atordoar(float(golpe["atordoar"]), "golpe")
+	if not Inventario.arma(pessoa).is_empty() and str(golpe.get("tipo", "")) in ["soco", "forte"]:
+		Equipamento.gastar_arma(pessoa, 1.0 if not bool(golpe.get("forte", false)) else 2.0)
+	return resultado
+
+
+## Golpe que pega vários: varredura (todos no arco), área (em volta do ponto
+## da pancada) ou perfuração (os primeiros n na linha).
+func _acertar_varios(alcance: float) -> void:
+	var frente := pessoa.frente()
+	var angulo := deg_to_rad(float(golpe.get("angulo", 70)))
+	var area := float(golpe.get("area", 0.0))
+	var centro := pessoa.global_position + frente * alcance * 0.6
+	var lista: Array = []
+	for n: Node in pessoa.get_tree().get_nodes_in_group("alvos"):
+		if n == pessoa or not n is Node3D or not n.has_method("receber_golpe"):
+			continue
+		if n is Pessoa and ((n as Pessoa).estado == "morto" or (n as Pessoa).ficha.get("aliado_de", "") == str(pessoa.ficha.get("id", "x"))):
+			continue
+		var a := n as Node3D
+		var raio := float(a.get("raio_alvo")) if a.get("raio_alvo") != null else 0.35
+		if area > 0.0:
+			var dc := a.global_position - centro
+			if Vector2(dc.x, dc.z).length() - raio <= area and absf(dc.y) < 2.0:
+				lista.append([Vector2(dc.x, dc.z).length(), a])
+			continue
+		var d := a.global_position - pessoa.global_position
+		var dy := d.y
+		d.y = 0
+		if d.length() - raio > alcance or absf(dy) > 1.6:
+			continue
+		if d.length() > 0.05 and frente.angle_to(d) > (angulo if angulo < PI else PI + 0.1):
+			continue
+		lista.append([d.length(), a])
+	lista.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
+	var maximo := int(golpe.get("perfura", 0)) if int(golpe.get("perfura", 0)) > 1 and area <= 0.0 and not bool(golpe.get("multiplo", false)) else 999
+	if area > 0.0:
+		VFX.anel(centro + Vector3(0, 0.1, 0), Vector3.UP, Color(0.9, 0.8, 0.6), area, 0.35)
+		VFX.poeira(centro, 1.5)
+		if pessoa.mundo and float(golpe.get("estrutural", 0.0)) > 0.0:
+			Destruicao.dano_area(pessoa.mundo, centro, area, 60.0 * float(golpe["estrutural"]), "impacto", pessoa)
+		for q: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+			if q is Pessoa and (q as Pessoa).eh_jogador and (q as Pessoa).global_position.distance_to(centro) < 15.0:
+				Barramento.emitir("tremor", {"posicao": centro, "forca": 0.5})
+	var feitos := 0
+	for par: Array in lista:
+		if feitos >= maximo:
+			break
+		_aplicar(par[1])
+		feitos += 1
+		_acertou_neste = true
+	if feitos == 0 and area > 0.0:
+		_acertou_neste = true
+
+
+## O poder incorporado na arma sai no golpe forte ("poder_carregado": id da
+## magia). Sem gastar energia; a recarga é a da arma.
+func _soltar_poder() -> void:
+	var a := Inventario.arma(pessoa)
+	var mid := str(a.get("poder_carregado", ""))
+	if mid == "" or not Registro.existe("magias", mid):
+		return
+	var rec: Dictionary = pessoa.ficha.get("recarga_poder_arma", {})
+	var agora := Time.get_ticks_msec() / 1000.0
+	if float(rec.get(mid, 0.0)) > agora:
+		return
+	rec[mid] = agora + float(a.get("recarga_poder", 4.0))
+	pessoa.ficha["recarga_poder_arma"] = rec
+	InstanciaMagia.lancar(pessoa, Registro.obter("magias", mid), ponto_mira())
+
+
+## Trilha da arma no golpe (cor do material; a intensidade não depende do dano).
+func _trilha() -> void:
+	var c := pessoa.corpo as Corpo
+	if c == null or not c.has_meta("arma_no") or pessoa.detalhe > 0:
+		return
+	var no: Variant = c.get_meta("arma_no")
+	if not (no is Node3D) or not is_instance_valid(no):
+		return
+	var ponta: Node3D = (no as Node3D).get_node_or_null("Ponta")
+	if ponta == null:
+		ponta = Node3D.new()
+		ponta.name = "Ponta"
+		ponta.position = Vector3(0, 0.75, 0)
+		(no as Node3D).add_child(ponta)
+	var a := Inventario.arma(pessoa)
+	var cor := Color.html(str(a.get("cor_trilha", a.get("cor", "dddddd")))).lightened(0.4)
+	cor.a = 0.6
+	RastroMagia.criar(ponta, cor, 0.08, maxf(0.2, float(golpe.get("duracao", 0.5)) * 0.6))
+
+
+## Postura: golpe enche, defendendo enche mais; cheia, cambaleia.
+func receber_postura(v: float) -> void:
+	if v <= 0.0:
+		return
+	postura += v * (1.5 if defendendo else 1.0)
+	_t_postura = 0.0
+	var mx := 60.0 + pessoa.atributos.valor("resistencia") * 2.0
+	if postura >= mx:
+		postura = 0.0
+		defendendo = false
+		cancelar()
+		pessoa.atordoar(1.1, "postura")
+		Barramento.emitir("postura_quebrada", {"alvo": str(pessoa.ficha.get("id", "")), "posicao": pessoa.global_position})
+
+
+# ---------------------------------------------------------------- à distância
+
+## Começa a puxar a corda (arco), mirar a besta ou preparar o arremesso.
+func comecar_mira() -> bool:
+	var fam := Armas.familia(pessoa)
+	if bool(fam.get("arremesso", false)):
+		pedir("soco")
+		return true
+	if recarga_besta > 0.0 or not pessoa.estado in ["normal"]:
+		return false
+	if not Armas.tem_municao(pessoa):
+		Barramento.emitir("sem_municao", {"alvo": str(pessoa.ficha.get("id", "")), "municao": Armas.municao(pessoa)})
+		return false
+	mirando_arco = true
+	tensao = 0.0
+	pessoa.entrar_acao()
+	pessoa.corpo.tocar("arco_mirar", 0.12, 1.0, true)
+	return true
+
+
+## Solta a flecha/virote na mira. A tensão (arco) dá velocidade e dano.
+func atirar(mira: Vector3) -> ProjetilFisico:
+	if not mirando_arco:
+		return null
+	mirando_arco = false
+	pessoa.sair_acao()
+	var fam := Armas.familia(pessoa)
+	var a := Inventario.arma(pessoa)
+	var mun := Armas.municao(pessoa)
+	if mun != "" and not Inventario.tirar(pessoa.ficha, mun, 1):
+		return null
+	var at: Dictionary = a.get("ataque", {})
+	var vel: Array = fam.get("velocidade", [30, 60])
+	var ten := tensao if float(fam.get("tensao", 1.0)) > 0.0 else 1.0
+	var v := lerpf(float(vel[0]), float(vel[1]), ten)
+	var de := pessoa.global_position + Vector3(0, 1.45 * pessoa.escala(), 0) + pessoa.frente() * 0.4
+	var dir := (mira - de).normalized()
+	var dano := float(at.get("dano", 8)) * (0.35 + 0.65 * ten) * (0.6 + pessoa.atributos.valor("precisao") / 25.0)
+	var crit := randf() < float(a.get("critico", 0.05)) + pessoa.atributos.valor("percepcao") / 400.0
+	if crit:
+		dano *= float(a.get("critico_mult", 1.8))
+	var perf := int(a.get("perfura_alvos", 2 if bool(at.get("perfura", false)) else 1))
+	var pj := ProjetilFisico.criar(pessoa, de, dir * v, {"dano": dano, "tipo_dano": str(at.get("tipo", "perfura")), "perfura": perf,
+		"critico": crit, "municao": mun, "retorna": bool(a.get("retorna", false)), "postura": 6.0 + 10.0 * ten,
+		"forma": "flecha" if mun != "virote" else "virote", "gravidade": float(a.get("gravidade", 1.0))})
+	Sons.tocar_3d("esquiva", de, -2.0, 1.4 + ten * 0.3)
+	Evolucao.treinar(pessoa, "precisao", 0.3)
+	if float(fam.get("recarregar", 0.0)) > 0.0:
+		recarga_besta = float(fam["recarregar"])
+		pessoa.corpo.tocar("arco_recarregar", 0.1, 1.0, true)
+	else:
+		pessoa.corpo.tocar("parado", 0.15)
+	Equipamento.gastar_arma(pessoa, 0.5)
+	return pj
+
+
+## A arma sai voando (adaga, machadinha, faca). Cai no chão onde parar.
+func arremessar(mira: Vector3) -> ProjetilFisico:
+	var a := Inventario.arma(pessoa)
+	if a.is_empty():
+		return null
+	var id := str(a["id"])
+	# tem mais na bolsa? vai uma de lá; senão, a da mão
+	if Inventario.quantos(pessoa.ficha, id) > 0:
+		Inventario.tirar(pessoa.ficha, id, 1)
+	else:
+		(pessoa.ficha["equip"] as Dictionary).erase("arma")
+		Inventario.aplicar(pessoa)
+	var fam := Armas.familia_do_item(a)
+	var vel: Array = (Registro.obter("familias_arma", "arremesso").get("velocidade", [18, 26]) as Array)
+	var de := pessoa.global_position + Vector3(0, 1.6 * pessoa.escala(), 0) + pessoa.frente() * 0.4
+	var dir := (mira - de).normalized()
+	var at: Dictionary = a.get("ataque", {})
+	var dano := float(at.get("dano", 8)) * 1.3 * (0.55 + pessoa.atributos.valor("forca") / 22.0)
+	return ProjetilFisico.criar(pessoa, de, dir * float(vel[1]), {"dano": dano, "tipo_dano": str(at.get("tipo", "corte")), "perfura": 1,
+		"item": id, "girar": true, "forma": fam, "gravidade": 1.0, "postura": 12.0})

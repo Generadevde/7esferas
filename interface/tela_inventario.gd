@@ -260,6 +260,13 @@ func _mostrar() -> void:
 				_atualizar()
 				if erro != "":
 					_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro)
+		if str(d["slot"]) == "arma" and Armas.maos(d) == "uma":
+			_botao("Na mão esquerda", func() -> void:
+				var erro4 := Inventario.equipar(jogador, id, "mao_esquerda", idx)
+				_sel = -1
+				_atualizar()
+				if erro4 != "":
+					_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro4)
 		if str(d["slot"]) not in ["arma", "sela"]:
 			_botao("Vestir por cima (só aparência)", func() -> void:
 				var erro2 := Inventario.vestir_aparencia(jogador, id, "", idx)

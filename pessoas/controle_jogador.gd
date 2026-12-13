@@ -36,8 +36,14 @@ func _unhandled_input(e: InputEvent) -> void:
 		var a := "soco" if e.is_action_pressed("soco") else ("chute" if e.is_action_pressed("chute") else "empurrao")
 		if pessoa.estado == "meditando":
 			return
-		pessoa.luta.pedir(a)
+		# o ataque: apertar = leve; segurar = forte; arco: segura e solta
+		if a == "soco":
+			pessoa.luta.apertar_ataque()
+		else:
+			pessoa.luta.pedir(a)
 		acao_pedida.emit(a)
+	elif e.is_action_released("soco"):
+		pessoa.luta.soltar_ataque(camera.ponto_mira())
 	else:
 		for i in SLOTS_MAGIA.size():
 			var am: String = SLOTS_MAGIA[i]
@@ -92,6 +98,7 @@ func _physics_process(_d: float) -> void:
 	else:
 		pessoa.luta.parar_defesa()
 	pessoa.direcao_mira = camera.frente_plana()
+	pessoa.mira_ponto = camera.ponto_mira()
 	if pessoa.mirando or pessoa.luta.defendendo or pessoa.conjurador.conjurando():
 		pessoa.querer_olhar = camera.frente_plana()
 	else:

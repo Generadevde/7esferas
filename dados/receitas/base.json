@@ -161,6 +161,238 @@
    "minutos": 15
   },
   {
+   "id": "flechas",
+   "nome": "Fazer flechas",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 1
+    },
+    {
+     "id": "pena",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "flecha",
+    "qtd": 10
+   },
+   "minutos": 30
+  },
+  {
+   "id": "virotes",
+   "nome": "Fazer virotes",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 1
+    },
+    {
+     "id": "lingote_ferro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "virote",
+    "qtd": 10
+   },
+   "minutos": 40
+  },
+  {
+   "id": "adaga",
+   "nome": "Forjar adaga",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 1
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "adaga_ferro",
+    "qtd": 1
+   },
+   "minutos": 45
+  },
+  {
+   "id": "lanca",
+   "nome": "Forjar lança",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 1
+    },
+    {
+     "id": "tora",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "lanca_ferro",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "martelo",
+   "nome": "Forjar martelo de guerra",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 4
+    },
+    {
+     "id": "tora",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "martelo_guerra",
+    "qtd": 1
+   },
+   "minutos": 120
+  },
+  {
+   "id": "foice",
+   "nome": "Forjar foice",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "tora",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "foice",
+    "qtd": 1
+   },
+   "minutos": 75
+  },
+  {
+   "id": "garras",
+   "nome": "Forjar garras",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "garras_ferro",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "facas",
+   "nome": "Forjar facas de arremesso",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "faca_arremesso",
+    "qtd": 4
+   },
+   "minutos": 40
+  },
+  {
+   "id": "arco",
+   "nome": "Fazer arco",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 2
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "arco_caca",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "besta",
+   "nome": "Fazer besta",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 2
+    },
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "besta",
+    "qtd": 1
+   },
+   "minutos": 120
+  },
+  {
+   "id": "chicote",
+   "nome": "Trançar chicote",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 3
+    }
+   ],
+   "saida": {
+    "id": "chicote",
+    "qtd": 1
+   },
+   "minutos": 45
+  },
+  {
+   "id": "escudo",
+   "nome": "Fazer escudo de madeira",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tora",
+     "qtd": 3
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "escudo_madeira",
+    "qtd": 1
+   },
+   "minutos": 50
+  },
+  {
    "id": "consertar",
    "nome": "Desmontar espada (volta ferro)",
    "estacao": "fabricar",

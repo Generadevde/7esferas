@@ -117,7 +117,7 @@ static func estilo_de(slot: String, d: Dictionary) -> String:
 		"costas":
 			return "capa" if forma == "manto" else "mochila"
 		"mao_esquerda":
-			return "escudo"
+			return "arma_esquerda" if str(d.get("tipo", "")) == "arma" else "escudo"
 		"amuleto":
 			return "amuleto"
 		"anel_1", "anel_2":
@@ -163,7 +163,20 @@ static func _vestir(c: Corpo, slot: String, d: Dictionary, estilo: String, gasto
 			mi.position = Vector3(0, 0.06, 0.02)
 			c.anexar("hand_r", mi)
 			c.set_meta("arma_no", mi)
+			c.set_meta("arma_guardada", false)
+			c.set_meta("arma_guardar", str(Registro.obter("familias_arma", Armas.familia_do_item(d)).get("guardar", "cintura")))
 			_guardar(c, mi)
+			return
+		"arma_esquerda":
+			var me := MeshInstance3D.new()
+			me.mesh = FormaItem.malha(d)
+			FormaPeca.materiais()
+			me.material_override = FormaPeca.mat_normal
+			me.rotation_degrees = Vector3(90, 0, 0)
+			me.position = Vector3(0, 0.06, 0.02)
+			c.anexar("hand_l", me)
+			c.set_meta("arma_esq_no", me)
+			_guardar(c, me)
 			return
 		"tingir":
 			_tingir(c, str(REGIAO_TINGIR.get(slot, slot)), cor, tipo_mat(d), gasto)
@@ -612,3 +625,50 @@ static func pecas(c: Corpo, slot: String, d: Dictionary, estilo: String) -> Arra
 			r.append({"osso": hs, "malha": m18.malha(), "mat": "gema"})
 	_pecas[chave] = r
 	return r
+
+
+# ---------------------------------------------------------------- guardar a arma
+
+## Fora da luta a arma vai para as costas ou para a cintura; na luta, para a
+## mão. A posição é medida no esqueleto em descanso (a pessoa olha para +Z).
+static func guardar_arma(c: Corpo, guardada: bool) -> void:
+	if c == null or not c.has_meta("arma_no"):
+		return
+	var mi: Variant = c.get_meta("arma_no")
+	if not (mi is MeshInstance3D) or not is_instance_valid(mi):
+		return
+	if bool(c.get_meta("arma_guardada", false)) == guardada:
+		return
+	c.set_meta("arma_guardada", guardada)
+	var m := mi as MeshInstance3D
+	if m.get_parent():
+		m.get_parent().remove_child(m)
+	if not guardada:
+		m.transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(90), 0, 0)), Vector3(0, 0.06, 0.02))
+		c.anexar("hand_r", m)
+		return
+	var onde := str(c.get_meta("arma_guardar", "cintura"))
+	var osso := "spine_03" if onde == "costas" else "pelvis"
+	var i := c.esqueleto.find_bone(osso)
+	if i < 0:
+		c.anexar("hand_r", m)
+		return
+	var rest := c.esqueleto.get_bone_global_rest(i)
+	var pos: Vector3
+	var eixo: Vector3
+	var plano: Vector3
+	if onde == "costas":
+		# na diagonal das costas, o cabo por cima do ombro
+		pos = rest.origin + Vector3(-0.16, 0.2, -0.17)
+		eixo = Vector3(0.45, -0.89, 0).normalized()
+		plano = Vector3(0, 0, -1)
+	else:
+		# pendurada no lado esquerdo do quadril, a ponta para trás
+		pos = rest.origin + Vector3(0.19, 0.06, 0.02)
+		eixo = Vector3(0.08, -0.88, -0.46).normalized()
+		plano = Vector3(1, 0, 0)
+	var x := eixo.cross(plano).normalized()
+	var z := x.cross(eixo).normalized()
+	var alvo := Transform3D(Basis(x, eixo, z), pos)
+	m.transform = rest.affine_inverse() * alvo
+	c.anexar(osso, m)

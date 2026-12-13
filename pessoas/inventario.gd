@@ -225,9 +225,17 @@ static func equipar(p: Pessoa, id: String, slot_pref := "", indice := -1) -> Str
 	if quantos(p.ficha, id) <= 0:
 		return "Não tem esse item."
 	var slot := Equipamento.slot_para(p.ficha, d, slot_pref)
+	# arma de uma mão pode ir na mão esquerda (duas armas)
+	if slot_pref == "mao_esquerda" and str(d.get("slot", "")) == "arma" and Armas.maos(d) == "uma":
+		slot = "mao_esquerda"
 	if slot == "":
 		return "Não há lugar para isso no corpo."
 	var eq: Dictionary = p.ficha.get("equip", {})
+	# duas mãos: a esquerda fica livre (e o contrário)
+	if slot == "arma" and Armas.maos(d) == "duas" and eq.has("mao_esquerda"):
+		_desequipar(p, "mao_esquerda")
+	if slot == "mao_esquerda" and eq.has("arma") and Armas.maos(item(str(eq["arma"]))) == "duas":
+		return "A arma na mão direita usa as duas mãos."
 	if eq.has(slot):
 		_desequipar(p, slot)
 	var extras := _tirar_unidade(p.ficha, id, indice)

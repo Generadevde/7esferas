@@ -15,7 +15,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | --- | --- | --- |
 | Armaduras | 50 | 1 |
 | Loot | 55 → feito | 2 |
-| Armas | 70 | 3 |
+| Armas | 70 → feito | 3 |
 | Consumíveis | 75 | 4 |
 | Itens | 80 | 5 |
 | Itens no chão | 70 | 6 |
@@ -65,12 +65,13 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Saque: coisa comum vai direto; o resto abre a tela de saque (nome na cor da raridade, o que faz, comparação com o que veste, pegar uma, pegar tudo, deixar). Dividir com o grupo: ouro por igual e cada companheiro leva a parte justa, escolhendo o que melhora o que ele veste (e veste).
 - [x] Baús: casa (bau_casa), acampamento de fora da lei (caixote e barril de provisões); baú aberto com coisa boa também abre a tela de saque. No chão: nome e raridade visíveis, luz da cor e feixe do raro para cima, aviso no HUD ao pegar coisa rara.
 
-### 3. Armas (ITENS 03)
-- [ ] Famílias com jeito próprio: espada, adaga, machado, lança, martelo, arco, besta, cajado, foice, chicote, garras, armas duplas, punhos, escudo ofensivo, arremessáveis.
-- [ ] Uma e duas mãos, mão esquerda, guardar nas costas/cintura.
-- [ ] Ataques: combos por família, crítico, perfuração, postura, acerto múltiplo.
-- [ ] À distância de verdade: munição, trajetória, queda, penetração.
-- [ ] Desgaste e conserto; poder incorporado em ataque carregado; trilha e som de material.
+### 3. Armas (ITENS 03) — feito em 13/12
+- [x] Famílias com jeito próprio (Registro "familias_arma" + golpes em dados/golpes/armas.json): espada, adaga, machado, lança, martelo, cajado, foice, chicote, garras, duas armas, escudo, arco, besta e arremessáveis; cada uma com golpes leves que encadeiam e um golpe forte (segurar o ataque), animações próprias (golpes de espada, investida, arranhão, escudada…).
+- [x] Uma e duas mãos (lança, martelo, cajado, foice, arco e besta usam as duas: tiram o escudo), mão esquerda (escudo ou outra arma de uma mão = duas armas), guardar na cintura ou nas costas fora da luta e voltar à mão ao atacar.
+- [x] Ataques: crítico (golpe, arma e percepção), perfuração (atravessa a fila), acerto múltiplo (varredura), área (pancada do martelo, com dano em construções), postura (cheia, cambaleia), sangrar, atordoar, puxar (chicote), rompe-armadura, multiplicadores por condição (pelas costas, contra bicho, caído, defendendo). Escudo defende mais e cansa menos.
+- [x] À distância de verdade: munição (flecha, virote) na bolsa, tensão do arco, besta recarrega, trajetória com gravidade e queda, atravessa alvos, para em parede de magia e construção, finca no chão e às vezes dá para recolher; arremessáveis caem no chão. Arco do Eco: a flecha volta. NPC arqueiro mantém distância e mira com a dianteira de quem corre.
+- [x] Desgaste por golpe (antes as armas não gastavam) e conserto na forja; poder incorporado no golpe forte (Espada orbital solta o Corte Espacial); trilha da arma no golpe e som pelo material (corte, perfuração, impacto).
+- [x] 13 armas novas (adaga, lança, martelo de guerra, foice, chicote, garras, arco de caça, besta, faca de arremesso, machadinha, escudo de madeira, flechas, virotes) com receitas e no armeiro; ofícios saem com elas (guarda e soldado com lança, aventureiro com arco…). Editor de itens: família, mãos, crítico, rompe-armadura, atravessa, munição, volta, poder no golpe forte, durabilidade.
 
 ### 4. Consumíveis (ITENS 05)
 - [ ] Sede e temperatura; efeitos imediato, gradual, atrasado, periódico.
@@ -174,3 +175,7 @@ e povoados de 7, 17 e 32 moradores.
   saque.gd (grupo), interface/tela_saque.gd, editores/editor_loot.gd; 11
   tabelas novas; bolsas no chão com nome, cor e feixe. Testes: teste_loot (9).
   Fotos: roteiro saque.
+- 13/12 — Armas: pessoas/armas.gd, projetil_fisico.gd, luta.gd (famílias,
+  forte, varredura, área, perfuração, crítico, postura, distância),
+  visual_equipamento.gd (guardar, mão esquerda); 39 golpes, 15 famílias, 13
+  itens, 12 receitas. Testes: teste_armas (6). Fotos: roteiro armas.

@@ -67,11 +67,11 @@ func montar_visual() -> void:
 	nome_l.modulate = cor.lightened(0.15)
 	nome_l.outline_modulate = Color(0, 0, 0, 0.8)
 	nome_l.outline_size = 6
-	nome_l.font_size = 26
-	nome_l.pixel_size = 0.006
+	nome_l.font_size = 20
+	nome_l.pixel_size = 0.004
 	nome_l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	nome_l.position.y = 0.75
-	nome_l.visibility_range_end = 14.0
+	nome_l.visibility_range_end = 10.0
 	nome_l.name = "Nome"
 	_visual.add_child(nome_l)
 

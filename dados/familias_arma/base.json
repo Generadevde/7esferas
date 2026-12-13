@@ -1,0 +1,142 @@
+{
+ "lista": [
+  {
+   "id": "punhos",
+   "nome": "Punhos",
+   "maos": "uma",
+   "leve": "soco_1",
+   "forte": "chute_1",
+   "guardar": "cintura"
+  },
+  {
+   "id": "espada",
+   "nome": "Espada",
+   "maos": "uma",
+   "leve": "espada_1",
+   "forte": "espada_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "adaga",
+   "nome": "Adaga",
+   "maos": "uma",
+   "leve": "adaga_1",
+   "forte": "adaga_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "machado",
+   "nome": "Machado",
+   "maos": "uma",
+   "leve": "machado_1",
+   "forte": "machado_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "lanca",
+   "nome": "Lança",
+   "maos": "duas",
+   "leve": "lanca_1",
+   "forte": "lanca_forte",
+   "guardar": "costas"
+  },
+  {
+   "id": "martelo",
+   "nome": "Martelo",
+   "maos": "duas",
+   "leve": "martelo_1",
+   "forte": "martelo_forte",
+   "guardar": "costas"
+  },
+  {
+   "id": "cajado",
+   "nome": "Cajado",
+   "maos": "duas",
+   "leve": "cajado_1",
+   "forte": "cajado_forte",
+   "guardar": "costas"
+  },
+  {
+   "id": "foice",
+   "nome": "Foice",
+   "maos": "duas",
+   "leve": "foice_1",
+   "forte": "foice_forte",
+   "guardar": "costas"
+  },
+  {
+   "id": "chicote",
+   "nome": "Chicote",
+   "maos": "uma",
+   "leve": "chicote_1",
+   "forte": "chicote_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "garras",
+   "nome": "Garras",
+   "maos": "uma",
+   "leve": "garras_1",
+   "forte": "garras_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "duplas",
+   "nome": "Duas armas",
+   "maos": "duas",
+   "leve": "duplas_1",
+   "forte": "duplas_forte",
+   "guardar": "cintura"
+  },
+  {
+   "id": "escudo",
+   "nome": "Escudo",
+   "maos": "esquerda",
+   "empurrao": "escudo_golpe",
+   "forte": "escudo_investida",
+   "guardar": "costas"
+  },
+  {
+   "id": "arco",
+   "nome": "Arco",
+   "maos": "duas",
+   "distancia": true,
+   "municao": "flecha",
+   "tensao": 1.0,
+   "velocidade": [
+    22,
+    62
+   ],
+   "guardar": "costas",
+   "leve": "arco_atirar"
+  },
+  {
+   "id": "besta",
+   "nome": "Besta",
+   "maos": "duas",
+   "distancia": true,
+   "municao": "virote",
+   "tensao": 0.0,
+   "velocidade": [
+    70,
+    70
+   ],
+   "recarregar": 1.3,
+   "guardar": "costas",
+   "leve": "besta_atirar"
+  },
+  {
+   "id": "arremesso",
+   "nome": "Arremessável",
+   "maos": "uma",
+   "distancia": true,
+   "arremesso": true,
+   "velocidade": [
+    18,
+    26
+   ],
+   "guardar": "cintura",
+   "leve": "arremessar"
+  }
+ ]
+}

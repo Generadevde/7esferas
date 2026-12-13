@@ -207,7 +207,8 @@
     "tipo": "corte",
     "velocidade": 0.9
    },
-   "raridade": "incomum"
+   "raridade": "incomum",
+   "durabilidade": 120
   },
   {
    "id": "picareta",
@@ -225,7 +226,8 @@
     "tipo": "impacto",
     "velocidade": 0.85
    },
-   "raridade": "incomum"
+   "raridade": "incomum",
+   "durabilidade": 120
   },
   {
    "id": "espada_ferro",
@@ -242,7 +244,8 @@
     "tipo": "corte",
     "velocidade": 1.0
    },
-   "raridade": "incomum"
+   "raridade": "incomum",
+   "durabilidade": 120
   },
   {
    "id": "bastao",
@@ -259,7 +262,248 @@
     "tipo": "impacto",
     "velocidade": 1.1
    },
+   "raridade": "comum",
+   "durabilidade": 120
+  },
+  {
+   "id": "adaga_ferro",
+   "nome": "Adaga de ferro",
+   "tipo": "arma",
+   "forma": "adaga",
+   "cor": "b8bcc4",
+   "valor": 22,
+   "peso": 0.6,
+   "slot": "arma",
+   "familia": "adaga",
+   "critico": 0.08,
+   "ataque": {
+    "dano": 8,
+    "alcance": 1.2,
+    "tipo": "corte",
+    "velocidade": 1.3
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "lanca_ferro",
+   "nome": "Lança de ferro",
+   "tipo": "arma",
+   "forma": "lanca",
+   "cor": "b8bcc4",
+   "valor": 35,
+   "peso": 2.5,
+   "slot": "arma",
+   "familia": "lanca",
+   "maos": "duas",
+   "ataque": {
+    "dano": 12,
+    "alcance": 2.4,
+    "tipo": "perfura",
+    "velocidade": 0.95
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "martelo_guerra",
+   "nome": "Martelo de guerra",
+   "tipo": "arma",
+   "forma": "martelo",
+   "cor": "8d8a84",
+   "valor": 48,
+   "peso": 5.0,
+   "slot": "arma",
+   "familia": "martelo",
+   "maos": "duas",
+   "ataque": {
+    "dano": 18,
+    "alcance": 1.7,
+    "tipo": "impacto",
+    "velocidade": 0.75,
+    "estrutural": 2.0
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "foice",
+   "nome": "Foice",
+   "tipo": "arma",
+   "forma": "foice",
+   "cor": "9a9ea6",
+   "valor": 30,
+   "peso": 3.0,
+   "slot": "arma",
+   "familia": "foice",
+   "maos": "duas",
+   "ferramenta": "foice",
+   "ataque": {
+    "dano": 12,
+    "alcance": 2.0,
+    "tipo": "corte",
+    "velocidade": 0.9
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "chicote",
+   "nome": "Chicote",
+   "tipo": "arma",
+   "forma": "chicote",
+   "cor": "6a4026",
+   "valor": 18,
+   "peso": 0.8,
+   "slot": "arma",
+   "familia": "chicote",
+   "ataque": {
+    "dano": 6,
+    "alcance": 3.2,
+    "tipo": "corte",
+    "velocidade": 1.1
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "garras_ferro",
+   "nome": "Garras de ferro",
+   "tipo": "arma",
+   "forma": "garras",
+   "cor": "7a7e86",
+   "valor": 28,
+   "peso": 0.8,
+   "slot": "arma",
+   "familia": "garras",
+   "critico": 0.1,
+   "ataque": {
+    "dano": 7,
+    "alcance": 1.1,
+    "tipo": "corte",
+    "velocidade": 1.4
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "arco_caca",
+   "nome": "Arco de caça",
+   "tipo": "arma",
+   "forma": "arco",
+   "cor": "8a6440",
+   "valor": 30,
+   "peso": 1.2,
+   "slot": "arma",
+   "familia": "arco",
+   "maos": "duas",
+   "municao": "flecha",
+   "ataque": {
+    "dano": 12,
+    "alcance": 1.2,
+    "tipo": "perfura",
+    "velocidade": 1.0
+   },
+   "raridade": "incomum",
+   "durabilidade": 120
+  },
+  {
+   "id": "besta",
+   "nome": "Besta",
+   "tipo": "arma",
+   "forma": "besta",
+   "cor": "6a4a2a",
+   "valor": 60,
+   "peso": 3.5,
+   "slot": "arma",
+   "familia": "besta",
+   "maos": "duas",
+   "municao": "virote",
+   "perfura_alvos": 2,
+   "ataque": {
+    "dano": 20,
+    "alcance": 1.2,
+    "tipo": "perfura",
+    "velocidade": 1.0
+   },
+   "raridade": "incomum",
+   "durabilidade": 200
+  },
+  {
+   "id": "flecha",
+   "nome": "Flecha",
+   "tipo": "municao",
+   "forma": "flecha",
+   "cor": "8a6a46",
+   "valor": 1,
+   "peso": 0.05,
+   "pilha": 50,
    "raridade": "comum"
+  },
+  {
+   "id": "virote",
+   "nome": "Virote",
+   "tipo": "municao",
+   "forma": "virote",
+   "cor": "5a4632",
+   "valor": 2,
+   "peso": 0.08,
+   "pilha": 50,
+   "raridade": "comum"
+  },
+  {
+   "id": "faca_arremesso",
+   "nome": "Faca de arremesso",
+   "tipo": "arma",
+   "forma": "faca",
+   "cor": "b8bcc4",
+   "valor": 6,
+   "peso": 0.2,
+   "slot": "arma",
+   "familia": "arremesso",
+   "pilha": 10,
+   "ataque": {
+    "dano": 7,
+    "alcance": 1.0,
+    "tipo": "perfura",
+    "velocidade": 1.3
+   },
+   "raridade": "comum"
+  },
+  {
+   "id": "machadinha",
+   "nome": "Machadinha",
+   "tipo": "arma",
+   "forma": "machadinha",
+   "cor": "8d8a84",
+   "valor": 10,
+   "peso": 0.7,
+   "slot": "arma",
+   "familia": "arremesso",
+   "pilha": 5,
+   "ataque": {
+    "dano": 10,
+    "alcance": 1.2,
+    "tipo": "corte",
+    "velocidade": 1.0
+   },
+   "raridade": "comum"
+  },
+  {
+   "id": "escudo_madeira",
+   "nome": "Escudo de madeira",
+   "tipo": "armadura",
+   "forma": "escudo",
+   "cor": "8a6440",
+   "valor": 20,
+   "peso": 3.0,
+   "slot": "mao_esquerda",
+   "familia": "escudo",
+   "atributos": {
+    "defesa": 3
+   },
+   "material": "madeira",
+   "raridade": "incomum"
   },
   {
    "id": "espada_orbital",
@@ -271,6 +515,9 @@
    "peso": 2.0,
    "slot": "arma",
    "raridade": "rara",
+   "poder_carregado": "corte_espacial",
+   "recarga_poder": 6,
+   "cor_trilha": "ffb070",
    "ataque": {
     "dano": 16,
     "alcance": 1.8,
@@ -282,7 +529,8 @@
     "quando": "usar",
     "recarga": 20
    },
-   "descricao": "Invoca lâminas que atacam inimigos próximos."
+   "descricao": "Invoca lâminas que atacam inimigos próximos.",
+   "durabilidade": 320
   },
   {
    "id": "machado_ferramar",
@@ -294,6 +542,7 @@
    "peso": 3.0,
    "slot": "arma",
    "raridade": "rara",
+   "perfura_armadura": 0.5,
    "ferramenta": "machado",
    "ataque": {
     "dano": 18,
@@ -302,7 +551,8 @@
     "velocidade": 0.85,
     "quebra_guarda": true
    },
-   "descricao": "Corta madeira e rompe armaduras."
+   "descricao": "Corta madeira e rompe armaduras.",
+   "durabilidade": 200
   },
   {
    "id": "arco_eco",
@@ -314,6 +564,10 @@
    "peso": 1.5,
    "slot": "arma",
    "raridade": "rara",
+   "familia": "arco",
+   "maos": "duas",
+   "municao": "flecha",
+   "retorna": true,
    "ataque": {
     "dano": 9,
     "alcance": 1.4,
@@ -325,7 +579,8 @@
     "quando": "usar",
     "recarga": 4
    },
-   "descricao": "Projéteis retornam ao dono (o retorno entra com o editor de ataques à distância)."
+   "descricao": "Projéteis retornam ao dono (o retorno entra com o editor de ataques à distância).",
+   "durabilidade": 200
   },
   {
    "id": "cajado_vital",
@@ -348,7 +603,8 @@
     "quando": "usar",
     "recarga": 8
    },
-   "descricao": "Alterna cura e dano."
+   "descricao": "Alterna cura e dano.",
+   "durabilidade": 320
   },
   {
    "id": "escudo_horizonte",
@@ -360,6 +616,7 @@
    "peso": 4.0,
    "slot": "mao_esquerda",
    "raridade": "rara",
+   "familia": "escudo",
    "atributos": {
     "defesa": 6
    },
@@ -392,7 +649,8 @@
     "quando": "usar",
     "recarga": 30
    },
-   "descricao": "Gera impacto e dano estrutural."
+   "descricao": "Gera impacto e dano estrutural.",
+   "durabilidade": 320
   },
   {
    "id": "adaga_ocular",
@@ -415,7 +673,8 @@
     "quando": "usar",
     "recarga": 12
    },
-   "descricao": "Teleporta ao alvo visado válido."
+   "descricao": "Teleporta ao alvo visado válido.",
+   "durabilidade": 320
   },
   {
    "id": "lanca_estelar",
@@ -427,6 +686,7 @@
    "peso": 2.5,
    "slot": "arma",
    "raridade": "rara",
+   "perfura_alvos": 4,
    "ataque": {
     "dano": 13,
     "alcance": 2.4,
@@ -434,7 +694,8 @@
     "velocidade": 0.95,
     "perfura": true
    },
-   "descricao": "Penetra múltiplos alvos."
+   "descricao": "Penetra múltiplos alvos.",
+   "durabilidade": 320
   },
   {
    "id": "manto_ancestral",

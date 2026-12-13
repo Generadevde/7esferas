@@ -18,7 +18,8 @@
     "tunica_tecido:0.5",
     "capuz_tecido:0.25",
     "calcas_tecido:0.4",
-    "faixa_tecido:0.3"
+    "faixa_tecido:0.3",
+    "foice:0.15"
    ]
   },
   {
@@ -38,7 +39,8 @@
     "roupa_couro:0.7",
     "bracadeiras_couro:0.6",
     "cinto_couro:0.5",
-    "botas_couro:0.4"
+    "botas_couro:0.4",
+    "martelo_guerra:0.2"
    ]
   },
   {
@@ -121,6 +123,7 @@
     "botas_ferro:0.5",
     "manoplas_ferro:0.4",
     "escudo_ferro:0.5",
+    "lanca_ferro:0.25",
     "espada_ferro:0.9"
    ]
   },
@@ -145,6 +148,8 @@
     "grevas_ferro:0.5",
     "botas_couro:0.6",
     "cinturao_ferro:0.4",
+    "lanca_ferro:0.25",
+    "besta:0.1",
     "espada_ferro:0.8",
     "escudo_ferro:0.4"
    ]
@@ -189,6 +194,7 @@
     "botas_couro:0.6",
     "capa_couro:0.4",
     "bracadeiras_couro:0.4",
+    "arco_caca:0.35",
     "espada_ferro:0.5"
    ]
   },

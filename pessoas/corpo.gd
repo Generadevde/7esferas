@@ -29,10 +29,17 @@ const ANIMS := {
 	"comer": ["UAL2", "Consume"], "sim": ["UAL2", "Yes"], "nao": ["UAL2", "Idle_No"], "bracos_cruzados": ["UAL2", "Idle_FoldArms"],
 	"colher": ["UAL2", "Farm_Harvest"], "cortar_arvore": ["UAL2", "TreeChopping"], "subir": ["UAL2", "ClimbUp_1m"],
 	"deitado_levantar": ["UAL2", "LayToIdle"], "dancar": ["UAL1", "Dance"], "consertar": ["UAL1", "Fixing_Kneeling"],
+	# armas (ITENS 03): golpes por família
+	"espada_a": ["UAL2", "Sword_Regular_A"], "espada_b": ["UAL2", "Sword_Regular_B"], "espada_c": ["UAL2", "Sword_Regular_C"],
+	"espada_pesado": ["UAL2", "Sword_Heavy_Combo"], "espada_investida": ["UAL2", "Sword_Dash"], "espada_ataque": ["UAL1", "Sword_Attack"],
+	"espada_guarda": ["UAL1", "Sword_Idle"], "arranhar": ["UAL2", "Zombie_Scratch"], "escudo_golpe": ["UAL2", "Shield_OneShot"],
+	"escudo_investida": ["UAL2", "Shield_Dash"], "arco_mirar": ["UAL1", "Pistol_Aim_Neutral"], "arco_recarregar": ["UAL1", "Pistol_Reload"],
 }
 const SEM_LOOP := ["pular_inicio", "aterrissar", "rolar", "soco_1", "soco_2", "soco_3", "empurrao", "golpe_peito", "golpe_cabeca",
 	"arremessado", "morrer", "aparar", "magia_preparar", "magia_lancar", "magia_soltar", "arremessar", "interagir", "pegar",
-	"comer", "sim", "nao", "subir", "deitado_levantar", "chute", "chute_forte"]
+	"comer", "sim", "nao", "subir", "deitado_levantar", "chute", "chute_forte",
+	"espada_a", "espada_b", "espada_c", "espada_pesado", "espada_investida", "espada_ataque", "arranhar", "escudo_golpe", "escudo_investida",
+	"arco_recarregar"]
 
 static var _biblioteca: AnimationLibrary
 static var _cabecas := {}   # sexo -> Array de [mesh, skin]

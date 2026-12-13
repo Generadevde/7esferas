@@ -7,12 +7,12 @@ extends Control
 ## atributos, proteção, encaixe de gema, poder, consumível, ensina, Marca,
 ## ferramenta, chave, armazenamento).
 
-const TIPOS := ["arma", "armadura", "roupa", "acessorio", "consumivel", "recurso", "ferramenta", "chave", "livro", "especial", "equipamento", "gema", "runa"]
+const TIPOS := ["arma", "armadura", "roupa", "acessorio", "consumivel", "recurso", "ferramenta", "chave", "livro", "especial", "equipamento", "gema", "runa", "municao"]
 const MATERIAIS := [["", "—"], ["tecido", "tecido"], ["couro", "couro"], ["ferro", "ferro"], ["aco", "aço"], ["escama", "escama"],
 	["osso", "osso"], ["madeira", "madeira"], ["cristal", "cristal"]]
 const FORMAS := ["espada", "adaga", "machado", "picareta", "martelo", "lanca", "cajado", "arco", "escudo", "frasco", "pao", "carne", "tora",
 	"lingote", "livro", "chave", "anel", "ovo", "ovo_comum", "pena", "sela", "armadura", "capuz", "manto", "botas", "bolsa", "pedra", "feixe", "pano",
-	"gema", "runa", "elmo", "luvas", "calca", "cinto", "ombreira"]
+	"gema", "runa", "elmo", "luvas", "calca", "cinto", "ombreira", "foice", "chicote", "garras", "besta", "faca", "machadinha", "flecha", "virote"]
 
 var secao := "itens"
 var atual := ""
@@ -222,6 +222,20 @@ func _campo_num(v: Control, d: Dictionary, caminho: Array, titulo: String, mx :=
 	v.add_child(h)
 
 
+func _campo_bool(v: Control, d: Dictionary, k: String, titulo: String) -> void:
+	var cb := CheckBox.new()
+	cb.text = titulo
+	cb.button_pressed = bool(d.get(k, false))
+	cb.toggled.connect(func(x: bool) -> void:
+		var d2 := d.duplicate(true)
+		if x:
+			d2[k] = true
+		else:
+			d2.erase(k)
+		_salvar("itens", d2, titulo.strip_edges()))
+	v.add_child(cb)
+
+
 func _campo_opcao(v: Control, d: Dictionary, caminho: Array, titulo: String, opcoes: Array, recarregar := false) -> void:
 	var h := HBoxContainer.new()
 	var l := Label.new()
@@ -294,7 +308,8 @@ func _ficha(v: VBoxContainer, d: Dictionary) -> void:
 		_montar())
 	v.add_child(cor)
 	_campo_opcao(v, d, ["slot"], "Onde se veste", [["", "Não se veste"]] + Inventario.tipos_slot(), true)
-	_campo_opcao(v, d, ["raridade"], "Raridade", [["", "comum"], ["rara", "rara"], ["epica", "épica"], ["lendaria", "lendária"]])
+	_campo_opcao(v, d, ["raridade"], "Raridade", Raridade.todas().map(func(r: Dictionary) -> Array: return [str(r["id"]), str(r["nome"])]))
+	_campo_bool(v, d, "unico", "Única no mundo (relíquia)")
 	_campo_num(v, d, ["valor"], "Valor (ouro)")
 	_campo_num(v, d, ["peso"], "Peso", 1000, 0.1)
 	_campo_num(v, d, ["pilha"], "Quantos empilham", 999)
@@ -306,6 +321,19 @@ func _ficha(v: VBoxContainer, d: Dictionary) -> void:
 		_campo_num(v, d, ["ataque", "velocidade"], "  Velocidade", 5, 0.05)
 		_campo_opcao(v, d, ["ataque", "tipo"], "  Tipo de dano", ["corte", "impacto", "perfura", "fogo", "magia"])
 		_campo_num(v, d, ["ataque", "estrutural"], "  Dano em construções (×)", 20, 0.5)
+		# o jeito da arma (ITENS 03): família, mãos, crítico e o resto
+		var fams: Array = [["", "pela forma"]] + Registro.todos("familias_arma").map(func(f: Dictionary) -> Array: return [str(f["id"]), str(f["nome"])])
+		_campo_opcao(v, d, ["familia"], "  Família (golpes)", fams)
+		_campo_opcao(v, d, ["maos"], "  Mãos", [["", "pela família"], ["uma", "uma mão"], ["duas", "duas mãos"]])
+		_campo_num(v, d, ["critico"], "  Chance de crítico", 1, 0.01)
+		_campo_num(v, d, ["critico_mult"], "  Crítico multiplica", 5, 0.1)
+		_campo_num(v, d, ["perfura_armadura"], "  Rompe armadura (0–1)", 1, 0.05)
+		_campo_num(v, d, ["perfura_alvos"], "  Atravessa quantos", 10)
+		_campo_opcao(v, d, ["municao"], "  Munição", [["", "nenhuma"]] + Registro.todos("itens").filter(func(i: Dictionary) -> bool: return str(i.get("tipo", "")) == "municao").map(func(i: Dictionary) -> Array: return [str(i["id"]), str(i.get("nome", i["id"]))]))
+		_campo_bool(v, d, "retorna", "  Projétil volta para o dono")
+		_campo_opcao(v, d, ["poder_carregado"], "  Poder no golpe forte", magias)
+		_campo_num(v, d, ["recarga_poder"], "  Recarga do poder (s)", 120, 0.5)
+		_campo_num(v, d, ["durabilidade"], "  Durabilidade", 5000)
 	if _componente(v, d, "atributos", "Soma atributos quando vestido", {"defesa": 1}):
 		for k: String in ["forca", "agilidade", "resistencia", "defesa", "percepcao", "fluxo", "velocidade"]:
 			_campo_num(v, d, ["atributos", k], "  " + str(Atributos.NOMES.get(k, k)), 100, 0.5)

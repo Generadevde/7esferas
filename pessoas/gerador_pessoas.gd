@@ -63,6 +63,10 @@ static func gerar(semente: int, opcoes := {}) -> Dictionary:
 		var eq := equipamento_de(str(f["profissao"]), rng)
 		if not eq.is_empty():
 			f["equip"] = eq
+			# arco e besta vêm com munição na bolsa
+			var mun := str(Registro.obter("itens", str(eq.get("arma", ""))).get("municao", "")) if eq.has("arma") else ""
+			if mun != "":
+				f["inventario"] = [{"id": mun, "qtd": rng.randi_range(10, 25)}]
 	if nivel > 1:
 		var at := Atributos.new()
 		for k: String in Evolucao.POR_NIVEL:
@@ -86,7 +90,13 @@ static func equipamento_de(prof: String, rng: RandomNumberGenerator) -> Dictiona
 		var chance := float(partes[1]) if partes.size() > 1 else 1.0
 		if not Registro.existe("itens", id) or rng.randf() > chance:
 			continue
-		var slot := Equipamento.slot_para({"equip": eq}, Registro.obter("itens", id))
+		var d := Registro.obter("itens", id)
+		var slot := Equipamento.slot_para({"equip": eq}, d)
+		# arma de duas mãos não deixa escudo (e o contrário)
+		if slot == "mao_esquerda" and eq.has("arma") and Armas.maos(Registro.obter("itens", str(eq["arma"]))) == "duas":
+			continue
+		if slot == "arma" and eq.has("mao_esquerda") and Armas.maos(d) == "duas":
+			continue
 		if slot != "" and slot != "sela" and not eq.has(slot):
 			eq[slot] = id
 	return eq

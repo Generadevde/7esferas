@@ -1,0 +1,1129 @@
+{
+ "lista": [
+  {
+   "id": "espada_1",
+   "nome": "Corte",
+   "familia": "espada",
+   "tipo": "soco",
+   "anim": "espada_a",
+   "duracao": 0.55,
+   "janela": [
+    0.16,
+    0.3
+   ],
+   "combo": [
+    0.24,
+    0.55
+   ],
+   "proximo": "espada_2",
+   "mult": 1.0,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 1.0,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "postura": 8
+  },
+  {
+   "id": "espada_2",
+   "nome": "Corte de volta",
+   "familia": "espada",
+   "tipo": "soco",
+   "anim": "espada_b",
+   "duracao": 0.55,
+   "janela": [
+    0.16,
+    0.3
+   ],
+   "combo": [
+    0.24,
+    0.55
+   ],
+   "proximo": "espada_3",
+   "mult": 1.05,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 1.2,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "postura": 8
+  },
+  {
+   "id": "espada_3",
+   "nome": "Estocada final",
+   "familia": "espada",
+   "tipo": "soco",
+   "anim": "espada_c",
+   "duracao": 0.7,
+   "janela": [
+    0.2,
+    0.36
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.35,
+   "alcance": 1.1,
+   "angulo": 60,
+   "empurrao": 2.6,
+   "estamina": 8,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca_forte",
+   "avanco": 1.0,
+   "postura": 14,
+   "critico": 0.1,
+   "forte": true
+  },
+  {
+   "id": "espada_forte",
+   "nome": "Golpe pesado",
+   "familia": "espada",
+   "tipo": "forte",
+   "anim": "espada_pesado",
+   "duracao": 1.15,
+   "janela": [
+    0.45,
+    0.7
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 2.1,
+   "alcance": 1.15,
+   "angulo": 100,
+   "empurrao": 4.5,
+   "estamina": 16,
+   "risco": 0.4,
+   "som": "soco",
+   "efeito": "faisca_forte",
+   "avanco": 0.6,
+   "postura": 30,
+   "multiplo": true,
+   "forte": true,
+   "quebra_guarda": true,
+   "poder": true
+  },
+  {
+   "id": "adaga_1",
+   "nome": "Estocada",
+   "familia": "adaga",
+   "tipo": "soco",
+   "anim": "soco_1",
+   "duracao": 0.36,
+   "janela": [
+    0.1,
+    0.2
+   ],
+   "combo": [
+    0.14,
+    0.36
+   ],
+   "proximo": "adaga_2",
+   "mult": 0.9,
+   "alcance": 1.0,
+   "angulo": 60,
+   "empurrao": 0.5,
+   "estamina": 4,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "critico": 0.18,
+   "postura": 4
+  },
+  {
+   "id": "adaga_2",
+   "nome": "Corte rápido",
+   "familia": "adaga",
+   "tipo": "soco",
+   "anim": "soco_2",
+   "duracao": 0.36,
+   "janela": [
+    0.1,
+    0.2
+   ],
+   "combo": [
+    0.14,
+    0.36
+   ],
+   "proximo": "adaga_3",
+   "mult": 0.9,
+   "alcance": 1.0,
+   "angulo": 60,
+   "empurrao": 0.5,
+   "estamina": 4,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "critico": 0.18,
+   "postura": 4
+  },
+  {
+   "id": "adaga_3",
+   "nome": "Rasgo",
+   "familia": "adaga",
+   "tipo": "soco",
+   "anim": "espada_a",
+   "duracao": 0.48,
+   "janela": [
+    0.14,
+    0.26
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.2,
+   "alcance": 1.0,
+   "angulo": 70,
+   "empurrao": 1.0,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "critico": 0.25,
+   "sangrar": 0.35,
+   "postura": 6
+  },
+  {
+   "id": "adaga_forte",
+   "nome": "Investida",
+   "familia": "adaga",
+   "tipo": "forte",
+   "anim": "espada_investida",
+   "duracao": 0.85,
+   "janela": [
+    0.3,
+    0.55
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 2.0,
+   "alcance": 1.6,
+   "angulo": 40,
+   "empurrao": 2.0,
+   "estamina": 14,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 3.2,
+   "critico": 0.4,
+   "forte": true,
+   "poder": true,
+   "contra": {
+    "costas": 1.8
+   },
+   "postura": 12
+  },
+  {
+   "id": "machado_1",
+   "nome": "Machadada",
+   "familia": "machado",
+   "tipo": "soco",
+   "anim": "espada_b",
+   "duracao": 0.7,
+   "janela": [
+    0.24,
+    0.38
+   ],
+   "combo": [
+    0.3,
+    0.7
+   ],
+   "proximo": "machado_2",
+   "mult": 1.1,
+   "alcance": 1.0,
+   "angulo": 70,
+   "empurrao": 1.6,
+   "estamina": 8,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "postura": 14,
+   "perfura_armadura": 0.3
+  },
+  {
+   "id": "machado_2",
+   "nome": "Machadada de cima",
+   "familia": "machado",
+   "tipo": "soco",
+   "anim": "espada_ataque",
+   "duracao": 0.8,
+   "janela": [
+    0.3,
+    0.44
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.4,
+   "alcance": 1.0,
+   "angulo": 60,
+   "empurrao": 2.2,
+   "estamina": 9,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "faisca_forte",
+   "avanco": 0.6,
+   "postura": 20,
+   "perfura_armadura": 0.3,
+   "forte": true
+  },
+  {
+   "id": "machado_forte",
+   "nome": "Golpe de lenhador",
+   "familia": "machado",
+   "tipo": "forte",
+   "anim": "cortar_arvore",
+   "duracao": 1.2,
+   "janela": [
+    0.5,
+    0.7
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 2.4,
+   "alcance": 1.0,
+   "angulo": 70,
+   "empurrao": 3.5,
+   "estamina": 16,
+   "risco": 0.5,
+   "som": "soco",
+   "efeito": "poeira_forte",
+   "avanco": 0.6,
+   "postura": 35,
+   "perfura_armadura": 0.5,
+   "estrutural": 3.0,
+   "forte": true,
+   "quebra_guarda": true,
+   "poder": true
+  },
+  {
+   "id": "lanca_1",
+   "nome": "Estocada longa",
+   "familia": "lanca",
+   "tipo": "soco",
+   "anim": "soco_1",
+   "duracao": 0.55,
+   "janela": [
+    0.18,
+    0.3
+   ],
+   "combo": [
+    0.24,
+    0.55
+   ],
+   "proximo": "lanca_2",
+   "mult": 1.0,
+   "alcance": 1.0,
+   "angulo": 30,
+   "empurrao": 1.4,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.4,
+   "perfura": 2,
+   "postura": 8
+  },
+  {
+   "id": "lanca_2",
+   "nome": "Estocada dupla",
+   "familia": "lanca",
+   "tipo": "soco",
+   "anim": "soco_2",
+   "duracao": 0.55,
+   "janela": [
+    0.18,
+    0.3
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.15,
+   "alcance": 1.0,
+   "angulo": 30,
+   "empurrao": 1.8,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.5,
+   "perfura": 2,
+   "postura": 10
+  },
+  {
+   "id": "lanca_forte",
+   "nome": "Investida de lança",
+   "familia": "lanca",
+   "tipo": "forte",
+   "anim": "espada_investida",
+   "duracao": 0.95,
+   "janela": [
+    0.3,
+    0.6
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 2.2,
+   "alcance": 1.25,
+   "angulo": 30,
+   "empurrao": 5.0,
+   "estamina": 16,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 3.5,
+   "perfura": 3,
+   "forte": true,
+   "postura": 30,
+   "quebra_guarda": true,
+   "poder": true
+  },
+  {
+   "id": "martelo_1",
+   "nome": "Martelada",
+   "familia": "martelo",
+   "tipo": "soco",
+   "anim": "espada_ataque",
+   "duracao": 0.85,
+   "janela": [
+    0.32,
+    0.46
+   ],
+   "combo": [
+    0.38,
+    0.85
+   ],
+   "proximo": "martelo_2",
+   "mult": 1.15,
+   "alcance": 1.0,
+   "angulo": 70,
+   "empurrao": 3.0,
+   "estamina": 9,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "poeira",
+   "avanco": 0.6,
+   "postura": 22
+  },
+  {
+   "id": "martelo_2",
+   "nome": "Martelada de lado",
+   "familia": "martelo",
+   "tipo": "soco",
+   "anim": "espada_c",
+   "duracao": 0.85,
+   "janela": [
+    0.3,
+    0.46
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.35,
+   "alcance": 1.0,
+   "angulo": 90,
+   "empurrao": 4.0,
+   "estamina": 10,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "poeira_forte",
+   "avanco": 0.6,
+   "postura": 26,
+   "forte": true
+  },
+  {
+   "id": "martelo_forte",
+   "nome": "Pancada no chão",
+   "familia": "martelo",
+   "tipo": "forte",
+   "anim": "espada_pesado",
+   "duracao": 1.3,
+   "janela": [
+    0.55,
+    0.75
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 2.3,
+   "alcance": 1.0,
+   "angulo": 360,
+   "empurrao": 6.0,
+   "estamina": 18,
+   "risco": 0.5,
+   "som": "chute",
+   "efeito": "poeira_forte",
+   "avanco": 0.6,
+   "area": 2.8,
+   "estrutural": 4.0,
+   "postura": 40,
+   "forte": true,
+   "quebra_guarda": true,
+   "poder": true
+  },
+  {
+   "id": "cajado_1",
+   "nome": "Bastonada",
+   "familia": "cajado",
+   "tipo": "soco",
+   "anim": "espada_a",
+   "duracao": 0.5,
+   "janela": [
+    0.15,
+    0.28
+   ],
+   "combo": [
+    0.22,
+    0.5
+   ],
+   "proximo": "cajado_2",
+   "mult": 1.0,
+   "alcance": 1.0,
+   "angulo": 90,
+   "empurrao": 1.6,
+   "estamina": 5,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "postura": 10
+  },
+  {
+   "id": "cajado_2",
+   "nome": "Giro do bastão",
+   "familia": "cajado",
+   "tipo": "soco",
+   "anim": "espada_b",
+   "duracao": 0.55,
+   "janela": [
+    0.16,
+    0.3
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.1,
+   "alcance": 1.0,
+   "angulo": 140,
+   "empurrao": 2.0,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "multiplo": true,
+   "postura": 10
+  },
+  {
+   "id": "cajado_forte",
+   "nome": "Golpe do cajado",
+   "familia": "cajado",
+   "tipo": "forte",
+   "anim": "magia_lancar",
+   "duracao": 0.9,
+   "janela": [
+    0.35,
+    0.5
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.4,
+   "alcance": 1.0,
+   "angulo": 120,
+   "empurrao": 4.5,
+   "estamina": 12,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "multiplo": true,
+   "poder": true,
+   "forte": true,
+   "postura": 20
+  },
+  {
+   "id": "foice_1",
+   "nome": "Varredura",
+   "familia": "foice",
+   "tipo": "soco",
+   "anim": "colher",
+   "duracao": 0.75,
+   "janela": [
+    0.25,
+    0.45
+   ],
+   "combo": [
+    0.32,
+    0.75
+   ],
+   "proximo": "foice_2",
+   "mult": 1.0,
+   "alcance": 1.05,
+   "angulo": 160,
+   "empurrao": 1.2,
+   "estamina": 8,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "multiplo": true,
+   "sangrar": 0.2,
+   "postura": 8
+  },
+  {
+   "id": "foice_2",
+   "nome": "Ceifa",
+   "familia": "foice",
+   "tipo": "soco",
+   "anim": "espada_c",
+   "duracao": 0.7,
+   "janela": [
+    0.22,
+    0.4
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.25,
+   "alcance": 1.05,
+   "angulo": 140,
+   "empurrao": 1.6,
+   "estamina": 8,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "multiplo": true,
+   "sangrar": 0.25,
+   "postura": 10
+  },
+  {
+   "id": "foice_forte",
+   "nome": "Giro da foice",
+   "familia": "foice",
+   "tipo": "forte",
+   "anim": "espada_pesado",
+   "duracao": 1.2,
+   "janela": [
+    0.45,
+    0.75
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.9,
+   "alcance": 1.05,
+   "angulo": 360,
+   "empurrao": 3.0,
+   "estamina": 16,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "multiplo": true,
+   "sangrar": 0.4,
+   "forte": true,
+   "postura": 24,
+   "poder": true
+  },
+  {
+   "id": "chicote_1",
+   "nome": "Chicotada",
+   "familia": "chicote",
+   "tipo": "soco",
+   "anim": "soco_3",
+   "duracao": 0.55,
+   "janela": [
+    0.2,
+    0.32
+   ],
+   "combo": [
+    0.26,
+    0.55
+   ],
+   "proximo": "chicote_2",
+   "mult": 0.9,
+   "alcance": 1.0,
+   "angulo": 45,
+   "empurrao": 0.8,
+   "estamina": 5,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "postura": 6
+  },
+  {
+   "id": "chicote_2",
+   "nome": "Laçada",
+   "familia": "chicote",
+   "tipo": "soco",
+   "anim": "espada_b",
+   "duracao": 0.6,
+   "janela": [
+    0.2,
+    0.34
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.0,
+   "alcance": 1.0,
+   "angulo": 50,
+   "empurrao": -3.0,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "puxar": true,
+   "postura": 8
+  },
+  {
+   "id": "chicote_forte",
+   "nome": "Estalo",
+   "familia": "chicote",
+   "tipo": "forte",
+   "anim": "espada_c",
+   "duracao": 0.9,
+   "janela": [
+    0.35,
+    0.5
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.8,
+   "alcance": 1.15,
+   "angulo": 70,
+   "empurrao": -5.0,
+   "estamina": 12,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "puxar": true,
+   "forte": true,
+   "atordoar": 0.6,
+   "postura": 18,
+   "poder": true
+  },
+  {
+   "id": "garras_1",
+   "nome": "Arranhão",
+   "familia": "garras",
+   "tipo": "soco",
+   "anim": "arranhar",
+   "duracao": 0.42,
+   "janela": [
+    0.12,
+    0.24
+   ],
+   "combo": [
+    0.16,
+    0.42
+   ],
+   "proximo": "garras_2",
+   "mult": 0.85,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 0.6,
+   "estamina": 4,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "sangrar": 0.25,
+   "critico": 0.1,
+   "postura": 5
+  },
+  {
+   "id": "garras_2",
+   "nome": "Arranhão duplo",
+   "familia": "garras",
+   "tipo": "soco",
+   "anim": "soco_3",
+   "duracao": 0.42,
+   "janela": [
+    0.12,
+    0.24
+   ],
+   "combo": [
+    0.16,
+    0.42
+   ],
+   "proximo": "garras_3",
+   "mult": 0.85,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 0.6,
+   "estamina": 4,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "sangrar": 0.25,
+   "acertos": 2,
+   "postura": 5
+  },
+  {
+   "id": "garras_3",
+   "nome": "Rasgo das garras",
+   "familia": "garras",
+   "tipo": "soco",
+   "anim": "arranhar",
+   "duracao": 0.55,
+   "janela": [
+    0.16,
+    0.3
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.2,
+   "alcance": 1.0,
+   "angulo": 90,
+   "empurrao": 1.4,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "sangrar": 0.4,
+   "acertos": 2,
+   "postura": 8
+  },
+  {
+   "id": "garras_forte",
+   "nome": "Fúria",
+   "familia": "garras",
+   "tipo": "forte",
+   "anim": "espada_pesado",
+   "duracao": 1.0,
+   "janela": [
+    0.35,
+    0.7
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.4,
+   "alcance": 1.0,
+   "angulo": 120,
+   "empurrao": 2.0,
+   "estamina": 14,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "acertos": 3,
+   "sangrar": 0.5,
+   "forte": true,
+   "postura": 20,
+   "poder": true
+  },
+  {
+   "id": "duplas_1",
+   "nome": "Corte duplo",
+   "familia": "duplas",
+   "tipo": "soco",
+   "anim": "espada_a",
+   "duracao": 0.45,
+   "janela": [
+    0.12,
+    0.26
+   ],
+   "combo": [
+    0.18,
+    0.45
+   ],
+   "proximo": "duplas_2",
+   "mult": 0.75,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 0.8,
+   "estamina": 5,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "acertos": 2,
+   "postura": 6
+  },
+  {
+   "id": "duplas_2",
+   "nome": "Corte cruzado",
+   "familia": "duplas",
+   "tipo": "soco",
+   "anim": "espada_b",
+   "duracao": 0.45,
+   "janela": [
+    0.12,
+    0.26
+   ],
+   "combo": [
+    0.18,
+    0.45
+   ],
+   "proximo": "duplas_3",
+   "mult": 0.75,
+   "alcance": 1.0,
+   "angulo": 80,
+   "empurrao": 0.8,
+   "estamina": 5,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "acertos": 2,
+   "postura": 6
+  },
+  {
+   "id": "duplas_3",
+   "nome": "Tesoura",
+   "familia": "duplas",
+   "tipo": "soco",
+   "anim": "espada_c",
+   "duracao": 0.6,
+   "janela": [
+    0.18,
+    0.34
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.0,
+   "alcance": 1.0,
+   "angulo": 90,
+   "empurrao": 2.0,
+   "estamina": 7,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "acertos": 2,
+   "critico": 0.12,
+   "postura": 10
+  },
+  {
+   "id": "duplas_forte",
+   "nome": "Redemoinho",
+   "familia": "duplas",
+   "tipo": "forte",
+   "anim": "espada_pesado",
+   "duracao": 1.1,
+   "janela": [
+    0.4,
+    0.75
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.3,
+   "alcance": 1.0,
+   "angulo": 360,
+   "empurrao": 2.5,
+   "estamina": 16,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6,
+   "acertos": 3,
+   "multiplo": true,
+   "forte": true,
+   "postura": 24,
+   "poder": true
+  },
+  {
+   "id": "escudo_golpe",
+   "nome": "Escudada",
+   "familia": "escudo",
+   "tipo": "empurrao",
+   "anim": "escudo_golpe",
+   "duracao": 0.6,
+   "janela": [
+    0.18,
+    0.32
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 0.6,
+   "alcance": 1.3,
+   "angulo": 70,
+   "empurrao": 6.0,
+   "estamina": 10,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "poeira",
+   "avanco": 0.6,
+   "quebra_guarda": true,
+   "postura": 30,
+   "atordoar": 0.4
+  },
+  {
+   "id": "escudo_investida",
+   "nome": "Investida de escudo",
+   "familia": "escudo",
+   "tipo": "forte",
+   "anim": "escudo_investida",
+   "duracao": 0.9,
+   "janela": [
+    0.2,
+    0.6
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 0.9,
+   "alcance": 1.5,
+   "angulo": 60,
+   "empurrao": 8.0,
+   "estamina": 16,
+   "risco": 0.0,
+   "som": "chute",
+   "efeito": "poeira_forte",
+   "avanco": 3.5,
+   "quebra_guarda": true,
+   "postura": 40,
+   "forte": true
+  },
+  {
+   "id": "arco_atirar",
+   "nome": "Disparo",
+   "familia": "arco",
+   "tipo": "distancia",
+   "anim": "arco_mirar",
+   "duracao": 0.35,
+   "janela": [
+    0.05,
+    0.1
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.0,
+   "alcance": 0,
+   "angulo": 0,
+   "empurrao": 0,
+   "estamina": 3,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6
+  },
+  {
+   "id": "besta_atirar",
+   "nome": "Disparo de besta",
+   "familia": "besta",
+   "tipo": "distancia",
+   "anim": "arco_mirar",
+   "duracao": 0.3,
+   "janela": [
+    0.05,
+    0.1
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.0,
+   "alcance": 0,
+   "angulo": 0,
+   "empurrao": 0,
+   "estamina": 2,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6
+  },
+  {
+   "id": "arremessar",
+   "nome": "Arremesso",
+   "familia": "arremesso",
+   "tipo": "distancia",
+   "anim": "arremessar",
+   "duracao": 0.6,
+   "janela": [
+    0.25,
+    0.32
+   ],
+   "combo": [
+    9,
+    9
+   ],
+   "proximo": "",
+   "mult": 1.0,
+   "alcance": 0,
+   "angulo": 0,
+   "empurrao": 0,
+   "estamina": 6,
+   "risco": 0.0,
+   "som": "soco",
+   "efeito": "faisca",
+   "avanco": 0.6
+  }
+ ]
+}

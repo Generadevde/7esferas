@@ -134,9 +134,13 @@ func _physics_process(delta: float) -> void:
 	# distância e ataque
 	_t_ataque -= delta
 	var ideal := pessoa.distancia_luta()
-	if dist > ideal + 0.35:
+	var longe := ideal > 5.0
+	# de longe (arco, besta): uma faixa larga onde atira; perto demais, recua
+	var min_d := 5.0 if longe else ideal - 0.45
+	var max_d := ideal + 6.0 if longe else ideal + 0.35
+	if dist > max_d:
 		pessoa.querer_dir = dir
-	elif dist < ideal - 0.45:
+	elif dist < min_d:
 		pessoa.querer_dir = -dir * 0.6
 	else:
 		pessoa.querer_dir = Vector3.ZERO
@@ -277,6 +281,27 @@ func _atacar(dist: float) -> void:
 	_t_ataque = _rng.randf_range(0.35, 1.1) * (1.4 - agress)
 	if pessoa.atributos.estamina < 15.0:
 		_t_ataque += 0.8
+		return
+	# arco, besta e arremesso: mira no alvo (com a dianteira de quem corre) e solta
+	if Armas.a_distancia(pessoa) and Armas.tem_municao(pessoa):
+		var fam := Armas.familia(pessoa)
+		if bool(fam.get("arremesso", false)):
+			pessoa.mira_ponto = alvo.global_position + Vector3(0, 1.1, 0)
+			pessoa.luta.pedir("soco")
+			_t_ataque = _rng.randf_range(1.0, 2.0)
+			return
+		if pessoa.luta.comecar_mira():
+			var a := alvo
+			var espera := clampf(float(fam.get("tensao", 1.0)) * _rng.randf_range(0.7, 1.1), 0.2, 1.4)
+			get_tree().create_timer(espera, false).timeout.connect(func() -> void:
+				if is_instance_valid(a) and is_instance_valid(pessoa):
+					var voo := pessoa.global_position.distance_to(a.global_position) / 45.0
+					pessoa.luta.soltar_ataque(a.global_position + Vector3(0, 1.1 + voo * voo * 4.9, 0) + a.velocity * voo * _rng.randf_range(0.6, 1.0)))
+			_t_ataque = espera + _rng.randf_range(0.6, 1.4)
+		return
+	# golpe forte de vez em quando (com arma), mais quem é agressivo
+	if not Inventario.arma(pessoa).is_empty() and _rng.randf() < 0.12 + agress * 0.15 and pessoa.atributos.estamina > 30.0:
+		pessoa.luta.pedir("forte")
 		return
 	if alvo.luta and alvo.luta.defendendo and _rng.randf() < 0.55:
 		pessoa.luta.pedir("empurrao")
