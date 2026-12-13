@@ -186,6 +186,18 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E8-22 | I-16 | Moeda | Inventario (ouro) | parcial (modo simples, uma moeda) | teste_itens |
 | E8-23 | IA-17 | Reinos e leis no editor | editor_pessoas.gd (reinos, leis), editor_lojas.gd | parcial | foto 40, 41 |
 
+## Etapa 9 — Eventos, missões e poderes globais
+
+| ID | Fonte | Requisito | Código | Estado | Prova |
+| -- | ----- | --------- | ------ | ------ | ----- |
+| E9-01 | ESPEC 15 | Assistente com seis perguntas, resumo em português, testar | editores/editor_eventos.gd, nucleo/eventos.gd | feito | foto editor_eventos (42, 43); teste_modo_teste_e_validacao |
+| E9-02 | ESPEC 15 | Gatilhos, escopo, duração, prioridade, cooldown, chance, exclusão | eventos.gd | feito | teste_entrar_na_regiao_uma_vez_e_por_visita, teste_hora_muda_o_tempo_e_volta |
+| E9-03 | ESPEC 15 | Condições E/OU/NÃO e ações | eventos.gd | feito | teste_pegar_item_da_ouro_com_condicao, teste_variavel_dispara_quando_vira_verdade |
+| E9-04 | ESPEC 15 | Sequência, escolha, espera persistida | eventos.gd (rodar_acoes, agendados) | feito | teste_esperar_salvar_no_meio_e_continuar |
+| E9-05 | ESPEC 17 | Fila estável, idempotência, reservas, log, validação | eventos.gd | feito | teste_morte_faz_aparecer_sem_duplicar, teste_duas_regras_na_mesma_porta |
+| E9-06 | ESPEC 16 | Missões: objetivos, saídas, falha, prazo, recompensa única, consequência | nucleo/missoes.gd | feito | teste_missao_duas_saidas_recompensa_unica_e_falha, foto 44 |
+| E9-07 | ESPEC 17 | Exportar relatório de testes | editor_eventos.gd (_exportar) | feito | — |
+
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
 Já existe e foi preservado: personalidade com coragem, crueldade e

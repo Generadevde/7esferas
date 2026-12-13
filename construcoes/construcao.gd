@@ -222,6 +222,8 @@ func interagir(i: int, quem: Node) -> void:
 	if pc == null:
 		return
 	var id_c := str(def.get("id", ""))
+	Barramento.emitir("interagiu", {"origem": Relacoes._id_de(quem as Pessoa) if quem is Pessoa else "", "construcao": id_c, "peca": i,
+		"funcao": pc.funcao(), "posicao": pc.global_position})
 	match pc.funcao():
 		"porta":
 			var chave := str((def.get("trancadas", {}) as Dictionary).get(str(i), ""))
@@ -266,6 +268,16 @@ func _tem_chave(quem: Node, chave: String) -> bool:
 	if quem is Pessoa:
 		return ((quem as Pessoa).ficha.get("chaves", []) as Array).has(chave)
 	return false
+
+
+## Abre ou fecha uma porta (eventos usam isto).
+func definir_porta(i: int, aberta: bool) -> bool:
+	var pc := peca(i)
+	if pc == null or pc.funcao() != "porta":
+		return false
+	if pc.aberta != aberta:
+		_alternar_porta(i)
+	return true
 
 
 func _alternar_porta(i: int) -> void:

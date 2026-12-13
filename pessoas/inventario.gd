@@ -39,6 +39,13 @@ static func quantos(f: Dictionary, id: String) -> int:
 
 ## Põe itens; devolve quantos não couberam.
 static func dar(f: Dictionary, id: String, qtd := 1) -> int:
+	var sobra := _dar(f, id, qtd)
+	if sobra < qtd and bool(f.get("jogador", false)):
+		Barramento.emitir("item_ganho", {"alvo": str(f.get("id", "")), "item": id, "qtd": qtd - sobra})
+	return sobra
+
+
+static func _dar(f: Dictionary, id: String, qtd := 1) -> int:
 	var d := item(id)
 	if d.is_empty() or qtd <= 0:
 		return qtd

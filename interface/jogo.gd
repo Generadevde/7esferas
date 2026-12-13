@@ -129,10 +129,16 @@ func _ready() -> void:
 		hud.avisar("Arena de testes", 2.0)
 	else:
 		hud.avisar(mundo.nome_lugar(jogador.global_position), 3.0)
-	Barramento.emitir("jogo_comecou", {"projeto": Projeto.info.get("id", ""), "modo": modo})
+	Eventos.ligado = modo == "jogo"
+	if not Eventos.pediu_escolha.is_connected(_escolha_evento):
+		Eventos.pediu_escolha.connect(_escolha_evento)
+	Barramento.emitir("jogo_comecou", {"projeto": Projeto.info.get("id", ""), "modo": modo, "origem": str(jogador.ficha.get("id", ""))})
 
 
 func _exit_tree() -> void:
+	Eventos.ligado = false
+	if Eventos.pediu_escolha.is_connected(_escolha_evento):
+		Eventos.pediu_escolha.disconnect(_escolha_evento)
 	Barramento.parar("dano", _numero_dano)
 	if imagem_mundo:
 		imagem_mundo.esperar()
@@ -145,6 +151,7 @@ func _ao_salvar() -> void:
 
 
 func _criar_jogador(f: Dictionary, pos: Vector3) -> void:
+	f["jogador"] = true
 	jogador = Pessoa.new(f)
 	jogador.eh_jogador = true
 	jogador.mundo = mundo
@@ -285,6 +292,14 @@ func abrir_comercio(npc: Pessoa) -> void:
 	var t := TelaComercio.new()
 	t.jogador = jogador
 	t.npc = npc
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
+## Um evento pergunta algo ao jogador (escolha com ramos).
+func _escolha_evento(pedido: Dictionary) -> void:
+	var t := TelaEscolha.new()
+	t.pedido = pedido
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
 

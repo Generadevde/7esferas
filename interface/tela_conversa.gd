@@ -23,6 +23,7 @@ func _init() -> void:
 
 func montar() -> void:
 	titulo = str(npc.ficha.get("nome", "Conversa"))
+	Barramento.emitir("conversa", {"origem": str(jogador.ficha.get("id", "")), "alvo": str(npc.ficha.get("id", "")), "posicao": npc.global_position})
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.add_theme_constant_override("separation", 12)

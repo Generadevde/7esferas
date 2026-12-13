@@ -37,9 +37,39 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   longe) com ataques de bando resolvidos por cálculo longe do jogador,
   lojas por modelo (13), preço com fatores, horário, serviços (descansar,
   curar, treinar, ensinar função, escolta, viajar, treinar bicho, vender
-  bicho), editores de lojas, serviços, reinos e leis. Próximo: fechar a
-  etapa 8 (o que sobrou fica anotado no PLANO) e começar a etapa 9.
+  bicho), editores de lojas, serviços, reinos e leis. O que sobrou da etapa 8
+  está no PLANO.
+- Etapa 9 (eventos, missões e poderes globais) — em andamento. Parte A
+  pronta: núcleo de eventos (autoload Eventos), missões por modelo com
+  objetivos seguidos sozinhos, editor de eventos (seis perguntas, resumo,
+  validar, testar), editor de missões e log. Próximo: diretor de
+  acontecimentos e eventos emergentes, ondas/invasões, cenas, escala de
+  poder e cataclismos, dimensões, os 15 testes da IA.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 9 — o que existe (parte A: eventos e missões)
+
+- nucleo/eventos.gd (autoload Eventos): 27 gatilhos (barramento ou
+  verificação: área, hora, dia, recorrente, estação, clima, sorte, variável),
+  15 condições com E/OU/NÃO e grupos, 29 ações (mensagem, crônica, variável,
+  itens, ouro, magia, reputação, clima por horas, hora, aparecer pessoas e
+  bichos sem duplicar, missões, porta, pré-fabricado, destruir, chão, som,
+  efeito, levar o jogador, mandar em NPC, disparar, agendar, esperar, se,
+  chance, repetir, escolha). Fila estável com prioridade, orçamento por
+  quadro, profundidade máxima, ids processados, reserva de recurso por quadro
+  (a prioridade maior ganha; a outra fica no log como bloqueada), escopos
+  (uma vez, por vida, por região, por visita, sempre), intervalo, limite,
+  chance, grupo de exclusão, agenda salva, log, modo de teste, validação e
+  resumo em português.
+- nucleo/missoes.gd: modelos (Registro "missoes") com objetivos ou várias
+  saídas, prazo, recompensa única, consequência e falha; 11 tipos de
+  objetivo seguidos pelo que acontece no jogo; não duplica.
+- interface/tela_escolha.gd (pergunta de evento); TelaConversa avisa
+  "conversa"; Inventario avisa "item_ganho" do jogador; Construcao avisa
+  "interagiu" e tem definir_porta.
+- editores/editor_eventos.gd (aba Eventos): Eventos, Missões, Log e
+  variáveis (exportar relatório).
+- Testes: testes/teste_eventos.gd (9). Roteiro: editor_eventos.
 
 ## Etapa 8 — o que existe (parte D: povoamento, distância e economia)
 

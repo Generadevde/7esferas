@@ -32,6 +32,7 @@ Projeto="*res://nucleo/projeto.gd"
 Sons="*res://nucleo/sons.gd"
 Cronica="*res://nucleo/cronica.gd"
 Missoes="*res://nucleo/missoes.gd"
+Eventos="*res://nucleo/eventos.gd"
 Fotografo="*res://ferramentas/fotografo.gd"
 
 [display]
