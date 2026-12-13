@@ -59,6 +59,10 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 	# fora da lei atacam quem não é do bando; guardas vão atrás de fora da lei e procurados
 	if hs.has("viajantes") and not bool(b.ficha.get("fora_da_lei", false)) and str(b.ficha.get("grupo", "")) != str(a.ficha.get("grupo", "-")):
 		return true
+	# guarda e soldado enfrentam invasores
+	if str(b.ficha.get("invasor", "")) != "" and str(a.ficha.get("invasor", "")) != str(b.ficha.get("invasor", "")) and str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] \
+			and a.global_position.distance_to(b.global_position) < 40.0:
+		return true
 	# guarda e soldado defendem gente de bicho que está atacando alguém
 	if b.eh_bicho() and str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] and a.global_position.distance_to(b.global_position) < 25.0:
 		var iab := b.get_node_or_null("ControleIA") as ControleIA

@@ -132,6 +132,8 @@ func _ready() -> void:
 	Eventos.ligado = modo == "jogo"
 	if not Eventos.pediu_escolha.is_connected(_escolha_evento):
 		Eventos.pediu_escolha.connect(_escolha_evento)
+	if not Eventos.pediu_cena.is_connected(_cena_evento):
+		Eventos.pediu_cena.connect(_cena_evento)
 	Barramento.emitir("jogo_comecou", {"projeto": Projeto.info.get("id", ""), "modo": modo, "origem": str(jogador.ficha.get("id", ""))})
 
 
@@ -139,6 +141,8 @@ func _exit_tree() -> void:
 	Eventos.ligado = false
 	if Eventos.pediu_escolha.is_connected(_escolha_evento):
 		Eventos.pediu_escolha.disconnect(_escolha_evento)
+	if Eventos.pediu_cena.is_connected(_cena_evento):
+		Eventos.pediu_cena.disconnect(_cena_evento)
 	Barramento.parar("dano", _numero_dano)
 	if imagem_mundo:
 		imagem_mundo.esperar()
@@ -294,6 +298,17 @@ func abrir_comercio(npc: Pessoa) -> void:
 	t.npc = npc
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
+
+
+## Um evento pede uma cena (câmera, faixas e texto; o controle sempre volta).
+func _cena_evento(c: Dictionary) -> void:
+	for velha: Node in interface.get_children():
+		if velha is CenaEvento:
+			(velha as CenaEvento).terminar()
+	var ce := CenaEvento.new()
+	ce.jogo = self
+	ce.dados = c
+	interface.add_child(ce)
 
 
 ## Um evento pergunta algo ao jogador (escolha com ramos).

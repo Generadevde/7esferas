@@ -18,6 +18,10 @@ var reinos := {}            # id -> números do reino (estado do jogo)
 var procurados := {}        # pessoa_id -> {nome, reino, crimes [...], recompensa, perigo, ultima_posicao, situacao, pago}
 var acampamentos: Array = []  # {id, pos, grupo}
 var faccoes := {}           # id -> facção (pessoas/faccoes.gd)
+var guerras: Array = []        # {a, b, desde}
+var regioes_reino := {}        # região conquistada -> reino novo
+var regioes_destruidas := {}   # região -> dia em que foi destruída
+var _desabou := {}             # região -> desabamentos hoje
 var _dia := -1
 var _crimes_recentes := {}  # "autor|crime|vitima" -> tempo
 
@@ -38,18 +42,23 @@ func _ready() -> void:
 	procurados = (e.get("procurados", {}) as Dictionary).duplicate(true)
 	acampamentos = (e.get("acampamentos", []) as Array).duplicate(true)
 	faccoes = (e.get("faccoes", {}) as Dictionary).duplicate(true)
+	guerras = (e.get("guerras", []) as Array).duplicate(true)
+	regioes_reino = (e.get("regioes_reino", {}) as Dictionary).duplicate(true)
+	regioes_destruidas = (e.get("regioes_destruidas", {}) as Dictionary).duplicate(true)
 	for a: Dictionary in acampamentos:
 		_montar_acampamento(a)
 	_dia = int(e.get("dia", Relogio.dia()))
 	Projeto.coletor("sociedade", estado)
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("derrota", _ao_derrota)
+	Barramento.ouvir("construcao_desabou", _ao_desabar)
 	Relogio.dia_mudou.connect(_novo_dia)
 
 
 func _exit_tree() -> void:
 	Barramento.parar("morte", _ao_morrer)
 	Barramento.parar("derrota", _ao_derrota)
+	Barramento.parar("construcao_desabou", _ao_desabar)
 	if atual == self:
 		atual = null
 
@@ -61,7 +70,8 @@ func estado() -> Dictionary:
 		rs[id] = {}
 		for k: String in ["tesouro", "comida", "exercito", "populacao", "animo", "relacoes"]:
 			rs[id][k] = r[k]
-	return {"reinos": rs, "procurados": procurados, "acampamentos": acampamentos, "faccoes": faccoes, "dia": _dia}
+	return {"reinos": rs, "procurados": procurados, "acampamentos": acampamentos, "faccoes": faccoes, "dia": _dia,
+		"guerras": guerras, "regioes_reino": regioes_reino, "regioes_destruidas": regioes_destruidas}
 
 
 # ---------------------------------------------------------------- reinos
@@ -71,6 +81,9 @@ func reino_em(p: Vector3) -> String:
 	if mundo == null:
 		return ""
 	var reg := mundo.regiao_em(p)
+	var rid := str(reg.get("id", ""))
+	if regioes_reino.has(rid):
+		return str(regioes_reino[rid])
 	return str(reg.get("reino", ""))
 
 
@@ -83,6 +96,12 @@ func _novo_dia(_d: int) -> void:
 			simular_dia(reinos[id])
 	_bandidos_do_dia()
 	conflitos_distantes()
+	_tensoes_e_guerras()
+	_desabou.clear()
+	if mundo and mundo.populacao:
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		VidaMundo.dia(self, mundo.populacao.registros, rng)
 	if is_inside_tree():
 		Economia.fim_dos_contratos(get_tree())
 	var fichas := fichas_todas()
@@ -198,6 +217,7 @@ func crime(autor: Pessoa, tipo: String, onde: Vector3, vitima: Pessoa = null) ->
 	for t2: Pessoa in viram:
 		Relacoes.mudar_afinidade(t2, autor, -10.0 * float(c.get("gravidade", 1)))
 	Renome.mudar_reputacao(autor.ficha, reino, -20.0 * float(c.get("gravidade", 1)))
+	incidente(reino, str(autor.ficha.get("reino", autor.ficha.get("cultura", ""))), 1.5 * float(c.get("gravidade", 1)))
 	Renome.ganhar(autor.ficha, 15.0 * float(c.get("gravidade", 1)), "crime")
 	var pr: Dictionary = procurados.get(aid, {"nome": nome, "esfera": str(autor.ficha.get("esfera", "")), "reino": reino, "crimes": [], "recompensa": 0,
 		"perigo": int(autor.ficha.get("nivel", 1)), "situacao": "procurado", "pago": false, "faccao": str(autor.ficha.get("faccao", ""))})
@@ -267,6 +287,8 @@ func _recompensar(alvo_id: String, quem_id: String, como: String) -> void:
 
 func _ao_morrer(d: Dictionary) -> void:
 	_recompensar(str(d.get("alvo", "")), str(d.get("origem", "")), "morte")
+	if not bool(d.get("bicho", false)) and mundo and mundo.populacao and str(d.get("origem", "")) != "":
+		VidaMundo.vinganca(mundo.populacao.registros, str(d.get("alvo", "")), str(d.get("origem", "")))
 	# matar quem não era inimigo é assassinato
 	var vitima := MarcasPessoa.achar_pessoa(str(d.get("alvo", "")))
 	var autor := MarcasPessoa.achar_pessoa(str(d.get("origem", "")))
@@ -469,3 +491,120 @@ func _resolver_ataque(a: Dictionary, bandidos: Array, vitimas: Array, onde: Vect
 		reinos[reino]["animo"] = clampf(float(reinos[reino]["animo"]) - 0.02 * mortos.size(), 0.0, 1.0)
 	Barramento.emitir("ataque_bandidos", {"acampamento": a.get("id", ""), "venceram": venceram, "mortos": nomes_mortos, "ouro": levado, "posicao": onde})
 	return {"venceram": venceram, "mortos": mortos.size(), "ouro": levado, "texto": texto}
+
+
+# ---------------------------------------------------------------- reinos: tensão, guerra e conquista
+
+## Crime de gente de um reino dentro de outro azeda a relação entre os dois.
+func incidente(reino_local: String, reino_autor: String, peso: float) -> void:
+	if reino_local == "" or reino_autor == "" or reino_local == reino_autor or not reinos.has(reino_local) or not reinos.has(reino_autor):
+		return
+	var rl: Dictionary = reinos[reino_local].get("relacoes", {})
+	rl[reino_autor] = clampf(float(rl.get(reino_autor, 0.0)) - peso, -100.0, 100.0)
+	reinos[reino_local]["relacoes"] = rl
+	var ra: Dictionary = reinos[reino_autor].get("relacoes", {})
+	ra[reino_local] = clampf(float(ra.get(reino_local, 0.0)) - peso * 0.3, -100.0, 100.0)
+	reinos[reino_autor]["relacoes"] = ra
+
+
+func relacao(a: String, b: String) -> float:
+	return float((reinos.get(a, {}).get("relacoes", {}) as Dictionary).get(b, 0.0))
+
+
+func em_guerra(a: String, b: String) -> bool:
+	return guerras.any(func(g: Dictionary) -> bool: return (g["a"] == a and g["b"] == b) or (g["a"] == b and g["b"] == a))
+
+
+## Um dia de reinos: reino com fome cobiça o mais rico; relação muito ruim vira
+## guerra; na guerra os exércitos se gastam e quem fica muito mais fraco perde
+## uma região; relação que melhora (ou a conquista) traz a paz.
+func _tensoes_e_guerras() -> void:
+	var ids := reinos.keys()
+	for a: String in ids:
+		var ra: Dictionary = reinos[a]
+		if float(ra.get("comida", 1.0)) <= 0.0:
+			var rico := ""
+			var mais := -1.0
+			for b: String in ids:
+				if b != a and float(reinos[b].get("comida", 0.0)) > mais:
+					mais = float(reinos[b].get("comida", 0.0))
+					rico = b
+			if rico != "":
+				incidente(a, rico, 0.6)
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var a2: String = ids[i]
+			var b2: String = ids[j]
+			var rel := minf(relacao(a2, b2), relacao(b2, a2))
+			if not em_guerra(a2, b2) and rel <= -60.0:
+				guerras.append({"a": a2, "b": b2, "desde": Relogio.dia()})
+				Cronica.registrar("guerra", "%s e %s entraram em guerra." % [reinos[a2].get("nome", a2), reinos[b2].get("nome", b2)], [], "", "mundo")
+				Barramento.emitir("guerra", {"a": a2, "b": b2})
+	for g: Dictionary in guerras.duplicate():
+		var a3 := str(g["a"])
+		var b3 := str(g["b"])
+		if not reinos.has(a3) or not reinos.has(b3):
+			guerras.erase(g)
+			continue
+		var ea := maxf(1.0, float(reinos[a3]["exercito"]))
+		var eb := maxf(1.0, float(reinos[b3]["exercito"]))
+		reinos[a3]["exercito"] = maxf(0.0, ea - eb * 0.02)
+		reinos[b3]["exercito"] = maxf(0.0, eb - ea * 0.02)
+		reinos[a3]["animo"] = maxf(0.0, float(reinos[a3]["animo"]) - 0.005)
+		reinos[b3]["animo"] = maxf(0.0, float(reinos[b3]["animo"]) - 0.005)
+		var fraco := ""
+		var forte := ""
+		if float(reinos[a3]["exercito"]) < float(reinos[b3]["exercito"]) * 0.25:
+			fraco = a3
+			forte = b3
+		elif float(reinos[b3]["exercito"]) < float(reinos[a3]["exercito"]) * 0.25:
+			fraco = b3
+			forte = a3
+		if fraco != "":
+			conquistar(forte, fraco)
+			_paz(g, "%s se rendeu a %s." % [reinos[fraco].get("nome", fraco), reinos[forte].get("nome", forte)])
+		elif minf(relacao(a3, b3), relacao(b3, a3)) > -20.0:
+			_paz(g, "%s e %s fizeram as pazes." % [reinos[a3].get("nome", a3), reinos[b3].get("nome", b3)])
+
+
+## O vencedor fica com uma região do perdedor (de preferência um povoado).
+func conquistar(vencedor: String, perdedor: String) -> String:
+	var opcoes: Array = Registro.todos("regioes").filter(func(r: Dictionary) -> bool:
+		var dono := str(regioes_reino.get(str(r["id"]), r.get("reino", "")))
+		return dono == perdedor)
+	if opcoes.is_empty():
+		return ""
+	opcoes.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return str(x.get("tipo", "")) == "povoado" and str(y.get("tipo", "")) != "povoado")
+	var reg: Dictionary = opcoes[0]
+	regioes_reino[str(reg["id"])] = vencedor
+	Cronica.registrar("conquista", "%s conquistou %s, que era de %s." % [reinos[vencedor].get("nome", vencedor), reg.get("nome", reg["id"]), reinos[perdedor].get("nome", perdedor)],
+		[], str(reg.get("nome", "")), "mundo")
+	Barramento.emitir("conquista", {"vencedor": vencedor, "perdedor": perdedor, "regiao": str(reg["id"])})
+	return str(reg["id"])
+
+
+func _paz(g: Dictionary, texto: String) -> void:
+	guerras.erase(g)
+	for par: Array in [[str(g["a"]), str(g["b"])], [str(g["b"]), str(g["a"])]]:
+		if reinos.has(par[0]):
+			var rl: Dictionary = reinos[par[0]].get("relacoes", {})
+			rl[par[1]] = maxf(float(rl.get(par[1], 0.0)), -30.0)
+			reinos[par[0]]["relacoes"] = rl
+	Cronica.registrar("paz", texto, [], "", "mundo")
+	Barramento.emitir("paz", {"a": g["a"], "b": g["b"]})
+
+
+## Muitas construções caindo no mesmo lugar num dia: a região foi destruída
+## (quem mora lá pode ir embora; o editor de eventos pode reagir).
+func _ao_desabar(d: Dictionary) -> void:
+	if mundo == null or not d.get("posicao") is Vector3:
+		return
+	var reg := mundo.regiao_em(d["posicao"])
+	var rid := str(reg.get("id", ""))
+	if rid == "" or regioes_destruidas.has(rid):
+		return
+	_desabou[rid] = int(_desabou.get(rid, 0)) + 1
+	if int(_desabou[rid]) >= 3:
+		regioes_destruidas[rid] = Relogio.dia()
+		Cronica.registrar("destruicao", "%s foi destruída." % reg.get("nome", "Uma região"), [], str(reg.get("nome", "")), "reino", {"posicao": d["posicao"]})
+		Barramento.emitir("destruicao_regiao", {"regiao": rid, "posicao": d["posicao"]})

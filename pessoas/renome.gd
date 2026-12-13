@@ -59,6 +59,7 @@ static func conferir_titulos(f: Dictionary) -> Array:
 			ts.append(str(t["id"]))
 			novos.append(t)
 			Cronica.registrar("titulo", "%s passou a ser chamado de %s." % [f.get("nome", ""), t.get("nome", "")], [str(f.get("id", ""))], "", str(t.get("alcance", "regiao")))
+			Barramento.emitir("titulo", {"alvo": str(f.get("id", "")), "titulo": str(t["id"])})
 	f["titulos"] = ts
 	return novos
 

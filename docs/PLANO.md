@@ -163,13 +163,13 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 - [x] Editor de eventos: assistente (Quando? Onde? Com quem? Condições? O que acontece? O que muda depois?) + grafo — um modo só, com se/senão, chance, repetir, escolha e esperar no lugar do grafo (REGRAS)
 - [x] Tipos, gatilhos, escopo, prioridade, condições e ações; fila estável, idempotência
-- [ ] Diretor de acontecimentos, eventos emergentes, zonas
-- [~] Missões (objetivos, etapas, falha, recompensas, diário), cenas, ondas e invasões — missões feitas; faltam cenas e ondas
+- [x] Diretor de acontecimentos, eventos emergentes, zonas
+- [x] Missões (objetivos, etapas, falha, recompensas, diário), cenas, ondas e invasões
 - [ ] Objetivos do jogo: ameaça grande, ambição pessoal, legado, mestres das esferas, unir/dominar, missões dos reinos
 - [ ] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14
 - [ ] Dimensões e portais completos
 - [x] Ferramentas de teste e log
-- [ ] Acontecimentos emergentes da IA ligados ao editor de eventos (nascimento, morte, crime, descoberta, profissão, facção, guerra, conquista, destruição, rivalidade, título, liderança, migração, cataclismo) e às falas: NPCs comentam só o que sabem; boato marcado como boato (IA_MUNDO_VIVO 14, 15)
+- [x] Acontecimentos emergentes da IA ligados ao editor de eventos (nascimento, morte, crime, descoberta, profissão, facção, guerra, conquista, destruição, rivalidade, título, liderança, migração, cataclismo) e às falas: NPCs comentam só o que sabem; boato marcado como boato (IA_MUNDO_VIVO 14, 15)
 - [ ] Os 15 testes da IA (IA_MUNDO_VIVO 19): cidadão vira criminoso, vira procurado, NPC aceita recompensa, criminoso forma grupo, NPC descobre função, dois NPCs sincronizam, larga profissão, facção recruta, guerreiro ganha título, fuga de região destruída, NPC vira mestre, muda de reino, morte de figura importante com consequências, sair e voltar da região, salvar e carregar tudo
 
 ## Etapa 10 — Catálogo, revisão e acabamento (21, 22, 28)

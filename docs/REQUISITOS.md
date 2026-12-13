@@ -197,6 +197,13 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E9-05 | ESPEC 17 | Fila estável, idempotência, reservas, log, validação | eventos.gd | feito | teste_morte_faz_aparecer_sem_duplicar, teste_duas_regras_na_mesma_porta |
 | E9-06 | ESPEC 16 | Missões: objetivos, saídas, falha, prazo, recompensa única, consequência | nucleo/missoes.gd | feito | teste_missao_duas_saidas_recompensa_unica_e_falha, foto 44 |
 | E9-07 | ESPEC 17 | Exportar relatório de testes | editor_eventos.gd (_exportar) | feito | — |
+| E9-08 | IA-05, IA-11 | Caminhos de vida e evolução pelas mesmas regras | mundo/vida_mundo.gd | feito | teste_procura_trabalho_e_vira_soldado, teste_meditando_descobre_da_propria_esfera_e_vira_mestre |
+| E9-09 | IA-10 | Rivalidade e vingança | vida_mundo.gd | feito | teste_vinganca_de_quem_era_querido |
+| E9-10 | IA-14, IA-15 | Acontecimentos emergentes, boatos marcados | vida_mundo.gd, eventos.gd (gatilhos) | feito | teste_boato_chega_e_vira_conversa |
+| E9-11 | IA-16 / R | Guerra, conquista, paz, região destruída, migração | sociedade.gd | feito | teste_guerra_conquista_e_paz, teste_lugar_destruido_faz_gente_mudar |
+| E9-12 | ESPEC 16 | Invasão em ondas salva no meio | eventos.gd (ondas) | feito | teste_invasao_em_ondas_sem_duplicar, foto 46 |
+| E9-13 | ESPEC 16 | Cenas com retorno garantido | interface/cena_evento.gd | feito | foto 45 |
+| E9-14 | ESPEC 16 | Diretor de acontecimentos (tabelas de encontros) | eventos.gd (diretor), editor_eventos.gd | feito | teste_diretor_escolhe_encontro_com_intervalo |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
@@ -210,7 +217,7 @@ do plano:
 | -- | ----- | --------- | ----- | ------ |
 | IA-03 | 3 | 12 traços de personalidade, editáveis, mudam na vida | 7 | feito (E7-07) |
 | IA-04 | 4 | Decisão por pontuação a intervalos, ações com duração e interrupção | 7 | feito (E7-04) |
-| IA-05 | 5 | Caminhos de vida sem classe fixa | 7 | falta |
+| IA-05 | 5 | Caminhos de vida sem classe fixa | 7 | feito (E9-08) |
 | IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | parcial (6 de 11 crimes surgem sozinhos; teste_sociedade) |
 | IA-07 | 7 | Procurados e recompensas | 8 | parcial (sem retrato e missões; teste_sociedade) |
 | IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | parcial (sem caravanas; teste_sociedade) |
@@ -219,7 +226,7 @@ do plano:
 | IA-11 | 11 | NPC evolui pelas mesmas regras | 7 | parcial (XP e treino por uso já valem para NPC) |
 | IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |
 | IA-13 | 13 | Atividades do dia a dia | 7, 8 | parcial (trabalho, conversa, treino, brincar, descansar, taverna, patrulha) |
-| IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | falta |
+| IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | feito (E9-10) |
 | IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | feito (E8-18, E8-19) |
 | IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | parcial (E8-15, E8-23; falta a parte de eventos) |
 | IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | parcial (inspeção F3; medir desempenho na etapa 10) |

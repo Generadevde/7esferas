@@ -20,6 +20,7 @@ extends Node
 
 signal registrou(linha: Dictionary)
 signal pediu_escolha(pedido: Dictionary)
+signal pediu_cena(cena: Dictionary)
 
 const ORCAMENTO := 16
 const MAX_PROFUNDIDADE := 8
@@ -54,6 +55,19 @@ const GATILHOS := {
 	"crime": ["Virar procurado", "procurado", []],
 	"faccao": ["Entrar numa facção", "entrou_faccao", []],
 	"nascer": ["Nascer um bicho", "nasceu", []],
+	"descobrir": ["Alguém descobrir uma função", "descobriu_magia", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
+	"profissao": ["Mudar de ofício", "mudou_profissao", []],
+	"mestre": ["Virar mestre de uma esfera", "virou_mestre", []],
+	"titulo": ["Ganhar um título", "titulo", []],
+	"migrar": ["Mudar de povoado", "migrou", []],
+	"rivalidade": ["Virar rival", "rivalidade", []],
+	"vinganca": ["Jurar vingança", "vinganca", []],
+	"guerra": ["Reinos entrarem em guerra", "guerra", []],
+	"conquista": ["Reino conquistar região", "conquista", []],
+	"paz": ["Reinos fazerem as pazes", "paz", []],
+	"destruicao_regiao": ["Região ser destruída", "destruicao_regiao", []],
+	"ataque_bandidos": ["Bando atacar longe", "ataque_bandidos", []],
+	"invasao_fim": ["Invasão terminar", "invasao_fim", []],
 	"evento": ["Outro evento do jogo", "*", [["nome", "Nome do evento", "texto", ""]]],
 	"manual": ["Só quando outro evento chamar", "", []],
 }
@@ -104,6 +118,11 @@ const ACOES := {
 	"npc": ["Mandar numa pessoa", [["pessoa", "Pessoa", "pessoa", ""], ["fazer", "O quê (seguir, fugir, atacar, ir)", "texto", "seguir"], ["centro", "Ponto (para ir)", "ponto", []]]],
 	"disparar": ["Disparar outro evento", [["evento", "Evento", "evento", ""]]],
 	"agendar": ["Agendar outro evento", [["evento", "Evento", "evento", ""], ["horas", "Daqui a (horas do mundo)", "numero", 1.0]]],
+	"ondas": ["Invasão em ondas", [["ondas", "Quantas ondas", "numero", 3.0], ["por_onda", "Inimigos por onda", "numero", 4.0], ["quem_vem", "Quem vem (pessoas ou bichos)", "texto", "pessoas"],
+		["profissao", "Profissão (pessoas)", "profissao", "soldado"], ["cultura", "Cultura (pessoas)", "cultura", ""], ["especie", "Bicho (bichos)", "especie", "lobo"],
+		["centro", "Lugar a defender (vazio = onde aconteceu)", "ponto", []], ["raio", "Raio (m)", "numero", 20.0], ["intervalo", "Minutos do mundo entre ondas", "numero", 5.0],
+		["evento_vitoria", "Se defender, dispara", "evento", ""], ["evento_derrota", "Se perder, dispara", "evento", ""]]],
+	"cena": ["Cena (câmera)", [["centro", "Câmera em", "ponto", []], ["alvo", "Olhando para", "ponto", []], ["segundos", "Segundos", "numero", 4.0], ["texto", "Texto", "texto", ""]]],
 	"esperar": ["Esperar", [["horas", "Horas do mundo", "numero", 1.0]]],
 	"se": ["Se… senão…", [["condicoes", "Condições", "condicoes", {}]]],
 	"chance": ["Com chance de", [["valor", "Chance (0 a 1)", "numero", 0.5]]],
@@ -132,6 +151,10 @@ var _dia_antes := -1
 var _estacao_antes := -1
 var _clima_antes := ""
 var _correlacao := 0
+var invasoes := {}              # id -> {evento, def, onda, total, centro, raio, prox, mortos, nascidos, sem_defesa}
+var _encontros_hoje := {}       # encontro -> vezes hoje
+var _ultimo_encontro := {}      # encontro -> minutos
+var _dia_encontros := -1
 
 
 func _ready() -> void:
@@ -145,6 +168,8 @@ func _ao_abrir(_info: Dictionary) -> void:
 	feitos = (e.get("feitos", {}) as Dictionary).duplicate(true)
 	agendados = (e.get("agendados", []) as Array).duplicate(true)
 	_dentro = (e.get("dentro", {}) as Dictionary).duplicate(true)
+	invasoes = (e.get("invasoes", {}) as Dictionary).duplicate(true)
+	_ultimo_encontro = (e.get("encontros", {}) as Dictionary).duplicate(true)
 	_processados.clear()
 	_ordem_proc.clear()
 	_fila.clear()
@@ -158,7 +183,8 @@ func _ao_abrir(_info: Dictionary) -> void:
 
 
 func estado() -> Dictionary:
-	return {"variaveis": variaveis.duplicate(true), "feitos": feitos.duplicate(true), "agendados": agendados.duplicate(true), "dentro": _dentro.duplicate(true)}
+	return {"variaveis": variaveis.duplicate(true), "feitos": feitos.duplicate(true), "agendados": agendados.duplicate(true), "dentro": _dentro.duplicate(true),
+		"invasoes": invasoes.duplicate(true), "encontros": _ultimo_encontro.duplicate(true)}
 
 
 func limpar() -> void:
@@ -168,6 +194,9 @@ func limpar() -> void:
 	log.clear()
 	_fila.clear()
 	_dentro.clear()
+	invasoes.clear()
+	_ultimo_encontro.clear()
+	_encontros_hoje.clear()
 	_visitas.clear()
 	_processados.clear()
 	_ordem_proc.clear()
@@ -249,7 +278,7 @@ func _ao_barramento(d: Dictionary) -> void:
 
 func _sujeito(gat: String, d: Dictionary) -> String:
 	match gat:
-		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer":
+		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca":
 			return str(d.get("alvo", d.get("origem", "")))
 		"crime":
 			return str(d.get("alvo", ""))
@@ -262,7 +291,7 @@ func _filtro_gatilho(gat: String, g: Dictionary, d: Dictionary) -> bool:
 			return str(g.get("funcao", "")) == "" or str(g.get("funcao", "")) == str(d.get("funcao", ""))
 		"coletar", "fabricar":
 			return str(g.get("item", "")) == "" or str(g.get("item", "")) == str(d.get("item", d.get("saida", "")))
-		"aprender_magia", "usar_magia":
+		"aprender_magia", "usar_magia", "descobrir":
 			return str(g.get("magia", "")) == "" or str(g.get("magia", "")) == str(d.get("magia", ""))
 		"missao":
 			return str(g.get("missao", "")) == "" or str(g.get("missao", "")) == str(d.get("modelo", d.get("id", "")))
@@ -364,6 +393,9 @@ func _verificar() -> void:
 				if ok and not bool(_verdade.get(id, false)):
 					enfileirar(ev, {"sujeito": _id_jogador()})
 				_verdade[id] = ok
+	_invasoes()
+	if virou_hora:
+		diretor()
 	_hora_antes = h
 	_dia_antes = dia
 	_estacao_antes = est
@@ -882,6 +914,16 @@ func _acao(ev: Dictionary, a: Dictionary, ctx: Dictionary) -> void:
 			enfileirar(outro, c2)
 		"agendar":
 			agendados.append({"evento": str(a.get("evento", "")), "quando": Relogio.minutos + float(a.get("horas", 1.0)) * 60.0, "ctx": _ctx_salvavel(ctx)})
+		"ondas":
+			comecar_invasao(ev, a, ctx)
+		"cena":
+			var cam := _vec(a.get("centro", []))
+			var alvo := _vec(a.get("alvo", []))
+			if alvo == Vector3.INF:
+				alvo = _onde({}, ctx)
+			if cam == Vector3.INF:
+				cam = alvo + Vector3(8, 6, 8)
+			pediu_cena.emit({"camera": cam, "alvo": alvo, "segundos": float(a.get("segundos", 4.0)), "texto": str(a.get("texto", "")), "evento": str(ev.get("nome", ""))})
 		_:
 			_registrar(ev, ctx, tipo, "ação desconhecida", false)
 			return
@@ -1028,6 +1070,8 @@ func descrever_acao(a: Dictionary) -> String:
 		"disparar": return "disparar %s" % _nome_de("eventos", str(a.get("evento", "")))
 		"agendar": return "agendar %s daqui a %s h" % [_nome_de("eventos", str(a.get("evento", ""))), str(a.get("horas", 1))]
 		"esperar": return "esperar %s h" % str(a.get("horas", 1))
+		"ondas": return "invasão: %d ondas de %d %s" % [int(a.get("ondas", 1)), int(a.get("por_onda", 1)), _nome_de("especies", str(a.get("especie", ""))) if str(a.get("quem_vem", "pessoas")) == "bichos" else _nome_de("profissoes", str(a.get("profissao", "")))]
+		"cena": return "cena de %d s%s" % [int(a.get("segundos", 4)), (": \"%s\"" % a["texto"]) if str(a.get("texto", "")) != "" else ""]
 		"se": return "se %s" % descrever_condicoes(a.get("condicoes", {}))
 		"chance": return "com %d%% de chance" % int(float(a.get("valor", 0.5)) * 100)
 		"repetir": return "repetir %d vezes" % int(a.get("vezes", 1))
@@ -1171,3 +1215,194 @@ func testar(id: String, forcar_condicoes := false, ctx_extra := {}) -> Array:
 	if not ok and not forcar_condicoes:
 		_registrar(ev, ctx, "", "(teste) não rodaria agora: %s" % ("condições falsas" if not condicoes_ok(ev.get("condicoes", {}), ctx, ctx["vars"]) else "veja acima"), false)
 	return log.slice(antes)
+
+
+
+# ---------------------------------------------------------------- invasões em ondas
+
+## Começa uma invasão (não duplica: a mesma invasão do mesmo evento continua).
+func comecar_invasao(ev: Dictionary, a: Dictionary, ctx: Dictionary) -> String:
+	var id := "inv_%s_%d" % [str(ev.get("id", "")), int(ctx.get("correlacao", 0))]
+	if invasoes.has(id):
+		return id
+	var c := _onde(a, ctx)
+	invasoes[id] = {"evento": str(ev.get("id", "")), "def": a.duplicate(true), "onda": 0, "total": clampi(int(a.get("ondas", 1)), 1, 20),
+		"centro": [c.x, c.y, c.z], "raio": float(a.get("raio", 20.0)), "prox": Relogio.minutos, "sem_defesa": 0, "nascidos": []}
+	Cronica.registrar("invasao", "Uma invasão começou.", [], mundo().nome_lugar(c) if mundo() else "", "regiao", {"posicao": c})
+	return id
+
+
+func _vivo_id(id: String) -> bool:
+	var p := MarcasPessoa.achar_pessoa(id)
+	if p:
+		return p.viva()
+	var m := mundo()
+	if m and m.populacao and m.populacao.registros.has(id):
+		return str(m.populacao.registros[id].get("estado", "")) != "morto"
+	if m and m.fauna and m.fauna.registros.has(id):
+		return str(m.fauna.registros[id].get("estado", "")) != "morto"
+	return false
+
+
+func _invasoes() -> void:
+	for id: String in invasoes.keys():
+		var inv: Dictionary = invasoes[id]
+		var ev := Registro.obter("eventos", str(inv.get("evento", "")))
+		var a: Dictionary = inv["def"]
+		var vivos: Array = (inv["nascidos"] as Array).filter(func(x: String) -> bool: return _vivo_id(x))
+		var c := _vec(inv["centro"])
+		# derrota: o jogador morreu ou não sobrou quem defenda
+		var j := jogador()
+		var defesa := 0
+		for n: Node in get_tree().get_nodes_in_group("pessoas"):
+			var p := n as Pessoa
+			if p.viva() and not p.eh_bicho() and str(p.ficha.get("invasor", "")) == "" and p.global_position.distance_to(c) < float(inv["raio"]) * 3.0 \
+					and (p.eh_jogador or str(p.ficha.get("profissao", "")) in ["guarda", "soldado", "aventureiro"]):
+				defesa += 1
+		inv["sem_defesa"] = int(inv["sem_defesa"]) + 1 if defesa == 0 and not vivos.is_empty() else 0
+		if (j != null and not j.viva()) or int(inv["sem_defesa"]) >= 12:
+			_fim_invasao(id, false, ev)
+			continue
+		# retirada: na última onda, quando 70% caiu, o resto foge
+		if int(inv["onda"]) >= int(inv["total"]) and not vivos.is_empty() and float(vivos.size()) <= float((inv["nascidos"] as Array).size()) * 0.3 and int(a.get("por_onda", 1)) > 1:
+			for vid: String in vivos:
+				var pv := MarcasPessoa.achar_pessoa(vid)
+				if pv:
+					pv.ficha["hostis"] = []
+					var mt := pv.get_node_or_null("Mente") as Mente
+					if mt and j:
+						mt.perigo = j
+						mt.comecar("fugir", "retirada")
+			_fim_invasao(id, true, ev, "recuaram")
+			continue
+		if not vivos.is_empty():
+			continue
+		if int(inv["onda"]) >= int(inv["total"]):
+			_fim_invasao(id, true, ev)
+			continue
+		if Relogio.minutos < float(inv["prox"]):
+			continue
+		_onda(id, inv, ev)
+		inv["prox"] = Relogio.minutos + float(a.get("intervalo", 5.0))
+
+
+func _onda(id: String, inv: Dictionary, ev: Dictionary) -> void:
+	var m := mundo()
+	if m == null:
+		return
+	var a: Dictionary = inv["def"]
+	inv["onda"] = int(inv["onda"]) + 1
+	var n := clampi(int(a.get("por_onda", 1)), 1, 30)
+	var c := _vec(inv["centro"])
+	var ang := randf() * TAU
+	var de := c + Vector3(cos(ang), 0, sin(ang)) * float(inv["raio"]) * 1.6
+	var jid := _id_jogador()
+	for i in n:
+		var uid := "%s_o%d_%d" % [id, int(inv["onda"]), i]
+		if (inv["nascidos"] as Array).has(uid):
+			continue
+		var p := de + Vector3(randf_range(-3, 3), 0, randf_range(-3, 3))
+		p.y = m.altura(p.x, p.z) + 0.1
+		if str(a.get("quem_vem", "pessoas")) == "bichos" and m.fauna and Registro.existe("especies", str(a.get("especie", ""))):
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(uid)
+			var fb := Bicho.nova_ficha(str(a["especie"]), rng, {"grupo": id})
+			fb["id"] = uid
+			fb["hostis"] = ["jogador", jid, "viajantes"]
+			fb["invasor"] = id
+			fb["lar"] = [c.x, c.y, c.z]
+			m.fauna.soltar(fb, p)
+		elif m.populacao:
+			var op := {"idade": randf_range(20.0, 40.0), "profissao": str(a.get("profissao", "soldado"))}
+			var cult := str(a.get("cultura", ""))
+			if cult != "":
+				op["esfera"] = str(Registro.obter("culturas", cult).get("esfera_id", ""))
+			var f := GeradorPessoas.gerar(hash(uid), op)
+			f["id"] = uid
+			f["hostis"] = ["jogador", jid, "viajantes"]
+			f["grupo"] = id
+			f["invasor"] = id
+			f["acampamento"] = [c.x, c.y, c.z]
+			f["casa"] = {}
+			f["posicao"] = [p.x, p.y, p.z]
+			m.populacao.registros[uid] = f
+			m.populacao._t = 0.0
+		(inv["nascidos"] as Array).append(uid)
+	_avisar("Onda %d de %d!" % [int(inv["onda"]), int(inv["total"])])
+	_registrar(ev, {"correlacao": 0}, "ondas", "onda %d de %d com %d" % [int(inv["onda"]), int(inv["total"]), n], true)
+
+
+func _fim_invasao(id: String, venceu: bool, ev: Dictionary, como := "") -> void:
+	var inv: Dictionary = invasoes[id]
+	invasoes.erase(id)
+	var a: Dictionary = inv["def"]
+	var texto := ("A invasão foi rechaçada%s." % (" (os que sobraram %s)" % como if como != "" else "")) if venceu else "A invasão venceu a defesa."
+	_avisar(texto)
+	var c := _vec(inv["centro"])
+	Cronica.registrar("invasao", texto, [], mundo().nome_lugar(c) if mundo() else "", "regiao", {"posicao": c})
+	_registrar(ev, {"correlacao": 0}, "ondas", texto, venceu)
+	Barramento.emitir("invasao_fim", {"id": id, "venceu": venceu, "posicao": c})
+	var seguinte := str(a.get("evento_vitoria" if venceu else "evento_derrota", ""))
+	if seguinte != "" and Registro.existe("eventos", seguinte):
+		enfileirar(Registro.obter("eventos", seguinte), {"sujeito": _id_jogador(), "posicao": c, "forcar": true})
+
+
+# ---------------------------------------------------------------- diretor de acontecimentos
+
+## Uma vez por hora do mundo: escolhe (pelo peso) um encontro que vale aqui,
+## agora, respeitando o intervalo de cada um e o limite do dia.
+func diretor() -> String:
+	var j := jogador()
+	var m := mundo()
+	if j == null or m == null:
+		return ""
+	if Relogio.dia() != _dia_encontros:
+		_dia_encontros = Relogio.dia()
+		_encontros_hoje.clear()
+	var pos := j.global_position
+	var bioma := str(m.dados.bioma_em(pos.x, pos.z).get("id", "")) if m.dados else ""
+	var clima := str(m.clima.tipo) if m.clima else ""
+	var cands: Array = []
+	var soma := 0.0
+	for e: Dictionary in Registro.todos("encontros"):
+		if not bool(e.get("ativo", true)) or not Registro.existe("eventos", str(e.get("evento", ""))):
+			continue
+		var onde: Dictionary = e.get("onde", {})
+		if str(onde.get("tipo", "qualquer")) == "bioma":
+			if bioma != str(onde.get("bioma", "")):
+				continue
+		elif not lugar_ok(onde, pos):
+			continue
+		var hs: Array = e.get("hora", [0, 24])
+		if not _condicao({"tipo": "hora_entre", "de": hs[0], "ate": hs[1]}, {}, {}):
+			continue
+		if int(e.get("estacao", -1)) >= 0 and Relogio.estacao() != int(e["estacao"]):
+			continue
+		if str(e.get("clima", "")) != "" and clima != str(e["clima"]):
+			continue
+		var eid := str(e["id"])
+		if Relogio.minutos - float(_ultimo_encontro.get(eid, -1e9)) < float(e.get("intervalo_h", 24.0)) * 60.0:
+			continue
+		if int(_encontros_hoje.get(eid, 0)) >= int(e.get("max_por_dia", 1)):
+			continue
+		if randf() > float(e.get("chance", 0.25)):
+			continue
+		cands.append(e)
+		soma += maxf(0.01, float(e.get("peso", 1.0)))
+	if cands.is_empty():
+		return ""
+	var sorte := randf() * soma
+	var escolhido: Dictionary = cands[0]
+	for e2: Dictionary in cands:
+		sorte -= maxf(0.01, float(e2.get("peso", 1.0)))
+		if sorte <= 0.0:
+			escolhido = e2
+			break
+	var eid2 := str(escolhido["id"])
+	_ultimo_encontro[eid2] = Relogio.minutos
+	_encontros_hoje[eid2] = int(_encontros_hoje.get(eid2, 0)) + 1
+	var ang := randf() * TAU
+	var onde_ev := pos + Vector3(cos(ang), 0, sin(ang)) * float(escolhido.get("distancia", 25.0))
+	onde_ev.y = m.altura(onde_ev.x, onde_ev.z)
+	disparar(str(escolhido["evento"]), {"sujeito": _id_jogador(), "posicao": onde_ev, "forcar": true, "encontro": eid2})
+	return eid2

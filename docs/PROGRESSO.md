@@ -42,10 +42,34 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 - Etapa 9 (eventos, missões e poderes globais) — em andamento. Parte A
   pronta: núcleo de eventos (autoload Eventos), missões por modelo com
   objetivos seguidos sozinhos, editor de eventos (seis perguntas, resumo,
-  validar, testar), editor de missões e log. Próximo: diretor de
-  acontecimentos e eventos emergentes, ondas/invasões, cenas, escala de
-  poder e cataclismos, dimensões, os 15 testes da IA.
+  validar, testar), editor de missões e log. Parte B pronta: mundo vivo
+  (caminhos de vida, descobertas, mestres, migração, rivalidade, vingança,
+  boatos, guerra e conquista entre reinos, região destruída), invasões em
+  ondas, cenas de câmera e diretor de encontros. Próximo: escala de poder e
+  cataclismos C01–C14, dimensões e portais, os 15 testes da IA.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 9 — o que existe (parte B: mundo vivo, invasões, cenas, diretor)
+
+- mundo/vida_mundo.gd (VidaMundo): passo diário para quem não está perto —
+  procurar trabalho, mudar de ofício, aposentar, caçador de recompensas,
+  treinar devagar, meditar e descobrir função da própria esfera, virar mestre
+  (5 funções da esfera e renome 300), largar o crime, migrar (reino infeliz
+  ou região destruída), rivalidade, vingança (família e amigos do morto),
+  boatos (o que aconteceu perto chega como boato).
+- mundo/sociedade.gd: incidentes entre reinos (crimes de gente de fora, fome
+  cobiçando o mais rico), guerra com relação ≤ -60, exércitos se gastando,
+  conquista de região (reino_em muda), paz; região destruída (3 desabamentos
+  no dia); tudo salvo.
+- Eventos: 13 gatilhos novos (descobrir, ofício, mestre, título, migrar,
+  rivalidade, vingança, guerra, conquista, paz, região destruída, ataque de
+  bando, fim de invasão); ação "ondas" (invasão salva no meio, sem duplicar,
+  retirada, vitória e derrota com eventos); ação "cena" (interface/
+  cena_evento.gd: câmera, faixas, texto, Esc pula, controle volta);
+  diretor() de encontros (Registro "encontros": lugar, bioma, hora, estação,
+  tempo, peso, chance, intervalo, limite por dia).
+- Editor de eventos: seção Encontros. Guardas enfrentam invasores.
+- Testes: testes/teste_mundo_vivo.gd (8). Roteiro: invasao.
 
 ## Etapa 9 — o que existe (parte A: eventos e missões)
 

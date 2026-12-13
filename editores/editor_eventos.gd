@@ -49,7 +49,7 @@ func _ready() -> void:
 	var topo := HBoxContainer.new()
 	v.add_child(topo)
 	var g := ButtonGroup.new()
-	for s: Array in [["eventos", "Eventos"], ["missoes", "Missões"], ["log", "Log e variáveis"]]:
+	for s: Array in [["eventos", "Eventos"], ["missoes", "Missões"], ["encontros", "Encontros"], ["log", "Log e variáveis"]]:
 		var b := Button.new()
 		b.text = s[1]
 		b.toggle_mode = true
@@ -82,7 +82,7 @@ func _ao_mudar(tipo: String, id: String) -> void:
 
 
 func _tipo() -> String:
-	return "eventos" if secao == "eventos" else "missoes"
+	return secao if secao in ["eventos", "missoes", "encontros"] else "eventos"
 
 
 func _carregar() -> void:
@@ -184,6 +184,9 @@ func _novo() -> void:
 	if tipo == "eventos":
 		d = {"id": Registro.novo_id("eventos", "evento"), "nome": "Novo evento", "ativo": true, "quando": {"gatilho": "entrar_area"}, "onde": {"tipo": "qualquer"},
 			"quem": {"tipo": "jogador"}, "condicoes": {"op": "E", "itens": []}, "acoes": [{"tipo": "mensagem", "texto": ""}], "depois": {"escopo": "uma_vez"}, "prioridade": 0, "chance": 1.0}
+	elif tipo == "encontros":
+		d = {"id": Registro.novo_id("encontros", "encontro"), "nome": "Novo encontro", "ativo": true, "evento": "", "onde": {"tipo": "qualquer"}, "hora": [0, 24],
+			"estacao": -1, "clima": "", "peso": 1.0, "chance": 0.25, "intervalo_h": 24.0, "max_por_dia": 1, "distancia": 25.0}
 	else:
 		d = {"id": Registro.novo_id("missoes", "missao"), "titulo": "Nova missão", "descricao": "", "objetivos": [{"tipo": "alcancar", "raio": 6.0}], "recompensa": {"ouro": 0}}
 	Comandos.executar("Novo", func() -> void: Registro.registrar(tipo, d, true), func() -> void: Registro.remover(tipo, str(d["id"])))
@@ -516,6 +519,9 @@ func _montar_dir() -> void:
 	if secao == "missoes":
 		_montar_missao()
 		return
+	if secao == "encontros":
+		_montar_encontro()
+		return
 	var ev := _ed
 	_resumo = RichTextLabel.new()
 	_resumo.bbcode_enabled = true
@@ -826,3 +832,67 @@ func _exportar() -> void:
 		var v := Eventos.validar(ev)
 		f.store_line("%s: %d erros, %d avisos — %s" % [ev["id"], (v["erros"] as Array).size(), (v["avisos"] as Array).size(), Eventos.resumo(ev)])
 	f.close()
+
+
+
+# ================================================================ encontros
+
+## Tabela de encontros do diretor: a cada hora do mundo, perto do jogador,
+## um encontro que vale (lugar, hora, estação, tempo, intervalo e limite) pode
+## disparar o evento dele, a uns tantos metros do jogador.
+func _montar_encontro() -> void:
+	var e := _ed
+	var l := Label.new()
+	l.text = "O diretor olha uma vez por hora do mundo. Cada encontro que vale agora entra no sorteio pelo peso; o escolhido dispara o evento dele perto do jogador."
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.modulate = Color(1, 1, 1, 0.7)
+	_dir.add_child(l)
+	_param(_dir, e, ["nome", "Nome", "texto", ""])
+	_param(_dir, e, ["ativo", "Ligado", "bool", true])
+	_param(_dir, e, ["evento", "Evento que dispara", "evento", ""])
+	_titulo(_dir, "Onde")
+	if not e.has("onde"):
+		e["onde"] = {"tipo": "qualquer"}
+	var o: Dictionary = e["onde"]
+	_opcao(_dir, [["qualquer", "Em qualquer lugar"], ["regiao", "Numa região"], ["bioma", "Num bioma"], ["area", "Num círculo"]], str(o.get("tipo", "qualquer")), func(x: String) -> void:
+		o["tipo"] = x
+		_gravar(true))
+	match str(o.get("tipo", "")):
+		"regiao": _param(_dir, o, ["regiao", "Região", "regiao", ""])
+		"bioma":
+			var bs: Array = Registro.todos("biomas").map(func(b: Dictionary) -> Array: return [str(b["id"]), str(b.get("nome", b["id"]))])
+			_opcao(_dir, bs, str(o.get("bioma", "")), func(x: String) -> void:
+				o["bioma"] = x
+				_gravar())
+		"area":
+			_param(_dir, o, ["centro", "Centro", "ponto", [0, 0, 0]])
+			_param(_dir, o, ["raio", "Raio (m)", "numero", 50.0])
+	_titulo(_dir, "Quando")
+	if not e.get("hora") is Array:
+		e["hora"] = [0, 24]
+	var hs: Array = e["hora"]
+	var hh := {"de": hs[0], "ate": hs[1]}
+	for par: Array in [["de", "Das (hora)"], ["ate", "Até (hora)"]]:
+		var h := HBoxContainer.new()
+		_rot(h, str(par[1])).custom_minimum_size = Vector2(230, 0)
+		var sp := SpinBox.new()
+		sp.max_value = 24
+		sp.value = float(hh[par[0]])
+		var idx := 0 if par[0] == "de" else 1
+		sp.value_changed.connect(func(x: float) -> void:
+			hs[idx] = x
+			_gravar())
+		h.add_child(sp)
+		_dir.add_child(h)
+	_param(_dir, e, ["estacao", "Estação (0 a 3; -1 = qualquer)", "numero", -1.0])
+	var cl: Array = [["", "Qualquer tempo"]]
+	cl.append_array(Clima.TIPOS.map(func(t: String) -> Array: return [t, Clima.NOMES.get(t, t)]))
+	_opcao(_dir, cl, str(e.get("clima", "")), func(x: String) -> void:
+		e["clima"] = x
+		_gravar())
+	_titulo(_dir, "Quanto")
+	_param(_dir, e, ["peso", "Peso no sorteio", "numero", 1.0])
+	_param(_dir, e, ["chance", "Chance por hora (0 a 1)", "numero", 0.25])
+	_param(_dir, e, ["intervalo_h", "Intervalo mínimo (horas)", "numero", 24.0])
+	_param(_dir, e, ["max_por_dia", "No máximo por dia", "numero", 1.0])
+	_param(_dir, e, ["distancia", "A quantos metros do jogador", "numero", 25.0])
