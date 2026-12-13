@@ -37,6 +37,10 @@ var _poder_neste := false
 var postura := 0.0
 var _t_postura := 99.0
 var _t_sem_luta := 0.0
+## Golpe de queda (1.5): pular e chutar desce de uma vez e bate em volta ao cair.
+var queda_ativa := false
+const QUEDA_ALTURA_MIN := 0.7
+const QUEDA_VELOCIDADE := 24.0
 
 
 func _init(p: Pessoa) -> void:
@@ -64,8 +68,51 @@ func soltar_ataque(mira: Vector3) -> void:
 
 ## Pede um golpe: "soco", "chute", "empurrao" ou "forte".
 func pedir(acao: String) -> void:
+	# o NPC que guardou a arma para uma magia pega a arma de novo para bater
+	# (o jogador escolhe na barra)
+	if pessoa.arma_recolhida and not pessoa.eh_jogador and acao in ["soco", "forte"] and not (pessoa.conjurador and pessoa.conjurador.conjurando()):
+		pessoa.arma_recolhida = false
 	_pedido = acao
 	_t_pedido = 0.35
+
+
+## Pular + chute: desce de uma vez. Precisa estar no ar, a um pouco do chão.
+func pedir_queda() -> bool:
+	if queda_ativa or pessoa.estado != "ar" or pessoa.is_on_floor():
+		return false
+	if pessoa.mundo:
+		var chao := pessoa.mundo.altura(pessoa.global_position.x, pessoa.global_position.z)
+		if pessoa.global_position.y - chao < QUEDA_ALTURA_MIN:
+			return false
+	if pessoa.atributos.estamina < 8.0:
+		return false
+	pessoa.gastar_estamina(14.0)
+	queda_ativa = true
+	pessoa.velocity.y = -QUEDA_VELOCIDADE
+	pessoa.velocity.x *= 0.4
+	pessoa.velocity.z *= 0.4
+	pessoa.corpo.tocar("chute_forte", 0.05, 1.6, true)
+	Sons.tocar_3d("chute", pessoa.global_position + Vector3(0, 1.2, 0), -4.0, 0.8)
+	Barramento.emitir("golpe_comecou", {"origem": pessoa.ficha.get("id", ""), "golpe": "queda", "posicao": pessoa.global_position})
+	return true
+
+
+## Chegou ao chão no golpe de queda: pancada em volta (mais forte quanto mais alto caiu).
+func impacto_queda(vel_queda: float) -> void:
+	if not queda_ativa:
+		return
+	queda_ativa = false
+	var forca := clampf(vel_queda / QUEDA_VELOCIDADE, 0.6, 1.6)
+	var antes := golpe
+	golpe = {"id": "queda", "nome": "Golpe de queda", "tipo": "chute", "dano": 16.0 * forca, "area": 2.2 + forca * 0.6,
+		"empurrao": 6.0 * forca, "alcance": 0.1, "angulo": 360, "efeito": "poeira_forte", "som": "chute", "forte": true, "atordoar": 0.25 * forca, "estrutural": 0.2}
+	_acertar_varios(0.0)
+	golpe = antes
+	VFX.poeira(pessoa.global_position, 2.0 + forca)
+	Sons.tocar_3d("queda", pessoa.global_position, -1.0, 0.7)
+	if pessoa.eh_jogador:
+		Barramento.emitir("tremor", {"posicao": pessoa.global_position, "forca": 0.45 * forca})
+	pessoa.corpo.tocar("aterrissar", 0.05, 1.4, true)
 
 
 func comecar_defesa() -> void:
@@ -113,7 +160,7 @@ func processar(dt: float) -> void:
 	else:
 		_t_sem_luta = 0.0
 	if pessoa.corpo is Corpo and pessoa.corpo.has_meta("arma_no"):
-		var quer := _t_sem_luta > 2.5
+		var quer := _t_sem_luta > 2.5 or pessoa.arma_recolhida
 		if quer != bool(pessoa.corpo.get_meta("arma_guardada", false)):
 			VisualEquipamento.guardar_arma(pessoa.corpo as Corpo, quer)
 	# segurando o ataque: o golpe forte da família
@@ -222,6 +269,7 @@ func _terminar(natural: bool) -> void:
 
 
 func cancelar() -> void:
+	queda_ativa = false
 	if not golpe.is_empty():
 		golpe = {}
 		t = 0.0

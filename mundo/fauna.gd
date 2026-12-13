@@ -73,6 +73,12 @@ func estado() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("fauna", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	_t -= delta
 	if _t > 0.0 or not ligada:
 		return

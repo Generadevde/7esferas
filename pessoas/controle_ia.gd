@@ -45,6 +45,12 @@ var _lod_k := 0
 
 
 func _physics_process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_physics_process_medido(delta)
+	Perfil.soma("ia_fisica", _perfil_t)
+
+
+func _physics_process_medido(delta: float) -> void:
 	if not ativo or pessoa == null or not pessoa.de_pe():
 		return
 	if pessoa.estado == "rendido":

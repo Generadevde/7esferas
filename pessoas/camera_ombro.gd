@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 		basis = Basis.from_euler(Vector3(arfagem, guinada, 0))
 		camera.position = Vector3(0, 0, -0.12)
 	else:
-		var foco := alvo.global_position + Vector3(0, 1.5 * esc, 0)
+		var foco := alvo.posicao_visual() + Vector3(0, 1.5 * esc, 0)
 		var quer_dist := (1.55 if mira else distancia) * maxf(esc, 0.7)
 		# dentro da armadura gigante a câmera sobe e se afasta para ver o gigante
 		var gig := ColossoMagia.de(alvo)

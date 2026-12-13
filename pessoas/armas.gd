@@ -37,6 +37,8 @@ static func familia(p: Pessoa) -> Dictionary:
 
 ## O que está na mão esquerda (escudo ou outra arma).
 static func arma_esquerda(p: Pessoa) -> Dictionary:
+	if p.arma_recolhida:
+		return {}
 	var eq: Dictionary = p.ficha.get("equip", {})
 	return Inventario.item(str(eq.get("mao_esquerda", ""))) if eq.has("mao_esquerda") else {}
 
@@ -44,6 +46,33 @@ static func arma_esquerda(p: Pessoa) -> Dictionary:
 static func tem_escudo(p: Pessoa) -> bool:
 	var e := arma_esquerda(p)
 	return not e.is_empty() and familia_do_item(e) == "escudo"
+
+
+## Mãos livres para magia com o que está equipado (sem contar se a arma foi
+## guardada): sem nada 2; arma de uma mão 1; de duas mãos 0; algo na mão
+## esquerda tira mais uma.
+static func maos_livres(p: Pessoa) -> int:
+	var eq: Dictionary = p.ficha.get("equip", {})
+	var livres := 2
+	var dir := Inventario.item(str(eq.get("arma", ""))) if eq.has("arma") else {}
+	if not dir.is_empty():
+		livres -= 2 if maos(dir) == "duas" else 1
+	if eq.has("mao_esquerda") and str(eq["mao_esquerda"]) != "":
+		livres -= 1
+	return maxi(0, livres)
+
+
+## Ajusta a arma para uma magia que pede `precisa` mãos: guarda a arma se
+## faltar mão; devolve true se guardou agora. Mesma regra para jogador e NPC.
+static func liberar_maos(p: Pessoa, precisa: int) -> bool:
+	if precisa <= maos_livres(p):
+		return false
+	if p.arma_recolhida:
+		return false
+	p.arma_recolhida = true
+	if p.corpo is Corpo:
+		VisualEquipamento.guardar_arma(p.corpo as Corpo, true)
+	return true
 
 
 ## "uma", "duas" ou "esquerda" (escudo). Item pode dizer; se não, a família diz.

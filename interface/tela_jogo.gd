@@ -87,28 +87,4 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _desenhar_moldura() -> void:
-	var c := _moldura
-	var r := Rect2(Vector2.ZERO, c.size)
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.055, 0.055, 0.07, 0.96)
-	s.border_color = Color("8c6a2c")
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(6)
-	s.shadow_color = Color(0, 0, 0, 0.5)
-	s.shadow_size = 18
-	c.draw_style_box(s, r)
-	c.draw_rect(r.grow(-6), Color("d8b36a", 0.75), false, 1.0)
-	var ouro := Color("e2c27a")
-	var esc := Color("3a2a0c")
-	for canto: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
-		Hud.losango(c, canto, 9.0, ouro, esc)
-	# título com fitas dos lados
-	var f := Config.fonte_titulo
-	var w := f.get_string_size(titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-	var cx := r.size.x * 0.5
-	c.draw_string(f, Vector2(cx - w * 0.5, 42), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("f0dca8"))
-	c.draw_line(Vector2(cx - w * 0.5 - 150, 33), Vector2(cx - w * 0.5 - 18, 33), Color("8c6a2c"), 1.5)
-	c.draw_line(Vector2(cx + w * 0.5 + 18, 33), Vector2(cx + w * 0.5 + 150, 33), Color("8c6a2c"), 1.5)
-	Hud.losango(c, Vector2(cx - w * 0.5 - 12, 33), 4.5, ouro, esc)
-	Hud.losango(c, Vector2(cx + w * 0.5 + 12, 33), 4.5, ouro, esc)
-	c.draw_line(Vector2(24, 56), Vector2(r.size.x - 24, 56), Color("8c6a2c", 0.6), 1.0)
+	TemaRpg.moldura(_moldura, Rect2(Vector2.ZERO, _moldura.size), titulo)

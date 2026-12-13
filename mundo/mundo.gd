@@ -306,21 +306,30 @@ func _atualizar_construcoes(tudo := false) -> void:
 	if alvo == null or not is_instance_valid(alvo) or not alvo.is_inside_tree() or construcoes == null:
 		return
 	var a := alvo.global_position
-	var fila: Array = []
-	for d: Dictionary in Registro.todos("construcoes"):
-		if not desta_dimensao(d):
+	# as montadas que ficaram longe: guarda (só as que estão de pé)
+	for n: Node in construcoes.get_children():
+		var c := n as Construcao
+		if c == null or c.simulacao or c.is_queued_for_deletion():
 			continue
-		var id := str(d["id"])
-		var p: Array = d.get("pos", [0, 0, 0])
-		var dist := Vector2(float(p[0]) - a.x, float(p[2]) - a.z).length()
-		var c := construcoes.get_node_or_null("C_" + id) as Construcao
-		if c:
-			if dist > RAIO_TIRAR and not c.simulacao:
-				_estado_construcoes[id] = c.estado_salvo()
-				construcoes.remove_child(c)
-				c.queue_free()
-		elif dist < RAIO_CONSTRUCOES:
-			fila.append([dist, id])
+		var pc := c.global_position
+		if Vector2(pc.x - a.x, pc.z - a.z).length() > RAIO_TIRAR:
+			var idc := str(c.def.get("id", ""))
+			_estado_construcoes[idc] = c.estado_salvo()
+			construcoes.remove_child(c)
+			c.queue_free()
+	# as que chegaram perto: só nas casas da grade em volta (1.5: antes olhava todas)
+	var fila: Array = []
+	var g := _grade_construcoes()
+	var ca := Vector2i(floori(a.x / CELULA_CONS), floori(a.z / CELULA_CONS))
+	var rc := ceili(RAIO_CONSTRUCOES / CELULA_CONS)
+	for gz in range(ca.y - rc, ca.y + rc + 1):
+		for gx in range(ca.x - rc, ca.x + rc + 1):
+			for d: Dictionary in g.get(Vector2i(gx, gz), []):
+				var id := str(d["id"])
+				var p: Array = d.get("pos", [0, 0, 0])
+				var dist := Vector2(float(p[0]) - a.x, float(p[2]) - a.z).length()
+				if dist < RAIO_CONSTRUCOES and construcoes.get_node_or_null("C_" + id) == null:
+					fila.append([dist, id])
 	fila.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
 	_cons_fila = fila.map(func(x: Array) -> String: return x[1])
 	if tudo:
@@ -328,7 +337,36 @@ func _atualizar_construcoes(tudo := false) -> void:
 			refazer_construcao(_cons_fila.pop_front(), true)
 
 
+## As construções desta dimensão numa grade de 128 m (refeita quando o Registro muda).
+const CELULA_CONS := 128.0
+var _grade_cons := {}
+var _grade_chave := ""
+
+
+func _grade_construcoes() -> Dictionary:
+	var chave := "%d/%s" % [Registro.versao, Mundo.dimensao]
+	if chave == _grade_chave:
+		return _grade_cons
+	_grade_cons = {}
+	for d: Dictionary in Registro.todos("construcoes"):
+		if not desta_dimensao(d):
+			continue
+		var p: Array = d.get("pos", [0, 0, 0])
+		var k := Vector2i(floori(float(p[0]) / CELULA_CONS), floori(float(p[2]) / CELULA_CONS))
+		if not _grade_cons.has(k):
+			_grade_cons[k] = []
+		(_grade_cons[k] as Array).append(d)
+	_grade_chave = chave
+	return _grade_cons
+
+
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("mundo", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if alvo == null or construcoes == null:
 		return
 	_cons_tempo -= delta

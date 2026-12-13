@@ -93,6 +93,12 @@ func calor_em(x: float, z: float) -> float:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("clima", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if mundo == null or mundo.dados == null:
 		return
 	var cam := get_viewport().get_camera_3d()

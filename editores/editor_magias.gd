@@ -499,6 +499,8 @@ func _props_ficha() -> void:
 	_campo_escolha("Raridade", "raridade", Magias.RARIDADES.keys(), Magias.RARIDADES.values())
 	_campo_escolha("Escala de poder", "escala", Magias.ESCALAS, Magias.ESCALAS.map(func(e: String) -> String: return Magias.NOMES_ESCALAS[e]))
 	_campo_escolha("Como se aprende", "aprender", Magias.APRENDER.keys(), Magias.APRENDER.values())
+	_campo_escolha("Mãos que ocupa", "maos", Magias.MAOS.keys(), Magias.MAOS.values(), -1,
+		"Com uma arma de uma mão dá para usar junto as magias de uma mão. Magia de duas mãos guarda a arma; a de nenhuma mão vai com qualquer arma. Pela regra: agora %s." % Magias.nome_maos(Magias.maos(_atual_def_sem_maos())))
 	_campo_bool("Quem nasce na esfera já sabe", "inicial")
 	_campo_numero("Custo (energia)", "custo", 0, 100000, 1)
 	_campo_numero("Recarga (s)", "recarga", 0, 3600, 0.1)
@@ -863,6 +865,13 @@ func _nome_opcao(o: String) -> String:
 
 func _alvo_dict(i: int) -> Dictionary:
 	return def if i < 0 else def["pecas"][i]
+
+
+## A magia sem o campo "maos" (para mostrar o que a regra das peças daria).
+func _atual_def_sem_maos() -> Dictionary:
+	var d := def.duplicate()
+	d.erase("maos")
+	return d
 
 
 func _campo_numero(nome: String, chave: String, mn: float, mx: float, passo: float, i := -1, dica := "") -> void:

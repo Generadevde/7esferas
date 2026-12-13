@@ -200,6 +200,12 @@ func peca_mudou(i: int) -> void:
 
 
 func _process(_dt: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(_dt)
+	Perfil.soma("construcoes", _perfil_t)
+
+
+func _process_medido(_dt: float) -> void:
 	if _sujo:
 		_juntar()
 		_nav = {}

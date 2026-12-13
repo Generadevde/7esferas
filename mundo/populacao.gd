@@ -19,7 +19,7 @@ const RAIO_ENTRAR := 110.0
 const RAIO_SAIR := 150.0
 const RAIO_REGIAO := 600.0
 ## O que muda numa pessoa e vai para o save (o resto vem da definição no editor).
-const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "barra",
+const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "atalhos", "atalho_sel", "magia_mao",
 	"nivel", "xp", "treino", "renome", "titulos", "companheiro_de", "profissao", "profissao_antes", "equip", "equip_estado", "aparencia_equip", "esconder", "inventario", "ouro", "fora_da_lei",
 	"grupo", "hostis", "acampamento", "casa", "faccao", "reputacao", "nascimento", "marcas", "estados", "sincronia",
 	"estoque_dia", "contratado_ate", "loja", "mestre", "cacador", "preso", "aposentado", "largou_dia", "reino", "reino_antes", "feitos",
@@ -31,8 +31,17 @@ var alvo: Node3D
 var vivos := {}             # id -> Pessoa
 var registros := {}         # id -> ficha atual (com o que mudou)
 var _t := 0.0
-var _min_antes := -1.0
+var _min_antes := -1.0   # (antes da 1.5; não usado)
 var _min_longe := -1.0
+## 1.5: a varredura dos registros (quem chega perto, quem está longe) anda um
+## pedaço por quadro, com tempo contado; antes era tudo de uma vez a cada meio
+## segundo e dava uma travada de 100 ms numa capital.
+var _ids: Array = []
+var _cursor := 0
+var _candidatos: Array = []
+var _contagem_nova := {}
+var _sim_min := {}          # id -> minuto da última simulação longe do corpo
+static var orcamento_varrer_ms := 1.5
 var contagem := {"perto": 0, "regiao": 0, "longe": 0}
 var _fila: Array = []        # [distância, id, posição] esperando corpo (mais perto primeiro)
 ## Quanto tempo de cada quadro pode ir para criar corpos (ms).
@@ -111,8 +120,15 @@ func estado() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("populacao", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	Orcamento.quadro()
 	_criar_da_fila()
+	_varrer(false)
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -120,7 +136,6 @@ func _process(delta: float) -> void:
 	if alvo == null or not is_instance_valid(alvo):
 		return
 	var centro := alvo.global_position
-	_regional()
 	# quem sai de perto vira registro; quem fica ganha o nível de detalhe pela distância
 	var ficam: Array = []
 	for id: String in vivos.keys():
@@ -146,21 +161,63 @@ func _process(delta: float) -> void:
 			var p0 := vivos[str(it0[1])] as Pessoa
 			Orcamento.uso_atual -= Orcamento.peso(p0)
 			_guardar(str(it0[1]), p0)
-	# quem chega perto ganha corpo (os mais perto primeiro), um pouco a cada quadro
-	var fila: Array = []
-	for id2: String in registros:
-		if vivos.has(id2):
+	# no teste e ao carregar, a varredura vai inteira de uma vez
+	if delta >= 0.5 or delta == 0.0:
+		_varrer(true)
+
+
+## Uma volta pelos registros, um pedaço por quadro (ou inteira, `tudo`): a
+## simulação de quem está sem corpo (na região a cada volta, longe de hora em
+## hora) e a lista de quem chegou perto e espera corpo (os mais perto primeiro).
+func _varrer(tudo: bool) -> void:
+	if alvo == null or not is_instance_valid(alvo):
+		return
+	if _cursor == 0 or _cursor >= _ids.size():
+		_ids = registros.keys()
+		_cursor = 0
+		_candidatos = []
+		_contagem_nova = {"perto": vivos.size(), "regiao": 0, "longe": 0}
+	var centro := alvo.global_position
+	var agora := Relogio.minutos
+	var h := Relogio.hora()
+	var dormindo := h >= 22.0 or h < 6.0
+	var t0 := Time.get_ticks_usec()
+	var limite := int(orcamento_varrer_ms * 1000.0)
+	while _cursor < _ids.size():
+		var id: String = _ids[_cursor]
+		_cursor += 1
+		if vivos.has(id) or not registros.has(id):
 			continue
-		var f: Dictionary = registros[id2]
+		var f: Dictionary = registros[id]
+		var pp: Array = f.get("posicao", [0, 0, 0])
+		var d0 := Vector2(float(pp[0]) - centro.x, float(pp[2]) - centro.z).length()
+		var longe := d0 > RAIO_REGIAO
+		_contagem_nova["longe" if longe else "regiao"] = int(_contagem_nova["longe" if longe else "regiao"]) + 1
 		if str(f.get("estado", "")) == "morto":
 			continue
-		var pos := posicao_esperada(f)
-		var d := pos.distance_to(centro)
-		if d < RAIO_ENTRAR:
-			fila.append([d, id2, pos])
-	fila.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-	_fila = fila
-	Orcamento.demanda = not fila.is_empty()
+		var ult := float(_sim_min.get(id, -1.0))
+		if ult < 0.0:
+			_sim_min[id] = agora
+		else:
+			var dm := clampf(agora - ult, 0.0, 1440.0)
+			if dm > 0.0 and (not longe or dm >= 60.0):
+				_simular_registro(f, dm, h, dormindo)
+				_sim_min[id] = agora
+		# perto do raio: onde deve estar agora (casa, trabalho)
+		if d0 < RAIO_ENTRAR + 250.0:
+			var pos := posicao_esperada(f)
+			var d := pos.distance_to(centro)
+			if d < RAIO_ENTRAR:
+				_candidatos.append([d, id, pos])
+		if not tudo and Time.get_ticks_usec() - t0 > limite:
+			return
+	# a volta acabou
+	_cursor = 0
+	_candidatos.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	_fila = _candidatos
+	_candidatos = []
+	contagem = _contagem_nova
+	Orcamento.demanda = not _fila.is_empty()
 	_criar_da_fila()
 
 
@@ -189,6 +246,7 @@ func _criar_da_fila() -> void:
 ## Cria todos os que estão na fila agora (testes, carregar o jogo).
 func encher_agora() -> void:
 	_t = 0.0
+	_cursor = 0
 	_process(0.0)
 	var antes := -1
 	while not _fila.is_empty() and _fila.size() != antes:
@@ -265,40 +323,11 @@ func _guardar(id: String, p: Pessoa) -> void:
 	p.queue_free()
 
 
-## Simulação simplificada de quem está longe: as necessidades seguem a hora
-## (de noite dorme, nas refeições come), sem corpo.
+## Simulação de quem está sem corpo, numa volta inteira agora (testes e
+## medição; no jogo ela anda em pedaços: _varrer).
 func _regional() -> void:
-	if _min_antes < 0.0:
-		_min_antes = Relogio.minutos
-		_min_longe = Relogio.minutos
-		return
-	var dm := clampf(Relogio.minutos - _min_antes, 0.0, 1440.0)
-	_min_antes = Relogio.minutos
-	if dm <= 0.0:
-		return
-	var dm_longe := clampf(Relogio.minutos - _min_longe, 0.0, 1440.0)
-	var hora_longe := dm_longe >= 60.0
-	if hora_longe:
-		_min_longe = Relogio.minutos
-	var centro := alvo.global_position if alvo and is_instance_valid(alvo) else Vector3.ZERO
-	var h := Relogio.hora()
-	var dormindo := h >= 22.0 or h < 6.0
-	contagem = {"perto": vivos.size(), "regiao": 0, "longe": 0}
-	for id: String in registros:
-		if vivos.has(id):
-			continue
-		var f: Dictionary = registros[id]
-		var pp: Array = f.get("posicao", [0, 0, 0])
-		var longe := Vector2(float(pp[0]) - centro.x, float(pp[2]) - centro.z).length() > RAIO_REGIAO
-		contagem["longe" if longe else "regiao"] = int(contagem["longe" if longe else "regiao"]) + 1
-		if str(f.get("estado", "")) == "morto":
-			continue
-		var dm_f := dm
-		if longe:
-			if not hora_longe:
-				continue
-			dm_f = dm_longe
-		_simular_registro(f, dm_f, h, dormindo)
+	_cursor = 0
+	_varrer(true)
 
 
 ## Um registro passa `dm` minutos: sono, companhia, lazer, fome e onde está.

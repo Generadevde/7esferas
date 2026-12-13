@@ -10,7 +10,7 @@ var _fila: Array = []
 var _t := 4.0
 var _t_perto := 0.0
 var _ouvintes := {}
-const EVENTOS := ["item_ganho", "magia_aprendida", "procurado", "mudou_dimensao", "chefe_fase", "titulo", "duelo", "reparou", "missao_fim"]
+const EVENTOS := ["derrota", "item_ganho", "magia_aprendida", "procurado", "mudou_dimensao", "chefe_fase", "titulo", "duelo", "reparou", "missao_fim"]
 
 
 func _init() -> void:
@@ -34,8 +34,8 @@ static func texto(id: String) -> String:
 	match id:
 		"comeco": return "%s %s %s %s para andar, o mouse para olhar. %s corre, %s pula." % [t.call("frente"), t.call("esquerda"), t.call("tras"), t.call("direita"), t.call("correr"), t.call("pular")]
 		"luta": return "Soco: %s · Chute: %s · Defender e aparar: %s · Esquivar: %s." % [t.call("soco"), t.call("chute"), t.call("defender"), t.call("esquivar")]
-		"magia": return "As magias ficam na barra de baixo: %s %s %s %s %s %s %s. %s abre todas. %s, %s e %s trocam a arma da mão (escolha no Inventário)." % [t.call("magia_1"), t.call("magia_2"), t.call("magia_3"), t.call("magia_4"), t.call("magia_q"), t.call("magia_e"), t.call("magia_r"), t.call("grimorio"), t.call("arma_1"), t.call("arma_2"), t.call("arma_3")]
-		"meditar": return "Meditando (%s) você descobre funções da sua esfera. A senha é a ordem das peças, completada com selos." % t.call("meditar")
+		"magia": return "A barra de baixo tem armas e magias (%s a %s, ou a rodinha). Escolha uma magia e lance com %s (segurar carrega). Arma de uma mão e magia de uma mão vão juntas. %s abre as magias; as armas se arrastam no Inventário (%s)." % [t.call("barra_1"), t.call("barra_10"), t.call("lancar_magia"), t.call("grimorio"), t.call("inventario")]
+		"meditar": return "Meditando (%s) você liga, em ordem, as peças que conhece: a ordem certa é a senha de uma magia da sua esfera. Peças novas se aprendem em livros (livreiro, baús)." % t.call("meditar")
 		"item": return "Pegou algo. %s abre o inventário; %s, a sua ficha." % [t.call("inventario"), t.call("personagem")]
 		"pessoa": return "%s perto de alguém para conversar, comerciar ou chamar para seguir você." % t.call("interagir")
 		"diario": return "%s abre o diário: missões, objetivos, a crônica do mundo e vidas passadas." % t.call("diario")
@@ -45,6 +45,7 @@ static func texto(id: String) -> String:
 		"chefe": return "Chefe: quando a vida dele cai, ele muda de fase. Fique atento aos avisos."
 		"titulo": return "Você ganhou um título. Ele aparece na ficha (%s) e as pessoas reagem a ele." % t.call("personagem")
 		"duelo": return "Duelo: quem cai primeiro perde; ninguém morre."
+		"derrotou": return "Quem cai na luta fica derrotado, não morto. Bata de novo para acabar com ele, ou deixe: ele se levanta fraco daqui a uns 3 minutos."
 		"reparo": return "Consertar gasta o material da peça (tora, pedra, palha…). Os moradores também consertam com o tempo."
 		"salvar": return "%s salva na hora; o jogo também salva sozinho. %s abre os editores." % [t.call("salvar_rapido"), t.call("editor")]
 	return ""
@@ -77,6 +78,9 @@ func _ao_evento(_d: Dictionary, nome: String) -> void:
 			if j and str(_d.get("alvo", "")) == str(j.ficha.get("id", "")):
 				_mostrar("titulo")
 		"duelo": _mostrar("duelo")
+		"derrota":
+			if j and str(_d.get("origem", "")) in [str(j.ficha.get("id", "")), "jogador"]:
+				_mostrar("derrotou")
 		"reparou": _mostrar("reparo")
 		"missao_fim": _mostrar("diario")
 

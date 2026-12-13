@@ -411,6 +411,12 @@ func _alvo_bate(o: Dictionary, alvo_id: String) -> bool:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("missoes", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	_t -= delta
 	if _t > 0.0 or jogador == null or not is_instance_valid(jogador):
 		return

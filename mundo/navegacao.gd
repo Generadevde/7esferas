@@ -120,6 +120,9 @@ static func caminho(m: Mundo, a: Vector3, b: Vector3) -> Array:
 	var mx := Vector2(maxf(a.x, b.x), maxf(a.z, b.z)) + Vector2(MARGEM, MARGEM)
 	var w := mini(int(ceil((mx.x - mn.x) / CELULA)), MAX_CELULAS)
 	var h := mini(int(ceil((mx.y - mn.y) / CELULA)), MAX_CELULAS)
+	# 1.5: só as construções que tocam a área da busca (numa capital são centenas)
+	var area := Rect2(mn, Vector2(w, h) * CELULA)
+	var perto: Array = pegadas(m).filter(func(r: Rect2) -> bool: return r.intersects(area))
 	var cel := func(p: Vector3) -> Vector2i: return Vector2i(clampi(int((p.x - mn.x) / CELULA), 0, w - 1), clampi(int((p.z - mn.y) / CELULA), 0, h - 1))
 	var centro := func(c: Vector2i) -> Vector2: return mn + (Vector2(c) + Vector2(0.5, 0.5)) * CELULA
 	var ini: Vector2i = cel.call(a)
@@ -127,25 +130,21 @@ static func caminho(m: Mundo, a: Vector3, b: Vector3) -> Array:
 	var livre := {}
 	var eh_livre := func(c: Vector2i) -> bool:
 		if not livre.has(c):
-			livre[c] = c == ini or c == fim or not bloqueado(m, centro.call(c), livres)
+			livre[c] = c == ini or c == fim or not _bloqueado_em(m, centro.call(c), perto, livres)
 		return livre[c]
-	# A* com 8 vizinhos
-	var aberto: Array = [ini]
+	# A* com 8 vizinhos (fila de prioridade: a busca grande não trava o quadro)
+	var fila: Array = []
+	_empilhar(fila, Vector2(ini - fim).length(), ini)
 	var g := {ini: 0.0}
 	var veio := {}
+	var fechado := {}
 	var visto := 0
-	while not aberto.is_empty() and visto < w * h:
+	while not fila.is_empty() and visto < w * h:
+		var atual: Vector2i = _tirar(fila)
+		if fechado.has(atual):
+			continue
+		fechado[atual] = true
 		visto += 1
-		var melhor_i := 0
-		var melhor_f := INF
-		for i in aberto.size():
-			var c: Vector2i = aberto[i]
-			var f := float(g[c]) + Vector2(c - fim).length()
-			if f < melhor_f:
-				melhor_f = f
-				melhor_i = i
-		var atual: Vector2i = aberto[melhor_i]
-		aberto.remove_at(melhor_i)
 		if atual == fim:
 			break
 		for dx in [-1, 0, 1]:
@@ -153,7 +152,7 @@ static func caminho(m: Mundo, a: Vector3, b: Vector3) -> Array:
 				if dx == 0 and dy == 0:
 					continue
 				var v := atual + Vector2i(dx, dy)
-				if v.x < 0 or v.y < 0 or v.x >= w or v.y >= h or not eh_livre.call(v):
+				if v.x < 0 or v.y < 0 or v.x >= w or v.y >= h or fechado.has(v) or not eh_livre.call(v):
 					continue
 				# diagonal só se as duas laterais estão livres (não corta quina)
 				if dx != 0 and dy != 0 and (not eh_livre.call(atual + Vector2i(dx, 0)) or not eh_livre.call(atual + Vector2i(0, dy))):
@@ -162,8 +161,7 @@ static func caminho(m: Mundo, a: Vector3, b: Vector3) -> Array:
 				if not g.has(v) or ng < float(g[v]):
 					g[v] = ng
 					veio[v] = atual
-					if not aberto.has(v):
-						aberto.append(v)
+					_empilhar(fila, ng + Vector2(v - fim).length(), v)
 	if not veio.has(fim):
 		return []
 	var cels: Array = [fim]
@@ -181,3 +179,56 @@ static func caminho(m: Mundo, a: Vector3, b: Vector3) -> Array:
 			ancora = ultimo
 		ultimo = p3
 	return pts.filter(func(p: Vector3) -> bool: return p.distance_to(a) > 0.5)
+
+
+## O mesmo que `bloqueado`, mas olhando só as pegadas já separadas.
+static func _bloqueado_em(m: Mundo, p: Vector2, rects: Array, livres: Array) -> bool:
+	for r: Rect2 in rects:
+		if r.has_point(p) and not livres.any(func(x: Rect2) -> bool: return x.has_point(p)):
+			return true
+	for b: Dictionary in InstanciaMagia.barreiras:
+		if str(b.get("tipo", "")) != "parede" or float(b.get("vida", 0.0)) <= 0.0:
+			continue
+		var c: Vector3 = b["centro"]
+		var nrm: Vector3 = b.get("normal", Vector3.FORWARD)
+		var lado := Vector2(-nrm.z, nrm.x)
+		var rel := p - Vector2(c.x, c.z)
+		if absf(rel.dot(lado)) <= float(b.get("largura", 4.0)) * 0.5 + 0.4 and absf(rel.dot(Vector2(nrm.x, nrm.z))) <= 0.7:
+			return true
+	if m.nivel_agua(p.x, p.y) - m.altura(p.x, p.y) > 1.1 and not na_ponte(p):
+		return true
+	return false
+
+
+# fila de prioridade (heap binário de [custo, célula])
+static func _empilhar(fila: Array, f: float, c: Vector2i) -> void:
+	fila.append([f, c])
+	var i := fila.size() - 1
+	while i > 0:
+		var pai := (i - 1) >> 1
+		if float(fila[pai][0]) <= f:
+			break
+		fila[i] = fila[pai]
+		i = pai
+	fila[i] = [f, c]
+
+
+static func _tirar(fila: Array) -> Vector2i:
+	var topo: Vector2i = fila[0][1]
+	var ultimo: Array = fila.pop_back()
+	if fila.is_empty():
+		return topo
+	var i := 0
+	var n := fila.size()
+	while true:
+		var e := i * 2 + 1
+		if e >= n:
+			break
+		var d := e + 1
+		var menor := d if d < n and float(fila[d][0]) < float(fila[e][0]) else e
+		if float(fila[menor][0]) >= float(ultimo[0]):
+			break
+		fila[i] = fila[menor]
+		i = menor
+	fila[i] = ultimo
+	return topo

@@ -30,11 +30,12 @@ Radeon 680M.
 | --- | --- |
 | Andar | W A S D |
 | Correr / pular / esquivar | Shift / Espaço / Ctrl |
-| Soco / chute / empurrão | botão esquerdo / botão direito / G |
+| Ataque (arma ou soco; segurar = forte) | botão esquerdo |
+| Lançar a magia que está na mão (segurar carrega) | botão direito |
+| Chute / empurrão | Q / G (pular e chutar: golpe de queda) |
 | Defender e aparar | C |
 | Mira de precisão | botão do meio ou Alt |
-| Magias da barra | 1 2 3 4 5 6 7 |
-| Armas nos atalhos (escolha no Inventário) | Q E R |
+| Barra de armas e magias | 1 a 0, ou a rodinha do mouse |
 | Construir (depois trabalhe na obra com F) | N |
 | Poções | Z X |
 | Interagir, conversar, pegar, consertar, atravessar portal | F |
@@ -60,8 +61,9 @@ novo em Configurações → Acessibilidade.
    nenhuma missão está sendo seguida.
 3. Converse (F) com quem estiver perto: as quatro opções são conversar,
    negócios, juntos e despedir-se.
-4. Medite (T) para descobrir funções da sua esfera. A ordem das peças de
-   cada magia é a senha da meditação.
+4. Medite (T) para descobrir funções da sua esfera: ligue, em ordem, as
+   peças que você conhece; a ordem certa é a senha da magia. Peças novas
+   se aprendem em livros (livreiro, mercador arcano, baús).
 
 ## O jogo, em poucas linhas
 
@@ -72,6 +74,13 @@ novo em Configurações → Acessibilidade.
 - **Magia**: cada magia é uma sequência de peças (condensar, lançar,
   explodir, feixe, onda, campo, barreira, marcar, tempo, portal…). Jogador
   e NPC usam o mesmo executor. Marcas são efeitos que ficam na pessoa.
+- **Barra (1.5)**: armas e magias juntas, de 1 a 0; a rodinha passa por
+  todas. Escolher uma arma põe na mão; escolher uma magia põe a magia na
+  mão (o botão direito lança). Arma de uma mão e magia de uma mão vão
+  juntas; magia de duas mãos guarda a arma; magia de nenhuma mão vai com
+  qualquer arma. Cada magia diz quantas mãos pede (no editor de magias).
+- **Livros (1.5)**: livro de peça ensina uma peça; tomo ensina a magia
+  inteira. Só quem é da esfera do livro consegue ler.
 - **Sincronia**: duas pessoas da mesma esfera, com afinidade, lutam juntas e
   ficam muito mais fortes.
 - **Mundo vivo**: as pessoas trabalham, treinam, meditam, migram, viram

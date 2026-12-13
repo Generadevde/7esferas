@@ -69,13 +69,18 @@ func teste_procura_trabalho_e_vira_soldado() -> void:
 func teste_meditando_descobre_da_propria_esfera_e_vira_mestre() -> void:
 	var m := _mundo()
 	var f := _ficha(m, "t_monge", {"profissao": "sacerdote", "esfera": "energia", "magias": [], "atributos_base": {"percepcao": 40.0},
-		"personalidade": {"curiosidade": 1.0}})
+		"personalidade": {"curiosidade": 1.0}, "pecas_conhecidas": Conhecimento.pecas_da_esfera("energia")})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2
 	for i in 400:
 		VidaMundo._meditar(f, f["personalidade"], rng)
 	var magias: Array = f["magias"]
 	r.checar(magias.size() >= 3, "descobriu funções com o tempo (%d)" % magias.size())
+	# sem as peças, não junta nada (1.5)
+	var g := {"id": "t_monge_2", "esfera": "energia", "magias": [], "pecas_conhecidas": [], "profissao": "sacerdote", "atributos_base": {"percepcao": 40.0}}
+	for i2 in 400:
+		VidaMundo._meditar(g, {"curiosidade": 1.0}, rng)
+	r.igual((g["magias"] as Array).size(), 0, "sem saber as peças, não descobre")
 	r.checar(magias.all(func(id: String) -> bool: return str(Registro.obter("magias", id).get("esfera", "")) == "energia"), "só da própria esfera")
 	f["renome"] = 400.0
 	while (f["magias"] as Array).size() < 5:

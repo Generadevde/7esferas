@@ -104,6 +104,12 @@ var _lod_k := 0
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("mentes", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if pessoa == null or not pessoa.viva():
 		return
 	if pessoa.detalhe > 0:
@@ -709,7 +715,7 @@ func _ao_chegar() -> void:
 			pessoa.corpo.tocar("sentar", 0.4)
 		"pegar_item":
 			var b: Variant = get_meta("bolsa", null)
-			if b is ItemNoChao and is_instance_valid(b) and (b as ItemNoChao).global_position.distance_to(pessoa.global_position) < 2.5:
+			if is_instance_valid(b) and b is ItemNoChao and (b as ItemNoChao).global_position.distance_to(pessoa.global_position) < 2.5:
 				pessoa.corpo.tocar("pegar", 0.15)
 				(b as ItemNoChao).pegar(pessoa)
 				Barramento.emitir("npc_pegou", {"alvo": _id(), "posicao": pessoa.global_position})
@@ -847,11 +853,13 @@ func _deitar() -> void:
 	# o corpo deita em cima da cama; a cápsula fica do lado
 	var local := pessoa.global_transform.affine_inverse() * (t.origin + Vector3(0, 0.55, 0))
 	pessoa.corpo.position = local
+	pessoa.set_meta("corpo_fixo", true)
 	pessoa.corpo.tocar("deitado_levantar", 0.2, 0.0, true)
 
 
 func _sair_da_pose() -> void:
 	if _deitado and pessoa.corpo:
+		pessoa.remove_meta("corpo_fixo")
 		pessoa.corpo.position = Vector3.ZERO
 		pessoa.corpo.anim.speed_scale = 1.0
 		_deitado = false

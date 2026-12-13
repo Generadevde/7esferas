@@ -43,6 +43,12 @@ func _exit_tree() -> void:
 
 
 func _process(_d: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(_d)
+	Perfil.soma("capim", _perfil_t)
+
+
+func _process_medido(_d: float) -> void:
 	if _tarefa >= 0 and WorkerThreadPool.is_task_completed(_tarefa):
 		WorkerThreadPool.wait_for_task_completion(_tarefa)
 		_tarefa = -1

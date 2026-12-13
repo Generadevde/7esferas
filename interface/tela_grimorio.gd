@@ -1,9 +1,9 @@
 class_name TelaGrimorio
 extends TelaJogo
 ## Magias (tecla K): as que a pessoa conhece, a ficha de cada uma (o que faz,
-## custo, recarga, dano, alcance, escala e as peças) e a barra 1 2 3 4 5 6 7.
-## Escolha uma magia e clique num espaço da barra para pôr ela lá; botão
-## direito tira. Na arena de testes dá para ver e aprender todas.
+## custo, recarga, dano, alcance, escala, mãos e as peças) e a barra de baixo
+## (1 a 0, armas e magias juntas). Arraste a magia para a barra (ou escolha e
+## clique no espaço); botão direito tira. Na arena dá para ver e aprender todas.
 
 var jogador: Pessoa
 var arena := false
@@ -82,7 +82,7 @@ func montar() -> void:
 	dir.add_child(_aprender)
 	# barra
 	var dica := Label.new()
-	dica.text = "Escolha uma magia e clique num espaço da barra. Botão direito tira."
+	dica.text = "Arraste uma magia para a barra (ou escolha e clique no espaço). Botão direito tira. As armas se põem no Inventário."
 	dica.add_theme_color_override("font_color", Color(0.7, 0.66, 0.58))
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	raiz.add_child(dica)
@@ -90,13 +90,23 @@ func montar() -> void:
 	barra.alignment = BoxContainer.ALIGNMENT_CENTER
 	barra.add_theme_constant_override("separation", 8)
 	raiz.add_child(barra)
-	for i in Conjurador.SLOTS:
-		var s := SlotHud.new()
-		s.custom_minimum_size = Vector2(62, 62)
-		s.tecla = Config.nome_tecla(Hud.SLOTS[i])
-		s.tecla_no_canto = true
-		s.mouse_filter = Control.MOUSE_FILTER_STOP
-		s.gui_input.connect(_clique_slot.bind(i))
+	for i in BarraRapida.TAM:
+		var s := CelulaItem.new()
+		s.custom_minimum_size = Vector2(60, 60)
+		s.tecla = Config.nome_tecla("barra_%d" % (i + 1))
+		var idx := i
+		s.ao_clicar = func(botao: int, _duplo: bool) -> void: _clique_slot(botao, idx)
+		s.aceita = func(dado: Variant) -> bool: return dado is Dictionary and str(dado.get("de", "")) in ["magia", "barra"]
+		s.ao_soltar = func(dado: Variant) -> void:
+			if str(dado["de"]) == "magia":
+				BarraRapida.por(jogador.ficha, idx, "magia", str(dado["id"]))
+			else:
+				var a := BarraRapida.lista(jogador.ficha)
+				var tmp: Variant = a[int(dado["i"])]
+				a[int(dado["i"])] = a[idx]
+				a[idx] = tmp
+			Sons.tocar("clique")
+			_atualizar_barra()
 		barra.add_child(s)
 		_slots.append(s)
 	_preencher()
@@ -171,12 +181,26 @@ func _preencher() -> void:
 
 
 func _atualizar_barra() -> void:
+	var f := jogador.ficha
 	for i in _slots.size():
-		var s: SlotHud = _slots[i]
-		var id := jogador.conjurador.id_do_slot(i)
-		s.magia = Registro.obter("magias", id) if id != "" else {}
-		s.vazio = id == ""
-		s.cor = Config.cor_esfera(str(s.magia.get("esfera", "")))
+		var s: CelulaItem = _slots[i]
+		var e := BarraRapida.entrada(f, i)
+		s.magia = {}
+		s.mudar_item("")
+		s.dado_arrasto = null
+		s.cor_borda = Config.tema_cores()["borda"].darkened(0.5)
+		s.tooltip_text = ""
+		if str(e["tipo"]) == "magia":
+			s.magia = Registro.obter("magias", str(e["id"]))
+			s.cor_borda = Config.cor_esfera(str(s.magia.get("esfera", "")))
+			s.tooltip_text = str(s.magia.get("nome", ""))
+		elif str(e["tipo"]) == "arma":
+			s.mudar_item(str(e["id"]))
+			s.cor_borda = Config.tema_cores()["borda"]
+			s.tooltip_text = str(Inventario.item(str(e["id"])).get("nome", ""))
+		if str(e["tipo"]) != "":
+			s.dado_arrasto = {"de": "barra", "i": i}
+		s.queue_redraw()
 
 
 func _mostrar(id: String) -> void:
@@ -211,11 +235,11 @@ func _mostrar(id: String) -> void:
 	var dano := Magias.dano_estimado(def)
 	if dano > 0:
 		t += "[color=#c9a54a]Dano[/color] ~%d (com o seu fluxo e a maestria: ~%d)\n" % [int(dano), int(dano * pow(maxf(jogador.atributos.valor("fluxo"), 0.5) / 10.0, 0.7) * Maestria.mult_forca(jogador.ficha, id))]
-	t += "[color=#c9a54a]Alcance[/color] %d m    [color=#c9a54a]Escala[/color] %s\n" % [int(Magias.alcance(def)), Magias.NOMES_ESCALAS.get(def["escala"], "")]
+	t += "[color=#c9a54a]Alcance[/color] %d m    [color=#c9a54a]Escala[/color] %s    [color=#c9a54a]Mãos[/color] %s\n" % [int(Magias.alcance(def)), Magias.NOMES_ESCALAS.get(def["escala"], ""), Magias.nome_maos(Magias.maos(def))]
 	var tc := Magias.tempo_conjurar(def)
 	if tc > 0.0:
 		var nf := _fases(def)
-		t += "[color=#c9a54a]Conjurar[/color] %.1f s%s\n" % [tc, (" (segure a tecla: %d fases, cada uma mais forte)" % nf) if nf >= 2 else (" (segure a tecla para carregar mais)" if _carregavel(def) else "")]
+		t += "[color=#c9a54a]Conjurar[/color] %.1f s%s\n" % [tc, (" (segure o botão direito: %d fases, cada uma mais forte)" % nf) if nf >= 2 else (" (segure o botão direito para carregar mais)" if _carregavel(def) else "")]
 	if not jogador.conjurador.conhece(id):
 		t += "\n[color=#e08a7a]Você não conhece esta magia.[/color]"
 	_detalhe.text = t
@@ -236,15 +260,11 @@ func _carregavel(def: Dictionary) -> bool:
 	return false
 
 
-func _clique_slot(e: InputEvent, i: int) -> void:
-	if not (e is InputEventMouseButton and e.pressed):
-		return
-	var b := e as InputEventMouseButton
-	if b.button_index == MOUSE_BUTTON_RIGHT:
-		jogador.conjurador.por_na_barra(i, "")
-	elif b.button_index == MOUSE_BUTTON_LEFT and _sel != "" and jogador.conjurador.conhece(_sel):
-		jogador.conjurador.por_na_barra(i, _sel)
-		(_slots[i] as SlotHud).piscar()
+func _clique_slot(botao: int, i: int) -> void:
+	if botao == 2:
+		BarraRapida.tirar(jogador.ficha, i)
+	elif _sel != "" and jogador.conjurador.conhece(_sel):
+		BarraRapida.por(jogador.ficha, i, "magia", _sel)
 	Sons.tocar("clique")
 	_atualizar_barra()
 
@@ -256,6 +276,18 @@ class CartaoMagia extends Button:
 	func _init() -> void:
 		custom_minimum_size = Vector2(0, 52)
 		focus_mode = Control.FOCUS_NONE
+
+	func _get_drag_data(_p: Vector2) -> Variant:
+		if not conhecida:
+			return null
+		var c := CelulaItem.new()
+		c.magia = def
+		c.size = Vector2(52, 52)
+		c.position = Vector2(-26, -26)
+		var raiz := Control.new()
+		raiz.add_child(c)
+		set_drag_preview(raiz)
+		return {"de": "magia", "id": str(def.get("id", ""))}
 
 	func _draw() -> void:
 		var cor := Config.cor_esfera(str(def.get("esfera", "")))

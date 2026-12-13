@@ -5,6 +5,14 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 
 ## Estado atual
 
+**13/12/2026 — Versão 1.5** (pedidos dele de 13/12, docs/CHANGELOG.md):
+barra única de armas e magias com a rodinha, magia na mão no botão direito,
+mãos por magia, golpe de queda, inventário com desenhos e arrastar,
+meditação como mesa de ligar peças com livros de peça e tomos (só da
+esfera), mapa com as terras das esferas, derrotado fica 3 minutos no chão,
+três temas de RPG (esperando ele escolher qual fica como padrão), corpo
+suave e as travadas grandes tiradas (ferramentas/roteiros/desempenho15.gd).
+
 **13/12/2026 — Plano 100 concluído** (docs/PLANO_100.md, com a revisão final
 e as notas novas: média 96). Feito nesse dia, além das 18 partes: Q, E e R
 viraram atalhos de arma (magias em 1 a 7), 29 músicas CC0 por momento

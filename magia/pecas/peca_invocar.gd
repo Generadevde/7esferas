@@ -54,6 +54,8 @@ func comecar() -> void:
 			f.erase("marcas")
 			f.erase("magias")
 			f.erase("barra")
+			f.erase("atalhos")
+			f.erase("magia_mao")
 			f.erase("atributos")
 			f["nome"] = ("Ilusão de " if forma == "ilusao" else "Cópia de ") + str(pe.ficha.get("nome", ""))
 		else:

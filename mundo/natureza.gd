@@ -51,6 +51,12 @@ func _exit_tree() -> void:
 
 
 func _process(_d: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(_d)
+	Perfil.soma("natureza", _perfil_t)
+
+
+func _process_medido(_d: float) -> void:
 	_receber()
 	if alvo == null:
 		return

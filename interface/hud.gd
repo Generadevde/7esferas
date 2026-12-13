@@ -5,9 +5,9 @@ extends Control
 ## barras de vida e energia (refinadas) e estamina (menor), fome em coxinhas,
 ## e os objetivos; em cima no meio, a bússola; em cima à direita, o dia, a
 ## estação e a hora com sol ou lua, e o minimapa redondo (M abre o mapa);
-## embaixo, a barra de magias, os atalhos (I B K M) e o emblema da esfera (T).
+## embaixo, a barra de armas e magias (1 a 0, a rodinha passa), os atalhos
+## (I B K M) e o emblema da esfera (T).
 
-const SLOTS := ["magia_1", "magia_2", "magia_3", "magia_4", "magia_q", "magia_e", "magia_r"]
 const COR_VIDA := Color("d8434a")
 const COR_ENERGIA := Color("3f86e8")
 const COR_ESTAMINA := Color("e0b43a")
@@ -21,7 +21,6 @@ var mundo: Mundo
 var camera: CameraOmbro
 var slots: Array = []
 var pocoes: Array = []
-var armas_slots: Array = []   # atalhos de arma (Q e E)
 var aviso: Label
 var _tex := {}
 var _t_aviso := 0.0
@@ -57,6 +56,8 @@ func tex(nome: String) -> Texture2D:
 
 
 func _ready() -> void:
+	# trocou o tema nas Opções: tudo do HUD se desenha de novo
+	Config.mudou.connect(_redesenhar_tudo)
 	_sobre = _camada()
 	_sobre.draw.connect(_desenhar_sobre)
 	_montar_retrato()
@@ -205,8 +206,8 @@ static func ancorar(c: Control, ancora: Vector2, pos: Vector2, tam: Vector2) -> 
 # ---------------------------------------------------------------- barra de magias
 
 func _montar_barra_magias() -> void:
-	var n := SLOTS.size()
-	var lado := 58
+	var n := BarraRapida.TAM
+	var lado := 54
 	var esp := 6
 	var largura := n * lado + (n - 1) * esp + 28
 	var base := Control.new()
@@ -216,7 +217,7 @@ func _montar_barra_magias() -> void:
 	add_child(base)
 	for i in n:
 		var s := SlotHud.new()
-		s.tecla = Config.nome_tecla(SLOTS[i])
+		s.tecla = Config.nome_tecla("barra_%d" % (i + 1))
 		s.tecla_no_canto = true
 		s.position = Vector2(14 + i * (lado + esp), 13)
 		s.size = Vector2(lado, lado)
@@ -230,29 +231,11 @@ func _montar_barra_magias() -> void:
 		ancorar(s2, Vector2(0.5, 1), Vector2(largura * 0.5 + 18 + i * 60, -lado - 28), Vector2(50, 50))
 		add_child(s2)
 		pocoes.append(s2)
-	# atalhos de arma (Q E R), depois das poções (do lado esquerdo não cabe:
-	# lá ficam os losangos dos atalhos)
-	for i3 in Inventario.ATALHOS_ARMA:
-		var s3 := SlotHud.new()
-		s3.tecla = Config.nome_tecla(["arma_1", "arma_2", "arma_3"][i3])
-		ancorar(s3, Vector2(0.5, 1), Vector2(largura * 0.5 + 18 + 2 * 60 + 14 + i3 * 54, -lado - 28), Vector2(48, 48))
-		add_child(s3)
-		armas_slots.append(s3)
 
 
 ## Moldura dourada com cantos (barra de magias, painéis).
 func _moldura_ornada(c: Control, r: Rect2) -> void:
-	var fundo := StyleBoxFlat.new()
-	fundo.bg_color = Color(0.05, 0.05, 0.065, 0.82)
-	fundo.border_color = Color("8c6a2c")
-	fundo.set_border_width_all(2)
-	fundo.set_corner_radius_all(4)
-	c.draw_style_box(fundo, r)
-	c.draw_rect(r.grow(-4), Color("d8b36a"), false, 1.0)
-	for canto: Vector2 in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
-		losango(c, canto, 7.0, Color("e2c27a"), Color("4a3410"))
-	losango(c, Vector2(r.get_center().x, r.position.y), 6.0, Color("e2c27a"), Color("4a3410"))
-	losango(c, Vector2(r.get_center().x, r.end.y), 6.0, Color("e2c27a"), Color("4a3410"))
+	TemaRpg.moldura_hud(c, r)
 
 
 static func losango(c: CanvasItem, p: Vector2, t: float, cor: Color, borda: Color) -> void:
@@ -314,7 +297,7 @@ func _desenhar_status() -> void:
 	c.draw_colored_polygon(band, cor_esf.darkened(0.45))
 	var band2 := band.duplicate()
 	band2.append(band[0])
-	c.draw_polyline(band2, Color("d8b36a"), 2.0, true)
+	c.draw_polyline(band2, TemaRpg.cor("acento"), 2.0, true)
 	var em := tex("emblema_" + esfera)
 	if em:
 		c.draw_texture_rect(em, Rect2(bx - 15, by + 8, 30, 30), false)
@@ -322,14 +305,14 @@ func _desenhar_status() -> void:
 	c.draw_circle(centro, 58, Color(0, 0, 0, 0.55))
 	for i in 8:
 		var a := i * TAU / 8.0 + TAU / 16.0
-		losango(c, centro + Vector2(cos(a), sin(a)) * 56, 6.0 if i % 2 == 0 else 4.0, Color("d8b36a"), Color("3a2a0c"))
-	c.draw_circle(centro, 51, Color("6e5220"))
-	c.draw_arc(centro, 51, 0, TAU, 64, Color("e8c880"), 2.5, true)
+		losango(c, centro + Vector2(cos(a), sin(a)) * 56, 6.0 if i % 2 == 0 else 4.0, TemaRpg.cor("acento"), TemaRpg.cor("contorno"))
+	c.draw_circle(centro, 51, TemaRpg.cor("acento_escuro"))
+	c.draw_arc(centro, 51, 0, TAU, 64, TemaRpg.cor("acento_claro"), 2.5, true)
 	c.draw_circle(centro, 47, Color("1a1c22"))
 	var rt := _ret_vp.get_texture()
 	if rt:
 		c.draw_texture_rect(rt, Rect2(centro - Vector2(46, 46), Vector2(92, 92)), false)
-	c.draw_arc(centro, 47, 0, TAU, 64, Color("3a2a0c"), 2.0, true)
+	c.draw_arc(centro, 47, 0, TAU, 64, TemaRpg.cor("contorno"), 2.0, true)
 	c.draw_arc(centro, 44, 0, TAU, 64, cor_esf, 1.5, true)
 	# nível
 	var nv := "Nv. %d" % int(pessoa.ficha.get("nivel", 1))
@@ -337,7 +320,7 @@ func _desenhar_status() -> void:
 	var nr := Rect2(centro.x - 32, centro.y + 40, 64, 22)
 	var placa := StyleBoxFlat.new()
 	placa.bg_color = Color("2a2010")
-	placa.border_color = Color("d8b36a")
+	placa.border_color = TemaRpg.cor("acento")
 	placa.set_border_width_all(2)
 	placa.set_corner_radius_all(5)
 	c.draw_style_box(placa, nr)
@@ -355,7 +338,7 @@ func _desenhar_status() -> void:
 	# experiência (fiozinho dourado)
 	var xp := float(pessoa.ficha.get("xp", 0.0)) / maxf(float(Evolucao.xp_para(int(pessoa.ficha.get("nivel", 1)))), 1.0)
 	c.draw_rect(Rect2(160, 116, 180, 3), Color(0, 0, 0, 0.6))
-	c.draw_rect(Rect2(160, 116, 180 * clampf(xp, 0.0, 1.0), 3), Color("e8c880"))
+	c.draw_rect(Rect2(160, 116, 180 * clampf(xp, 0.0, 1.0), 3), TemaRpg.cor("acento_claro"))
 	# fome: 5 coxinhas
 	var fome := float(pessoa.ficha.get("fome", 100.0))
 	for i in 5:
@@ -398,7 +381,7 @@ func _barra(pos: Vector2, tam: Vector2, chave: String, v: float, m: float, cor: 
 	var x0 := pos.x
 	var y0 := pos.y
 	var y1 := pos.y + tam.y
-	c.draw_colored_polygon(_inclinada(x0 - 2, x0 + tam.x + 2, y0 - 2, y1 + 2, inc), Color("8c6a2c"))
+	c.draw_colored_polygon(_inclinada(x0 - 2, x0 + tam.x + 2, y0 - 2, y1 + 2, inc), TemaRpg.cor("acento_escuro"))
 	c.draw_colored_polygon(_inclinada(x0, x0 + tam.x, y0, y1, inc), Color(0.04, 0.035, 0.04, 0.92))
 	var la := tam.x * float(_atraso[chave])
 	if la > 1.0:
@@ -410,7 +393,7 @@ func _barra(pos: Vector2, tam: Vector2, chave: String, v: float, m: float, cor: 
 		c.draw_line(Vector2(x0 + 2, y0 + 3), Vector2(x0 + l + inc - 2, y0 + 3), Color(1, 1, 1, 0.35), 1.0)
 	var borda := _inclinada(x0, x0 + tam.x, y0, y1, inc)
 	borda.append(borda[0])
-	c.draw_polyline(borda, Color("e8c880"), 1.2, true)
+	c.draw_polyline(borda, TemaRpg.cor("acento_claro"), 1.2, true)
 	var t := tex(icone)
 	if t:
 		var s := tam.y + 12
@@ -453,7 +436,7 @@ func _desenhar_objetivos() -> void:
 	var alto := 36.0 + objs.size() * 26.0 + (24.0 if desc != "" and objs.is_empty() else 0.0)
 	var g := PackedColorArray([Color(0, 0, 0, 0.7), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.7)])
 	c.draw_polygon(PackedVector2Array([Vector2(14, y), Vector2(380, y), Vector2(380, y + alto), Vector2(14, y + alto)]), g)
-	c.draw_line(Vector2(14, y + 30), Vector2(300, y + 30), Color("8c6a2c"), 1.0)
+	c.draw_line(Vector2(14, y + 30), Vector2(300, y + 30), TemaRpg.cor("acento_escuro"), 1.0)
 	var ex := tex("exclamacao")
 	if ex:
 		c.draw_texture_rect(ex, Rect2(18, y + 2, 26, 26), false)
@@ -502,8 +485,8 @@ func _desenhar_bussola() -> void:
 	c.draw_polygon(PackedVector2Array([Vector2(x0, y), Vector2(m1, y), Vector2(m1, y + alto), Vector2(x0, y + alto)]), PackedColorArray([cla, esc, esc, cla]))
 	c.draw_rect(Rect2(m1, y, m2 - m1, alto), esc)
 	c.draw_polygon(PackedVector2Array([Vector2(m2, y), Vector2(x1, y), Vector2(x1, y + alto), Vector2(m2, y + alto)]), PackedColorArray([esc, cla, cla, esc]))
-	c.draw_line(Vector2(m1 - 60, y), Vector2(m2 + 60, y), Color("8c6a2c"), 1.0)
-	c.draw_line(Vector2(m1 - 60, y + alto), Vector2(m2 + 60, y + alto), Color("8c6a2c"), 1.0)
+	c.draw_line(Vector2(m1 - 60, y), Vector2(m2 + 60, y), TemaRpg.cor("acento_escuro"), 1.0)
+	c.draw_line(Vector2(m1 - 60, y + alto), Vector2(m2 + 60, y + alto), TemaRpg.cor("acento_escuro"), 1.0)
 	# rumo da câmera: 0 = norte (-z), cresce para o leste (+x)
 	var rumo := fposmod(rad_to_deg(-camera.guinada), 360.0)
 	var px_grau := largura / 180.0
@@ -519,7 +502,7 @@ func _desenhar_bussola() -> void:
 			var t: String = nomes[grau]
 			var tam := 18 if t.length() == 1 else 14
 			var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
-			var cor := Color("f6d98a") if t == "N" else Color("efe6cf")
+			var cor := TemaRpg.cor("acento_claro") if t == "N" else Color("efe6cf")
 			c.draw_string(f, Vector2(x - w * 0.5, y + 21), t, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color(cor, a))
 		else:
 			c.draw_line(Vector2(x, y + 9), Vector2(x, y + 21), Color(1, 1, 1, a * 0.5), 1.0)
@@ -530,8 +513,8 @@ func _desenhar_bussola() -> void:
 		var d2 := wrapf(ang - rumo, -180.0, 180.0)
 		if absf(d2) < 90.0:
 			losango(c, Vector2(cx + d2 * px_grau, y + alto + 2), 5.0, Color("f0c050"), Color.BLACK)
-	losango(c, Vector2(cx, y), 6.0, Color("e2c27a"), Color("3a2a0c"))
-	losango(c, Vector2(cx, y + alto), 6.0, Color("e2c27a"), Color("3a2a0c"))
+	losango(c, Vector2(cx, y), 6.0, TemaRpg.cor("acento_claro"), TemaRpg.cor("contorno"))
+	losango(c, Vector2(cx, y + alto), 6.0, TemaRpg.cor("acento_claro"), TemaRpg.cor("contorno"))
 
 
 func _desenhar_dia() -> void:
@@ -539,13 +522,13 @@ func _desenhar_dia() -> void:
 	var r := Rect2(size.x - 458, 14, 210, 54)
 	var s := StyleBoxFlat.new()
 	s.bg_color = Color(0.05, 0.05, 0.065, 0.8)
-	s.border_color = Color("8c6a2c")
+	s.border_color = TemaRpg.cor("acento_escuro")
 	s.set_border_width_all(2)
 	s.set_corner_radius_all(4)
 	c.draw_style_box(s, r)
-	c.draw_rect(r.grow(-4), Color("d8b36a", 0.6), false, 1.0)
-	losango(c, Vector2(r.position.x, r.get_center().y), 6.0, Color("e2c27a"), Color("3a2a0c"))
-	losango(c, Vector2(r.end.x, r.get_center().y), 6.0, Color("e2c27a"), Color("3a2a0c"))
+	c.draw_rect(r.grow(-4), Color(TemaRpg.cor("acento"), 0.6), false, 1.0)
+	losango(c, Vector2(r.position.x, r.get_center().y), 6.0, TemaRpg.cor("acento_claro"), TemaRpg.cor("contorno"))
+	losango(c, Vector2(r.end.x, r.get_center().y), 6.0, TemaRpg.cor("acento_claro"), TemaRpg.cor("contorno"))
 	var t := tex("sol" if Relogio.claridade() > 0.3 else "lua")
 	if t:
 		c.draw_texture_rect(t, Rect2(r.position.x + 10, r.position.y + 7, 40, 40), false)
@@ -564,8 +547,8 @@ func _desenhar_minimapa() -> void:
 	var raio := 92.0
 	var centro := Vector2(size.x - 124, 140)
 	c.draw_circle(centro, raio + 10, Color(0, 0, 0, 0.5))
-	c.draw_circle(centro, raio + 6, Color("6e5220"))
-	c.draw_arc(centro, raio + 6, 0, TAU, 96, Color("e8c880"), 2.0, true)
+	c.draw_circle(centro, raio + 6, TemaRpg.cor("acento_escuro"))
+	c.draw_arc(centro, raio + 6, 0, TAU, 96, TemaRpg.cor("acento_claro"), 2.0, true)
 	var rt := _mapa_vp.get_texture()
 	if rt:
 		var pts := PackedVector2Array()
@@ -576,14 +559,14 @@ func _desenhar_minimapa() -> void:
 			pts.append(centro + d * raio)
 			uvs.append(Vector2(0.5, 0.5) + d * 0.5)
 		c.draw_colored_polygon(pts, Color.WHITE, uvs, rt)
-	c.draw_arc(centro, raio, 0, TAU, 96, Color("3a2a0c"), 3.0, true)
+	c.draw_arc(centro, raio, 0, TAU, 96, TemaRpg.cor("contorno"), 3.0, true)
 	c.draw_arc(centro, raio - 3, 0, TAU, 96, Color(0, 0, 0, 0.35), 5.0, true)
 	for i in 4:
 		var a2 := i * TAU / 4.0
-		losango(c, centro + Vector2(cos(a2), sin(a2)) * (raio + 6), 7.0, Color("e2c27a"), Color("3a2a0c"))
+		losango(c, centro + Vector2(cos(a2), sin(a2)) * (raio + 6), 7.0, TemaRpg.cor("acento_claro"), TemaRpg.cor("contorno"))
 	var f := Config.fonte_titulo
 	c.draw_string_outline(f, centro + Vector2(-6, -raio + 20), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0, 0, 0, 0.8))
-	c.draw_string(f, centro + Vector2(-6, -raio + 20), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("f6d98a"))
+	c.draw_string(f, centro + Vector2(-6, -raio + 20), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, TemaRpg.cor("acento_claro"))
 	# pessoas por perto e missões (na borda, quando longe)
 	var escala_m := 2.0 * raio / zoom_mapa
 	for n: Node in get_tree().get_nodes_in_group("pessoas"):
@@ -612,11 +595,11 @@ func _desenhar_minimapa() -> void:
 	for i in 2:
 		var bc := Vector2(size.x - 236, 138 + i * 34)
 		c.draw_circle(bc, 13, Color(0.05, 0.05, 0.065, 0.85))
-		c.draw_arc(bc, 13, 0, TAU, 24, Color("d8b36a"), 1.5, true)
+		c.draw_arc(bc, 13, 0, TAU, 24, TemaRpg.cor("acento"), 1.5, true)
 	var mr := Rect2(size.x - 206, 190, 32, 32)
 	var s := StyleBoxFlat.new()
 	s.bg_color = Color(0.05, 0.05, 0.065, 0.85)
-	s.border_color = Color("d8b36a")
+	s.border_color = TemaRpg.cor("acento")
 	s.set_border_width_all(2)
 	s.set_corner_radius_all(4)
 	c.draw_style_box(s, mr)
@@ -633,53 +616,63 @@ func _desenhar_minimapa() -> void:
 
 # ---------------------------------------------------------------- por quadro
 
-## Barra de magias: ícone, recarga e se dá para pagar.
+## A barra: armas e magias, a recarga, se dá para pagar e o que está na mão
+## (arma com contorno dourado, magia com contorno da cor da esfera).
 func _atualizar_slots() -> void:
 	var c := pessoa.conjurador
 	if c == null:
 		return
+	var f := pessoa.ficha
+	var eq: Dictionary = f.get("equip", {})
+	var mm := BarraRapida.magia_na_mao(pessoa)
+	var sel := BarraRapida.selecionado(f)
 	for i in slots.size():
 		var s: SlotHud = slots[i]
-		var id := c.id_do_slot(i)
-		if id == "":
-			s.magia = {}
-			s.vazio = true
-			s.recarga = 0.0
-			s.tooltip_text = ""
-			continue
-		var def := Registro.obter("magias", id)
-		s.magia = def
-		s.vazio = def.is_empty()
-		s.cor = Config.cor_esfera(str(def.get("esfera", "")))
-		s.recarga = c.recarga(id)
-		s.modulate = Color(1, 1, 1) if pessoa.atributos.energia >= float(def.get("custo", 0.0)) else Color(1, 0.75, 0.75)
-
-
-## Atalhos Q, E e R: a arma de cada um (com contorno claro quando está na mão).
-func _atualizar_armas() -> void:
-	var eq: Dictionary = pessoa.ficha.get("equip", {})
-	for i in armas_slots.size():
-		var s: SlotHud = armas_slots[i]
-		var id := Inventario.atalho_arma(pessoa.ficha, i)
-		var tem := id != "" and (Inventario.quantos(pessoa.ficha, id) > 0 or str(eq.get("arma", "")) == id)
-		s.vazio = not tem
-		if not tem:
-			s.desenho = Callable()
-			s.tooltip_text = ""
-			continue
-		var d := Inventario.item(id)
-		var na_mao := str(eq.get("arma", "")) == id
-		s.cor = Color.html(str(d.get("cor", "9a9a9a"))) if Color.html_is_valid(str(d.get("cor", ""))) else Color("9a9a9a")
-		s.tooltip_text = str(d.get("nome", id))
-		var fam := Armas.familia_do_item(d)
-		s.desenho = func(c: Control) -> void: desenhar_arma(c, fam, na_mao)
+		var e := BarraRapida.entrada(f, i)
+		var id := str(e["id"])
+		s.escolhido = i == sel
+		s.na_mao = ""
+		s.desenho = Callable()
+		s.magia = {}
+		s.recarga = 0.0
+		s.modulate = Color.WHITE
+		match str(e["tipo"]):
+			"magia":
+				var def := Registro.obter("magias", id)
+				s.magia = def
+				s.vazio = def.is_empty() or not c.conhece(id)
+				s.cor = Config.cor_esfera(str(def.get("esfera", "")))
+				s.recarga = c.recarga(id)
+				s.na_mao = "magia" if id == mm else ""
+				s.tooltip_text = str(def.get("nome", id))
+				if pessoa.atributos.energia < float(def.get("custo", 0.0)):
+					s.modulate = Color(1, 0.75, 0.75)
+			"arma":
+				var tem := Inventario.quantos(f, id) > 0 or str(eq.get("arma", "")) == id
+				var d := Inventario.item(id)
+				var na_mao := str(eq.get("arma", "")) == id and not pessoa.arma_recolhida
+				s.vazio = not tem
+				s.cor = Color.html(str(d.get("cor", "9a9a9a"))) if Color.html_is_valid(str(d.get("cor", ""))) else Color("9a9a9a")
+				s.na_mao = "arma" if na_mao else ""
+				s.tooltip_text = str(d.get("nome", id))
+				var fam := Armas.familia_do_item(d)
+				var icone_item := IconesItens.de(id)
+				if icone_item:
+					s.desenho = func(cc: Control) -> void: cc.draw_texture_rect(icone_item, Rect2(Vector2.ZERO, cc.size).grow(-5), false, Color(1, 1, 1, 1.0 if tem else 0.35))
+				else:
+					s.desenho = func(cc: Control) -> void: desenhar_arma(cc, fam, na_mao)
+				if not tem:
+					s.modulate = Color(1, 1, 1, 0.5)
+			_:
+				s.vazio = true
+				s.tooltip_text = ""
 
 
 ## Desenho simples da arma no espaço (pela família): cabo e lâmina, cabeça
 ## do machado ou martelo, arco… Em ouro quando está na mão.
 static func desenhar_arma(c: Control, fam: String, na_mao: bool) -> void:
 	var w := c.size.x
-	var cor := Color("f1dba0") if na_mao else Color(0.85, 0.85, 0.88)
+	var cor := TemaRpg.cor("acento_claro") if na_mao else Color(0.85, 0.85, 0.88)
 	var a := Vector2(w * 0.25, w * 0.78)
 	var b := Vector2(w * 0.75, w * 0.22)
 	match fam:
@@ -711,6 +704,7 @@ func _atualizar_rapidos() -> void:
 		var s: SlotHud = pocoes[i]
 		var id := Consumo.rapido(pessoa, i)
 		if id == "":
+			s.desenho = Callable()
 			s.vazio = true
 			s.quantidade = -1
 			s.tooltip_text = ""
@@ -718,6 +712,8 @@ func _atualizar_rapidos() -> void:
 		var d := Inventario.item(id)
 		s.vazio = false
 		s.cor = Color.html(str(d.get("cor", "aaaaaa")))
+		var ic := IconesItens.de(id)
+		s.desenho = (func(cc: Control) -> void: cc.draw_texture_rect(ic, Rect2(Vector2.ZERO, cc.size).grow(-9), false)) if ic else Callable()
 		s.quantidade = Inventario.quantos(pessoa.ficha, id)
 		s.tooltip_text = str(d.get("nome", id))
 		s.recarga = clampf(float(pessoa.uso_atual.get("t", 0.0)) / maxf(0.01, float(pessoa.uso_atual.get("dur", 1.0))), 0.0, 1.0) if str(pessoa.uso_atual.get("id", "")) == id else 0.0
@@ -729,20 +725,26 @@ func _ao_negar(d: Dictionary) -> void:
 	var i := int(d.get("slot", -1))
 	if i >= 0 and i < slots.size():
 		(slots[i] as SlotHud).negar()
-	if str(d.get("motivo", "")) == "vazio":
-		avisar("Nenhuma magia aqui (%s abre as magias)" % Config.nome_tecla("grimorio"), 1.6)
+	if str(d.get("motivo", "")) in ["vazio", "sem_magia"]:
+		avisar("Nenhuma magia na mão: escolha uma na barra (1 a 0 ou a rodinha). %s abre as magias." % Config.nome_tecla("grimorio"), 2.2)
 
 
 func _ao_lancar(d: Dictionary) -> void:
 	if pessoa == null or str(d.get("origem", "")) != str(pessoa.ficha.get("id", "")):
 		return
-	var c := pessoa.conjurador
-	for i in slots.size():
-		if c.id_do_slot(i) == str(d.get("magia", "")):
-			(slots[i] as SlotHud).piscar()
+	var i := BarraRapida.espaco_da_magia(pessoa.ficha, str(d.get("magia", "")))
+	if i >= 0 and i < slots.size():
+		(slots[i] as SlotHud).piscar()
+
+
+func _redesenhar_tudo() -> void:
+	for n: Node in find_children("*", "CanvasItem", true, false):
+		(n as CanvasItem).queue_redraw()
 
 
 func _exit_tree() -> void:
+	if Config.mudou.is_connected(_redesenhar_tudo):
+		Config.mudou.disconnect(_redesenhar_tudo)
 	Barramento.parar("magia_negada", _ao_negar)
 	Barramento.parar("magia_lancada", _ao_lancar)
 
@@ -754,13 +756,18 @@ func avisar(texto: String, seg := 2.5) -> void:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("hud", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if pessoa == null:
 		return
 	if _retrato_sujo:
 		_atualizar_retrato()
 	_atualizar_slots()
 	_atualizar_rapidos()
-	_atualizar_armas()
 	_t_mapa -= delta
 	if _t_mapa <= 0.0:
 		_t_mapa = 0.12
@@ -816,7 +823,7 @@ func _desenhar_sobre() -> void:
 		c.draw_string_outline(f, p + Vector2(-tw * 0.5, -9), nome_t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, a))
 		c.draw_string(f, p + Vector2(-tw * 0.5, -9), nome_t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 0.92, 0.85, a) if hostil else Color(0.85, 0.95, 1, a))
 		var r := Rect2(p.x - w * 0.5, p.y - 3, w, 7)
-		c.draw_rect(r.grow(1.5), Color("8c6a2c", 0.9 * a))
+		c.draw_rect(r.grow(1.5), Color(TemaRpg.cor("acento_escuro"), 0.9 * a))
 		c.draw_rect(r, Color(0, 0, 0, 0.8 * a))
 		var frac := clampf(o.atributos.vida / maxf(o.atributos.valor("vida_max"), 1.0), 0.0, 1.0)
 		c.draw_rect(Rect2(r.position, Vector2(w * frac, 7)), Color(COR_VIDA, a) if hostil else Color(0.5, 0.8, 0.5, a))

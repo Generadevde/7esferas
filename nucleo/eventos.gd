@@ -350,6 +350,12 @@ func disparar(id: String, ctx := {}) -> bool:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("eventos", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if not ligado:
 		return
 	_reservas.clear()

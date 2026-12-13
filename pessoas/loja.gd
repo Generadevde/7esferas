@@ -87,8 +87,35 @@ static func preparar_f(f: Dictionary) -> void:
 			f["produziu"] = int(f.get("produziu", 0)) + mini(por_vez, falta)
 			falta -= por_vez
 			minutos -= float(rec.get("minutos", 30))
+	_por_livros(f, m)
 	if Inventario.ouro(f) < int(m.get("caixa", 50)):
 		f["ouro"] = int(m.get("caixa", 50))
+
+
+## Livros à venda (1.5): o livreiro e o mercador arcano têm "livros" no modelo;
+## a cada dia completam com livros de peça e tomos, mais da esfera do reino
+## da loja (às vezes de outra: dá para comprar e revender).
+static func _por_livros(f: Dictionary, m: Dictionary) -> void:
+	var n := int(m.get("livros", 0))
+	if n <= 0:
+		return
+	var tem := 0
+	for e: Dictionary in Inventario.lista(f):
+		if str(Inventario.item(str(e["id"])).get("gerado", "")) == "livros":
+			tem += int(e.get("qtd", 1))
+	if tem >= n:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([str(f.get("id", "")), Relogio.dia()])
+	var esf := str(Registro.obter("reinos", str(f.get("reino", ""))).get("esfera", f.get("esfera", "")))
+	var pecas: Array = Loot.itens_do_filtro({"etiqueta": "livro_" + esf}) if esf != "" else []
+	var tomos: Array = Loot.itens_do_filtro({"etiqueta": "tomo_" + esf}) if esf != "" else []
+	var outros: Array = Loot.itens_do_filtro({"etiqueta": "livro_peca"})
+	for k in n - tem:
+		var de: Array = tomos if rng.randf() < 0.3 and not tomos.is_empty() else (pecas if rng.randf() < 0.8 and not pecas.is_empty() else outros)
+		if de.is_empty():
+			continue
+		Inventario.dar(f, str(de[rng.randi() % de.size()]), 1)
 
 
 ## A receita que faz este item (a primeira; desmontar não conta).

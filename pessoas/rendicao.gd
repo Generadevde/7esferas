@@ -8,6 +8,7 @@ extends RefCounted
 const PADRAO := {
 	"render_vida": 0.25,            # abaixo disto (parte da vida) a pessoa pensa em se render ou fugir
 	"rendido_seg": 90.0,            # quanto tempo fica rendida se ninguém decide
+	"derrotado_seg": 180.0,         # derrotado fica no chão (1.5: era 25 s); se ninguém terminar, levanta fraco
 	"raio_rendido": 15.0,           # o vencedor se afasta disto: a pessoa fica livre
 	"pedir_alcance": 12.0,          # até onde dá para pedir rendição
 	"pedir_espera": 20.0,           # depois de recusar, quanto tempo até aceitar ouvir de novo

@@ -24,7 +24,7 @@ const PULO := 6.6
 const CUSTO_CORRER := 11.0      # estamina por segundo
 const CUSTO_ESQUIVA := 20.0
 const CUSTO_PULO := 6.0
-const TEMPO_CAIDO := 25.0       # derrotado fica no chão; se ninguém terminar, levanta
+const TEMPO_CAIDO := 25.0       # o jogador derrotado fica no chão isto; o NPC, "derrotado_seg" (regras da luta)
 
 ## Ficha: id, nome, sexo, esfera, nascimento, nível, xp, aparência, treino…
 var ficha: Dictionary = {}
@@ -62,6 +62,9 @@ var invencivel := false
 var no_chao_antes := true
 var ultimo_agressor: Node = null
 var em_combate := 0.0              # segundos desde a última troca de golpes
+## A arma foi guardada para as mãos ficarem livres para uma magia (1.5):
+## os golpes saem sem arma até a pessoa pegar a arma de novo.
+var arma_recolhida := false
 var _t_estado := 0.0
 var _dur_estado := 0.0
 var _t_passo := 0.0
@@ -329,6 +332,13 @@ func trecho_rastro(seg: float) -> Array:
 
 
 func _physics_process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_physics_process_medido(delta)
+	Perfil.soma("pessoas_fisica", _perfil_t)
+
+
+func _physics_process_medido(delta: float) -> void:
+	_vis_ticks += 1
 	if detalhe > 0:
 		if em_combate > 0.0 or estado not in ["normal", "ar", "meditando"]:
 			definir_detalhe(0)
@@ -375,12 +385,69 @@ func _physics_process(delta: float) -> void:
 				_mover_simples(dt)
 			else:
 				_mover_normal(dt)
+	_registrar_visual()
 	_regenerar(dt)
 	_fome(dt)
 	Consumo.processar(self, dt)
 	_nao_afundar()
 	_pedido_pulo = false
 	_pedido_esquiva = false
+
+
+# ---------------------------------------------------------------- corpo suave (1.5)
+## A física anda a 60 passos por segundo (e, longe, a cada 2 ou 3 passos); a
+## tela pode desenhar em outro ritmo. Sem isto o corpo anda aos trancos. O
+## corpo que se vê fica entre a posição do passo anterior e a do último,
+## pela fração de tempo até o próximo passo (um passo de atraso, invisível).
+var _vis_ant := Vector3.ZERO
+var _vis_cur := Vector3.ZERO
+var _vis_ticks := 0
+var _vis_passo := 1
+var _vis_ok := false
+## Liga e desliga para todo mundo (testes comparam com e sem).
+static var corpo_suave := true
+
+
+func _registrar_visual() -> void:
+	_vis_ant = _vis_cur if _vis_ok else global_position
+	_vis_cur = global_position
+	_vis_passo = maxi(1, _vis_ticks)
+	_vis_ticks = 0
+	_vis_ok = true
+	# pulo grande (teleporte, portal, carregar): não escorrega pelo caminho
+	if _vis_ant.distance_squared_to(_vis_cur) > 16.0:
+		_vis_ant = _vis_cur
+
+
+## Onde o corpo aparece agora (a câmera segue isto).
+func posicao_visual() -> Vector3:
+	if corpo and is_instance_valid(corpo) and _vis_ok and corpo_suave:
+		return corpo.global_position
+	return global_position
+
+
+func _process(_d: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(_d)
+	Perfil.soma("pessoas", _perfil_t)
+
+
+func _process_medido(_d: float) -> void:
+	if not corpo_suave or not _vis_ok or corpo == null or not is_instance_valid(corpo):
+		return
+	if has_meta("corpo_fixo"):
+		return
+	if estado == "montado" or (_vis_ant == _vis_cur and _vis_cur == global_position):
+		if corpo.position != Vector3.ZERO:
+			corpo.position = Vector3.ZERO
+		return
+	var f := (float(_vis_ticks) + Engine.get_physics_interpolation_fraction()) / float(_vis_passo)
+	var alvo_vis := _vis_ant.lerp(_vis_cur, clampf(f, 0.0, 1.0))
+	# o quanto o corpo fica para trás de onde a física está agora
+	var atras := alvo_vis - global_position
+	if atras.length_squared() > 4.0:
+		atras = Vector3.ZERO
+	corpo.position = global_basis.inverse() * atras
 
 
 const DEGRAU := 0.7
@@ -523,6 +590,10 @@ func _mover_normal(dt: float) -> void:
 	_subir_degrau()
 	var agora_chao := is_on_floor()
 	if agora_chao and not no_chao_antes:
+		# golpe de queda: a pancada no chão (e sem dano de queda para quem bateu)
+		if luta and luta.queda_ativa:
+			luta.impacto_queda(_vel_queda)
+			_vel_queda = minf(_vel_queda, 7.0)
 		if _vel_queda > 7.0:
 			corpo.tocar("aterrissar", 0.05, 1.6, true)
 			Sons.tocar_3d("queda", global_position, -4.0)
@@ -721,7 +792,7 @@ func _mover_atordoado(dt: float) -> void:
 
 func _mover_caido(dt: float) -> void:
 	_mover_morto(dt)
-	if _t_estado >= TEMPO_CAIDO:
+	if _t_estado >= (Rendicao.n("derrotado_seg") if not eh_jogador else TEMPO_CAIDO):
 		_levantar()
 
 

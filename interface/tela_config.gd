@@ -197,6 +197,22 @@ func _aba_acessibilidade() -> Control:
 		a["escala_interface"] = x
 		get_tree().root.content_scale_factor = x)
 	_caixa(v, "Dicas do tutorial na hora certa", bool(a.get("dicas", true)), func(b: bool) -> void: a["dicas"] = b)
+	# o tema das janelas e do HUD (1.5)
+	var ht := HBoxContainer.new()
+	var lt := Label.new()
+	lt.text = "Tema das janelas e do HUD"
+	lt.custom_minimum_size = Vector2(260, 0)
+	ht.add_child(lt)
+	var ot := OptionButton.new()
+	var ids: Array = Config.TEMAS.keys()
+	for k in ids.size():
+		ot.add_item(str(Config.TEMAS[ids[k]]["nome"]), k)
+	ot.selected = maxi(0, ids.find(str(Config.aparencia.get("tema", "classico"))))
+	ot.item_selected.connect(func(k: int) -> void:
+		Config.aplicar_tema(str(ids[k]))
+		Config.salvar())
+	ht.add_child(ot)
+	v.add_child(ht)
 	var de_novo := Button.new()
 	de_novo.text = "Mostrar as dicas de novo"
 	de_novo.pressed.connect(func() -> void:

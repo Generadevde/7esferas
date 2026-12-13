@@ -83,11 +83,37 @@ static func partes(forma: String) -> Array:
 		"luvas":
 			return [{"forma": "caixa", "tam": [0.09, 0.05, 0.16], "pos": [-0.07, 0.025, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.09, 0.05, 0.16], "pos": [0.07, 0.025, 0], "mat": "base"}]
 		"calca":
-			return [{"forma": "caixa", "tam": [0.34, 0.04, 0.5], "pos": [0, 0.02, 0], "mat": "base"}]
+			return [{"forma": "caixa", "tam": [0.3, 0.1, 0.06], "pos": [0, 0.5, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.13, 0.46, 0.06], "pos": [-0.08, 0.23, 0], "mat": "base", "rot": [0, 0, -3]},
+				{"forma": "caixa", "tam": [0.13, 0.46, 0.06], "pos": [0.08, 0.23, 0], "mat": "base", "rot": [0, 0, 3]}]
 		"cinto":
 			return [{"forma": "caixa", "tam": [0.36, 0.02, 0.05], "pos": [0, 0.01, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.05, 0.025, 0.06], "pos": [0, 0.013, 0], "mat": "ferro"}]
 		"ombreira":
 			return [{"forma": "cilindro", "raio": 0.1, "alt": 0.06, "pos": [-0.13, 0, 0], "lados": 7, "mat": "base"}, {"forma": "cilindro", "raio": 0.1, "alt": 0.06, "pos": [0.13, 0, 0], "lados": 7, "mat": "base"}]
+		# 1.5: formas que faltavam (aparecem no chão e no ícone do inventário)
+		"botas":
+			return [{"forma": "caixa", "tam": [0.08, 0.2, 0.09], "pos": [-0.06, 0.1, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.08, 0.06, 0.17], "pos": [-0.06, 0.03, 0.04], "mat": "base"},
+				{"forma": "caixa", "tam": [0.08, 0.2, 0.09], "pos": [0.06, 0.1, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.08, 0.06, 0.17], "pos": [0.06, 0.03, 0.04], "mat": "base"},
+				{"forma": "caixa", "tam": [0.09, 0.025, 0.1], "pos": [-0.06, 0.2, 0], "mat": "madeira_escura"}, {"forma": "caixa", "tam": [0.09, 0.025, 0.1], "pos": [0.06, 0.2, 0], "mat": "madeira_escura"}]
+		"manto":
+			return [{"forma": "cunha", "tam": [0.5, 0.6, 0.03], "pos": [0, 0.3, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.2, 0.05, 0.05], "pos": [0, 0.6, 0], "mat": "base"},
+				{"forma": "caixa", "tam": [0.04, 0.04, 0.02], "pos": [0, 0.6, 0.03], "mat": "ferro"}]
+		"armadura":
+			return [{"forma": "caixa", "tam": [0.34, 0.38, 0.16], "pos": [0, 0.19, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.12, 0.08, 0.18], "pos": [-0.2, 0.34, 0], "mat": "base"},
+				{"forma": "caixa", "tam": [0.12, 0.08, 0.18], "pos": [0.2, 0.34, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.3, 0.03, 0.17], "pos": [0, 0.06, 0], "mat": "madeira_escura"}]
+		"capuz":
+			return [{"forma": "cilindro", "raio": 0.12, "alt": 0.18, "pos": [0, 0, 0], "lados": 7, "mat": "base"}, {"forma": "cunha", "tam": [0.14, 0.1, 0.12], "pos": [0, 0.22, -0.03], "mat": "base"},
+				{"forma": "caixa", "tam": [0.3, 0.04, 0.2], "pos": [0, 0.02, 0], "mat": "base"}]
+		"pedra":
+			return [{"forma": "caixa", "tam": [0.2, 0.13, 0.16], "pos": [0, 0.065, 0], "mat": "base", "rot": [8, 25, 12]}, {"forma": "caixa", "tam": [0.1, 0.08, 0.1], "pos": [0.07, 0.12, 0.02], "mat": "base", "rot": [20, 10, 30]}]
+		"pano":
+			return [{"forma": "caixa", "tam": [0.3, 0.025, 0.22], "pos": [0, 0.012, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.28, 0.025, 0.2], "pos": [0.01, 0.04, 0.01], "mat": "base", "rot": [0, 6, 0]},
+				{"forma": "caixa", "tam": [0.26, 0.025, 0.18], "pos": [-0.01, 0.068, 0], "mat": "base", "rot": [0, -5, 0]}]
+		"feixe":
+			return [{"forma": "cilindro", "raio": 0.025, "alt": 0.6, "pos": [-0.04, 0, 0], "lados": 5, "mat": "base"}, {"forma": "cilindro", "raio": 0.025, "alt": 0.62, "pos": [0.01, 0, 0.03], "lados": 5, "mat": "base"},
+				{"forma": "cilindro", "raio": 0.025, "alt": 0.58, "pos": [0.04, 0, -0.02], "lados": 5, "mat": "base"}, {"forma": "caixa", "tam": [0.14, 0.03, 0.12], "pos": [0, 0.3, 0], "mat": "tecido_claro"}]
+		"bolsa":
+			return [{"forma": "caixa", "tam": [0.2, 0.16, 0.1], "pos": [0, 0.08, 0], "mat": "base"}, {"forma": "cunha", "tam": [0.2, 0.06, 0.1], "pos": [0, 0.17, 0.01], "mat": "base"},
+				{"forma": "caixa", "tam": [0.03, 0.03, 0.02], "pos": [0, 0.13, 0.06], "mat": "ferro"}]
 	return [{"forma": "caixa", "tam": [0.22, 0.18, 0.22], "pos": [0, 0.09, 0], "mat": "base"}]
 
 

@@ -32,6 +32,12 @@ func _ready() -> void:
 		_base.append(p)
 	_chuva = _laco("amb_chuva")
 	_noite = _laco("amb_insetos")
+	# 1.5: os sons de lugar já ficam prontos ao abrir o mundo (feitos na hora
+	# davam uma travada ao mudar de bioma)
+	for n: Variant in SONS.values():
+		Sons.obter(str(n))
+	for n2: String in ["passaro", "sapo"]:
+		Sons.obter(n2)
 
 
 func _laco(nome: String) -> AudioStreamPlayer:
@@ -44,6 +50,12 @@ func _laco(nome: String) -> AudioStreamPlayer:
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("som_ambiente", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if mundo == null or mundo.dados == null:
 		return
 	_t -= delta

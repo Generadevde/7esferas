@@ -222,49 +222,6 @@ static func mudar_ouro(f: Dictionary, quanto: int) -> bool:
 # ---------------------------------------------------------------- equipar
 
 ## Veste a peça (a do índice do inventário, se dado). "" = deu certo.
-# ---------------------------------------------------------------- atalhos de arma (Q, E e R)
-
-const ATALHOS_ARMA := 3
-
-## A arma guardada no atalho `i` (0 = Q, 1 = E, 2 = R), ou "".
-static func atalho_arma(f: Dictionary, i: int) -> String:
-	var a: Array = f.get("armas_atalho", ["", "", ""])
-	return str(a[i]) if i >= 0 and i < a.size() else ""
-
-
-static func definir_atalho_arma(f: Dictionary, i: int, id: String) -> void:
-	var a: Array = (f.get("armas_atalho", ["", "", ""]) as Array).duplicate()
-	while a.size() < ATALHOS_ARMA:
-		a.append("")
-	# a mesma arma não fica nos dois atalhos
-	for k in a.size():
-		if str(a[k]) == id:
-			a[k] = ""
-	a[i] = id
-	f["armas_atalho"] = a
-
-
-## Aperta o atalho: a arma vai para a mão (a que estava volta para a bolsa).
-## Devolve o texto do aviso.
-static func usar_atalho_arma(p: Pessoa, i: int) -> String:
-	var id := atalho_arma(p.ficha, i)
-	if id == "":
-		return "Nada neste atalho. No Inventário, clique numa arma e escolha o atalho."
-	var nome := str(item(id).get("nome", id))
-	var eq: Dictionary = p.ficha.get("equip", {})
-	if str(eq.get("arma", "")) == id:
-		return "%s já está na mão." % nome
-	if quantos(p.ficha, id) <= 0:
-		return "%s não está com você." % nome
-	if p.estado in ["acao", "rendido", "caido", "morto"]:
-		return "Agora não dá para trocar de arma."
-	var erro := equipar(p, id, "arma")
-	if erro != "":
-		return erro
-	Sons.tocar_3d("abrir", p.global_position, -8.0, 0.8)
-	return "%s na mão." % nome
-
-
 static func equipar(p: Pessoa, id: String, slot_pref := "", indice := -1) -> String:
 	var d := item(id)
 	if str(d.get("slot", "")) == "":
@@ -387,7 +344,10 @@ static func aplicar(p: Pessoa) -> void:
 	_visual(p)
 
 
+## A arma na mão direita ({} quando a pessoa guardou a arma para uma magia).
 static func arma(p: Pessoa) -> Dictionary:
+	if p.arma_recolhida:
+		return {}
 	var eq: Dictionary = p.ficha.get("equip", {})
 	return item(str(eq.get("arma", "")))
 
@@ -420,6 +380,17 @@ static func usar(p: Pessoa, id: String) -> String:
 			return "Você já sabe essas receitas."
 		tirar(p.ficha, id, 1)
 		return "Aprendeu: %s." % ", ".join(novas)
+	if d.has("ensina_peca") or d.has("ensina"):
+		# livro de outra esfera: não dá para entender (só a categoria da esfera)
+		var motivo := Conhecimento.motivo_livro(p.ficha, d)
+		if motivo != "":
+			return motivo
+	if d.has("ensina_peca"):
+		var tipo := str(d["ensina_peca"])
+		if not Conhecimento.aprender_peca(p.ficha, tipo, "livro"):
+			return "Você já conhece a peça %s." % Magias.peca_def(tipo).get("nome", tipo)
+		tirar(p.ficha, id, 1)
+		return "Aprendeu a peça %s. Medite (%s) para juntar com as outras." % [Magias.peca_def(tipo).get("nome", tipo), Config.nome_tecla("meditar")]
 	if d.has("ensina"):
 		var mid := str(d["ensina"])
 		if p.conjurador.conhece(mid):

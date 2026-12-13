@@ -249,6 +249,17 @@ func _carregar_audio(caminho: String) -> AudioStream:
 
 # ---------------------------------------------------------------- síntese
 
+## Os sons feitos por código (sem arquivo), para preparar na tela de carregar.
+const SINTETIZADOS := ["passo", "passo_pedra", "pulo", "queda", "esquiva", "soco", "chute", "acerto", "acerto_forte", "defesa", "aparar", "aparo_perfeito", "chamado", "magia_carga", "magia_lancar", "magia_explosao", "magia_feixe", "clique", "abrir", "fechar", "nivel", "morte", "amb_vento", "amb_folhas", "amb_chuva", "amb_mar", "amb_pantano", "amb_insetos", "passaro", "sapo", "trovao"]
+
+
+## Faz agora os sons que seriam feitos na primeira vez que tocassem (1.5: o
+## primeiro golpe, a primeira magia davam uma travadinha).
+func preparar_todos() -> void:
+	for n: String in SINTETIZADOS:
+		obter(n)
+
+
 func _sintetizar(nome: String) -> AudioStream:
 	match nome:
 		"passo": return _ruido(0.09, 900.0, 0.55, 0.012)

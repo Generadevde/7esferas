@@ -55,3 +55,21 @@ Os 200 poderes do catálogo com matriz de situação, receitas de referência,
 conserto de construções, fauna fantástica e chefes, tutorial na hora certa,
 editor Sistema, qualidade baixa/média/alta, desempenho medido, duas
 revisões, manual e relatório final.
+
+## Versão 1.5 (13/12/2026)
+- Barra única de armas e magias (1 a 0, rodinha do mouse), magia na mão
+  lançada no botão direito, mãos por magia (nenhuma, uma, duas) com a mesma
+  regra para o NPC; chute no Q e golpe de queda (pular + chute).
+- Inventário com o desenho de cada item (o próprio modelo), arrastar para o
+  corpo, para a barra e para Z/X; clique duplo equipa ou usa.
+- Meditação como mesa de ligar peças; peças conhecidas por pessoa; livros de
+  peça e tomos de magia (só da própria esfera), à venda e no loot; o NPC lê e
+  estuda.
+- Mapa com as terras de cada reino na cor da esfera e legenda.
+- Derrotado fica 3 minutos no chão (antes 25 s; parecia que morria e voltava).
+- Três temas de RPG (pergaminho e couro, pedra e ferro, madeira e bronze),
+  nas Opções.
+- Corpo suave entre os passos da física (sem trancos); travadas de 100–290 ms
+  tiradas (varredura da população em pedaços, grade das construções, A* com
+  fila de prioridade, sons preparados ao carregar).
+

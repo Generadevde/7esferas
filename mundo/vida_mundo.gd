@@ -37,6 +37,9 @@ static func dia(soc: Sociedade, regs: Dictionary, rng: RandomNumberGenerator) ->
 		if r != "":
 			feitos.append(r)
 		_treinar(f, p, rng)
+		r = _estudar(f, p, rng)
+		if r != "":
+			feitos.append(r)
 		r = _meditar(f, p, rng)
 		if r != "":
 			feitos.append(r)
@@ -138,6 +141,24 @@ static func _treinar(f: Dictionary, p: Dictionary, rng: RandomNumberGenerator) -
 		b[at] = snappedf(atual + 0.2 * (0.5 + ambicao), 0.01)
 
 
+## 1.5: quem está longe lê os livros que tem e, às vezes, estuda uma peça da
+## própria esfera (mais quem é curioso, sacerdote ou mestre).
+static func _estudar(f: Dictionary, p: Dictionary, rng: RandomNumberGenerator) -> String:
+	if not Conhecimento.ler_livros(f).is_empty():
+		return "leu"
+	var esfera := str(f.get("esfera", ""))
+	if esfera == "":
+		return ""
+	var chance := 0.006 * (0.5 + float(p.get("curiosidade", 0.5))) * (2.0 if str(f.get("profissao", "")) == "sacerdote" or bool(f.get("mestre", false)) else 1.0)
+	if rng.randf() > chance:
+		return ""
+	var falta: Array = Conhecimento.pecas_da_esfera(esfera).filter(func(t: String) -> bool: return not Conhecimento.pecas(f).has(t))
+	if falta.is_empty():
+		return ""
+	Conhecimento.aprender_peca(f, str(falta[rng.randi() % falta.size()]), "estudo")
+	return "estudou"
+
+
 static func _meditar(f: Dictionary, p: Dictionary, rng: RandomNumberGenerator) -> String:
 	var esfera := str(f.get("esfera", ""))
 	if esfera == "":
@@ -147,7 +168,8 @@ static func _meditar(f: Dictionary, p: Dictionary, rng: RandomNumberGenerator) -
 	if rng.randf() > chance:
 		return ""
 	var sabe: Array = f.get("magias", [])
-	var novas: Array = Registro.todos("magias").filter(func(d: Dictionary) -> bool: return str(d.get("esfera", "")) == esfera and not sabe.has(str(d["id"])) and not bool(d.get("global", false)))
+	# 1.5: só junta magia cujas peças já sabe (igual ao jogador na meditação)
+	var novas: Array = Registro.todos("magias").filter(func(d: Dictionary) -> bool: return str(d.get("esfera", "")) == esfera and not sabe.has(str(d["id"])) and not bool(d.get("global", false)) and Conhecimento.sabe_as_pecas(f, d))
 	if novas.is_empty():
 		return ""
 	var d: Dictionary = novas[rng.randi() % novas.size()]

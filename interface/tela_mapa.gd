@@ -2,6 +2,8 @@ class_name TelaMapa
 extends TelaJogo
 ## Mapa do mundo (tecla M): o mundo pintado de cima, só onde o jogador já
 ## andou; o resto fica coberto. Roda do mouse aproxima, arrastar move.
+## 1.5: as terras de cada reino aparecem na cor da esfera dele (botão
+## "Esferas" liga e desliga), com a legenda das esferas no canto.
 
 var mundo: Mundo
 var jogador: Pessoa
@@ -17,6 +19,8 @@ var _origem := Vector2.ZERO    # canto de cima do mapa dentro da vista
 var _arrastando := false
 var _iniciado := false
 var _tex_nevoa: ImageTexture
+var _esferas := true
+var _terras: Array = []   # [{poli, esfera, reino, nome}] (calculado uma vez)
 
 
 func _init() -> void:
@@ -68,6 +72,14 @@ func montar() -> void:
 	var vao := Control.new()
 	vao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	barra.add_child(vao)
+	var be := Button.new()
+	be.text = "Esferas"
+	be.toggle_mode = true
+	be.button_pressed = _esferas
+	be.focus_mode = Control.FOCUS_NONE
+	be.tooltip_text = "Mostra as terras de cada reino na cor da esfera dele"
+	be.toggled.connect(func(v: bool) -> void: _esferas = v)
+	barra.add_child(be)
 	for t: Array in [["−", func() -> void: _zoom_em(_vista.size * 0.5, 1.0 / 1.4)], ["+", func() -> void: _zoom_em(_vista.size * 0.5, 1.4)],
 			["Centralizar em mim", _centralizar]]:
 		var b := Button.new()
@@ -79,6 +91,35 @@ func montar() -> void:
 	if exploracao:
 		_tex_nevoa = ImageTexture.create_from_image(exploracao.imagem())
 		mat.set_shader_parameter("nevoa", _tex_nevoa)
+	_terras = terras_das_esferas(mundo)
+
+
+## As terras dos reinos: cada região com reino (ou conquistada) e a esfera
+## do reino dono agora.
+static func terras_das_esferas(m: Mundo) -> Array:
+	var r: Array = []
+	if m == null:
+		return r
+	for reg: Dictionary in Registro.todos("regioes"):
+		var area: Array = reg.get("area", [])
+		if area.size() < 3 or not Mundo.desta_dimensao(reg):
+			continue
+		var rid := str(reg.get("id", ""))
+		var reino := str(reg.get("reino", ""))
+		if m.sociedade and m.sociedade.regioes_reino.has(rid):
+			reino = str(m.sociedade.regioes_reino[rid])
+		if reino == "" or not Registro.existe("reinos", reino):
+			continue
+		var rd := Registro.obter("reinos", reino)
+		var poli := PackedVector2Array()
+		for v: Variant in area:
+			poli.append(Vector2(float(v[0]), float(v[1])))
+		r.append({"poli": poli, "esfera": str(rd.get("esfera", "")), "reino": reino, "nome": str(rd.get("nome", reino)),
+			"territorio": str(reg.get("tipo", "")) == "territorio"})
+	# com as terras inteiras dos reinos marcadas, as regiões menores (as cidades) não pintam por cima
+	if r.any(func(t: Dictionary) -> bool: return bool(t["territorio"])):
+		r = r.filter(func(t: Dictionary) -> bool: return bool(t["territorio"]))
+	return r
 
 
 func _process(_d: float) -> void:
@@ -159,8 +200,13 @@ func _desenhar_marcas() -> void:
 		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 		c.draw_string(f, c.size * 0.5 - Vector2(w * 0.5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("efe6cf"))
 		return
+	# as terras de cada esfera (o reino e a cor da esfera dele)
+	if _esferas:
+		_desenhar_terras(c, f)
 	# nomes das regiões que já foram vistas
 	for r: Dictionary in Registro.todos("regioes"):
+		if _esferas and str(r.get("tipo", "")) == "territorio":
+			continue
 		var area: Array = r.get("area", [])
 		if area.size() < 3:
 			continue
@@ -212,3 +258,49 @@ func _desenhar_marcas() -> void:
 	var txt := ("%d m" % int(metros)) if metros < 1000 else ("%d km" % int(metros / 1000))
 	c.draw_string_outline(get_theme_default_font(), Vector2(26 + px, y + 5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 3, Color(0, 0, 0, 0.7))
 	c.draw_string(get_theme_default_font(), Vector2(26 + px, y + 5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("efe6cf"))
+
+
+func _desenhar_terras(c: Control, f: Font) -> void:
+	var presentes := {}
+	for t: Dictionary in _terras:
+		var cor := Config.cor_esfera(str(t["esfera"]))
+		var pts := PackedVector2Array()
+		for v: Vector2 in t["poli"]:
+			pts.append(_para_tela(Vector3(v.x, 0, v.y)))
+		if pts.size() < 3:
+			continue
+		c.draw_colored_polygon(pts, Color(cor, 0.2))
+		var borda := pts.duplicate()
+		borda.append(pts[0])
+		c.draw_polyline(borda, Color(cor.lightened(0.2), 0.85), 2.5, true)
+		presentes[str(t["esfera"])] = true
+		# o nome do reino e a esfera no meio das terras
+		var meio := Vector2.ZERO
+		for q in pts:
+			meio += q
+		meio /= pts.size()
+		meio.y -= 34.0  # em cima do nome da cidade que fica no meio
+		var nome := str(t["nome"])
+		var esf := str(Registro.obter("esferas", str(t["esfera"])).get("nome", t["esfera"]))
+		var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		c.draw_string_outline(f, meio - Vector2(w * 0.5, 0), nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 5, Color(0.08, 0.05, 0.02, 0.9))
+		c.draw_string(f, meio - Vector2(w * 0.5, 0), nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, cor.lightened(0.45))
+		var fe := get_theme_default_font()
+		var w2 := fe.get_string_size(esf, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		c.draw_string_outline(fe, meio + Vector2(-w2 * 0.5, 18), esf, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.8))
+		c.draw_string(fe, meio + Vector2(-w2 * 0.5, 18), esf, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("efe6cf"))
+	# legenda
+	var y := 20.0
+	var fl := get_theme_default_font()
+	var linhas: Array = []
+	for e: Dictionary in Registro.todos("esferas"):
+		linhas.append([str(e.get("nome", e["id"])), Config.cor_esfera(str(e["id"])), presentes.has(str(e["id"]))])
+	var caixa := Rect2(14, 12, 170, 26 + linhas.size() * 20)
+	c.draw_rect(caixa, Color(0, 0, 0, 0.5))
+	c.draw_rect(caixa, Color("d8b36a"), false, 1.0)
+	c.draw_string(fl, Vector2(24, y + 12), "Esferas" if not _terras.is_empty() else "Esferas (sem reinos aqui)", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("f3e2b8"))
+	for i in linhas.size():
+		var ly := y + 32 + i * 20
+		var cl: Color = linhas[i][1]
+		c.draw_rect(Rect2(24, ly - 10, 12, 12), cl if linhas[i][2] else Color(cl, 0.35))
+		c.draw_string(fl, Vector2(44, ly), str(linhas[i][0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("efe6cf") if linhas[i][2] else Color(0.7, 0.68, 0.62, 0.6))

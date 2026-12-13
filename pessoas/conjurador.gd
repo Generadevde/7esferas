@@ -1,10 +1,8 @@
 class_name Conjurador
 extends Node
-## As magias de uma pessoa (jogador e NPC iguais): quais ela conhece, quais
-## estão na barra (1 2 3 4 Q E R), recargas, cargas e lançar.
-## Fica salvo na ficha: "magias" (ids conhecidos) e "barra" (7 ids ou "").
-
-const SLOTS := 7
+## As magias de uma pessoa (jogador e NPC iguais): quais ela conhece,
+## recargas, cargas e lançar. Fica salvo na ficha: "magias" (ids conhecidos);
+## a barra de baixo (armas e magias) é a BarraRapida.
 
 var pessoa: Pessoa
 var recargas := {}     # id -> segundos que faltam
@@ -27,14 +25,7 @@ func _ready() -> void:
 	for mid: String in (f.get("copias", {}) as Dictionary).keys():
 		esquecer(mid)
 	f.erase("copias")
-	if not f.has("barra"):
-		var barra: Array = []
-		for id: String in f["magias"]:
-			if barra.size() < SLOTS:
-				barra.append(id)
-		while barra.size() < SLOTS:
-			barra.append("")
-		f["barra"] = barra
+	BarraRapida.garantir(f)
 
 
 ## As magias que uma pessoa dessa esfera já conhece ao nascer (marcadas "inicial" no editor).
@@ -50,10 +41,6 @@ func conhecidas() -> Array:
 	return pessoa.ficha.get("magias", [])
 
 
-func barra() -> Array:
-	return pessoa.ficha.get("barra", [])
-
-
 func conhece(id: String) -> bool:
 	return conhecidas().has(id)
 
@@ -62,36 +49,17 @@ func aprender(id: String) -> bool:
 	if conhece(id) or Registro.obter("magias", id).is_empty():
 		return false
 	(pessoa.ficha["magias"] as Array).append(id)
-	var b := barra()
-	var vazio := b.find("")
-	if vazio >= 0:
-		b[vazio] = id
+	BarraRapida.por_no_vazio(pessoa.ficha, "magia", id)
+	# quem aprende uma magia inteira (tomo, mestre, meditação) fica sabendo as peças dela
+	for t: String in Magias.pecas_da_senha(Registro.obter("magias", id)):
+		Conhecimento.aprender_peca(pessoa.ficha, t, "magia")
 	Barramento.emitir("magia_aprendida", {"alvo": str(pessoa.ficha.get("id", "")), "magia": id})
 	return true
 
 
 func esquecer(id: String) -> void:
 	(pessoa.ficha["magias"] as Array).erase(id)
-	var b := barra()
-	for i in b.size():
-		if b[i] == id:
-			b[i] = ""
-
-
-func por_na_barra(slot: int, id: String) -> void:
-	var b := barra()
-	if slot < 0 or slot >= b.size():
-		return
-	if id != "":
-		var antes := b.find(id)
-		if antes >= 0:
-			b[antes] = b[slot]
-	b[slot] = id
-
-
-func id_do_slot(slot: int) -> String:
-	var b := barra()
-	return str(b[slot]) if slot >= 0 and slot < b.size() else ""
+	BarraRapida.tirar_magia(pessoa.ficha, id)
 
 
 ## Fração da recarga que falta (1 = acabou de usar, 0 = pronta).
@@ -138,6 +106,8 @@ func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable(
 	if motivo(id) != "":
 		return null
 	var def := Magias.normalizar(Registro.obter("magias", id))
+	# as mãos: magia que não cabe com a arma na mão guarda a arma (jogador e NPC)
+	Armas.liberar_maos(pessoa, Magias.maos(def))
 	if not livre:
 		# a maestria deixa a magia mais barata e com menos recarga
 		pessoa.gastar_energia(float(def["custo"]) * Maestria.mult_custo(pessoa.ficha, id))
@@ -156,10 +126,6 @@ func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable(
 	atual.segurando = true
 	atual.set_meta("mira_viva", mira_viva)
 	return atual
-
-
-func usar_slot(slot: int, mira: Vector3, alvo: Node3D = null, mira_viva := Callable()) -> InstanciaMagia:
-	return usar(id_do_slot(slot), mira, alvo, mira_viva)
 
 
 ## Soltou a tecla (para as magias que carregam segurando).

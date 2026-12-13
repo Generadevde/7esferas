@@ -5,11 +5,17 @@ extends Node
 
 signal acao_pedida(acao: String)
 
-var pessoa: Pessoa
+var pessoa: Pessoa:
+	set(v):
+		pessoa = v
+		# a magia que estava na mão quando salvou: a arma volta a ficar guardada se precisar
+		if pessoa and pessoa.ficha:
+			BarraRapida.garantir(pessoa.ficha)
+			BarraRapida.ajustar_maos.call_deferred(pessoa)
 var camera: CameraOmbro
 var ativo := true
 ## Ações que só avisam (a luta e a magia escutam acao_pedida).
-const ACOES := ["pocao_1", "pocao_2", "arma_1", "arma_2", "arma_3", "interagir", "meditar", "companheiros"]
+const ACOES := ["pocao_1", "pocao_2", "interagir", "meditar", "companheiros"]
 
 
 func _init() -> void:
@@ -39,6 +45,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		# o ataque: apertar = leve; segurar = forte; arco: segura e solta
 		if a == "soco":
 			pessoa.luta.apertar_ataque()
+		elif a == "chute" and pessoa.estado == "ar" and pessoa.luta.pedir_queda():
+			pass  # pular + chute: golpe de queda
 		else:
 			pessoa.luta.pedir(a)
 		acao_pedida.emit(a)
@@ -52,15 +60,19 @@ func _unhandled_input(e: InputEvent) -> void:
 		if _segurando_rendicao and _t_rendicao < Rendicao.n("segurar_render"):
 			pedir_rendicao()
 		_segurando_rendicao = false
+	elif e.is_action_pressed("lancar_magia"):
+		_usar_magia_mao()
+		acao_pedida.emit("lancar_magia")
+	elif e.is_action_released("lancar_magia"):
+		pessoa.conjurador.soltar()
+	elif e.is_action_pressed("barra_prox") or e.is_action_pressed("barra_ant"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or Fotografo.ativo:
+			_avisar(BarraRapida.girar(pessoa, 1 if e.is_action_pressed("barra_prox") else -1))
 	else:
-		for i in SLOTS_MAGIA.size():
-			var am: String = SLOTS_MAGIA[i]
-			if e.is_action_pressed(am):
-				_usar_magia(i)
-				acao_pedida.emit(am)
-				return
-			if e.is_action_released(am):
-				pessoa.conjurador.soltar()
+		for i in BarraRapida.TAM:
+			if e.is_action_pressed("barra_%d" % (i + 1)):
+				_avisar(BarraRapida.escolher(pessoa, i))
+				acao_pedida.emit("barra_%d" % (i + 1))
 				return
 		for a: String in ACOES:
 			if e.is_action_pressed(a):
@@ -71,23 +83,26 @@ func _unhandled_input(e: InputEvent) -> void:
 				if a in ["pocao_1", "pocao_2"]:
 					var txt := Consumo.usar_rapido(pessoa, 0 if a == "pocao_1" else 1)
 					Barramento.emitir("aviso_jogador", {"texto": txt})
-				# atalhos de arma (Q, E, R)
-				if a in ["arma_1", "arma_2", "arma_3"]:
-					var txt2 := Inventario.usar_atalho_arma(pessoa, ["arma_1", "arma_2", "arma_3"].find(a))
-					Barramento.emitir("aviso_jogador", {"texto": txt2})
 				acao_pedida.emit(a)
 				return
 
 
-const SLOTS_MAGIA := ["magia_1", "magia_2", "magia_3", "magia_4", "magia_q", "magia_e", "magia_r"]
+func _avisar(txt: String) -> void:
+	if txt != "":
+		Barramento.emitir("aviso_jogador", {"texto": txt})
 
 
-func _usar_magia(slot: int) -> void:
+## Botão direito: lança a magia que está na mão (segurar carrega).
+func _usar_magia_mao() -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not Fotografo.ativo:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	var c := pessoa.conjurador
-	var id := c.id_do_slot(slot)
+	var id := BarraRapida.magia_na_mao(pessoa)
+	var slot := BarraRapida.espaco_da_magia(pessoa.ficha, id)
+	if id == "":
+		Barramento.emitir("magia_negada", {"slot": -1, "motivo": "sem_magia", "alvo": str(pessoa.ficha.get("id", ""))})
+		return
 	var motivo := c.motivo(id)
 	if motivo != "":
 		Barramento.emitir("magia_negada", {"slot": slot, "motivo": motivo, "alvo": str(pessoa.ficha.get("id", ""))})

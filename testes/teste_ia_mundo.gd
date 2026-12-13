@@ -179,8 +179,9 @@ func teste_04_criminoso_forma_grupo() -> void:
 # 5 ------------------------------------------------------------------------
 func teste_05_npc_descobre_funcao() -> void:
 	var m := _mundo()
+	# 1.5: quem medita junta as peças que sabe (o monge estudou as da Vida)
 	var f := _ficha(m, "t_ia_monge", {"profissao": "sacerdote", "esfera": "vida", "magias": [], "atributos_base": {"percepcao": 40.0},
-		"personalidade": {"curiosidade": 1.0}})
+		"personalidade": {"curiosidade": 1.0}, "pecas_conhecidas": Conhecimento.pecas_da_esfera("vida")})
 	var desc := _ouvir("descobriu_magia")
 	var rng := _rng(5)
 	for i in 120:

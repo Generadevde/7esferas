@@ -20,7 +20,8 @@
    "montado_carga": 0.06,
    "montado_carga_max": 1.6,
    "montado_divide": 0.25,
-   "montado_queda": 7.0
+   "montado_queda": 7.0,
+   "derrotado_seg": 180.0
   }
  ]
 }

@@ -52,6 +52,9 @@ func _ready() -> void:
 		mundo.montar()
 	if modo == "jogo" and Mundo.dimensao == "" and PovoamentoInicial.pendente() and not Fotografo.ativo:
 		await _povoar_mundo_novo()
+	carregando.definir("Afinando os sons…", 0.17)
+	await get_tree().process_frame
+	Sons.preparar_todos()
 	carregando.definir("Lendo o que já foi explorado…", 0.18)
 	await get_tree().process_frame
 	exploracao = Exploracao.new(mundo.dados.tamanho)

@@ -18,6 +18,42 @@ const FATOR_ESCALA := {"pessoal": 1.0, "alvo": 1.5, "area": 2.5, "edificio": 5.0
 const TIPOS := {"funcao": "Função", "marca": "Marca"}
 const RARIDADES := {"comum": "Comum", "rara": "Rara", "lendaria": "Lendária"}
 const APRENDER := {"ensinavel": "Pode ser ensinada", "meditacao": "Só meditando", "item": "Só pelo poder de um item"}
+## Quantas mãos a magia ocupa (1.5): "" = pela regra das peças.
+const MAOS := {"": "Pela regra das peças", "nenhuma": "Nenhuma mão", "uma": "Uma mão", "duas": "Duas mãos"}
+## A regra (decisão do Claude, editável magia a magia): invocar, abrir portal,
+## erguer torre ou colosso, mexer na gravidade ou no ambiente, feixe e poder
+## global pedem as duas mãos; marcas, efeitos, tempo, anular, copiar e trocar
+## de lugar não pedem nenhuma; o resto (lançar, condensar, explodir, onda,
+## campo, barreira, orbitais…) pede uma.
+const PECAS_DUAS_MAOS := ["invocar", "portal", "torre", "colosso", "gravidade", "ambiente", "feixe", "chao", "bolsao"]
+const PECAS_SEM_MAOS := ["marcar", "efeito", "tempo", "esperar", "anular", "copiar", "trocar"]
+
+
+## Quantas mãos a magia ocupa: 0, 1 ou 2.
+static func maos(def: Dictionary) -> int:
+	match str(def.get("maos", "")):
+		"nenhuma":
+			return 0
+		"uma":
+			return 1
+		"duas":
+			return 2
+	if def.has("cataclismo"):
+		return 2
+	var tipos := pecas_da_senha(def)
+	if tipos.is_empty():
+		return 1
+	for t: String in tipos:
+		if t in PECAS_DUAS_MAOS:
+			return 2
+	for t: String in tipos:
+		if not t in PECAS_SEM_MAOS:
+			return 1
+	return 0
+
+
+static func nome_maos(n: int) -> String:
+	return ["nenhuma mão", "uma mão", "duas mãos"][clampi(n, 0, 2)]
 
 
 static func peca_def(tipo: String) -> Dictionary:

@@ -13,12 +13,13 @@ const PERCEPCAO_PARA_CONTAR := 16.0
 const MAX_PECAS := 8   # senha: as peças e os selos (4 a 6 passos; magia longa um pouco mais)
 
 
-## Magias que esta pessoa pode descobrir meditando (da esfera dela, que ainda não conhece).
+## Magias que esta pessoa pode descobrir meditando (da esfera dela, que ainda
+## não conhece, e de que já sabe todas as peças: 1.5).
 static func possiveis(p: Pessoa) -> Array:
 	var r: Array = []
 	var esf := str(p.ficha.get("esfera", ""))
 	for d: Dictionary in Registro.todos("magias"):
-		if str(d.get("esfera", "")) == esf and not p.conjurador.conhece(str(d["id"])):
+		if str(d.get("esfera", "")) == esf and not p.conjurador.conhece(str(d["id"])) and Conhecimento.sabe_as_pecas(p.ficha, d):
 			r.append(d)
 	return r
 
@@ -27,6 +28,11 @@ static func tentar(p: Pessoa, sequencia: Array) -> Dictionary:
 	var r := {"descobriu": "", "vibra": false, "certas": -1, "tamanho_certo": false}
 	if sequencia.is_empty():
 		return r
+	# só as peças que a pessoa conhece (os selos todo mundo conhece)
+	for s: Variant in sequencia:
+		if not Conhecimento.conhece_peca(p.ficha, str(s)):
+			r["desconhecida"] = str(s)
+			return r
 	if not Relogio.pausado:
 		Relogio.avancar(MINUTOS_POR_TENTATIVA)
 	p.atributos.energia = maxf(0.0, p.atributos.energia - ENERGIA_POR_TENTATIVA)
@@ -66,6 +72,9 @@ static func ensinar(de: Pessoa, para: Pessoa, id: String) -> bool:
 	if d.is_empty() or not de.conjurador.conhece(id) or str(d.get("aprender", "ensinavel")) != "ensinavel":
 		return false
 	if para.conjurador.conhece(id):
+		return false
+	# 1.5: só se aprende o que é da própria esfera
+	if str(d.get("esfera", "")) != str(para.ficha.get("esfera", "")):
 		return false
 	para.conjurador.aprender(id)
 	Barramento.emitir("ensinou", {"origem": str(de.ficha.get("id", "")), "alvo": str(para.ficha.get("id", "")), "magia": id})

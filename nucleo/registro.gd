@@ -23,6 +23,8 @@ func carregar_base() -> void:
 	_defs.clear()
 	_origem.clear()
 	_ler_pasta(PASTA_BASE, "base")
+	# 1.5: os livros de peça e os tomos de magia saem das magias
+	Conhecimento.gerar_livros()
 
 
 ## Lê também as definições do projeto (por cima das de base).
@@ -31,6 +33,8 @@ func carregar_projeto(pasta: String) -> void:
 	_pasta_projeto = pasta
 	if pasta != "":
 		_ler_pasta(pasta.path_join("dados"), "projeto")
+		# as magias do projeto também ganham livro
+		Conhecimento.gerar_livros()
 
 
 func _ler_pasta(raiz: String, origem: String) -> void:

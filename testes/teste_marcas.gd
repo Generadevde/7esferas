@@ -101,13 +101,14 @@ func teste_marca_condicional_e_fenix() -> void:
 
 
 func teste_meditacao_descobre_e_da_pista() -> void:
-	var p := _pessoa("med", Vector3.ZERO, {"magias": [], "barra": ["", "", "", "", "", "", ""]})
+	# 1.5: só se liga o que a pessoa conhece (as peças da Esfera Cinérgica e outras)
+	var p := _pessoa("med", Vector3.ZERO, {"magias": [], "pecas_conhecidas": ["condensar", "lancar", "explodir", "feixe", "onda"]})
 	await get_tree().process_frame
 	p.atributos.base["percepcao"] = 20.0
 	p.atributos._mudou()
 	var senha := Magias.senha(Magias.normalizar(Registro.obter("magias", "esfera_cinergica")))
 	r.checar(senha.size() >= Magias.SENHA_MIN, "a senha tem pelo menos 4 passos")
-	var r1 := Meditacao.tentar(p, [senha[0], senha[1], "nada_disso", "nada_disso"])
+	var r1 := Meditacao.tentar(p, [senha[0], senha[1], "selo:vida", "selo:vida"])
 	r.checar(bool(r1["vibra"]), "duas peças certas no lugar: vibra")
 	r.checar(int(r1["certas"]) >= 2, "com percepção alta mostra quantas")
 	var curta := Meditacao.tentar(p, senha.slice(0, 3))

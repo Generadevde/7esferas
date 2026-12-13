@@ -92,6 +92,12 @@ var _lod_k := 0
 
 
 func _process(delta: float) -> void:
+	var _perfil_t := Perfil.t0()
+	_process_medido(delta)
+	Perfil.soma("mentes_bichos", _perfil_t)
+
+
+func _process_medido(delta: float) -> void:
 	if bicho == null or not bicho.viva() or bicho.estado in ["caido", "morto"]:
 		return
 	if bicho.detalhe > 0:

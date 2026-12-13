@@ -912,6 +912,7 @@ const CAMPOS_LUTA := [
 	["Rendição", ""],
 	["render_vida", "Vida (parte, 0 a 1) em que pensa em se render ou fugir", 0.0, 1.0, 0.05],
 	["rendido_seg", "Quanto tempo fica rendido se ninguém decide (s)", 5.0, 600.0, 5.0],
+	["derrotado_seg", "Quanto tempo o derrotado fica no chão antes de levantar (s)", 10.0, 3600.0, 10.0],
 	["raio_rendido", "Se quem venceu se afasta disto, fica livre (m)", 3.0, 60.0, 1.0],
 	["pedir_alcance", "Até onde dá para pedir rendição (m)", 2.0, 40.0, 1.0],
 	["pedir_espera", "Depois de recusar, espera para ouvir de novo (s)", 0.0, 120.0, 1.0],

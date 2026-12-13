@@ -74,3 +74,31 @@ Cada valor também pode ser mudado sozinho logo abaixo.
 2. Entre numa vila gerada e espere os moradores aparecerem.
 3. Lance a Esfera Cinérgica e um cataclismo (na arena ou com um evento).
 4. Anote os quadros por segundo em Baixa, Média e Alta.
+
+## Travadas andando até um povoado (1.5, 13/12/2026)
+
+Medido com `FOTO_ROTEIRO=desempenho15 godot --headless --path .` (mundo de
+teste com os sete reinos; o jogador corre 900 quadros até um povoado; o
+`Perfil` soma quanto cada parte gastou em cada quadro).
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Quadro médio | 23,7 ms | 17,7 ms |
+| Pior quadro | 291 ms | 97 ms |
+| Quadros acima de 180 ms | 15 de 15 piores | nenhum |
+
+As causas e o conserto:
+- **População** (100–125 ms a cada meio segundo): olhava todos os registros
+  de uma vez (onde cada um deve estar, quem chegou perto, a simulação de
+  quem está longe). Agora anda um pedaço por quadro, com 1,5 ms contados.
+- **Construções** (17–22 ms a cada meio segundo): olhava todas as
+  construções do mundo. Agora uma grade de 128 m: só as casas em volta.
+- **Caminhos dos NPCs** (até 180 ms): o A* procurava o melhor numa lista
+  inteira e testava todas as construções do mundo em cada célula. Agora fila
+  de prioridade e só as construções perto da busca.
+- **Sons feitos por código** (até 52 ms na primeira vez): ficam prontos na
+  tela de carregar.
+- O que sobrou: criar o corpo de uma pessoa (uns 50 ms aqui, um por quadro;
+  no notebook deve ser bem menos) e quadros de 50–70 ms da física das pessoas
+  nesta máquina de 2 núcleos sem placa de vídeo.
+

@@ -250,7 +250,7 @@ func progresso() -> float:
 
 
 ## Prende um nó num osso (mão, cabeça…). Devolve o BoneAttachment3D.
-## Longe do jogador a animação anda a cada 3 quadros (o mesmo tempo, menos conta).
+## Longe do jogador a animação anda a cada 2 quadros (o mesmo tempo, menos conta; 1.5: era 3).
 var _anim_acc := 0.0
 var _anim_k := 0
 
@@ -273,7 +273,7 @@ func _process(delta: float) -> void:
 		return
 	_anim_acc += delta * anim.speed_scale
 	_anim_k += 1
-	if _anim_k % 3 == 0:
+	if _anim_k % 2 == 0:
 		anim.advance(_anim_acc)
 		_anim_acc = 0.0
 
