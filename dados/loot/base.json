@@ -152,6 +152,573 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bandido",
+   "nome": "Bandido",
+   "rolagens": [
+    1,
+    2
+   ],
+   "ouro": [
+    5,
+    40
+   ],
+   "itens": [
+    {
+     "nada": true,
+     "peso": 30
+    },
+    {
+     "id": "pao_rustico",
+     "peso": 25,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "carne_assada",
+     "peso": 15
+    },
+    {
+     "id": "antidoto_verde",
+     "peso": 8
+    },
+    {
+     "id": "ouro_pepita",
+     "peso": 8,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "de": {
+      "tipo": "arma",
+      "raridade": "incomum"
+     },
+     "peso": 6,
+     "grupo": "arma"
+    },
+    {
+     "de": {
+      "raridade": "rara"
+     },
+     "peso": 2,
+     "grupo": "raro"
+    },
+    {
+     "tabela": "regiao",
+     "peso": 10
+    }
+   ]
+  },
+  {
+   "id": "soldado",
+   "nome": "Soldado",
+   "rolagens": 1,
+   "ouro": [
+    8,
+    30
+   ],
+   "garantidos": [
+    {
+     "id": "pao_rustico",
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "itens": [
+    {
+     "nada": true,
+     "peso": 40
+    },
+    {
+     "id": "lingote_ferro",
+     "peso": 15
+    },
+    {
+     "id": "elixir_lua",
+     "peso": 6
+    },
+    {
+     "de": {
+      "material": "ferro"
+     },
+     "peso": 10,
+     "grupo": "peca"
+    },
+    {
+     "id": "runa_protecao",
+     "peso": 3
+    }
+   ]
+  },
+  {
+   "id": "guarda",
+   "nome": "Guarda",
+   "rolagens": 1,
+   "ouro": [
+    10,
+    35
+   ],
+   "itens": [
+    {
+     "nada": true,
+     "peso": 45
+    },
+    {
+     "id": "chave_mutavel",
+     "peso": 2,
+     "limite": 1
+    },
+    {
+     "id": "pao_rustico",
+     "peso": 25
+    },
+    {
+     "de": {
+      "material": "couro"
+     },
+     "peso": 10,
+     "grupo": "peca"
+    },
+    {
+     "id": "antidoto_verde",
+     "peso": 10
+    }
+   ]
+  },
+  {
+   "id": "comerciante",
+   "nome": "Comerciante",
+   "rolagens": [
+    2,
+    3
+   ],
+   "ouro": [
+    30,
+    120
+   ],
+   "itens": [
+    {
+     "id": "tecido",
+     "peso": 20,
+     "qtd_pesos": {
+      "1": 50,
+      "2": 30,
+      "4": 20
+     }
+    },
+    {
+     "id": "ouro_pepita",
+     "peso": 15,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "de": {
+      "tipo": "gema"
+     },
+     "peso": 10
+    },
+    {
+     "id": "nectar_eco",
+     "peso": 8
+    },
+    {
+     "id": "elixir_lua",
+     "peso": 8
+    },
+    {
+     "de": {
+      "raridade": "rara"
+     },
+     "peso": 3,
+     "grupo": "raro"
+    }
+   ]
+  },
+  {
+   "id": "viajante",
+   "nome": "Viajante",
+   "rolagens": 1,
+   "ouro": [
+    2,
+    25
+   ],
+   "itens": [
+    {
+     "nada": true,
+     "peso": 30
+    },
+    {
+     "id": "pao_rustico",
+     "peso": 30,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "leite",
+     "peso": 10
+    },
+    {
+     "id": "couro",
+     "peso": 10
+    },
+    {
+     "tabela": "regiao",
+     "peso": 20
+    }
+   ]
+  },
+  {
+   "id": "regiao",
+   "nome": "Achados da região",
+   "rolagens": 1,
+   "itens": [
+    {
+     "id": "tora",
+     "peso": 10,
+     "qtd": [
+      1,
+      3
+     ],
+     "condicao": {
+      "bioma": [
+       "floresta_temperada",
+       "pinheiros",
+       "floresta_tropical",
+       "mangue"
+      ]
+     }
+    },
+    {
+     "id": "pena",
+     "peso": 10,
+     "qtd": [
+      1,
+      4
+     ],
+     "condicao": {
+      "bioma": [
+       "campos",
+       "savana",
+       "floresta_temperada",
+       "praia"
+      ]
+     }
+    },
+    {
+     "id": "topazio",
+     "peso": 4,
+     "condicao": {
+      "bioma": [
+       "deserto",
+       "savana"
+      ]
+     }
+    },
+    {
+     "id": "ouro_pepita",
+     "peso": 6,
+     "condicao": {
+      "bioma": [
+       "deserto",
+       "montanha",
+       "vulcao"
+      ]
+     }
+    },
+    {
+     "id": "minerio_ferro",
+     "peso": 10,
+     "qtd": [
+      1,
+      3
+     ],
+     "condicao": {
+      "bioma": [
+       "montanha",
+       "vulcao",
+       "tundra"
+      ]
+     }
+    },
+    {
+     "id": "ametista",
+     "peso": 3,
+     "condicao": {
+      "bioma": [
+       "montanha",
+       "zona_cristalina"
+      ]
+     }
+    },
+    {
+     "id": "la",
+     "peso": 10,
+     "qtd": [
+      1,
+      3
+     ],
+     "condicao": {
+      "bioma": [
+       "tundra",
+       "neve"
+      ]
+     }
+    },
+    {
+     "id": "couro",
+     "peso": 8,
+     "condicao": {
+      "bioma": [
+       "neve",
+       "tundra",
+       "savana"
+      ]
+     }
+    },
+    {
+     "id": "antidoto_verde",
+     "peso": 6,
+     "condicao": {
+      "bioma": [
+       "pantano",
+       "mangue",
+       "floresta_cogumelos"
+      ]
+     }
+    },
+    {
+     "id": "elixir_lua",
+     "peso": 3,
+     "condicao": {
+      "noite": true
+     }
+    },
+    {
+     "id": "pao_rustico",
+     "peso": 4
+    }
+   ]
+  },
+  {
+   "id": "chefe",
+   "nome": "Chefe",
+   "rolagens": 2,
+   "ouro": [
+    150,
+    400
+   ],
+   "sorte": 1.0,
+   "garantidos": [
+    {
+     "de": {
+      "raridade": "rara"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "de": {
+      "raridade": "epica"
+     },
+     "peso": 10,
+     "grupo": "topo"
+    },
+    {
+     "de": {
+      "raridade": "lendaria"
+     },
+     "peso": 3,
+     "grupo": "topo"
+    },
+    {
+     "id": "armadura_dragao",
+     "peso": 1,
+     "unico": true,
+     "grupo": "topo"
+    },
+    {
+     "de": {
+      "tipo": "gema"
+     },
+     "peso": 15,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "elixir_lua",
+     "peso": 15,
+     "qtd": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acampamento",
+   "nome": "Caixote do acampamento",
+   "rolagens": [
+    2,
+    4
+   ],
+   "ouro": [
+    10,
+    80
+   ],
+   "itens": [
+    {
+     "id": "pao_rustico",
+     "peso": 20,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "carne_assada",
+     "peso": 12,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "ouro_pepita",
+     "peso": 10,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "lingote_ferro",
+     "peso": 8
+    },
+    {
+     "de": {
+      "tipo": "arma"
+     },
+     "peso": 6,
+     "grupo": "arma"
+    },
+    {
+     "de": {
+      "raridade": "rara"
+     },
+     "peso": 2,
+     "grupo": "raro",
+     "limite": 1
+    },
+    {
+     "tabela": "regiao",
+     "peso": 8
+    }
+   ]
+  },
+  {
+   "id": "provisoes",
+   "nome": "Barril de provisões",
+   "rolagens": [
+    1,
+    3
+   ],
+   "itens": [
+    {
+     "id": "pao_rustico",
+     "peso": 30,
+     "qtd": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "trigo",
+     "peso": 20,
+     "qtd": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "leite",
+     "peso": 10
+    },
+    {
+     "id": "ovo",
+     "peso": 15,
+     "qtd": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "carne_crua",
+     "peso": 15,
+     "qtd": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bau_casa",
+   "nome": "Baú de casa",
+   "rolagens": [
+    1,
+    3
+   ],
+   "ouro": [
+    0,
+    20
+   ],
+   "itens": [
+    {
+     "nada": true,
+     "peso": 20
+    },
+    {
+     "id": "tecido",
+     "peso": 20
+    },
+    {
+     "id": "pao_rustico",
+     "peso": 25,
+     "qtd": [
+      1,
+      2
+     ]
+    },
+    {
+     "de": {
+      "material": "tecido"
+     },
+     "peso": 8,
+     "grupo": "roupa"
+    },
+    {
+     "id": "antidoto_verde",
+     "peso": 6
+    },
+    {
+     "id": "la",
+     "peso": 10
+    }
+   ]
   }
  ]
 }

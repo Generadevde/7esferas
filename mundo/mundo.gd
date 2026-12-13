@@ -104,6 +104,9 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 		ItemNoChao.criar(Vector3(float(pp[0]), float(pp[1]), float(pp[2])), ic.get("conteudo", {}), self)
 	Projeto.coletor(chave("itens_no_chao"), func() -> Array:
 		return get_tree().get_nodes_in_group("itens_no_chao").map(func(n: Node) -> Dictionary: return (n as ItemNoChao).estado()))
+	# relíquias que já saíram (uma só no mundo)
+	Loot.unicos = (Projeto.estado.get("loot_unicos", {}) as Dictionary).duplicate()
+	Projeto.coletor("loot_unicos", func() -> Dictionary: return Loot.unicos.duplicate())
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("loot", _ao_loot)
 	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
@@ -198,6 +201,16 @@ func _ao_morrer(d: Dictionary) -> void:
 	p.ficha["equip_estado"] = {}
 	p.ficha["aparencia_equip"] = {}
 	p.ficha["ouro"] = 0
+	# e o que a tabela de quem ele era sorteia (bandido, soldado, chefe…)
+	if not p.eh_bicho() and not bool(p.ficha.get("invocado", false)):
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		var extra := Loot.rolar(Loot.tabela_de(p.ficha), rng, Loot.contexto(self, p.global_position, {"nivel": int(p.ficha.get("nivel", 1)), "reino": str(p.ficha.get("reino", ""))}))
+		c["ouro"] = int(c["ouro"]) + int(extra["ouro"])
+		(c["itens"] as Array).append_array(extra["itens"])
+		c["itens"] = Loot.juntar(c["itens"])
+	if bool(p.ficha.get("invocado", false)):
+		return
 	ItemNoChao.criar(p.global_position, c, self)
 
 
@@ -207,7 +220,7 @@ func _ao_loot(d: Dictionary) -> void:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	ItemNoChao.criar(d["posicao"], Loot.rolar(str(d.get("tabela", "")), rng), self)
+	ItemNoChao.criar(d["posicao"], Loot.rolar(str(d.get("tabela", "")), rng, Loot.contexto(self, d["posicao"])), self)
 
 
 ## Cria (ou refaz, ou tira) a construção de um id, guardando o estado do jogo.

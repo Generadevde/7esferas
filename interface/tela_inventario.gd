@@ -88,7 +88,8 @@ func _atualizar() -> void:
 				marca = "\n[quebrado]" if fr <= 0.0 else ("\n%d%%" % int(fr * 100.0) if fr < 0.999 else "")
 			b.text = "%s\n×%d%s" % [_curto(str(d.get("nome", e["id"]))), int(e.get("qtd", 1)), marca]
 			b.add_theme_font_size_override("font_size", 11)
-			b.add_theme_color_override("font_color", Color.html(str(d.get("cor", "cccccc"))).lightened(0.35))
+			# a cor do nome é a da raridade (o comum fica na cor do item)
+			b.add_theme_color_override("font_color", Raridade.cor(d).lightened(0.1) if Raridade.ordem(d) > 0 else Color.html(str(d.get("cor", "cccccc"))).lightened(0.35))
 			b.tooltip_text = str(d.get("nome", ""))
 			var idx := i
 			b.pressed.connect(func() -> void:
@@ -223,7 +224,7 @@ func _mostrar() -> void:
 		return
 	var e: Dictionary = l[_sel]
 	var d := Inventario.item(str(e["id"]))
-	var linhas: Array = ["[b][color=#f0dfb0]%s[/color][/b]  [color=#9a9488](%s%s)[/color]" % [d.get("nome", ""), d.get("tipo", ""), (", " + str(d["raridade"])) if d.has("raridade") else ""]]
+	var linhas: Array = ["[b][color=#%s]%s[/color][/b]  [color=#9a9488](%s, [/color][color=#%s]%s[/color][color=#9a9488])[/color]" % [Raridade.cor(d).lightened(0.2).to_html(false), d.get("nome", ""), d.get("tipo", ""), Raridade.cor(d).to_html(false), Raridade.nome(d)]]
 	if str(d.get("descricao", "")) != "":
 		linhas.append(str(d["descricao"]))
 	if d.has("ataque"):

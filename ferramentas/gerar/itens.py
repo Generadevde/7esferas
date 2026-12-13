@@ -173,6 +173,58 @@ LOOT = [
         {"id": "tomo_vortice", "chance": 0.05, "qtd": [1, 1]}, {"id": "ouro_pepita", "chance": 0.4, "qtd": [1, 3]},
         {"id": "rubi", "chance": 0.12, "qtd": [1, 1]}, {"id": "safira", "chance": 0.12, "qtd": [1, 1]}, {"id": "runa_protecao", "chance": 0.08, "qtd": [1, 1]}]},
     {"id": "pessoa_comum", "nome": "O que uma pessoa leva", "rolagens": 1, "ouro": [0, 12], "itens": [{"id": "pao_rustico", "chance": 0.4, "qtd": [1, 1]}]},
+    # por quem cai (ITENS 06: tabelas com pesos, grupos, garantidos, condições)
+    {"id": "bandido", "nome": "Bandido", "rolagens": [1, 2], "ouro": [5, 40], "itens": [
+        {"nada": True, "peso": 30},
+        {"id": "pao_rustico", "peso": 25, "qtd": [1, 2]}, {"id": "carne_assada", "peso": 15},
+        {"id": "antidoto_verde", "peso": 8}, {"id": "ouro_pepita", "peso": 8, "qtd": [1, 2]},
+        {"de": {"tipo": "arma", "raridade": "incomum"}, "peso": 6, "grupo": "arma"},
+        {"de": {"raridade": "rara"}, "peso": 2, "grupo": "raro"},
+        {"tabela": "regiao", "peso": 10}]},
+    {"id": "soldado", "nome": "Soldado", "rolagens": 1, "ouro": [8, 30], "garantidos": [{"id": "pao_rustico", "qtd": [1, 1]}], "itens": [
+        {"nada": True, "peso": 40}, {"id": "lingote_ferro", "peso": 15}, {"id": "elixir_lua", "peso": 6},
+        {"de": {"material": "ferro"}, "peso": 10, "grupo": "peca"}, {"id": "runa_protecao", "peso": 3}]},
+    {"id": "guarda", "nome": "Guarda", "rolagens": 1, "ouro": [10, 35], "itens": [
+        {"nada": True, "peso": 45}, {"id": "chave_mutavel", "peso": 2, "limite": 1}, {"id": "pao_rustico", "peso": 25},
+        {"de": {"material": "couro"}, "peso": 10, "grupo": "peca"}, {"id": "antidoto_verde", "peso": 10}]},
+    {"id": "comerciante", "nome": "Comerciante", "rolagens": [2, 3], "ouro": [30, 120], "itens": [
+        {"id": "tecido", "peso": 20, "qtd_pesos": {"1": 50, "2": 30, "4": 20}}, {"id": "ouro_pepita", "peso": 15, "qtd": [1, 3]},
+        {"de": {"tipo": "gema"}, "peso": 10}, {"id": "nectar_eco", "peso": 8}, {"id": "elixir_lua", "peso": 8},
+        {"de": {"raridade": "rara"}, "peso": 3, "grupo": "raro"}]},
+    {"id": "viajante", "nome": "Viajante", "rolagens": 1, "ouro": [2, 25], "itens": [
+        {"nada": True, "peso": 30}, {"id": "pao_rustico", "peso": 30, "qtd": [1, 3]}, {"id": "leite", "peso": 10},
+        {"id": "couro", "peso": 10}, {"tabela": "regiao", "peso": 20}]},
+    # do lugar: cada coisa só aparece no bioma certo (condição)
+    {"id": "regiao", "nome": "Achados da região", "rolagens": 1, "itens": [
+        {"id": "tora", "peso": 10, "qtd": [1, 3], "condicao": {"bioma": ["floresta_temperada", "pinheiros", "floresta_tropical", "mangue"]}},
+        {"id": "pena", "peso": 10, "qtd": [1, 4], "condicao": {"bioma": ["campos", "savana", "floresta_temperada", "praia"]}},
+        {"id": "topazio", "peso": 4, "condicao": {"bioma": ["deserto", "savana"]}},
+        {"id": "ouro_pepita", "peso": 6, "condicao": {"bioma": ["deserto", "montanha", "vulcao"]}},
+        {"id": "minerio_ferro", "peso": 10, "qtd": [1, 3], "condicao": {"bioma": ["montanha", "vulcao", "tundra"]}},
+        {"id": "ametista", "peso": 3, "condicao": {"bioma": ["montanha", "zona_cristalina"]}},
+        {"id": "la", "peso": 10, "qtd": [1, 3], "condicao": {"bioma": ["tundra", "neve"]}},
+        {"id": "couro", "peso": 8, "condicao": {"bioma": ["neve", "tundra", "savana"]}},
+        {"id": "antidoto_verde", "peso": 6, "condicao": {"bioma": ["pantano", "mangue", "floresta_cogumelos"]}},
+        {"id": "elixir_lua", "peso": 3, "condicao": {"noite": True}},
+        {"id": "pao_rustico", "peso": 4}]},
+    # chefe: o melhor, com garantido e única
+    {"id": "chefe", "nome": "Chefe", "rolagens": 2, "ouro": [150, 400], "sorte": 1.0,
+     "garantidos": [{"de": {"raridade": "rara"}}], "itens": [
+        {"de": {"raridade": "epica"}, "peso": 10, "grupo": "topo"}, {"de": {"raridade": "lendaria"}, "peso": 3, "grupo": "topo"},
+        {"id": "armadura_dragao", "peso": 1, "unico": True, "grupo": "topo"},
+        {"de": {"tipo": "gema"}, "peso": 15, "qtd": [1, 2]}, {"id": "elixir_lua", "peso": 15, "qtd": [1, 3]}]},
+    # baús de acampamento e de casa
+    {"id": "acampamento", "nome": "Caixote do acampamento", "rolagens": [2, 4], "ouro": [10, 80], "itens": [
+        {"id": "pao_rustico", "peso": 20, "qtd": [1, 3]}, {"id": "carne_assada", "peso": 12, "qtd": [1, 2]},
+        {"id": "ouro_pepita", "peso": 10, "qtd": [1, 3]}, {"id": "lingote_ferro", "peso": 8},
+        {"de": {"tipo": "arma"}, "peso": 6, "grupo": "arma"}, {"de": {"raridade": "rara"}, "peso": 2, "grupo": "raro", "limite": 1},
+        {"tabela": "regiao", "peso": 8}]},
+    {"id": "provisoes", "nome": "Barril de provisões", "rolagens": [1, 3], "itens": [
+        {"id": "pao_rustico", "peso": 30, "qtd": [1, 3]}, {"id": "trigo", "peso": 20, "qtd": [2, 5]}, {"id": "leite", "peso": 10},
+        {"id": "ovo", "peso": 15, "qtd": [1, 4]}, {"id": "carne_crua", "peso": 15, "qtd": [1, 2]}]},
+    {"id": "bau_casa", "nome": "Baú de casa", "rolagens": [1, 3], "ouro": [0, 20], "itens": [
+        {"nada": True, "peso": 20}, {"id": "tecido", "peso": 20}, {"id": "pao_rustico", "peso": 25, "qtd": [1, 2]},
+        {"de": {"material": "tecido"}, "peso": 8, "grupo": "roupa"}, {"id": "antidoto_verde", "peso": 6}, {"id": "la", "peso": 10}]},
 ]
 REC = [
     {"id": "lingote", "nome": "Fundir ferro", "estacao": "fabricar", "entradas": [{"id": "minerio_ferro", "qtd": 2}], "saida": {"id": "lingote_ferro", "qtd": 1}, "minutos": 30},
@@ -186,6 +238,20 @@ REC = [
     {"id": "carne", "nome": "Assar carne", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}], "saida": {"id": "carne_assada", "qtd": 1}, "minutos": 15},
     {"id": "consertar", "nome": "Desmontar espada (volta ferro)", "estacao": "fabricar", "entradas": [{"id": "espada_ferro", "qtd": 1}], "saida": {"id": "lingote_ferro", "qtd": 2}, "minutos": 30},
 ]
+# raridade em todo item (ITENS 06): quem não disse, ganha pelo valor
+def raridade_auto(d):
+    v = d.get("valor", 0)
+    if v <= 12: return "comum"
+    if v <= 60: return "incomum"
+    if v <= 280: return "rara"
+    return "epica"
+for d in I:
+    d.setdefault("raridade", raridade_auto(d))
+# relíquias: uma só no mundo
+for d in I:
+    if d["id"] in ("armadura_dragao", "tomo_vortice", "ovo_cristalino"):
+        d["unico"] = True
+
 def salvar(tipo, lista):
     pasta = os.path.join(raiz, "dados", tipo)
     os.makedirs(pasta, exist_ok=True)

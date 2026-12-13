@@ -72,7 +72,7 @@ mod("beliche", "Beliche", "movel", [caixa([0.9, 0.3, 1.8], [0, 0.2, 0]), caixa([
     + [caixa([0.07, 1.6, 0.07], [x, 0.8, z]) for x in (-0.42, 0.42) for z in (-0.86, 0.86)], "madeira", 55, funcao="dormir", capacidade=2)
 mod("mesa", "Mesa", "movel", [caixa([1.6, 0.08, 0.9], [0, 0.78, 0])] + [caixa([0.08, 0.74, 0.08], [x, 0.37, z]) for x in (-0.72, 0.72) for z in (-0.38, 0.38)], "madeira", 40, funcao="comer", capacidade=4)
 mod("cadeira", "Cadeira", "movel", [caixa([0.5, 0.06, 0.5], [0, 0.45, 0]), caixa([0.5, 0.55, 0.06], [0, 0.72, -0.22])] + [caixa([0.05, 0.45, 0.05], [x, 0.22, z]) for x in (-0.2, 0.2) for z in (-0.2, 0.2)], "madeira", 20, funcao="sentar", capacidade=1)
-mod("bau", "Baú", "movel", [caixa([0.9, 0.5, 0.55], [0, 0.25, 0]), caixa([0.92, 0.12, 0.57], [0, 0.56, 0]), caixa([0.12, 0.14, 0.04], [0, 0.45, 0.29], "ferro")], "madeira", 60, funcao="armazenar", capacidade=1, loot="bau_comum")
+mod("bau", "Baú", "movel", [caixa([0.9, 0.5, 0.55], [0, 0.25, 0]), caixa([0.92, 0.12, 0.57], [0, 0.56, 0]), caixa([0.12, 0.14, 0.04], [0, 0.45, 0.29], "ferro")], "madeira", 60, funcao="armazenar", capacidade=1, loot="bau_casa")
 mod("barril", "Barril", "movel", [cil(0.38, 1.0, [0, 0, 0], 10)], "madeira", 35, funcao="armazenar")
 mod("caixote", "Caixote", "movel", [caixa([0.8, 0.8, 0.8], [0, 0.4, 0])], "madeira", 30, funcao="armazenar")
 mod("estante", "Estante", "movel", [caixa([1.2, 2.0, 0.08], [0, 1.0, -0.2])] + [caixa([1.2, 0.05, 0.4], [0, 0.4 + 0.5 * k, 0]) for k in range(4)], "madeira", 40, funcao="armazenar")
@@ -204,7 +204,7 @@ pref("torre_vigia", "Torre de vigia", "defesa", [p("torre", 0, 0, 0, 0)], paleta
 pref("torre_madeira", "Torre de madeira", "defesa", [p("pilar", x, y, z, 0, "madeira_escura") for y in (0, 3) for x in (-0.85, 0.85) for z in (-0.85, 0.85)] + [p("piso", 0, 6.0, 0, 0), p("cerca", 0, 6.2, -0.95, 0), p("cerca", 0, 6.2, 0.95, 0), p("cerca", -0.95, 6.2, 0, 90), p("cerca", 0.95, 6.2, 0, 90), p("escada", 0, 0, 2.0, 180), p("escada", 0, 3.0, 2.0, 180)], paletas=PALETAS)
 pref("guarita", "Guarita", "defesa", [p("guarita", 0, 0, 0, 0), p("sino", 0, 0, 2.2, 0)], paletas=PALETAS)
 pref("ruina", "Ruína", "ruina", [x for k, x in enumerate(casa(3, 2, telhado_mat="pedra", parede_mat="pedra")) if k % 3 != 1 and x["m"] not in ("telhado", "porta")] + [p("tronco_caido", 2.0, 0.6, 3.0, 30)], paletas={"Pedra": {}, "Tijolo": {"pedra": "tijolo"}})
-pref("acampamento", "Acampamento", "acampamento", [p("barricada", -3, 0, 0, 90), p("barricada", 3, 0, 0, 90), p("caixote", 1, 0, -2, 20), p("barril", -1, 0, -2.4, 0), p("lareira", 0, 0, 1.5, 0), p("cama", -2, 0, 3, 90)], paletas=PALETAS)
+pref("acampamento", "Acampamento", "acampamento", [p("barricada", -3, 0, 0, 90), p("barricada", 3, 0, 0, 90), p("caixote", 1, 0, -2, 20), p("barril", -1, 0, -2.4, 0), p("lareira", 0, 0, 1.5, 0), p("cama", -2, 0, 3, 90)], paletas=PALETAS, loot={"2": "acampamento", "3": "provisoes"})
 pref("caverna", "Caverna pequena", "caverna", [p("caverna_entrada", 0, 0, 6, 0), p("caverna_corredor", 0, 0, 2, 0), p("caverna_sala", 0, 0, -4, 0), p("bau", 0, 0, -6, 0)], paletas={"Rocha": {}})
 
 def salvar(tipo, lista):

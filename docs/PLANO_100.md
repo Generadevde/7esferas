@@ -14,7 +14,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Parte | Nota | Ordem |
 | --- | --- | --- |
 | Armaduras | 50 | 1 |
-| Loot | 55 | 2 |
+| Loot | 55 → feito | 2 |
 | Armas | 70 | 3 |
 | Consumíveis | 75 | 4 |
 | Itens | 80 | 5 |
@@ -57,13 +57,13 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Comparação ao trocar e ao tirar, com penalidades em vermelho.
 - [x] Conjuntos de exemplo de tecido, couro e ferro em todos os lugares, com receitas; roupa cosmética por cima e esconder.
 
-### 2. Loot (ITENS 06)
-- [ ] Raridade em todo item (comum → lendário) com cor, som e brilho.
-- [ ] Tabelas com pesos, chance separada de quantidade, condições, grupos exclusivos, garantidos, únicos, limites.
-- [ ] Tabelas por inimigo (bandido, soldado, guarda, comerciante, viajante), por bioma/região e por chefe.
-- [ ] Prévia de probabilidade e simulação com semente no editor, sem mexer no mundo.
-- [ ] Saque: pegar tudo, comparar, deixar; loot coletivo do grupo.
-- [ ] Baús das vilas e acampamentos com tabelas.
+### 2. Loot (ITENS 06) — feito em 13/12
+- [x] Raridade em todo item (comum, incomum, rara, épica, lendária, única; Registro "raridades" com cor, brilho, feixe no chão, som e aviso). Itens sem raridade ganham pelo valor; relíquias (Armadura do Dragão, Tomo do Vórtice, Ovo cristalino) são únicas no mundo.
+- [x] Tabelas com pesos, chance própria, quantidade separada (qtd_pesos), condições (bioma, noite/dia, nível, reino, esfera…), grupos exclusivos, garantidos, limites, únicas no mundo (vão no save), tabela dentro de tabela, "qualquer item que…" (filtro por raridade, tipo, material…), sorte e teto de coisas.
+- [x] Tabelas por inimigo (bandido, soldado, guarda, comerciante, viajante, chefe; a ficha pode dizer a dela) e da região (cada coisa no bioma certo). Quem morre deixa o que tinha mais o que a tabela dele sorteia.
+- [x] Editor (Itens → Tabelas de loot): lista, ficha de cada tabela com todas as regras, e a prévia: simula com semente (lugar, hora e nível escolhidos), mostra a chance real e a média de cada coisa; não mexe no mundo.
+- [x] Saque: coisa comum vai direto; o resto abre a tela de saque (nome na cor da raridade, o que faz, comparação com o que veste, pegar uma, pegar tudo, deixar). Dividir com o grupo: ouro por igual e cada companheiro leva a parte justa, escolhendo o que melhora o que ele veste (e veste).
+- [x] Baús: casa (bau_casa), acampamento de fora da lei (caixote e barril de provisões); baú aberto com coisa boa também abre a tela de saque. No chão: nome e raridade visíveis, luz da cor e feixe do raro para cima, aviso no HUD ao pegar coisa rara.
 
 ### 3. Armas (ITENS 03)
 - [ ] Famílias com jeito próprio: espada, adaga, machado, lança, martelo, arco, besta, cajado, foice, chicote, garras, armas duplas, punhos, escudo ofensivo, arremessáveis.
@@ -170,3 +170,7 @@ e povoados de 7, 17 e 32 moradores.
   → Gráficos → quadros por segundo desejados. Medido aqui (2 núcleos, sem
   placa), o que 120 NPCs somam por quadro: juntos perto do jogador 15,8 →
   10,7 ms; espalhados por 150 m, 0,4 ms. Testes: teste_orcamento (4).
+- 13/12 — Loot: pessoas/loot.gd (tabelas completas, simulação), raridade.gd,
+  saque.gd (grupo), interface/tela_saque.gd, editores/editor_loot.gd; 11
+  tabelas novas; bolsas no chão com nome, cor e feixe. Testes: teste_loot (9).
+  Fotos: roteiro saque.

@@ -291,10 +291,14 @@ func _unhandled_input(e: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if _chao and is_instance_valid(_chao):
-			var hud2: Variant = jogo.get("hud")
-			var txt := _chao.pegar(_jogador())
-			if hud2:
-				hud2.avisar(txt, 2.5)
+			# coisa comum vai direto; o resto abre a tela de saque
+			if Loot.so_comum(_chao.conteudo) or not jogo.has_method("abrir_saque"):
+				var hud2: Variant = jogo.get("hud")
+				var txt := _chao.pegar(_jogador())
+				if hud2:
+					hud2.avisar(txt, 2.5)
+			else:
+				jogo.abrir_saque(_chao)
 			get_viewport().set_input_as_handled()
 			return
 		if not _arvore.is_empty():
@@ -346,12 +350,22 @@ func _evento(d: Dictionary, ev: String) -> void:
 			if d.get("quem") == j and j:
 				var rng := RandomNumberGenerator.new()
 				rng.randomize()
-				var l := Loot.rolar(str(d.get("tabela", "")), rng)
-				var sobrou := Loot.entregar(j.ficha, l)
-				if not sobrou.is_empty():
-					ItemNoChao.criar(j.global_position + j.frente(), {"itens": sobrou, "ouro": 0}, j.mundo)
-				if hud:
-					hud.avisar("No baú: " + Loot.texto(l), 3.5)
+				var l := Loot.rolar(str(d.get("tabela", "")), rng, Loot.contexto(j.mundo, j.global_position, {"nivel": int(j.ficha.get("nivel", 1))}))
+				if (l["itens"] as Array).is_empty() and int(l["ouro"]) <= 0:
+					if hud:
+						hud.avisar("Está vazio.", 2.0)
+				elif Loot.so_comum(l) or not jogo.has_method("abrir_saque"):
+					var sobrou := Loot.entregar(j.ficha, l)
+					if not sobrou.is_empty():
+						ItemNoChao.criar(j.global_position + j.frente(), {"itens": sobrou, "ouro": 0}, j.mundo)
+					if hud:
+						hud.avisar("No baú: " + Loot.texto(l), 3.5)
+				else:
+					# tem coisa boa: abre o saque (o que ficar, fica no chão na frente do baú)
+					var onde: Vector3 = d.get("posicao", j.global_position + j.frente())
+					var bolsa := ItemNoChao.criar(onde.lerp(j.global_position, 0.4), l, j.mundo)
+					if bolsa:
+						jogo.abrir_saque(bolsa)
 		"usar_estacao":
 			if d.get("quem") == j and jogo.has_method("abrir_craft"):
 				jogo.abrir_craft(str(d.get("funcao", "")))

@@ -707,48 +707,8 @@ func _garantir_slots() -> void:
 # ================================================================ loot
 
 func _montar_loot() -> void:
-	var rol := ScrollContainer.new()
-	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_box.add_child(rol)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rol.add_child(v)
-	for t: Dictionary in Registro.todos("loot"):
-		v.add_child(Config.titulo("%s — %d rolagens, ouro %s" % [t.get("nome", t["id"]), int(t.get("rolagens", 1)), str(t.get("ouro", [0, 0]))], 17))
-		var prev := Loot.previa(str(t["id"]))
-		for it: Dictionary in t.get("itens", []):
-			var h := HBoxContainer.new()
-			var l := Label.new()
-			l.text = "%s ×%s" % [Inventario.item(str(it["id"])).get("nome", it["id"]), str(it.get("qtd", [1, 1]))]
-			l.custom_minimum_size = Vector2(260, 0)
-			h.add_child(l)
-			var s := SpinBox.new()
-			s.min_value = 0
-			s.max_value = 1
-			s.step = 0.01
-			s.value = float(it.get("chance", 0.0))
-			s.prefix = "chance"
-			var tid := str(t["id"])
-			var iid := str(it["id"])
-			s.value_changed.connect(func(x: float) -> void:
-				var t2 := Registro.obter("loot", tid).duplicate(true)
-				for i2: Dictionary in t2["itens"]:
-					if str(i2["id"]) == iid:
-						i2["chance"] = x
-				_salvar("loot", t2, "Chance")
-				_montar())
-			h.add_child(s)
-			var barra := ProgressBar.new()
-			barra.custom_minimum_size = Vector2(160, 0)
-			barra.max_value = 1.0
-			barra.value = float(prev.get(iid, 0.0))
-			barra.tooltip_text = "Chance de aparecer ao menos uma vez"
-			h.add_child(barra)
-			var pl := Label.new()
-			pl.text = "%d%%" % int(float(prev.get(iid, 0.0)) * 100.0)
-			h.add_child(pl)
-			v.add_child(h)
+	var el := EditorLoot.new()
+	_box.add_child(el)
 
 
 # ================================================================ receitas

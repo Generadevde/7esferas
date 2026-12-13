@@ -3307,6 +3307,10 @@
      "madeira": "madeira_escura",
      "palha": "madeira_escura"
     }
+   },
+   "loot": {
+    "2": "acampamento",
+    "3": "provisoes"
    }
   },
   {

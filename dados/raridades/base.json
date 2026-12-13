@@ -1,0 +1,10 @@
+{
+ "lista": [
+  {"id": "comum", "nome": "Comum", "ordem": 0, "cor": "c8c4bc", "brilho": 0.0, "feixe": false, "som": "clique", "tom": 1.0, "aviso": false},
+  {"id": "incomum", "nome": "Incomum", "ordem": 1, "cor": "6ad06a", "brilho": 0.4, "feixe": false, "som": "clique", "tom": 1.2, "aviso": false},
+  {"id": "rara", "nome": "Rara", "ordem": 2, "cor": "4a9aff", "brilho": 0.9, "feixe": true, "som": "nivel", "tom": 1.1, "aviso": true},
+  {"id": "epica", "nome": "Épica", "ordem": 3, "cor": "b060ff", "brilho": 1.3, "feixe": true, "som": "nivel", "tom": 0.95, "aviso": true},
+  {"id": "lendaria", "nome": "Lendária", "ordem": 4, "cor": "ffa030", "brilho": 1.8, "feixe": true, "som": "nivel", "tom": 0.8, "aviso": true},
+  {"id": "unica", "nome": "Única", "ordem": 5, "cor": "ff5a4a", "brilho": 2.2, "feixe": true, "som": "nivel", "tom": 0.7, "aviso": true}
+ ]
+}

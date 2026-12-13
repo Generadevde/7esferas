@@ -115,6 +115,7 @@ func _ready() -> void:
 	Barramento.ouvir("dano", _numero_dano)
 	Barramento.ouvir("chefe_fase", _aviso_chefe)
 	Barramento.ouvir("maestria_subiu", _aviso_maestria)
+	Barramento.ouvir("item_raro", _aviso_item_raro)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
 		Projeto.coletor("marcas_lugar", func() -> Array: return MarcaLugar.estado_todas())
@@ -265,6 +266,12 @@ func _preparar_ambicao() -> void:
 		Objetivos.criar_algoz(Sociedade.atual, f)
 
 
+func _aviso_item_raro(d: Dictionary) -> void:
+	if hud and bool(d.get("jogador", false)):
+		var it := Inventario.item(str(d.get("item", "")))
+		hud.avisar("[%s] %s" % [Raridade.nome(it), it.get("nome", "")], 3.0)
+
+
 func _aviso_maestria(d: Dictionary) -> void:
 	if hud and bool(d.get("jogador", false)):
 		var def := Registro.obter("magias", str(d.get("magia", "")))
@@ -403,6 +410,16 @@ func abrir_craft(funcao: String) -> void:
 	var t := TelaCraft.new()
 	t.jogador = jogador
 	t.funcao = funcao
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
+func abrir_saque(bolsa: ItemNoChao) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)) or bolsa == null:
+		return
+	var t := TelaSaque.new()
+	t.jogador = jogador
+	t.bolsa = bolsa
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
 

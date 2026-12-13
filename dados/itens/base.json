@@ -8,7 +8,8 @@
    "cor": "8a6440",
    "valor": 2,
    "peso": 3.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "pedra_bruta",
@@ -18,7 +19,8 @@
    "cor": "8d8a84",
    "valor": 1,
    "peso": 4.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "minerio_ferro",
@@ -28,7 +30,8 @@
    "cor": "6a5a52",
    "valor": 4,
    "peso": 4.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "lingote_ferro",
@@ -38,7 +41,8 @@
    "cor": "7a7e86",
    "valor": 10,
    "peso": 2.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "palha",
@@ -48,7 +52,8 @@
    "cor": "c8a85a",
    "valor": 1,
    "peso": 1.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "couro",
@@ -58,7 +63,8 @@
    "cor": "7a5232",
    "valor": 6,
    "peso": 1.0,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "tecido",
@@ -68,7 +74,8 @@
    "cor": "b8b0a0",
    "valor": 5,
    "peso": 0.5,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "carne_crua",
@@ -81,7 +88,8 @@
    "pilha": 20,
    "consumivel": {
     "fome": 15
-   }
+   },
+   "raridade": "comum"
   },
   {
    "id": "carne_assada",
@@ -95,7 +103,8 @@
    "consumivel": {
     "fome": 45,
     "vida": 10
-   }
+   },
+   "raridade": "comum"
   },
   {
    "id": "trigo",
@@ -105,7 +114,8 @@
    "cor": "d8b860",
    "valor": 1,
    "peso": 0.5,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "ouro_pepita",
@@ -115,7 +125,8 @@
    "cor": "e2c27a",
    "valor": 25,
    "peso": 0.3,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "incomum"
   },
   {
    "id": "ovo",
@@ -128,7 +139,8 @@
    "pilha": 20,
    "consumivel": {
     "fome": 10
-   }
+   },
+   "raridade": "comum"
   },
   {
    "id": "leite",
@@ -142,7 +154,8 @@
    "consumivel": {
     "fome": 15,
     "estamina": 20
-   }
+   },
+   "raridade": "comum"
   },
   {
    "id": "la",
@@ -152,7 +165,8 @@
    "cor": "ece6d6",
    "valor": 4,
    "peso": 0.4,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "pena",
@@ -162,7 +176,8 @@
    "cor": "e8e2d4",
    "valor": 1,
    "peso": 0.05,
-   "pilha": 50
+   "pilha": 50,
+   "raridade": "comum"
   },
   {
    "id": "sela",
@@ -173,7 +188,8 @@
    "valor": 40,
    "peso": 6.0,
    "slot": "sela",
-   "descricao": "Põe num bicho de montaria domesticado para poder montar."
+   "descricao": "Põe num bicho de montaria domesticado para poder montar.",
+   "raridade": "incomum"
   },
   {
    "id": "machado",
@@ -190,7 +206,8 @@
     "alcance": 1.6,
     "tipo": "corte",
     "velocidade": 0.9
-   }
+   },
+   "raridade": "incomum"
   },
   {
    "id": "picareta",
@@ -207,7 +224,8 @@
     "alcance": 1.5,
     "tipo": "impacto",
     "velocidade": 0.85
-   }
+   },
+   "raridade": "incomum"
   },
   {
    "id": "espada_ferro",
@@ -223,7 +241,8 @@
     "alcance": 1.8,
     "tipo": "corte",
     "velocidade": 1.0
-   }
+   },
+   "raridade": "incomum"
   },
   {
    "id": "bastao",
@@ -239,7 +258,8 @@
     "alcance": 1.9,
     "tipo": "impacto",
     "velocidade": 1.1
-   }
+   },
+   "raridade": "comum"
   },
   {
    "id": "espada_orbital",
@@ -486,7 +506,8 @@
    "absorcao": 1.0,
    "impacto": 10,
    "ruido": 2.0,
-   "descricao": "Concede a Marca de força (Marca do Dragão) enquanto o conjunto do Dragão está completo."
+   "descricao": "Concede a Marca de força (Marca do Dragão) enquanto o conjunto do Dragão está completo.",
+   "unico": true
   },
   {
    "id": "anel_cronologico",
@@ -514,7 +535,8 @@
    "consumivel": {
     "fome": 40
    },
-   "descricao": "Recupera fome."
+   "descricao": "Recupera fome.",
+   "raridade": "comum"
   },
   {
    "id": "elixir_lua",
@@ -529,7 +551,8 @@
     "estado": "regenerar",
     "energia": 30
    },
-   "descricao": "Restaura mana aos poucos."
+   "descricao": "Restaura mana aos poucos.",
+   "raridade": "incomum"
   },
   {
    "id": "nectar_eco",
@@ -544,7 +567,8 @@
     "estado": "fortalecer",
     "fome": 10
    },
-   "descricao": "Percepção e saciedade fictícias."
+   "descricao": "Percepção e saciedade fictícias.",
+   "raridade": "incomum"
   },
   {
    "id": "antidoto_verde",
@@ -558,7 +582,8 @@
    "consumivel": {
     "tirar_estado": "veneno"
    },
-   "descricao": "Remove venenos."
+   "descricao": "Remove venenos.",
+   "raridade": "incomum"
   },
   {
    "id": "ovo_cristalino",
@@ -568,7 +593,9 @@
    "cor": "9fd8ff",
    "valor": 500,
    "peso": 1.0,
-   "descricao": "Choca criatura (com os bichos)."
+   "descricao": "Choca criatura (com os bichos).",
+   "raridade": "epica",
+   "unico": true
   },
   {
    "id": "tomo_vortice",
@@ -579,7 +606,9 @@
    "valor": 400,
    "peso": 1.0,
    "ensina": "buraco_negro",
-   "descricao": "Ensina uma função de Espaço."
+   "descricao": "Ensina uma função de Espaço.",
+   "raridade": "epica",
+   "unico": true
   },
   {
    "id": "chave_mutavel",
@@ -590,7 +619,8 @@
    "valor": 120,
    "peso": 0.1,
    "chave": "*",
-   "descricao": "Abre fechaduras compatíveis."
+   "descricao": "Abre fechaduras compatíveis.",
+   "raridade": "rara"
   },
   {
    "id": "bolsa_dimensional",
@@ -602,7 +632,8 @@
    "peso": 0.5,
    "slot": "cinto",
    "armazenamento": 20,
-   "descricao": "Amplia o armazenamento."
+   "descricao": "Amplia o armazenamento.",
+   "raridade": "epica"
   },
   {
    "id": "elmo_dragao",
@@ -781,7 +812,8 @@
     "frio": 0.06,
     "calor": 0.02
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "mantelete_tecido",
@@ -808,7 +840,8 @@
     "frio": 0.04,
     "calor": 0.01
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "tunica_tecido",
@@ -835,7 +868,8 @@
     "frio": 0.12,
     "calor": 0.04
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "luvas_tecido",
@@ -862,7 +896,8 @@
     "frio": 0.04,
     "calor": 0.01
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "faixa_tecido",
@@ -889,7 +924,8 @@
     "frio": 0.02,
     "calor": 0.01
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "calcas_tecido",
@@ -916,7 +952,8 @@
     "frio": 0.07,
     "calor": 0.02
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "sapatos_tecido",
@@ -943,7 +980,8 @@
     "frio": 0.04,
     "calor": 0.01
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "capa_tecido",
@@ -970,7 +1008,8 @@
     "frio": 0.03,
     "calor": 0.01
    },
-   "descricao": "Peça do conjunto de tecido."
+   "descricao": "Peça do conjunto de tecido.",
+   "raridade": "comum"
   },
   {
    "id": "capuz",
@@ -998,7 +1037,8 @@
    "clima": {
     "frio": 0.05
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "ombreiras_couro",
@@ -1025,7 +1065,8 @@
    "clima": {
     "frio": 0.03
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "roupa_couro",
@@ -1052,7 +1093,8 @@
    "clima": {
     "frio": 0.1
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "bracadeiras_couro",
@@ -1079,7 +1121,8 @@
    "clima": {
     "frio": 0.03
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "cinto_couro",
@@ -1106,7 +1149,8 @@
    "clima": {
     "frio": 0.02
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "calcas_couro",
@@ -1133,7 +1177,8 @@
    "clima": {
     "frio": 0.06
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "botas_couro",
@@ -1160,7 +1205,8 @@
    "clima": {
     "frio": 0.03
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "capa_couro",
@@ -1187,7 +1233,8 @@
    "clima": {
     "frio": 0.03
    },
-   "descricao": "Peça do conjunto de couro."
+   "descricao": "Peça do conjunto de couro.",
+   "raridade": "incomum"
   },
   {
    "id": "elmo_ferro",
@@ -1215,7 +1262,8 @@
     "calor": -0.04
    },
    "descricao": "Peça do conjunto de ferro.",
-   "encaixes": 1
+   "encaixes": 1,
+   "raridade": "incomum"
   },
   {
    "id": "ombreiras_ferro",
@@ -1242,7 +1290,8 @@
    "clima": {
     "calor": -0.03
    },
-   "descricao": "Peça do conjunto de ferro."
+   "descricao": "Peça do conjunto de ferro.",
+   "raridade": "incomum"
   },
   {
    "id": "peitoral_ferro",
@@ -1270,7 +1319,8 @@
     "calor": -0.08
    },
    "descricao": "Peça do conjunto de ferro.",
-   "encaixes": 1
+   "encaixes": 1,
+   "raridade": "rara"
   },
   {
    "id": "manoplas_ferro",
@@ -1297,7 +1347,8 @@
    "clima": {
     "calor": -0.02
    },
-   "descricao": "Peça do conjunto de ferro."
+   "descricao": "Peça do conjunto de ferro.",
+   "raridade": "incomum"
   },
   {
    "id": "cinturao_ferro",
@@ -1324,7 +1375,8 @@
    "clima": {
     "calor": -0.02
    },
-   "descricao": "Peça do conjunto de ferro."
+   "descricao": "Peça do conjunto de ferro.",
+   "raridade": "incomum"
   },
   {
    "id": "grevas_ferro",
@@ -1351,7 +1403,8 @@
    "clima": {
     "calor": -0.05
    },
-   "descricao": "Peça do conjunto de ferro."
+   "descricao": "Peça do conjunto de ferro.",
+   "raridade": "incomum"
   },
   {
    "id": "botas_ferro",
@@ -1378,7 +1431,8 @@
    "clima": {
     "calor": -0.02
    },
-   "descricao": "Peça do conjunto de ferro."
+   "descricao": "Peça do conjunto de ferro.",
+   "raridade": "incomum"
   },
   {
    "id": "escudo_ferro",
@@ -1408,7 +1462,8 @@
    "descricao": "Peça do conjunto de ferro.",
    "encaixes": 1,
    "impacto": 15,
-   "cor2": "6a5a4a"
+   "cor2": "6a5a4a",
+   "raridade": "incomum"
   },
   {
    "id": "amuleto_ametista",
@@ -1423,7 +1478,8 @@
     "energia_max": 10
    },
    "encaixes": 1,
-   "descricao": "Um amuleto simples com encaixe para mais uma gema."
+   "descricao": "Um amuleto simples com encaixe para mais uma gema.",
+   "raridade": "rara"
   },
   {
    "id": "rubi",
@@ -1440,7 +1496,8 @@
     },
     "regra": "somar"
    },
-   "descricao": "Defesa contra fogo; somam."
+   "descricao": "Defesa contra fogo; somam.",
+   "raridade": "incomum"
   },
   {
    "id": "safira",
@@ -1457,7 +1514,8 @@
     },
     "regra": "somar"
    },
-   "descricao": "Defesa contra gelo; somam."
+   "descricao": "Defesa contra gelo; somam.",
+   "raridade": "incomum"
   },
   {
    "id": "topazio",
@@ -1474,7 +1532,8 @@
     },
     "regra": "somar"
    },
-   "descricao": "Defesa contra raio; somam."
+   "descricao": "Defesa contra raio; somam.",
+   "raridade": "incomum"
   },
   {
    "id": "esmeralda",
@@ -1491,7 +1550,8 @@
     },
     "regra": "multiplicar"
    },
-   "descricao": "Vida volta 15% mais rápido; multiplicam."
+   "descricao": "Vida volta 15% mais rápido; multiplicam.",
+   "raridade": "rara"
   },
   {
    "id": "ametista",
@@ -1508,7 +1568,8 @@
     },
     "regra": "maior"
    },
-   "descricao": "+15 de energia; só a maior vale."
+   "descricao": "+15 de energia; só a maior vale.",
+   "raridade": "rara"
   },
   {
    "id": "runa_protecao",
@@ -1526,7 +1587,8 @@
     "regra": "limitar",
     "limite": 6
    },
-   "descricao": "+3 de defesa; somam até 6."
+   "descricao": "+3 de defesa; somam até 6.",
+   "raridade": "incomum"
   },
   {
    "id": "runa_firmeza",
@@ -1541,7 +1603,8 @@
     "impacto": 25,
     "regra": "nao_acumular"
    },
-   "descricao": "25% menos empurrão; não acumula."
+   "descricao": "25% menos empurrão; não acumula.",
+   "raridade": "incomum"
   },
   {
    "id": "runa_vento",
@@ -1558,7 +1621,8 @@
     },
     "regra": "substituir"
    },
-   "descricao": "+2 de velocidade; a última encaixada substitui as outras."
+   "descricao": "+2 de velocidade; a última encaixada substitui as outras.",
+   "raridade": "incomum"
   }
  ]
 }

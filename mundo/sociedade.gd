@@ -121,7 +121,9 @@ func fichas_todas() -> Dictionary:
 	if mundo and mundo.populacao:
 		for id: String in mundo.populacao.registros:
 			r[id] = mundo.populacao.registros[id]
-	for n: Node in get_tree().get_nodes_in_group("pessoas"):
+	# fora da árvore (troca de cena no meio do dia): só os registros
+	var arvore := get_tree() if is_inside_tree() else null
+	for n: Node in (arvore.get_nodes_in_group("pessoas") if arvore else []):
 		var p := n as Pessoa
 		if p.eh_bicho():
 			continue

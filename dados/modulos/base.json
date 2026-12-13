@@ -1808,7 +1808,7 @@
    "vida": 60,
    "funcao": "armazenar",
    "capacidade": 1,
-   "loot": "bau_comum"
+   "loot": "bau_casa"
   },
   {
    "id": "barril",
