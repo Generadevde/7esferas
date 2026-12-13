@@ -29,7 +29,7 @@ testes rodam com `godot --headless --path . -s testes/rodar.gd`.
 | Sociedade | 7 reinos simulados, leis, crimes, procurados, guardas, caçadores, bandidos, facções, guerra, conquista | teste_sociedade, teste_mundo_vivo |
 | IA do mundo vivo | os 15 testes obrigatórios do documento | teste_ia_mundo (15 de 15) |
 | Bichos | 12 comuns (domesticar, produzir, montar), 12 fantásticos, 3 chefes com fases | teste_bichos |
-| Itens e economia | 41 itens, loot, craft, lojas, serviços, preço com fatores | teste_itens, teste_economia |
+| Itens e economia | 42 itens, loot, craft, lojas, serviços, preço com fatores | teste_itens, teste_economia |
 | Eventos e missões | editor de seis perguntas, missões com saídas, encontros, invasões, cenas, ameaça em capítulos | teste_eventos, teste_objetivos |
 | Objetivos | ambição (5), campeões e duelo, trono, unir ou dominar, missões dos reinos, legado | teste_objetivos, fotos 52–54 |
 | Save | tudo salva e volta (testado em JSON, como o jogo grava) | teste_15_salvar_e_carregar_tudo, teste_vila_viva |
