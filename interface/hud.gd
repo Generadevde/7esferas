@@ -355,6 +355,25 @@ func _desenhar_status() -> void:
 		var t := tex("coxa_cheia" if cheia or meia else "coxa_vazia")
 		if t:
 			c.draw_texture_rect(t, Rect2(146 + i * 30, 123, 28, 28), false, Color(1, 1, 1, 0.55) if meia else Color.WHITE)
+	# sede: 5 gotas (ITENS 05)
+	var sede := float(pessoa.ficha.get("sede", 100.0))
+	for i2 in 5:
+		var cheia2 := sede > i2 * 20.0 + 10.0
+		var meia2 := not cheia2 and sede > i2 * 20.0
+		var cg := Vector2(312 + i2 * 20, 137)
+		var cor_g := Color(0.35, 0.65, 1.0, 1.0 if cheia2 else (0.55 if meia2 else 0.0))
+		c.draw_colored_polygon(PackedVector2Array([cg + Vector2(0, -9), cg + Vector2(6, 1), cg + Vector2(4, 6), cg + Vector2(-4, 6), cg + Vector2(-6, 1)]), Color(0.05, 0.06, 0.09, 0.85))
+		if cor_g.a > 0.0:
+			c.draw_colored_polygon(PackedVector2Array([cg + Vector2(0, -6), cg + Vector2(4, 1), cg + Vector2(2.5, 4.5), cg + Vector2(-2.5, 4.5), cg + Vector2(-4, 1)]), cor_g)
+	# temperatura do corpo: só aparece quando sai do normal
+	var temp := float(pessoa.ficha.get("temperatura", 50.0))
+	if temp < 38.0 or temp > 62.0:
+		var frio := temp < 50.0
+		var ct := Color(0.55, 0.8, 1.0) if frio else Color(1.0, 0.55, 0.3)
+		var pt := Vector2(420, 137)
+		c.draw_circle(pt + Vector2(0, 5), 5, ct)
+		c.draw_rect(Rect2(pt + Vector2(-2, -9), Vector2(4, 13)), ct)
+		c.draw_string(get_theme_default_font(), pt + Vector2(10, 9), "Frio" if frio else "Calor", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, ct)
 
 
 ## Barra inclinada com moldura dourada, ícone e números.
@@ -627,6 +646,24 @@ func _atualizar_slots() -> void:
 		s.modulate = Color(1, 1, 1) if pessoa.atributos.energia >= float(def.get("custo", 0.0)) else Color(1, 0.75, 0.75)
 
 
+## Atalhos Z e X: o item rápido, quantos tem e a cor dele.
+func _atualizar_rapidos() -> void:
+	for i in pocoes.size():
+		var s: SlotHud = pocoes[i]
+		var id := Consumo.rapido(pessoa, i)
+		if id == "":
+			s.vazio = true
+			s.quantidade = -1
+			s.tooltip_text = ""
+			continue
+		var d := Inventario.item(id)
+		s.vazio = false
+		s.cor = Color.html(str(d.get("cor", "aaaaaa")))
+		s.quantidade = Inventario.quantos(pessoa.ficha, id)
+		s.tooltip_text = str(d.get("nome", id))
+		s.recarga = clampf(float(pessoa.uso_atual.get("t", 0.0)) / maxf(0.01, float(pessoa.uso_atual.get("dur", 1.0))), 0.0, 1.0) if str(pessoa.uso_atual.get("id", "")) == id else 0.0
+
+
 func _ao_negar(d: Dictionary) -> void:
 	if pessoa == null or str(d.get("alvo", "")) != str(pessoa.ficha.get("id", "")):
 		return
@@ -663,6 +700,7 @@ func _process(delta: float) -> void:
 	if _retrato_sujo:
 		_atualizar_retrato()
 	_atualizar_slots()
+	_atualizar_rapidos()
 	_t_mapa -= delta
 	if _t_mapa <= 0.0:
 		_t_mapa = 0.12

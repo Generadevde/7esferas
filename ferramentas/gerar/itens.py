@@ -20,13 +20,13 @@ item("lingote_ferro", "Lingote de ferro", "recurso", "lingote", "7a7e86", 10, 2.
 item("palha", "Feixe de palha", "recurso", "feixe", "c8a85a", 1, 1.0, pilha=50)
 item("couro", "Couro", "recurso", "pano", "7a5232", 6, 1.0, pilha=50)
 item("tecido", "Tecido", "recurso", "pano", "b8b0a0", 5, 0.5, pilha=50)
-item("carne_crua", "Carne crua", "consumivel", "carne", "a8443a", 3, 0.5, pilha=20, consumivel={"fome": 15})
-item("carne_assada", "Carne assada", "consumivel", "carne", "7a3a1c", 8, 0.5, pilha=20, consumivel={"fome": 45, "vida": 10})
+item("carne_crua", "Carne crua", "consumivel", "carne", "a8443a", 3, 0.5, pilha=20, consumivel={"fome": 15, "estraga_em": 24})
+item("carne_assada", "Carne assada", "consumivel", "carne", "7a3a1c", 8, 0.5, pilha=20, consumivel={"fome": 45, "vida": 10, "estraga_em": 48})
 item("trigo", "Trigo", "recurso", "feixe", "d8b860", 1, 0.5, pilha=50)
 item("ouro_pepita", "Pepita de ouro", "recurso", "pedra", "e2c27a", 25, 0.3, pilha=50)
 # o que vem dos bichos (I-10: ovos, leite, lã, penas)
-item("ovo", "Ovo", "consumivel", "ovo_comum", "efe6d4", 2, 0.1, pilha=20, consumivel={"fome": 10})
-item("leite", "Leite", "consumivel", "frasco", "f4f0e6", 3, 0.5, pilha=10, consumivel={"fome": 15, "estamina": 20})
+item("ovo", "Ovo", "consumivel", "ovo_comum", "efe6d4", 2, 0.1, pilha=20, consumivel={"fome": 10, "estraga_em": 120})
+item("leite", "Leite", "consumivel", "frasco", "f4f0e6", 3, 0.5, pilha=10, consumivel={"fome": 15, "sede": 25, "estamina": 20, "estraga_em": 24, "uso": "beber"})
 item("la", "Lã", "recurso", "pano", "ece6d6", 4, 0.4, pilha=50)
 item("pena", "Pena", "recurso", "pena", "e8e2d4", 1, 0.05, pilha=50)
 item("sela", "Sela", "equipamento", "sela", "6a4026", 40, 6.0, slot="sela", descricao="Põe num bicho de montaria domesticado para poder montar.")
@@ -35,6 +35,19 @@ item("machado", "Machado", "arma", "machado", "8d8a84", 18, 2.5, slot="arma", fe
 item("picareta", "Picareta", "arma", "picareta", "8d8a84", 18, 3.0, slot="arma", ferramenta="picareta", ataque={"dano": 10, "alcance": 1.5, "tipo": "impacto", "velocidade": 0.85})
 item("espada_ferro", "Espada de ferro", "arma", "espada", "b8bcc4", 40, 2.0, slot="arma", ataque={"dano": 14, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0})
 item("bastao", "Bastão", "arma", "cajado", "6e4c33", 6, 1.5, slot="arma", ataque={"dano": 8, "alcance": 1.9, "tipo": "impacto", "velocidade": 1.1})
+# consumíveis (ITENS 05): os exemplos do documento e o de uso geral
+item("frasco_vazio", "Frasco vazio", "recurso", "frasco", "c8d8e0", 2, 0.2, pilha=20, descricao="Encha na água (F dentro do rio ou do lago).")
+item("agua", "Água", "consumivel", "frasco", "8ab8e0", 1, 0.5, pilha=10, consumivel={"sede": 35, "uso": "beber", "devolve": "frasco_vazio", "efeitos": [{"tipo": "estado", "id": "veneno", "duracao": 6, "chance": 0.15}]}, descricao="Água do rio: mata a sede, mas às vezes faz mal. Ferva para purificar.")
+item("agua_purificada", "Água purificada", "consumivel", "frasco", "bfe4ff", 3, 0.5, pilha=10, consumivel={"sede": 50, "temperatura": -8, "uso": "beber", "devolve": "frasco_vazio"}, descricao="Fervida: mata a sede sem risco e refresca.")
+item("pao_ferramar", "Pão de Ferramar", "consumivel", "pao", "d0a050", 8, 0.4, pilha=20, consumivel={"fome": 55, "estamina": 20, "estraga_em": 96}, descricao="Pão firme de viagem: sustenta e dá fôlego.")
+item("fruta_luminescente", "Fruta luminescente", "consumivel", "fruta", "9ff0d0", 6, 0.2, pilha=20, consumivel={"fome": 15, "sede": 15, "estraga_em": 48, "efeitos": [{"tipo": "luz", "valor": 1.4, "alcance": 8, "duracao": 120}, {"tipo": "atributo", "atributo": "percepcao", "op": "somar", "valor": 3, "duracao": 60}]}, descricao="Quem come brilha por um tempo e enxerga melhor.")
+item("pocao_regeneracao", "Poção de regeneração", "consumivel", "frasco", "e05a6a", 25, 0.3, pilha=10, consumivel={"uso": "beber", "devolve": "frasco_vazio", "efeitos": [{"tipo": "vida", "valor": 6, "modo": "periodico", "cada": 2, "vezes": 8}]}, descricao="Fecha as feridas aos poucos.")
+item("antidoto_verdelume", "Antídoto de Verdelume", "consumivel", "frasco", "7ad07a", 30, 0.3, pilha=10, consumivel={"uso": "beber", "devolve": "frasco_vazio", "tirar_estado": "veneno", "efeitos": [{"tipo": "imune", "id": "veneno", "duracao": 120}]}, descricao="Tira o veneno e protege dele por um tempo.")
+item("elixir_metamorfose", "Elixir de metamorfose", "consumivel", "frasco", "b07ae0", 80, 0.3, pilha=5, consumivel={"uso": "beber", "devolve": "frasco_vazio", "efeitos": [{"tipo": "transformar", "escala": 1.35, "duracao": 60, "atributos": {"forca": 1.3, "resistencia": 1.25, "velocidade": 0.85}, "depois": [{"tipo": "estado", "id": "fraqueza", "duracao": 30}]}]}, descricao="O corpo cresce e fica mais forte por um minuto; depois vem a fraqueza.")
+item("sal_conservacao", "Sal de conservação", "recurso", "pedra", "f0f0ea", 4, 0.2, pilha=20, descricao="No inventário, conserve uma comida: ela dura três vezes mais.")
+item("sopa", "Sopa", "consumivel", "frasco", "c0803a", 10, 0.6, pilha=5, consumivel={"fome": 50, "sede": 25, "temperatura": 15, "estraga_em": 24}, descricao="Quente: alimenta, mata a sede e esquenta no frio.")
+item("veneno_lamina", "Veneno de lâmina", "consumivel", "frasco", "5a8a3a", 20, 0.2, pilha=10, consumivel={"untar": {"estado": "veneno", "golpes": 5}, "devolve": "frasco_vazio"}, descricao="Unte a arma: os próximos cinco golpes envenenam.")
+item("frasco_cura", "Frasco de cura", "consumivel", "frasco", "ff8aa0", 35, 0.3, pilha=5, consumivel={"uso": "arremessar", "arremessavel": True, "raio": 3.0, "vida": 30}, descricao="Jogue: quebra e cura todo mundo perto de onde cair.")
 # famílias de armas (ITENS 03): uma de cada, mais munição e arremessáveis
 item("adaga_ferro", "Adaga de ferro", "arma", "adaga", "b8bcc4", 22, 0.6, slot="arma", familia="adaga", critico=0.08, ataque={"dano": 8, "alcance": 1.2, "tipo": "corte", "velocidade": 1.3})
 item("lanca_ferro", "Lança de ferro", "arma", "lanca", "b8bcc4", 35, 2.5, slot="arma", familia="lanca", maos="duas", ataque={"dano": 12, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95})
@@ -75,10 +88,10 @@ item("armadura_dragao", "Armadura do Dragão", "armadura", "armadura", "9a3a2a",
      material="escama", cor2="e0b860", conjunto="dragao", durabilidade=420, encaixes=2, defesas={"fogo": 25, "corte": 22, "perfura": 18, "impacto": 12}, absorcao=1.0, impacto=10,
      ruido=2.0, descricao="Concede a Marca de força (Marca do Dragão) enquanto o conjunto do Dragão está completo.")
 item("anel_cronologico", "Anel cronológico", "acessorio", "anel", "d9b860", 260, 0.1, slot="anel", raridade="rara", recarga_mult=0.8, cor2="d9b860", descricao="Reduz recarga (as magias recarregam 20% mais rápido).")
-item("pao_rustico", "Pão rústico", "consumivel", "pao", "c8963a", 4, 0.3, pilha=20, consumivel={"fome": 40}, descricao="Recupera fome.")
-item("elixir_lua", "Elixir da Lua", "consumivel", "frasco", "7fb2e0", 30, 0.3, pilha=10, consumivel={"estado": "regenerar", "energia": 30}, descricao="Restaura mana aos poucos.")
-item("nectar_eco", "Néctar do Eco", "consumivel", "frasco", "e8d06a", 40, 0.3, pilha=10, consumivel={"estado": "fortalecer", "fome": 10}, descricao="Percepção e saciedade fictícias.")
-item("antidoto_verde", "Antídoto verde", "consumivel", "frasco", "5ab05a", 20, 0.3, pilha=10, consumivel={"tirar_estado": "veneno"}, descricao="Remove venenos.")
+item("pao_rustico", "Pão rústico", "consumivel", "pao", "c8963a", 4, 0.3, pilha=20, consumivel={"fome": 40, "estraga_em": 72}, descricao="Recupera fome.")
+item("elixir_lua", "Elixir da Lua", "consumivel", "frasco", "7fb2e0", 30, 0.3, pilha=10, consumivel={"efeitos": [{"tipo": "energia", "valor": 50, "modo": "gradual", "duracao": 20}], "devolve": "frasco_vazio"}, descricao="Restaura mana aos poucos.")
+item("nectar_eco", "Néctar do Eco", "consumivel", "frasco", "e8d06a", 40, 0.3, pilha=10, consumivel={"fome": 5, "uso": "beber", "efeitos": [{"tipo": "atributo", "atributo": "percepcao", "op": "somar", "valor": 6, "duracao": 60, "depois": [{"tipo": "atributo", "atributo": "dominio", "op": "multiplicar", "valor": 0.8, "duracao": 30}]}], "substancia": {"id": "nectar_eco", "saturacao": 35, "tolerancia": 0.1, "dependencia": 0.06, "intoxica": 100, "abstinencia": {"horas": 36, "atributos": {"percepcao": 0.9}}}, "devolve": "frasco_vazio"}, descricao="Percepção e saciedade fictícias.")
+item("antidoto_verde", "Antídoto verde", "consumivel", "frasco", "5ab05a", 20, 0.3, pilha=10, consumivel={"tirar_estado": "veneno", "devolve": "frasco_vazio"}, descricao="Remove venenos.")
 item("ovo_cristalino", "Ovo cristalino", "especial", "ovo", "9fd8ff", 500, 1.0, descricao="Choca criatura (com os bichos).")
 item("tomo_vortice", "Tomo do Vórtice", "livro", "livro", "4a6aa0", 400, 1.0, ensina="buraco_negro", descricao="Ensina uma função de Espaço.")
 item("chave_mutavel", "Chave mutável", "chave", "chave", "d9b860", 120, 0.1, chave="*", descricao="Abre fechaduras compatíveis.")
@@ -250,6 +263,10 @@ REC = [
     {"id": "fiar", "nome": "Fiar lã em tecido", "estacao": "trabalhar", "entradas": [{"id": "la", "qtd": 2}], "saida": {"id": "tecido", "qtd": 1}, "minutos": 30},
     {"id": "sela", "nome": "Fazer sela", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "sela", "qtd": 1}, "minutos": 90},
     {"id": "carne", "nome": "Assar carne", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}], "saida": {"id": "carne_assada", "qtd": 1}, "minutos": 15},
+    # cozinha (ITENS 05)
+    {"id": "purificar", "nome": "Ferver água", "estacao": "cozinhar", "entradas": [{"id": "agua", "qtd": 1}], "saida": {"id": "agua_purificada", "qtd": 1}, "minutos": 15},
+    {"id": "pao_ferramar", "nome": "Assar pão de Ferramar", "estacao": "cozinhar", "entradas": [{"id": "trigo", "qtd": 2}, {"id": "ovo", "qtd": 1}], "saida": {"id": "pao_ferramar", "qtd": 2}, "minutos": 40},
+    {"id": "sopa", "nome": "Fazer sopa", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}, {"id": "trigo", "qtd": 1}, {"id": "agua", "qtd": 1}], "saida": {"id": "sopa", "qtd": 2}, "minutos": 30},
     # armas novas (ITENS 03)
     {"id": "flechas", "nome": "Fazer flechas", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "pena", "qtd": 2}], "saida": {"id": "flecha", "qtd": 10}, "minutos": 30},
     {"id": "virotes", "nome": "Fazer virotes", "estacao": "fabricar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "virote", "qtd": 10}, "minutos": 40},

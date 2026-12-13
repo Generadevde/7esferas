@@ -251,6 +251,30 @@
 				[
 					"nectar_eco",
 					1
+				],
+				[
+					"pocao_regeneracao",
+					3
+				],
+				[
+					"antidoto_verdelume",
+					2
+				],
+				[
+					"elixir_metamorfose",
+					1
+				],
+				[
+					"frasco_cura",
+					2
+				],
+				[
+					"veneno_lamina",
+					2
+				],
+				[
+					"frasco_vazio",
+					6
 				]
 			],
 			"caixa": 200,
@@ -286,6 +310,18 @@
 				[
 					"elixir_lua",
 					1
+				],
+				[
+					"sopa",
+					6
+				],
+				[
+					"agua_purificada",
+					8
+				],
+				[
+					"pao_ferramar",
+					4
 				]
 			],
 			"caixa": 140,
@@ -339,6 +375,18 @@
 				[
 					"sela",
 					1
+				],
+				[
+					"sal_conservacao",
+					4
+				],
+				[
+					"frasco_vazio",
+					4
+				],
+				[
+					"fruta_luminescente",
+					2
 				]
 			],
 			"caixa": 300,

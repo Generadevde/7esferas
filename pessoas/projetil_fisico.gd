@@ -20,6 +20,8 @@ var _perfura := 1
 var _parado := false
 var _voltando := false
 var _visual: Node3D
+## Chamado onde parou (frasco que quebra).
+var ao_parar: Callable
 
 
 static func criar(quem: Node3D, de: Vector3, velocidade: Vector3, dados: Dictionary) -> ProjetilFisico:
@@ -41,7 +43,7 @@ static func criar(quem: Node3D, de: Vector3, velocidade: Vector3, dados: Diction
 func _montar() -> void:
 	_visual = Node3D.new()
 	add_child(_visual)
-	var item := str(info.get("item", ""))
+	var item := str(info.get("item", info.get("frasco", "")))
 	if item != "":
 		var mi := MeshInstance3D.new()
 		mi.mesh = FormaItem.malha(Inventario.item(item))
@@ -146,6 +148,15 @@ func _physics_process(dt: float) -> void:
 			novo.y = chao + 0.05
 			_cair(novo, true)
 			return
+	elif is_inside_tree():
+		# sem mundo (arena de teste): o que tiver colisão embaixo
+		var q := PhysicsRayQueryParameters3D.create(antes, novo, 1)
+		if dono is CollisionObject3D:
+			q.exclude = [(dono as CollisionObject3D).get_rid()]
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty() and not (hit["collider"] as Node).is_in_group("alvos"):
+			_cair(hit["position"] + Vector3(0, 0.05, 0), true)
+			return
 	global_position = novo
 	if bool(info.get("girar", false)):
 		_visual.rotate_x(-dt * 18.0)
@@ -177,6 +188,11 @@ func _alvos_no_caminho(a: Vector3, b: Vector3) -> Array:
 
 func _acertar(a: Node3D, antes: Vector3) -> void:
 	_atingidos[a.get_instance_id()] = true
+	if ao_parar.is_valid():
+		ao_parar.call(a.global_position + Vector3(0, 0.5, 0))
+		_perfura = 0
+		queue_free()
+		return
 	var dir := vel.normalized()
 	var golpe := {"dano": float(info.get("dano", 5.0)), "de": dono if is_instance_valid(dono) else null, "dir": Vector3(dir.x, 0, dir.z).normalized(),
 		"empurrao": 0.8, "tipo": "distancia", "tipo_dano": str(info.get("tipo_dano", "perfura")), "forte": bool(info.get("critico", false)),
@@ -203,6 +219,10 @@ func _acertar(a: Node3D, antes: Vector3) -> void:
 ## Parou (chão, parede, barreira). Finca e pode ser recolhida.
 func _cair(onde: Vector3, fincar: bool) -> void:
 	global_position = onde
+	if ao_parar.is_valid():
+		ao_parar.call(onde)
+		queue_free()
+		return
 	if bool(info.get("retorna", false)):
 		_voltando = true
 		return

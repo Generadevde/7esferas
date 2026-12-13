@@ -105,7 +105,12 @@ static func _dar(f: Dictionary, id: String, qtd := 1) -> int:
 		return qtd
 	var pilha := int(d.get("pilha", 1))
 	var l := lista(f)
+	# perecível: a pilha guarda o dia em que foi feita (só junta do mesmo dia)
+	var perecivel := float((d.get("consumivel", {}) as Dictionary).get("estraga_em", 0.0)) > 0.0
+	var hoje := Relogio.dia()
 	for e: Dictionary in l:
+		if perecivel and int(e.get("dia", hoje)) != hoje:
+			continue
 		if str(e["id"]) == id and int(e.get("qtd", 1)) < pilha:
 			var cabe := mini(qtd, pilha - int(e["qtd"]))
 			e["qtd"] = int(e["qtd"]) + cabe
@@ -114,7 +119,11 @@ static func _dar(f: Dictionary, id: String, qtd := 1) -> int:
 				return 0
 	while qtd > 0 and l.size() < capacidade(f):
 		var n := mini(qtd, pilha)
-		l.append({"id": id, "qtd": n})
+		var nova := {"id": id, "qtd": n}
+		if perecivel:
+			nova["dia"] = hoje
+			nova["hora"] = snappedf(Relogio.hora(), 0.5)
+		l.append(nova)
 		qtd -= n
 	return qtd
 
@@ -354,20 +363,11 @@ static func usar(p: Pessoa, id: String) -> String:
 	if d.is_empty() or quantos(p.ficha, id) <= 0:
 		return ""
 	if d.has("consumivel"):
-		var c: Dictionary = d["consumivel"]
-		tirar(p.ficha, id, 1)
-		if c.has("fome"):
-			p.ficha["fome"] = clampf(float(p.ficha.get("fome", 100.0)) + float(c["fome"]), 0.0, 100.0)
-		if c.has("vida"):
-			p.atributos.vida = minf(p.atributos.valor("vida_max"), p.atributos.vida + float(c["vida"]))
-		if c.has("energia"):
-			p.atributos.energia = minf(p.atributos.valor("energia_max"), p.atributos.energia + float(c["energia"]))
-		if c.has("estado") and p.estados:
-			p.estados.por(str(c["estado"]), p, 20.0)
-		if c.has("tirar_estado") and p.estados:
-			p.estados.tirar(str(c["tirar_estado"]))
-		p.corpo.tocar("comer", 0.2)
-		return "Usou %s." % d.get("nome", id)
+		# efeitos, substâncias, frescor: Consumo (ITENS 05)
+		var t := Consumo.usar(p, id)
+		if p.corpo:
+			p.corpo.tocar("comer", 0.2)
+		return t
 	if d.has("ensina"):
 		var mid := str(d["ensina"])
 		if p.conjurador.conhece(mid):

@@ -236,7 +236,10 @@ func _mostrar() -> void:
 	if d.has("poder"):
 		linhas.append("Poder: %s (recarga %d s)" % [Registro.obter("magias", str(d["poder"].get("magia", ""))).get("nome", "?"), int(d["poder"].get("recarga", 0))])
 	if d.has("consumivel"):
-		linhas.append("Ao usar: " + ", ".join((d["consumivel"] as Dictionary).keys().map(func(k: String) -> String: return "%s %s" % [k, str(d["consumivel"][k])])))
+		linhas.append("Ao usar: " + Consumo.descrever(d))
+		var fr := Consumo.texto_frescor(e)
+		if fr != "":
+			linhas.append("[color=%s]%s[/color]%s" % ["#e08a7a" if fr == "Estragado" else ("#e0c07a" if fr == "Passando" else "#9ee07a"), fr, "  (conservado com sal)" if float(e.get("conserva", 1.0)) > 1.0 else ""])
 	linhas.append("[color=#9a9488]Vale %d de ouro · pesa %.1f[/color]" % [int(d.get("valor", 0)), float(d.get("peso", 0))])
 	var id := str(e["id"])
 	var idx := _sel
@@ -286,11 +289,44 @@ func _mostrar() -> void:
 					_sel = -1
 					_atualizar()
 					_detalhe.text += "\n[color=%s]%s[/color]" % ["#e08a7a" if erro3 != "" else "#9ee07a", erro3 if erro3 != "" else "Encaixou."])
-	if d.has("consumivel") or d.has("ensina"):
+	if d.has("ensina"):
 		_botao("Usar", func() -> void:
 			var t := Inventario.usar(jogador, id)
 			_atualizar()
 			_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t)
+	if d.has("consumivel"):
+		var c: Dictionary = d["consumivel"]
+		if str(c.get("uso", "")) != "arremessar" and not c.has("untar"):
+			_botao("Usar", func() -> void:
+				var t := Consumo.comecar(jogador, id)
+				_atualizar()
+				_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t)
+		if c.has("untar"):
+			_botao("Untar a arma", func() -> void:
+				var t5 := Consumo.untar_arma(jogador, id)
+				_atualizar()
+				_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t5)
+		if bool(c.get("arremessavel", false)) or str(c.get("uso", "")) == "arremessar":
+			_botao("Arremessar (no atalho)", func() -> void:
+				Consumo.definir_rapido(jogador, 1, id)
+				_detalhe.text += "\n[color=#9ee07a]Está no atalho %s.[/color]" % Config.nome_tecla("pocao_2"))
+		for i_r in 2:
+			var ir := i_r
+			_botao("Atalho %s" % Config.nome_tecla(["pocao_1", "pocao_2"][ir]), func() -> void:
+				Consumo.definir_rapido(jogador, ir, id)
+				_detalhe.text += "\n[color=#9ee07a]Está no atalho %s.[/color]" % Config.nome_tecla(["pocao_1", "pocao_2"][ir]))
+		var perto := Saque.grupo(jogador)
+		if not perto.is_empty():
+			var outro: Pessoa = perto[0]
+			_botao("Dar a %s" % outro.ficha.get("nome", ""), func() -> void:
+				var t6 := Consumo.comecar(jogador, id, outro)
+				_atualizar()
+				_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t6)
+		if float(c.get("estraga_em", 0.0)) > 0.0 and Inventario.quantos(jogador.ficha, "sal_conservacao") > 0 and float(e.get("conserva", 1.0)) <= 1.0:
+			_botao("Conservar com sal", func() -> void:
+				var t7 := Consumo.conservar(jogador, idx)
+				_atualizar()
+				_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t7)
 	_botao("Largar", func() -> void:
 		var e2: Dictionary = (Inventario.lista(jogador.ficha)[idx] as Dictionary).duplicate(true)
 		Inventario.lista(jogador.ficha).remove_at(idx)

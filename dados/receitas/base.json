@@ -161,6 +161,66 @@
    "minutos": 15
   },
   {
+   "id": "purificar",
+   "nome": "Ferver água",
+   "estacao": "cozinhar",
+   "entradas": [
+    {
+     "id": "agua",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "agua_purificada",
+    "qtd": 1
+   },
+   "minutos": 15
+  },
+  {
+   "id": "pao_ferramar",
+   "nome": "Assar pão de Ferramar",
+   "estacao": "cozinhar",
+   "entradas": [
+    {
+     "id": "trigo",
+     "qtd": 2
+    },
+    {
+     "id": "ovo",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "pao_ferramar",
+    "qtd": 2
+   },
+   "minutos": 40
+  },
+  {
+   "id": "sopa",
+   "nome": "Fazer sopa",
+   "estacao": "cozinhar",
+   "entradas": [
+    {
+     "id": "carne_crua",
+     "qtd": 1
+    },
+    {
+     "id": "trigo",
+     "qtd": 1
+    },
+    {
+     "id": "agua",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "sopa",
+    "qtd": 2
+   },
+   "minutos": 30
+  },
+  {
    "id": "flechas",
    "nome": "Fazer flechas",
    "estacao": "trabalhar",

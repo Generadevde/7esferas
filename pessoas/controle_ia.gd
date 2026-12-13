@@ -100,6 +100,11 @@ func _physics_process(delta: float) -> void:
 		return
 	# fugir quando está muito ferido e não tem coragem
 	var vida_rel := pessoa.atributos.vida / maxf(pessoa.atributos.valor("vida_max"), 1.0)
+	# ferido e com poção na bolsa: bebe (o mesmo tempo de uso do jogador)
+	if vida_rel < 0.35 and pessoa.uso_atual.is_empty() and not pessoa.luta.atacando():
+		var cura := Consumo.rapido(pessoa, 0)
+		if cura != "" and _rng.randf() < 0.05:
+			Consumo.comecar(pessoa, cura)
 	if vida_rel < 0.22 and _rng.randf() < 1.0 - personalidade("coragem", 0.5):
 		pessoa.querer_dir = -dir
 		pessoa.querer_correr = true

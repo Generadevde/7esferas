@@ -929,6 +929,41 @@ func _montar_leis() -> void:
 				Comandos.executar("Lei", func() -> void: _aplicar_reino(depois), func() -> void: _aplicar_reino(antes)))
 			g.add_child(cb)
 	v.add_child(g)
+	# substâncias (ITENS 05): o que é proibido em cada reino
+	var subs: Array = Registro.todos("itens").filter(func(i: Dictionary) -> bool: return ((i.get("consumivel", {}) as Dictionary).has("substancia")))
+	if not subs.is_empty():
+		v.add_child(HSeparator.new())
+		v.add_child(Config.titulo("Substâncias proibidas em cada reino", 17))
+		var g2 := GridContainer.new()
+		g2.columns = reinos.size() + 1
+		g2.add_child(Label.new())
+		for rd3: Dictionary in reinos:
+			var l3 := Label.new()
+			l3.text = str(rd3.get("nome", rd3["id"]))
+			g2.add_child(l3)
+		for it: Dictionary in subs:
+			var sid := str(((it["consumivel"] as Dictionary)["substancia"] as Dictionary).get("id", it["id"]))
+			var ls := Label.new()
+			ls.text = str(it.get("nome", it["id"]))
+			ls.custom_minimum_size = Vector2(200, 0)
+			g2.add_child(ls)
+			for rd4: Dictionary in reinos:
+				var cb2 := CheckBox.new()
+				var rid2 := str(rd4["id"])
+				cb2.text = "proibida"
+				cb2.button_pressed = (rd4.get("substancias_proibidas", []) as Array).has(sid)
+				cb2.toggled.connect(func(on: bool) -> void:
+					var antes2 := Registro.obter("reinos", rid2).duplicate(true)
+					var depois2 := antes2.duplicate(true)
+					var lista: Array = depois2.get("substancias_proibidas", [])
+					if on and not lista.has(sid):
+						lista.append(sid)
+					elif not on:
+						lista.erase(sid)
+					depois2["substancias_proibidas"] = lista
+					Comandos.executar("Substância proibida", func() -> void: _aplicar_reino(depois2), func() -> void: _aplicar_reino(antes2)))
+				g2.add_child(cb2)
+		v.add_child(g2)
 	v.add_child(HSeparator.new())
 	v.add_child(Config.titulo("Crimes", 17))
 	_montar_simples("crimes", [["nome", "Nome", "texto"], ["gravidade", "Gravidade (1 a 5)", "numero"], ["multa", "Multa (ouro)", "numero"], ["recompensa", "Recompensa por quem fez (ouro)", "numero"]], v)

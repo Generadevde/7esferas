@@ -165,8 +165,16 @@ func _process(delta: float) -> void:
 	elif _alvo:
 		_pessoa = null
 		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _alvo.acao_texto(), _alvo.nome()]
+	elif _na_agua(j):
+		# na água: beber (ou encher os frascos vazios)
+		_texto.text = "%s — %s" % [Config.nome_tecla("interagir"), "Encher os frascos" if Inventario.quantos(j.ficha, "frasco_vazio") > 0 else "Beber água"]
 	else:
 		_texto.text = ""
+
+
+## O pé está na água (rio, lago, mar raso).
+func _na_agua(j: Pessoa) -> bool:
+	return j.mundo != null and j.mundo.nivel_agua(j.global_position.x, j.global_position.z) > j.global_position.y + 0.05
 
 
 ## Inspeção (F3): o que cada pessoa perto está fazendo e por quê.
@@ -326,6 +334,25 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 	if e.is_action_pressed("interagir") and _alvo != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if interagir():
+			get_viewport().set_input_as_handled()
+			return
+	if e.is_action_pressed("interagir") and _alvo == null and _pessoa == null and _chao == null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var ja := _jogador()
+		if ja and _na_agua(ja):
+			var hud4: Variant = jogo.get("hud")
+			var n := mini(Inventario.quantos(ja.ficha, "frasco_vazio"), 10)
+			if n > 0:
+				Inventario.tirar(ja.ficha, "frasco_vazio", n)
+				Inventario.dar(ja.ficha, "agua", n)
+				if hud4:
+					hud4.avisar("Encheu %d frasco%s de água" % [n, "s" if n > 1 else ""], 2.0)
+			else:
+				ja.beber(40.0)
+				ja.corpo.tocar("pegar", 0.15)
+				if randf() < 0.15 and ja.estados:
+					ja.estados.por("veneno", null, 6.0)
+				if hud4:
+					hud4.avisar("Bebeu água", 1.5)
 			get_viewport().set_input_as_handled()
 
 

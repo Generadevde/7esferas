@@ -27,6 +27,8 @@ static func partes(forma: String) -> Array:
 			return [{"forma": "caixa", "tam": [0.03, 1.1, 0.03], "pos": [0, 0.3, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.006, 1.0, 0.006], "pos": [0, 0.3, -0.08], "mat": "tecido_claro"}]
 		"escudo":
 			return [{"forma": "cilindro", "raio": 0.32, "alt": 0.05, "pos": [0, 0, 0], "lados": 10, "mat": "base"}]
+		"fruta":
+			return [{"forma": "cilindro", "raio": 0.06, "alt": 0.11, "pos": [0, 0.055, 0], "lados": 7, "mat": "base"}, {"forma": "cunha", "tam": [0.04, 0.05, 0.008], "pos": [0.02, 0.13, 0], "mat": "madeira"}]
 		"foice":
 			return [{"forma": "caixa", "tam": [0.035, 1.4, 0.035], "pos": [0, 0.5, 0], "mat": "madeira"}, {"forma": "caixa", "tam": [0.5, 0.05, 0.012], "pos": [0.22, 1.17, 0], "mat": "base", "rot": [0, 0, -18]},
 				{"forma": "cunha", "tam": [0.12, 0.08, 0.012], "pos": [0.48, 1.08, 0], "mat": "base", "rot": [0, 0, -60]}]

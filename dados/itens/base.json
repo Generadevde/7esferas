@@ -87,7 +87,8 @@
    "peso": 0.5,
    "pilha": 20,
    "consumivel": {
-    "fome": 15
+    "fome": 15,
+    "estraga_em": 24
    },
    "raridade": "comum"
   },
@@ -102,7 +103,8 @@
    "pilha": 20,
    "consumivel": {
     "fome": 45,
-    "vida": 10
+    "vida": 10,
+    "estraga_em": 48
    },
    "raridade": "comum"
   },
@@ -138,7 +140,8 @@
    "peso": 0.1,
    "pilha": 20,
    "consumivel": {
-    "fome": 10
+    "fome": 10,
+    "estraga_em": 120
    },
    "raridade": "comum"
   },
@@ -153,7 +156,10 @@
    "pilha": 10,
    "consumivel": {
     "fome": 15,
-    "estamina": 20
+    "sede": 25,
+    "estamina": 20,
+    "estraga_em": 24,
+    "uso": "beber"
    },
    "raridade": "comum"
   },
@@ -264,6 +270,261 @@
    },
    "raridade": "comum",
    "durabilidade": 120
+  },
+  {
+   "id": "frasco_vazio",
+   "nome": "Frasco vazio",
+   "tipo": "recurso",
+   "forma": "frasco",
+   "cor": "c8d8e0",
+   "valor": 2,
+   "peso": 0.2,
+   "pilha": 20,
+   "descricao": "Encha na água (F dentro do rio ou do lago).",
+   "raridade": "comum"
+  },
+  {
+   "id": "agua",
+   "nome": "Água",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "8ab8e0",
+   "valor": 1,
+   "peso": 0.5,
+   "pilha": 10,
+   "consumivel": {
+    "sede": 35,
+    "uso": "beber",
+    "devolve": "frasco_vazio",
+    "efeitos": [
+     {
+      "tipo": "estado",
+      "id": "veneno",
+      "duracao": 6,
+      "chance": 0.15
+     }
+    ]
+   },
+   "descricao": "Água do rio: mata a sede, mas às vezes faz mal. Ferva para purificar.",
+   "raridade": "comum"
+  },
+  {
+   "id": "agua_purificada",
+   "nome": "Água purificada",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "bfe4ff",
+   "valor": 3,
+   "peso": 0.5,
+   "pilha": 10,
+   "consumivel": {
+    "sede": 50,
+    "temperatura": -8,
+    "uso": "beber",
+    "devolve": "frasco_vazio"
+   },
+   "descricao": "Fervida: mata a sede sem risco e refresca.",
+   "raridade": "comum"
+  },
+  {
+   "id": "pao_ferramar",
+   "nome": "Pão de Ferramar",
+   "tipo": "consumivel",
+   "forma": "pao",
+   "cor": "d0a050",
+   "valor": 8,
+   "peso": 0.4,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 55,
+    "estamina": 20,
+    "estraga_em": 96
+   },
+   "descricao": "Pão firme de viagem: sustenta e dá fôlego.",
+   "raridade": "comum"
+  },
+  {
+   "id": "fruta_luminescente",
+   "nome": "Fruta luminescente",
+   "tipo": "consumivel",
+   "forma": "fruta",
+   "cor": "9ff0d0",
+   "valor": 6,
+   "peso": 0.2,
+   "pilha": 20,
+   "consumivel": {
+    "fome": 15,
+    "sede": 15,
+    "estraga_em": 48,
+    "efeitos": [
+     {
+      "tipo": "luz",
+      "valor": 1.4,
+      "alcance": 8,
+      "duracao": 120
+     },
+     {
+      "tipo": "atributo",
+      "atributo": "percepcao",
+      "op": "somar",
+      "valor": 3,
+      "duracao": 60
+     }
+    ]
+   },
+   "descricao": "Quem come brilha por um tempo e enxerga melhor.",
+   "raridade": "comum"
+  },
+  {
+   "id": "pocao_regeneracao",
+   "nome": "Poção de regeneração",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "e05a6a",
+   "valor": 25,
+   "peso": 0.3,
+   "pilha": 10,
+   "consumivel": {
+    "uso": "beber",
+    "devolve": "frasco_vazio",
+    "efeitos": [
+     {
+      "tipo": "vida",
+      "valor": 6,
+      "modo": "periodico",
+      "cada": 2,
+      "vezes": 8
+     }
+    ]
+   },
+   "descricao": "Fecha as feridas aos poucos.",
+   "raridade": "incomum"
+  },
+  {
+   "id": "antidoto_verdelume",
+   "nome": "Antídoto de Verdelume",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "7ad07a",
+   "valor": 30,
+   "peso": 0.3,
+   "pilha": 10,
+   "consumivel": {
+    "uso": "beber",
+    "devolve": "frasco_vazio",
+    "tirar_estado": "veneno",
+    "efeitos": [
+     {
+      "tipo": "imune",
+      "id": "veneno",
+      "duracao": 120
+     }
+    ]
+   },
+   "descricao": "Tira o veneno e protege dele por um tempo.",
+   "raridade": "incomum"
+  },
+  {
+   "id": "elixir_metamorfose",
+   "nome": "Elixir de metamorfose",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "b07ae0",
+   "valor": 80,
+   "peso": 0.3,
+   "pilha": 5,
+   "consumivel": {
+    "uso": "beber",
+    "devolve": "frasco_vazio",
+    "efeitos": [
+     {
+      "tipo": "transformar",
+      "escala": 1.35,
+      "duracao": 60,
+      "atributos": {
+       "forca": 1.3,
+       "resistencia": 1.25,
+       "velocidade": 0.85
+      },
+      "depois": [
+       {
+        "tipo": "estado",
+        "id": "fraqueza",
+        "duracao": 30
+       }
+      ]
+     }
+    ]
+   },
+   "descricao": "O corpo cresce e fica mais forte por um minuto; depois vem a fraqueza.",
+   "raridade": "rara"
+  },
+  {
+   "id": "sal_conservacao",
+   "nome": "Sal de conservação",
+   "tipo": "recurso",
+   "forma": "pedra",
+   "cor": "f0f0ea",
+   "valor": 4,
+   "peso": 0.2,
+   "pilha": 20,
+   "descricao": "No inventário, conserve uma comida: ela dura três vezes mais.",
+   "raridade": "comum"
+  },
+  {
+   "id": "sopa",
+   "nome": "Sopa",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "c0803a",
+   "valor": 10,
+   "peso": 0.6,
+   "pilha": 5,
+   "consumivel": {
+    "fome": 50,
+    "sede": 25,
+    "temperatura": 15,
+    "estraga_em": 24
+   },
+   "descricao": "Quente: alimenta, mata a sede e esquenta no frio.",
+   "raridade": "comum"
+  },
+  {
+   "id": "veneno_lamina",
+   "nome": "Veneno de lâmina",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "5a8a3a",
+   "valor": 20,
+   "peso": 0.2,
+   "pilha": 10,
+   "consumivel": {
+    "untar": {
+     "estado": "veneno",
+     "golpes": 5
+    },
+    "devolve": "frasco_vazio"
+   },
+   "descricao": "Unte a arma: os próximos cinco golpes envenenam.",
+   "raridade": "incomum"
+  },
+  {
+   "id": "frasco_cura",
+   "nome": "Frasco de cura",
+   "tipo": "consumivel",
+   "forma": "frasco",
+   "cor": "ff8aa0",
+   "valor": 35,
+   "peso": 0.3,
+   "pilha": 5,
+   "consumivel": {
+    "uso": "arremessar",
+    "arremessavel": true,
+    "raio": 3.0,
+    "vida": 30
+   },
+   "descricao": "Jogue: quebra e cura todo mundo perto de onde cair.",
+   "raridade": "incomum"
   },
   {
    "id": "adaga_ferro",
@@ -794,7 +1055,8 @@
    "peso": 0.3,
    "pilha": 20,
    "consumivel": {
-    "fome": 40
+    "fome": 40,
+    "estraga_em": 72
    },
    "descricao": "Recupera fome.",
    "raridade": "comum"
@@ -809,8 +1071,15 @@
    "peso": 0.3,
    "pilha": 10,
    "consumivel": {
-    "estado": "regenerar",
-    "energia": 30
+    "efeitos": [
+     {
+      "tipo": "energia",
+      "valor": 50,
+      "modo": "gradual",
+      "duracao": 20
+     }
+    ],
+    "devolve": "frasco_vazio"
    },
    "descricao": "Restaura mana aos poucos.",
    "raridade": "incomum"
@@ -825,8 +1094,40 @@
    "peso": 0.3,
    "pilha": 10,
    "consumivel": {
-    "estado": "fortalecer",
-    "fome": 10
+    "fome": 5,
+    "uso": "beber",
+    "efeitos": [
+     {
+      "tipo": "atributo",
+      "atributo": "percepcao",
+      "op": "somar",
+      "valor": 6,
+      "duracao": 60,
+      "depois": [
+       {
+        "tipo": "atributo",
+        "atributo": "dominio",
+        "op": "multiplicar",
+        "valor": 0.8,
+        "duracao": 30
+       }
+      ]
+     }
+    ],
+    "substancia": {
+     "id": "nectar_eco",
+     "saturacao": 35,
+     "tolerancia": 0.1,
+     "dependencia": 0.06,
+     "intoxica": 100,
+     "abstinencia": {
+      "horas": 36,
+      "atributos": {
+       "percepcao": 0.9
+      }
+     }
+    },
+    "devolve": "frasco_vazio"
    },
    "descricao": "Percepção e saciedade fictícias.",
    "raridade": "incomum"
@@ -841,7 +1142,8 @@
    "peso": 0.3,
    "pilha": 10,
    "consumivel": {
-    "tirar_estado": "veneno"
+    "tirar_estado": "veneno",
+    "devolve": "frasco_vazio"
    },
    "descricao": "Remove venenos.",
    "raridade": "incomum"

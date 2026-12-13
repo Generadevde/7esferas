@@ -52,14 +52,14 @@ func traco(t: String, padrao := 0.5) -> float:
 
 
 func necessidade(n: String) -> float:
-	if n == "fome":
-		return float(pessoa.ficha.get("fome", 100.0))
+	if n in ["fome", "sede"]:
+		return float(pessoa.ficha.get(n, 100.0))
 	return float((pessoa.ficha.get("necessidades", {}) as Dictionary).get(n, 100.0))
 
 
 func _mudar_necessidade(n: String, quanto: float) -> void:
-	if n == "fome":
-		pessoa.ficha["fome"] = clampf(float(pessoa.ficha.get("fome", 100.0)) + quanto, 0.0, 100.0)
+	if n in ["fome", "sede"]:
+		pessoa.ficha[n] = clampf(float(pessoa.ficha.get(n, 100.0)) + quanto, 0.0, 100.0)
 		return
 	if not pessoa.ficha.has("necessidades"):
 		pessoa.ficha["necessidades"] = {}
@@ -143,7 +143,7 @@ func _necessidades() -> void:
 		return
 	for n: Dictionary in Registro.todos("necessidades"):
 		var id := str(n["id"])
-		if id == "fome":
+		if id in ["fome", "sede"]:
 			continue
 		var horas := float(n.get("horas_para_esvaziar", 24.0))
 		var taxa := 100.0 / maxf(horas * 60.0, 1.0)
@@ -172,7 +172,7 @@ func _pontuar() -> Dictionary:
 		noite = h >= float(rot["dormir"]) or h < float(rot.get("acordar", 5.5))
 	var s := {"ocioso": 8.0}
 	s["dormir"] = (100.0 - necessidade("sono")) * 0.9 + (45.0 if noite else -25.0)
-	s["comer"] = (100.0 - necessidade("fome")) * 1.0 - 25.0 + (25.0 if necessidade("fome") < 25.0 else 0.0) + (15.0 if h in [7, 12, 19] or absf(h - 12.5) < 0.6 or absf(h - 19.0) < 0.6 else 0.0)
+	s["comer"] = (100.0 - minf(necessidade("fome"), necessidade("sede") + 10.0)) * 1.0 - 25.0 + (25.0 if necessidade("fome") < 25.0 else 0.0) + (15.0 if h in [7, 12, 19] or absf(h - 12.5) < 0.6 or absf(h - 19.0) < 0.6 else 0.0)
 	var no_turno := float(hor[0]) != float(hor[1]) and h >= float(hor[0]) and h < float(hor[1])
 	var acao_prof := str(prof.get("acao", ""))
 	if no_turno and acao_prof != "" and not crianca:
@@ -636,6 +636,7 @@ func _ao_chegar() -> void:
 			_deitar()
 		"comer":
 			_mudar_necessidade("fome", 70.0)
+			_mudar_necessidade("sede", 80.0)
 		"meditar":
 			pessoa.comecar_meditacao()
 		"descansar":

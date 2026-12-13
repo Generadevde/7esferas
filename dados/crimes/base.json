@@ -87,6 +87,14 @@
    "multa": 150,
    "recompensa": 100,
    "fonte": "Lista de crimes do documento de IA (valores do Claude, editáveis)"
+  },
+  {
+   "id": "substancia_proibida",
+   "nome": "Substância proibida",
+   "gravidade": 1,
+   "multa": 25,
+   "recompensa": 10,
+   "fonte": "ITENS 05: legalidade por reino (valores do Claude, editáveis)"
   }
  ]
 }

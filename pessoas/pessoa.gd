@@ -41,6 +41,8 @@ var raio_alvo := 0.32
 var colosso: ColossoMagia
 ## Para onde está mirando (jogador: câmera; NPC: o alvo). INF = para a frente.
 var mira_ponto := Vector3.INF
+## Usando um consumível agora (tempo de uso; golpe interrompe). Ver Consumo.
+var uso_atual := {}
 var montaria: Pessoa = null        # bicho em que está montado
 
 # intenções (o controle preenche)
@@ -128,6 +130,7 @@ func _ready() -> void:
 	if not ficha.has("atributos"):
 		atributos.encher()
 	Relogio.dia_mudou.connect(_novo_dia)
+	Relogio.hora_mudou.connect(func(_h: int) -> void: Consumo.hora(self))
 
 
 ## O corpo visível. Bichos trocam por um corpo de peças (CorpoBicho).
@@ -310,6 +313,7 @@ func _physics_process(delta: float) -> void:
 				_mover_normal(dt)
 	_regenerar(dt)
 	_fome(dt)
+	Consumo.processar(self, dt)
 	_nao_afundar()
 	_pedido_pulo = false
 	_pedido_esquiva = false
@@ -724,15 +728,18 @@ func _fome(dt: float) -> void:
 	if _t_perigo <= 0.0 and mundo:
 		_t_perigo = 2.0
 		_perigos = mundo.perigos_em(global_position)
-		# a roupa protege do clima (ITENS 04): proteção 1 tira o efeito todo
-		var calor := _perigos.has("calor") and Equipamento.protecao_clima(self, "calor") < 1.0
+		# a roupa protege do clima (ITENS 04): proteção 1 tira o efeito todo;
+		# bebida fria ou comida quente mexem na temperatura do corpo (ITENS 05)
+		var calor := _perigos.has("calor") and Equipamento.protecao_clima(self, "calor") < 1.0 and float(ficha.get("temperatura", 50.0)) > 60.0
 		if calor:
 			atributos.por_mod("calor", "regen_estamina", "multiplicar", lerpf(0.7, 1.0, Equipamento.protecao_clima(self, "calor")))
 		elif atributos.tem_fonte("calor"):
 			atributos.tirar_mod("calor")
-	if _perigos.has("frio"):
+	_temperatura(dt)
+	if _perigos.has("frio") and float(ficha.get("temperatura", 50.0)) < 40.0:
 		ritmo *= lerpf(1.5, 1.0, Equipamento.protecao_clima(self, "frio"))
 	f = maxf(0.0, f - dt * Relogio.escala * ritmo * 100.0 / (DIAS_FOME * Relogio.mpd()))
+	_sede(dt, ritmo)
 	ficha["fome"] = f
 	var faminto := f <= 0.0
 	if faminto != atributos.tem_fonte("fome"):
@@ -746,6 +753,56 @@ func _fome(dt: float) -> void:
 		var minimo := atributos.valor("vida_max") * 0.1
 		if atributos.vida > minimo:
 			atributos.vida = maxf(minimo, atributos.vida - dt * Relogio.escala * 0.05)
+
+
+## Sede (ITENS 05): como a fome, mais rápida e mais ainda no calor. Zerada,
+## a estamina volta devagar e a vida desce devagar até 10%.
+func _sede(dt: float, ritmo: float) -> void:
+	var s := float(ficha.get("sede", 100.0))
+	var horas := float(Registro.obter("necessidades", "sede").get("horas_para_esvaziar", 60.0)) if Registro.existe("necessidades", "sede") else 60.0
+	if float(ficha.get("temperatura", 50.0)) > 70.0:
+		ritmo *= 2.0
+	s = maxf(0.0, s - dt * Relogio.escala * ritmo * 100.0 / (horas * 60.0))
+	ficha["sede"] = s
+	var seco := s <= 0.0
+	if seco != atributos.tem_fonte("sede"):
+		if seco:
+			atributos.por_mod("sede", "regen_estamina", "multiplicar", 0.5)
+			atributos.por_mod("sede", "regen_energia", "multiplicar", 0.6)
+		else:
+			atributos.tirar_mod("sede")
+	if seco:
+		var minimo := atributos.valor("vida_max") * 0.1
+		if atributos.vida > minimo:
+			atributos.vida = maxf(minimo, atributos.vida - dt * Relogio.escala * 0.08)
+
+
+## Temperatura do corpo (0 frio, 50 bem, 100 calor): vai para a do lugar
+## (bioma, noite, neve, água) devagar; a roupa protege; comida e bebida mexem.
+## Muito frio: mais lento; muito calor: mais sede (em _sede).
+func _temperatura(dt: float) -> void:
+	var alvo := 50.0
+	if _perigos.has("frio"):
+		alvo = lerpf(15.0, 50.0, Equipamento.protecao_clima(self, "frio"))
+	elif _perigos.has("calor"):
+		alvo = lerpf(85.0, 50.0, Equipamento.protecao_clima(self, "calor"))
+	if mundo and global_position.y < mundo.nivel_agua(global_position.x, global_position.z) - 0.5:
+		alvo -= 15.0
+	var t := float(ficha.get("temperatura", 50.0))
+	t = move_toward(t, alvo, dt * 0.35)
+	ficha["temperatura"] = t
+	var frio := t < 28.0
+	if frio != atributos.tem_fonte("temperatura_fria"):
+		if frio:
+			atributos.por_mod("temperatura_fria", "velocidade", "multiplicar", 0.85)
+			atributos.por_mod("temperatura_fria", "agilidade", "multiplicar", 0.85)
+		else:
+			atributos.tirar_mod("temperatura_fria")
+
+
+## Bebe (`q` de 0 a 100).
+func beber(q: float) -> void:
+	ficha["sede"] = clampf(float(ficha.get("sede", 100.0)) + q, 0.0, 100.0)
 
 
 ## Come algo (a comida de verdade chega com os itens). `q` de 0 a 100.

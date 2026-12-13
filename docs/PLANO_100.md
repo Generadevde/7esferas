@@ -16,7 +16,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Armaduras | 50 | 1 |
 | Loot | 55 → feito | 2 |
 | Armas | 70 → feito | 3 |
-| Consumíveis | 75 | 4 |
+| Consumíveis | 75 → feito | 4 |
 | Itens | 80 | 5 |
 | Itens no chão | 70 | 6 |
 | Aleatoriedade | 70 | 7 |
@@ -73,13 +73,13 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Desgaste por golpe (antes as armas não gastavam) e conserto na forja; poder incorporado no golpe forte (Espada orbital solta o Corte Espacial); trilha da arma no golpe e som pelo material (corte, perfuração, impacto).
 - [x] 13 armas novas (adaga, lança, martelo de guerra, foice, chicote, garras, arco de caça, besta, faca de arremesso, machadinha, escudo de madeira, flechas, virotes) com receitas e no armeiro; ofícios saem com elas (guarda e soldado com lança, aventureiro com arco…). Editor de itens: família, mãos, crítico, rompe-armadura, atravessa, munição, volta, poder no golpe forte, durabilidade.
 
-### 4. Consumíveis (ITENS 05)
-- [ ] Sede e temperatura; efeitos imediato, gradual, atrasado, periódico.
-- [ ] Buffs, debuffs, transformação, percepção, função de outra esfera por um tempo.
-- [ ] Substâncias com efeito adverso, tolerância, dependência e abstinência fictícias; legalidade por reino.
-- [ ] Frescor e deterioração; comida estragada; culinária.
-- [ ] Arremessar e aplicar em outro; tempo de uso e interrupção.
-- [ ] Os exemplos: pão de Ferramar, fruta luminescente, antídoto de Verdelume, elixir de metamorfose, água purificada, sal de conservação.
+### 4. Consumíveis (ITENS 05) — feito em 13/12
+- [x] Sede (necessidade nova: esvazia em 2,5 dias, mais rápido no calor; zerada, estamina e energia voltam devagar e a vida desce até 10%) e temperatura do corpo (vai para a do lugar, a roupa protege, a água esfria; frio deixa mais lento, calor dá mais sede). HUD: gotas da sede e aviso de frio/calor. NPC mata a sede comendo à mesa. Beber no rio e encher frascos (F na água).
+- [x] Motor de efeitos (pessoas/consumo.gd): imediato, gradual, atrasado, periódico, com condição e com chance; vida, energia, estamina, fome, sede, temperatura, atributos por um tempo, estados, tirar estado, função de outra esfera por um tempo, transformação do corpo (tamanho e atributos), luz, imunidade; efeito adverso "depois".
+- [x] Substâncias fictícias: saturação, tolerância (o efeito bom cai), intoxicação (confuso e lento), dependência e abstinência (atributos caem até usar de novo), resistência da espécie, legalidade por reino (Pessoas → Leis: substâncias proibidas; usar onde é proibido vira crime). Néctar do Eco do jeito do documento (percepção por um minuto, depois menos concentração, saturação).
+- [x] Frescor (a pilha guarda o dia; fresco, passando, estragado; estragada faz mal), sal de conservação (dura três vezes mais), recipiente vazio volta (frascos), culinária (ferver água, sopa, pão de Ferramar).
+- [x] Tempo de uso (comer, beber, aplicar) e um golpe interrompe sem perder o item; dar a um companheiro; arremessar (frasco de cura quebra e cura em volta); untar a arma (veneno de lâmina: os próximos golpes envenenam); atalhos Z e X ligados (antes não faziam nada), escolhidos no inventário ou automáticos (melhor de vida e de energia). NPC ferido bebe poção.
+- [x] Exemplos do documento: pão de Ferramar, fruta luminescente, poção de regeneração, antídoto de Verdelume, elixir de metamorfose, água purificada, sal de conservação; e os de I-14 com o comportamento descrito (Elixir da Lua aos poucos, Néctar do Eco).
 
 ### 5. Itens (ITENS 02, 06)
 - [ ] Desmontar, refinar, consertar item, encantar; qualidade e falha opcional.
@@ -179,3 +179,6 @@ e povoados de 7, 17 e 32 moradores.
   forte, varredura, área, perfuração, crítico, postura, distância),
   visual_equipamento.gd (guardar, mão esquerda); 39 golpes, 15 famílias, 13
   itens, 12 receitas. Testes: teste_armas (6). Fotos: roteiro armas.
+- 13/12 — Consumíveis: pessoas/consumo.gd (efeitos, substâncias, frescor,
+  atalhos, frascos, untar), sede e temperatura em Pessoa, HUD, beber no rio;
+  12 itens novos, 3 receitas. Testes: teste_consumiveis (7).

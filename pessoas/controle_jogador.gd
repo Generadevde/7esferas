@@ -59,6 +59,10 @@ func _unhandled_input(e: InputEvent) -> void:
 				if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and a in ["soco", "chute"]:
 					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 					return
+				# atalhos de item (Z, X): comer, beber, poção
+				if a in ["pocao_1", "pocao_2"]:
+					var txt := Consumo.usar_rapido(pessoa, 0 if a == "pocao_1" else 1)
+					Barramento.emitir("aviso_jogador", {"texto": txt})
 				acao_pedida.emit(a)
 				return
 

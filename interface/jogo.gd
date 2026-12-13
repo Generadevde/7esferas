@@ -116,6 +116,14 @@ func _ready() -> void:
 	Barramento.ouvir("chefe_fase", _aviso_chefe)
 	Barramento.ouvir("maestria_subiu", _aviso_maestria)
 	Barramento.ouvir("item_raro", _aviso_item_raro)
+	Barramento.ouvir("aviso_jogador", func(d: Dictionary) -> void:
+		if hud and str(d.get("texto", "")) != "":
+			hud.avisar(str(d["texto"]), 2.0))
+	for ev: String in ["uso_interrompido", "intoxicado", "abstinencia"]:
+		var nome_ev := ev
+		Barramento.ouvir(ev, func(d: Dictionary) -> void:
+			if hud and bool(d.get("jogador", false)):
+				hud.avisar({"uso_interrompido": "Interrompido!", "intoxicado": "Você passou do limite: está intoxicado.", "abstinencia": "Seu corpo sente falta da substância."}[nome_ev], 3.0))
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
 		Projeto.coletor("marcas_lugar", func() -> Array: return MarcaLugar.estado_todas())

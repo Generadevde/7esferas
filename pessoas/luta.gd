@@ -446,6 +446,14 @@ func _aplicar(alvo: Node3D) -> Dictionary:
 			pa.estados.por("sangramento", pessoa)
 		if float(golpe.get("atordoar", 0.0)) > 0.0:
 			pa.atordoar(float(golpe["atordoar"]), "golpe")
+		# arma untada (veneno de lâmina): os próximos golpes põem o estado
+		var un: Dictionary = pessoa.ficha.get("arma_untada", {})
+		if not un.is_empty() and pa.estados:
+			if randf() < float(un.get("chance", 1.0)):
+				pa.estados.por(str(un.get("estado", "veneno")), pessoa)
+			un["golpes"] = int(un.get("golpes", 1)) - 1
+			if int(un["golpes"]) <= 0:
+				pessoa.ficha.erase("arma_untada")
 	if not Inventario.arma(pessoa).is_empty() and str(golpe.get("tipo", "")) in ["soco", "forte"]:
 		Equipamento.gastar_arma(pessoa, 1.0 if not bool(golpe.get("forte", false)) else 2.0)
 	return resultado
