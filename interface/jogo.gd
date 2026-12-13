@@ -108,6 +108,9 @@ func _ready() -> void:
 		objetivos.jogador = jogador
 		objetivos.mundo = mundo
 		add_child(objetivos)
+		var dicas := Dicas.new()
+		dicas.jogo = self
+		add_child(dicas)
 		_preparar_ambicao()
 	Barramento.ouvir("dano", _numero_dano)
 	Barramento.ouvir("chefe_fase", _aviso_chefe)

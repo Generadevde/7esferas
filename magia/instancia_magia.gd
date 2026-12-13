@@ -37,6 +37,7 @@ var duracao_total := 0.0
 var _ativas: Array = []
 var _grupos: Array = []
 var _acabou := false
+var _tinha_dono := false
 var _rng := RandomNumberGenerator.new()
 ## Limite de peças por magia (ramos e repetições não podem crescer sem fim).
 const LIMITE_PECAS := 300
@@ -46,6 +47,7 @@ var _pecas_iniciadas := 0
 static func lancar(quem: Node3D, definicao: Dictionary, ponto: Vector3, alvo: Node3D = null) -> InstanciaMagia:
 	var inst := InstanciaMagia.new()
 	inst.dono = quem
+	inst._tinha_dono = quem != null
 	inst.def = Magias.normalizar(definicao)
 	inst.mira = ponto
 	inst.alvo_mira = alvo
@@ -145,6 +147,12 @@ func ramificar(peca: PecaMagia, ctx: Dictionary, acertou: bool) -> void:
 
 func _process(delta: float) -> void:
 	if _acabou:
+		return
+	# quem lançou saiu do mundo (virou registro longe, ou foi apagado): acaba
+	if _tinha_dono and not is_instance_valid(dono):
+		_tinha_dono = false
+		dono = null
+		cancelar()
 		return
 	var dt := delta * Relogio.fator(get_instance_id())
 	duracao_total += dt

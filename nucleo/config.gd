@@ -75,6 +75,8 @@ var acessibilidade := {
 	"tremor": 1.0,                 # 0 desliga o tremor de câmera
 	"flashes": 1.0,                # 0 desliga clarões fortes
 	"escala_interface": 1.0,
+	"dicas": true,                 # dicas do tutorial na hora certa
+	"dicas_vistas": [],
 }
 var audio := {"geral": 0.9, "musica": 0.6, "efeitos": 0.9, "ambiente": 0.7}
 
@@ -99,6 +101,26 @@ func _ready() -> void:
 	aplicar_teclas()
 	_montar_tema()
 	get_tree().root.theme = tema
+	# o tamanho da interface escolhido vale desde a abertura do jogo
+	get_tree().root.set_deferred("content_scale_factor", float(acessibilidade.get("escala_interface", 1.0)))
+
+
+## Atalho de qualidade (valores também ajustáveis um a um nas configurações).
+func aplicar_qualidade(q: String) -> void:
+	graficos["qualidade"] = q
+	match q:
+		"baixa":
+			graficos["distancia_visao"] = 4
+			graficos["capim"] = 0.4
+			graficos["sombras"] = false
+		"alta":
+			graficos["distancia_visao"] = 9
+			graficos["capim"] = 1.5
+			graficos["sombras"] = true
+		_:
+			graficos["distancia_visao"] = 6
+			graficos["capim"] = 1.0
+			graficos["sombras"] = true
 
 
 func carregar() -> void:

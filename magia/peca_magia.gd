@@ -78,7 +78,7 @@ func acabar(saida := {}) -> void:
 
 
 func pessoa() -> Pessoa:
-	return inst.dono as Pessoa
+	return inst.dono as Pessoa if is_instance_valid(inst.dono) else null
 
 
 ## Vira quem lançou para a mira (enquanto conjura).

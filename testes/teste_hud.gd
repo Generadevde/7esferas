@@ -78,3 +78,9 @@ func teste_imagem_do_mundo() -> void:
 	r.checar(c.g > 0.2, "o meio do mundo é terra (verde)")
 	var borda := img.get_pixel(0, 0)
 	r.checar(borda.b > borda.r, "a borda do mundo é mar (azul)")
+
+
+func teste_dicas_do_tutorial() -> void:
+	for id: String in ["comeco", "luta", "magia", "meditar", "item", "pessoa", "diario", "mapa", "procurado", "dimensao", "chefe", "titulo", "duelo", "reparo", "salvar"]:
+		var t := Dicas.texto(id)
+		r.checar(t != "" and not t.contains("—"), "a dica %s tem texto com as teclas de verdade (%s)" % [id, t])

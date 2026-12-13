@@ -111,3 +111,14 @@ func teste_json_estragado_usa_backup() -> void:
 	r.igual(int(Projeto.estado.get("teste", {}).get("x", 0)), 9, "lê o backup")
 	Projeto.fechar()
 	Projeto.remover(id)
+
+
+func teste_conferencia_do_projeto() -> void:
+	var ps := Conferencia.tudo()
+	r.igual(ps, [], "nada no projeto aponta para algo que não existe")
+	Registro.registrar("especies", {"id": "t_conf", "nome": "Teste", "magias": ["nao_existe"], "loot": [["item_fantasma", 1, 1]]}, false)
+	var ps2 := Conferencia.tudo()
+	r.igual(ps2.filter(func(p: Array) -> bool: return str(p[1]) == "t_conf").size(), 2, "acha a magia e o item que faltam")
+	Registro.remover("especies", "t_conf")
+	var cat := Conferencia.catalogo()
+	r.igual(int(cat["aprovado"]) + int(cat["parcial"]) + int(cat["bloqueado"]) >= 156, true, "conta a situação do catálogo")

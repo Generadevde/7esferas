@@ -140,6 +140,23 @@ func _aba_graficos() -> Control:
 	var v := VBoxContainer.new()
 	v.name = "Gráficos"
 	var g := Config.graficos
+	# atalho: baixa / média / alta muda distância, capim, sombras e partículas das magias
+	var hq := HBoxContainer.new()
+	var lq := Label.new()
+	lq.text = "Qualidade"
+	lq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hq.add_child(lq)
+	var oq := OptionButton.new()
+	var niveis := ["baixa", "media", "alta"]
+	for nq: String in ["Baixa (notebook mais fraco)", "Média", "Alta"]:
+		oq.add_item(nq)
+	oq.selected = maxi(0, niveis.find(str(g.get("qualidade", "media"))))
+	oq.item_selected.connect(func(i: int) -> void:
+		Config.aplicar_qualidade(niveis[i])
+		Config.salvar()
+		_reabrir_aba.call_deferred())
+	hq.add_child(oq)
+	v.add_child(hq)
 	_deslizador(v, "Distância de visão (pedaços de 64 m)", 3, 14, 1, float(g["distancia_visao"]), func(x: float) -> void: g["distancia_visao"] = int(x))
 	_deslizador(v, "Capim (densidade)", 0, 2, 0.1, float(g["capim"]), func(x: float) -> void: g["capim"] = x)
 	_deslizador(v, "Campo de visão", 55, 100, 1, float(g["fov"]), func(x: float) -> void: g["fov"] = x)
@@ -177,4 +194,23 @@ func _aba_acessibilidade() -> Control:
 	_deslizador(v, "Tamanho da interface", 0.8, 1.5, 0.05, float(a["escala_interface"]), func(x: float) -> void:
 		a["escala_interface"] = x
 		get_tree().root.content_scale_factor = x)
+	_caixa(v, "Dicas do tutorial na hora certa", bool(a.get("dicas", true)), func(b: bool) -> void: a["dicas"] = b)
+	var de_novo := Button.new()
+	de_novo.text = "Mostrar as dicas de novo"
+	de_novo.pressed.connect(func() -> void:
+		a["dicas_vistas"] = []
+		a["dicas"] = true
+		Config.salvar()
+		de_novo.text = "As dicas vão aparecer de novo")
+	v.add_child(de_novo)
 	return v
+
+
+
+## Redesenha depois de um atalho que muda vários valores (volta na aba Gráficos).
+func _reabrir_aba() -> void:
+	for c: Node in get_children():
+		c.free()
+	_ready()
+	for t: Node in find_children("*", "TabContainer", true, false):
+		(t as TabContainer).current_tab = 1

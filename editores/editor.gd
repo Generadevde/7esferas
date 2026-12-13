@@ -84,6 +84,8 @@ func _abrir(id: String) -> void:
 			ed = EditorItens.new()
 		"eventos":
 			ed = EditorEventos.new()
+		"sistema":
+			ed = EditorSistema.new()
 		_:
 			var etapa := 0
 			for a: Array in ABAS:
