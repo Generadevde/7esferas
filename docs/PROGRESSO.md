@@ -47,8 +47,29 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   boatos, guerra e conquista entre reinos, região destruída), invasões em
   ondas, cenas de câmera e diretor de encontros. Parte C pronta: escala de
   poder global (PoderGlobal), os 14 cataclismos como receitas editáveis,
-  dimensões e portais. Próximo: os 15 testes da IA (parte D).
+  dimensões e portais. Parte D pronta: os 15 testes da IA (teste_ia_mundo),
+  com o que faltava para eles valerem de verdade (caçador de recompensa,
+  bandidos soltos que se juntam, largar o ofício, amizade longe, facção que
+  recruta todo dia, morte de figura importante, vitórias longe dando título,
+  save de quem nasceu de evento). Próximo: objetivos do jogo (parte E).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 9 — o que existe (parte D: os 15 testes da IA)
+
+- testes/teste_ia_mundo.gd: 01 cidadão vira criminoso (dia da sociedade),
+  02 bando ataca longe e vira procurado, 03 caçador aceita recompensa (longe
+  por cálculo, perto vai atrás), 04 soltos formam bando e facção, 05 descobre
+  função meditando, 06 vizinhos viram amigos e sincronizam ao ganhar corpo,
+  07 larga o ofício e arruma outro, 08 facção recruta em dias diferentes,
+  09 guerreiro vira Inviolável (perto e longe), 10 fuga de região destruída,
+  11 vira mestre, 12 muda de reino, 13 morte do líder (sucessão, ânimo,
+  tensão, vingança, evento), 14 sair e voltar (corpo, registro, vida longe,
+  corpo de novo), 15 salvar e carregar tudo (JSON como o jogo).
+- Novo no jogo: Sociedade.crime_registro, cacadas_distantes, vale_cacar,
+  juntar_soltos, recrutamento, figura_morreu, _vitoria_longe, procurado_id;
+  VidaMundo._amizades e largar ofício; Relacoes: caçador hostil a procurado;
+  Populacao salva inteiro quem não veio do editor; gatilhos de evento
+  amizade, morte_importante e recompensa.
 
 ## Etapa 9 — o que existe (parte C: poderes globais, cataclismos, dimensões)
 

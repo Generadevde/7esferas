@@ -62,6 +62,9 @@ const GATILHOS := {
 	"migrar": ["Mudar de povoado", "migrou", []],
 	"rivalidade": ["Virar rival", "rivalidade", []],
 	"vinganca": ["Jurar vingança", "vinganca", []],
+	"amizade": ["Dois ficarem amigos", "amizade", []],
+	"morte_importante": ["Morrer alguém importante", "morte_importante", []],
+	"recompensa": ["Alguém receber uma recompensa", "recompensa_paga", []],
 	"guerra": ["Reinos entrarem em guerra", "guerra", []],
 	"conquista": ["Reino conquistar região", "conquista", []],
 	"paz": ["Reinos fazerem as pazes", "paz", []],
@@ -280,8 +283,10 @@ func _ao_barramento(d: Dictionary) -> void:
 
 func _sujeito(gat: String, d: Dictionary) -> String:
 	match gat:
-		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca":
+		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante":
 			return str(d.get("alvo", d.get("origem", "")))
+		"recompensa":
+			return str(d.get("quem", ""))
 		"crime":
 			return str(d.get("alvo", ""))
 	return str(d.get("origem", d.get("alvo", "")))

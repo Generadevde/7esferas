@@ -68,6 +68,11 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 		var iab := b.get_node_or_null("ControleIA") as ControleIA
 		if iab and iab.alvo and is_instance_valid(iab.alvo) and not iab.alvo.eh_bicho():
 			return true
+	# caçador de recompensas vai atrás de quem vale a pena (e tem coragem para enfrentar)
+	if bool(a.ficha.get("cacador", false)) and Sociedade.atual and a.global_position.distance_to(b.global_position) < 35.0:
+		var prc := Sociedade.atual.procurado(b)
+		if not prc.is_empty() and int(prc.get("recompensa", 0)) >= 20 and Sociedade.vale_cacar(a.ficha, b.ficha):
+			return true
 	if str(a.ficha.get("profissao", "")) == "guarda":
 		if bool(b.ficha.get("fora_da_lei", false)) and a.global_position.distance_to(b.global_position) < 30.0:
 			return true

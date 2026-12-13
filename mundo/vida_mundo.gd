@@ -50,6 +50,7 @@ static func dia(soc: Sociedade, regs: Dictionary, rng: RandomNumberGenerator) ->
 		if r != "":
 			feitos.append(r)
 	feitos.append_array(_rivalidades(regs, rng))
+	feitos.append_array(_amizades(regs, rng))
 	_boatos(soc, regs, rng)
 	return feitos
 
@@ -72,7 +73,18 @@ static func _oficio(f: Dictionary, p: Dictionary, anos: float, rng: RandomNumber
 		Cronica.registrar("profissao", "%s se aposentou." % f.get("nome", ""), [str(f.get("id", ""))], "", "local")
 		_evento("mudou_profissao", f, {"de": prof, "para": "sem_oficio"})
 		return "aposentou"
-	if prof == "sem_oficio" and not bool(f.get("aposentado", false)) and anos < 55.0 and rng.randf() < 0.06:
+	# larga o ofício: medo num ofício perigoso, ou pobreza num ofício que não dá
+	if prof != "sem_oficio" and not bool(f.get("aposentado", false)) and str(f.get("faccao", "")) == "":
+		var medo := prof in ["soldado", "guarda", "aventureiro"] and float(p.get("coragem", 0.5)) < 0.35
+		var pobre := prof in ["lavrador", "artesao", "comerciante", "taverneiro"] and Inventario.ouro(f) < 3 and float(p.get("ambicao", 0.5)) > 0.55
+		if (medo or pobre) and rng.randf() < 0.03:
+			f["profissao_antes"] = prof
+			f["profissao"] = "sem_oficio"
+			f["largou_dia"] = Relogio.dia()
+			Cronica.registrar("profissao", "%s largou o ofício de %s." % [f.get("nome", ""), str(Registro.obter("profissoes", prof).get("nome", prof)).to_lower()], [str(f.get("id", ""))], "", "local")
+			_evento("mudou_profissao", f, {"de": prof, "para": "sem_oficio", "motivo": "medo" if medo else "pobreza"})
+			return "largou_oficio"
+	if prof == "sem_oficio" and not bool(f.get("aposentado", false)) and anos < 55.0 and Relogio.dia() - int(f.get("largou_dia", -99)) > 7 and rng.randf() < 0.06:
 		var nova := "lavrador"
 		var cor := float(p.get("coragem", 0.5))
 		if cor > 0.65 and float(p.get("agressividade", 0.3)) > 0.4:
@@ -280,3 +292,56 @@ static func _boatos(soc: Sociedade, regs: Dictionary, rng: RandomNumberGenerator
 				continue
 		Memoria.lembrar(f, {"tipo": str(e.get("tipo", "")), "evento": str(e.get("id", "")), "texto": str(e.get("texto", "")), "local": str(e.get("local", "")),
 			"viu": false, "confianca": 0.5, "peso": 1.0})
+
+
+
+## Vizinhos convivem: cada um encontra alguém que mora perto e a afinidade
+## sobe aos poucos (mais com quem é sociável e parecido). Da mesma esfera e
+## com afinidade alta viram parceiros — perto do jogador, sincronizam na luta.
+static func _amizades(regs: Dictionary, rng: RandomNumberGenerator) -> Array:
+	var r: Array = []
+	var celulas := {}
+	for id: String in regs:
+		var f: Dictionary = regs[id]
+		if str(f.get("estado", "")) == "morto" or bool(f.get("preso", false)):
+			continue
+		var p: Array = f.get("posicao", [0, 0, 0])
+		var c := Vector2i(floori(float(p[0]) / 48.0), floori(float(p[2]) / 48.0))
+		if not celulas.has(c):
+			celulas[c] = []
+		(celulas[c] as Array).append(id)
+	for c2: Vector2i in celulas:
+		var ids: Array = celulas[c2]
+		if ids.size() < 2:
+			continue
+		for id2: String in ids:
+			var f: Dictionary = regs[id2]
+			var oid: String = ids[rng.randi() % ids.size()]
+			if oid == id2:
+				continue
+			var o: Dictionary = regs[oid]
+			var hs: Array = f.get("hostis", [])
+			if hs.has(oid) or bool(f.get("fora_da_lei", false)) != bool(o.get("fora_da_lei", false)):
+				continue
+			var pf: Dictionary = f.get("personalidade", {})
+			var po: Dictionary = o.get("personalidade", {})
+			var ganho := 1.0 + (float(pf.get("sociabilidade", 0.5)) + float(po.get("sociabilidade", 0.5))) * 1.5
+			if str(f.get("esfera", "")) == str(o.get("esfera", "")):
+				ganho *= 1.3
+			if float(pf.get("crueldade", 0.25)) > 0.7:
+				ganho *= 0.3
+			var antes := Relacoes.afinidade_f(f, oid)
+			if antes <= -20.0:
+				continue
+			Relacoes.mudar_afinidade_f(f, oid, ganho)
+			Relacoes.mudar_afinidade_f(o, id2, ganho * 0.8)
+			var ja := ((f.get("relacoes", {}) as Dictionary).get(oid, {}) as Dictionary).has("amigos_desde")
+			if not ja and Relacoes.afinidade_f(f, oid) >= 60.0 and Relacoes.afinidade_f(o, id2) >= 60.0:
+				for par: Array in [[f, oid], [o, id2]]:
+					var rel: Dictionary = (par[0] as Dictionary)["relacoes"][par[1]]
+					rel["amigos_desde"] = Relogio.dia()
+				var mesma := str(f.get("esfera", "")) == str(o.get("esfera", ""))
+				Cronica.registrar("amizade", "%s e %s ficaram amigos%s." % [f.get("nome", ""), o.get("nome", ""), " (a mesma esfera: podem sincronizar)" if mesma else ""], [id2, oid], "", "local")
+				_evento("amizade", f, {"outro": oid, "sincronia": mesma})
+				r.append("amizade")
+	return r

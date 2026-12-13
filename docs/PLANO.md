@@ -170,7 +170,7 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Dimensões e portais completos (terreno e saves por dimensão, portais de ida e volta, ações de evento)
 - [x] Ferramentas de teste e log
 - [x] Acontecimentos emergentes da IA ligados ao editor de eventos (nascimento, morte, crime, descoberta, profissão, facção, guerra, conquista, destruição, rivalidade, título, liderança, migração, cataclismo) e às falas: NPCs comentam só o que sabem; boato marcado como boato (IA_MUNDO_VIVO 14, 15)
-- [ ] Os 15 testes da IA (IA_MUNDO_VIVO 19): cidadão vira criminoso, vira procurado, NPC aceita recompensa, criminoso forma grupo, NPC descobre função, dois NPCs sincronizam, larga profissão, facção recruta, guerreiro ganha título, fuga de região destruída, NPC vira mestre, muda de reino, morte de figura importante com consequências, sair e voltar da região, salvar e carregar tudo
+- [x] Os 15 testes da IA (IA_MUNDO_VIVO 19), em testes/teste_ia_mundo.gd: cidadão vira criminoso, vira procurado, NPC aceita recompensa, criminoso forma grupo, NPC descobre função, dois NPCs sincronizam, larga profissão, facção recruta, guerreiro ganha título, fuga de região destruída, NPC vira mestre, muda de reino, morte de figura importante com consequências, sair e voltar da região, salvar e carregar tudo
 
 ## Etapa 10 — Catálogo, revisão e acabamento (21, 22, 28)
 

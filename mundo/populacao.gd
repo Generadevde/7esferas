@@ -20,7 +20,8 @@ const RAIO_REGIAO := 600.0
 const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "barra",
 	"nivel", "xp", "treino", "renome", "titulos", "companheiro_de", "profissao", "profissao_antes", "equip", "inventario", "ouro", "fora_da_lei",
 	"grupo", "hostis", "acampamento", "casa", "faccao", "reputacao", "nascimento", "marcas", "estados", "sincronia",
-	"estoque_dia", "contratado_ate", "loja"]
+	"estoque_dia", "contratado_ate", "loja", "mestre", "cacador", "preso", "aposentado", "largou_dia", "reino", "reino_antes", "feitos",
+	"atributos_base", "cargo", "trabalho", "dimensao", "espirito_de", "aliado_de", "mutacoes"]
 
 var mundo: Mundo
 var alvo: Node3D
@@ -52,6 +53,9 @@ func _ready() -> void:
 			for k: String in salvo[id]:
 				f[k] = salvo[id][k]
 		registros[id] = f
+	for id2: String in salvo:
+		if not registros.has(id2) and bool((salvo[id2] as Dictionary).get("avulso", false)):
+			registros[id2] = (salvo[id2] as Dictionary).duplicate(true)
 	Projeto.coletor(Mundo.chave("habitantes"), estado)
 	Registro.mudou.connect(_ao_mudar)
 
@@ -88,6 +92,11 @@ func estado() -> Dictionary:
 			registros[id]["casa"] = (vivos[id] as Pessoa).ficha.get("casa", {})
 			registros[id]["trabalho"] = (vivos[id] as Pessoa).ficha.get("trabalho", {})
 		var f: Dictionary = registros[id]
+		# quem não veio do editor (nasceu de evento, invasão, poder) vai inteiro
+		if not Registro.existe("habitantes", id):
+			r[id] = f.duplicate(true)
+			r[id]["avulso"] = true
+			continue
 		r[id] = {}
 		for k: String in CHAVES_SALVAS:
 			if f.has(k):

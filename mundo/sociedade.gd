@@ -95,7 +95,9 @@ func _novo_dia(_d: int) -> void:
 		for id: String in reinos:
 			simular_dia(reinos[id])
 	_bandidos_do_dia()
+	juntar_soltos()
 	conflitos_distantes()
+	cacadas_distantes()
 	_tensoes_e_guerras()
 	_desabou.clear()
 	if mundo and mundo.populacao:
@@ -108,6 +110,7 @@ func _novo_dia(_d: int) -> void:
 	for fid: String in faccoes:
 		Faccoes.dia(faccoes[fid], fichas)
 	_faccoes_dos_npcs(fichas)
+	recrutamento(fichas)
 
 
 ## Fichas de todo mundo que existe (registros longe, pessoas perto, jogador).
@@ -159,6 +162,102 @@ func _faccoes_dos_npcs(fichas: Dictionary) -> void:
 				fb["membros"][oid2] = "Membro"
 				fb["lealdade"][oid2] = 0.7
 				m["faccao"] = fb["id"]
+
+
+## Facções com líder NPC chamam gente: uma tentativa por dia, entre quem mora
+## perto do líder ou gosta dele (a vontade de cada um decide).
+func recrutamento(fichas: Dictionary, rng: RandomNumberGenerator = null) -> Array:
+	var r: Array = []
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	for fid: String in faccoes:
+		var fa: Dictionary = faccoes[fid]
+		var lider: Dictionary = fichas.get(str(fa.get("lider", "")), {})
+		if lider.is_empty() or bool(lider.get("eh_jogador", false)) or str(fa.get("lider", "")) == "jogador" or str(lider.get("estado", "")) == "morto":
+			continue
+		if int(fa.get("dia_recrutou", -1)) >= Relogio.dia() or (fa["membros"] as Dictionary).size() >= 30:
+			continue
+		fa["dia_recrutou"] = Relogio.dia()
+		var lp: Array = lider.get("posicao", [0, 0, 0])
+		var candidatos: Array = []
+		for id: String in fichas:
+			var f: Dictionary = fichas[id]
+			if str(f.get("faccao", "")) != "" or str(f.get("estado", "")) == "morto" or bool(f.get("eh_jogador", false)) or Idade.anos(f) < 16.0:
+				continue
+			if bool(f.get("fora_da_lei", false)) != (str(fa.get("tipo", "")) == "Bando"):
+				continue
+			var fp: Array = f.get("posicao", [0, 0, 0])
+			if Vector2(float(fp[0]) - float(lp[0]), float(fp[2]) - float(lp[2])).length() < 300.0 or Relacoes.afinidade_f(f, str(fa["lider"])) >= 30.0:
+				candidatos.append(f)
+		if candidatos.is_empty() or rng.randf() > 0.6:
+			continue
+		candidatos.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(Faccoes.vontade(x, fa, lider)[0]) > float(Faccoes.vontade(y, fa, lider)[0]))
+		var alvo: Dictionary = candidatos[0]
+		if Faccoes.recrutar(alvo, fa, lider) == "":
+			Cronica.registrar("faccao", "%s entrou para %s." % [alvo.get("nome", ""), fa.get("nome", "")], [str(alvo.get("id", "")), str(fa["lider"])], "", "local")
+			r.append(str(alvo.get("id", "")))
+	return r
+
+
+## Quem era importante (líder de facção, mestre, famoso, comandante) morreu:
+## sucessão na facção, o reino sente, quem gostava jura vingança e, se o
+## assassino é de outro reino, a tensão entre os dois sobe muito.
+func figura_morreu(alvo_id: String, autor_id: String) -> Dictionary:
+	var fichas := fichas_todas()
+	var f: Dictionary = fichas.get(alvo_id, {})
+	if f.is_empty():
+		var vp := MarcasPessoa.achar_pessoa(alvo_id)
+		if vp:
+			f = vp.ficha
+	if f.is_empty():
+		return {}
+	var lidera := ""
+	for fid: String in faccoes:
+		if str(faccoes[fid].get("lider", "")) == alvo_id:
+			lidera = fid
+	var importante := lidera != "" or bool(f.get("mestre", false)) or float(f.get("renome", 0.0)) >= 300.0 or str(f.get("cargo", "")) != ""
+	if not importante:
+		return {}
+	var res := {"sucessor": "", "faccao": lidera, "reino": str(f.get("reino", ""))}
+	var nome := str(f.get("nome", ""))
+	if lidera != "":
+		var fa: Dictionary = faccoes[lidera]
+		(fa["membros"] as Dictionary).erase(alvo_id)
+		var melhor := ""
+		var nota := -1.0
+		for mid: String in (fa["membros"] as Dictionary):
+			var m: Dictionary = fichas.get(mid, {})
+			if m.is_empty() or str(m.get("estado", "")) == "morto":
+				continue
+			var n := float(fa["lealdade"].get(mid, 0.5)) + float(m.get("renome", 0.0)) / 500.0 + float((m.get("personalidade", {}) as Dictionary).get("ambicao", 0.5)) * 0.5
+			if n > nota:
+				nota = n
+				melhor = mid
+		if melhor == "":
+			Cronica.registrar("faccao", "%s acabou com a morte de %s." % [fa.get("nome", ""), nome], [alvo_id], "", "regiao")
+			faccoes.erase(lidera)
+		else:
+			fa["lider"] = melhor
+			fa["membros"][melhor] = "Líder"
+			for mid2: String in (fa["lealdade"] as Dictionary).keys():
+				fa["lealdade"][mid2] = float(fa["lealdade"][mid2]) - 0.15     # crise na troca
+			res["sucessor"] = melhor
+			Cronica.registrar("faccao", "%s assumiu %s depois da morte de %s." % [fichas[melhor].get("nome", ""), fa.get("nome", ""), nome], [melhor, alvo_id], "", "regiao")
+	var reino := str(f.get("reino", ""))
+	if reinos.has(reino):
+		reinos[reino]["animo"] = clampf(float(reinos[reino]["animo"]) - 0.06, 0.0, 1.0)
+	var autor: Dictionary = fichas.get(autor_id, {})
+	if not autor.is_empty() and reino != "":
+		var reino_autor := str(autor.get("reino", autor.get("cultura", "")))
+		if reino_autor != reino:
+			incidente(reino, reino_autor, 12.0)
+	if mundo and mundo.populacao and autor_id != "":
+		VidaMundo.vinganca(mundo.populacao.registros, alvo_id, autor_id)
+	Cronica.registrar("morte_importante", "A morte de %s abalou %s." % [nome, str(reinos.get(reino, {}).get("nome", "o reino")) if reinos.has(reino) else "quem o conhecia"],
+		[alvo_id], "", "reino")
+	Barramento.emitir("morte_importante", {"alvo": alvo_id, "origem": autor_id, "nome": nome, "faccao": lidera, "sucessor": res["sucessor"], "reino": reino})
+	return res
 
 
 ## Um dia de um reino: produz e come, cobra imposto, paga o exército,
@@ -237,6 +336,128 @@ func crime(autor: Pessoa, tipo: String, onde: Vector3, vitima: Pessoa = null) ->
 	return {"conhecido": true, "testemunhas": viram.size()}
 
 
+## Crime de quem está longe (só registro): mesma ficha de procurado, sem corpo.
+func crime_registro(f: Dictionary, tipo: String, onde: Vector3, e := {}) -> void:
+	var reino := reino_em(onde)
+	if reino == "" or not reinos.has(reino) or not Registro.existe("crimes", tipo):
+		return
+	var c := Registro.obter("crimes", tipo)
+	var aid := str(f.get("id", ""))
+	var pr: Dictionary = procurados.get(aid, {"nome": str(f.get("nome", "")), "esfera": str(f.get("esfera", "")), "reino": reino, "crimes": [], "recompensa": 0,
+		"perigo": int(f.get("nivel", 1)), "situacao": "procurado", "pago": false, "faccao": str(f.get("faccao", ""))})
+	(pr["crimes"] as Array).append({"crime": tipo, "dia": Relogio.dia(), "evento": e.get("id", "")})
+	pr["recompensa"] = int(pr["recompensa"]) + int(c.get("recompensa", 20))
+	pr["multa"] = int(pr.get("multa", 0)) + int(c.get("multa", 20))
+	pr["ultima_posicao"] = [onde.x, onde.y, onde.z]
+	pr["situacao"] = "procurado"
+	pr["pago"] = false
+	pr["nivel_procura"] = clampi((pr["crimes"] as Array).reduce(func(acc: int, x: Dictionary) -> int: return acc + int(Registro.obter("crimes", str(x["crime"])).get("gravidade", 1)), 0), 1, 5)
+	procurados[aid] = pr
+	Renome.mudar_reputacao(f, reino, -20.0 * float(c.get("gravidade", 1)))
+	Barramento.emitir("procurado", {"alvo": aid, "reino": reino, "crime": tipo, "recompensa": pr["recompensa"], "longe": true})
+
+
+## Vale a pena ir atrás? Coragem e ganância contra o perigo do procurado.
+static func vale_cacar(cacador: Dictionary, alvo: Dictionary) -> bool:
+	var p: Dictionary = cacador.get("personalidade", {})
+	var eu := pontos_ficha(cacador) * (0.6 + float(p.get("coragem", 0.5)) * 0.8)
+	return eu >= pontos_ficha(alvo) * 0.7
+
+
+## Caçadores de recompensa longe do jogador: procuram quem está sendo
+## procurado perto de onde foi visto e a luta é por cálculo. Uma vez só por
+## procurado (a recompensa é paga uma vez).
+func cacadas_distantes(rng: RandomNumberGenerator = null, forcar := false) -> Array:
+	var r: Array = []
+	if mundo == null or mundo.populacao == null:
+		return r
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var regs: Dictionary = mundo.populacao.registros
+	for aid: String in procurados.keys():
+		var pr: Dictionary = procurados[aid]
+		if str(pr.get("situacao", "")) != "procurado" or bool(pr.get("pago", false)) or not regs.has(aid) or mundo.populacao.vivos.has(aid):
+			continue
+		var alvo: Dictionary = regs[aid]
+		if str(alvo.get("estado", "")) == "morto":
+			continue
+		var up: Array = pr.get("ultima_posicao", alvo.get("posicao", [0, 0, 0]))
+		var onde := Vector3(float(up[0]), float(up[1]), float(up[2]))
+		var melhor: Dictionary = {}
+		var melhor_d := 1e9
+		for cid: String in regs:
+			var c: Dictionary = regs[cid]
+			if not bool(c.get("cacador", false)) or cid == aid or str(c.get("estado", "")) == "morto" or bool(c.get("fora_da_lei", false)) or mundo.populacao.vivos.has(cid):
+				continue
+			if str(c.get("grupo", "")) != "" and c.get("grupo") == alvo.get("grupo"):
+				continue
+			var q: Array = c.get("posicao", [0, 0, 0])
+			var d := Vector2(float(q[0]) - onde.x, float(q[2]) - onde.z).length()
+			if d < 1500.0 and d < melhor_d and int(pr.get("recompensa", 0)) >= 20 and vale_cacar(c, alvo):
+				melhor = c
+				melhor_d = d
+		if melhor.is_empty():
+			continue
+		if not forcar and rng.randf() > 0.3:
+			continue
+		r.append(_resolver_cacada(melhor, alvo, pr, onde, rng))
+	return r
+
+
+func _resolver_cacada(c: Dictionary, alvo: Dictionary, pr: Dictionary, onde: Vector3, rng: RandomNumberGenerator) -> Dictionary:
+	var pc := pontos_ficha(c)
+	var pa := pontos_ficha(alvo)
+	var venceu := rng.randf() < pc / maxf(pc + pa, 1.0)
+	var cid := str(c.get("id", ""))
+	var aid := str(alvo.get("id", ""))
+	c["posicao"] = [onde.x, onde.y, onde.z]
+	var texto := ""
+	if venceu:
+		var matou := rng.randf() < float((c.get("personalidade", {}) as Dictionary).get("crueldade", 0.25))
+		pr["pago"] = true
+		pr["situacao"] = "morto" if matou else "capturado"
+		if matou:
+			alvo["estado"] = "morto"
+			Barramento.emitir("morte", {"alvo": aid, "origem": cid, "nome": str(alvo.get("nome", "")), "posicao": onde, "longe": true})
+		else:
+			alvo["preso"] = true
+			alvo["fora_da_lei"] = false
+			alvo.erase("grupo")
+		Inventario.mudar_ouro(c, int(pr.get("recompensa", 0)))
+		Renome.ganhar(c, 20.0 + float(pr.get("perigo", 1)) * 5.0, "recompensa")
+		_vitoria_longe(c, alvo)
+		texto = "%s %s %s e recebeu a recompensa." % [c.get("nome", ""), "acabou com" if matou else "capturou", alvo.get("nome", "")]
+		Barramento.emitir("recompensa_paga", {"alvo": aid, "quem": cid, "ouro": pr.get("recompensa", 0), "longe": true})
+	else:
+		var morreu := rng.randf() < 0.35
+		if morreu:
+			c["estado"] = "morto"
+			Barramento.emitir("morte", {"alvo": cid, "origem": aid, "nome": str(c.get("nome", "")), "posicao": onde, "longe": true})
+		texto = "%s foi atrás de %s e %s." % [c.get("nome", ""), alvo.get("nome", ""), "morreu" if morreu else "voltou ferido"]
+		_vitoria_longe(alvo, c)
+	Cronica.registrar("recompensa", texto, [cid, aid], mundo.nome_lugar(onde) if mundo else "", "regiao", {"longe": true})
+	return {"venceu": venceu, "texto": texto}
+
+
+## Uma vitória longe do jogador: renome e o feito de duelos (pode dar título);
+## quem perde zera a sequência.
+static func _vitoria_longe(vencedor: Dictionary, perdedor: Dictionary) -> void:
+	var nv := float(perdedor.get("nivel", 1))
+	var meu := float(vencedor.get("nivel", 1))
+	Renome.ganhar(vencedor, nv * 8.0 * (0.2 if nv < meu - 3.0 else 1.0), "vitoria")
+	if nv >= meu - 1.0:
+		Renome.feito(vencedor, "duelos_sem_derrota")
+	var fs: Dictionary = perdedor.get("feitos", {})
+	fs["duelos_sem_derrota"] = 0
+	perdedor["feitos"] = fs
+
+
+func procurado_id(id: String) -> Dictionary:
+	var pr: Dictionary = procurados.get(id, {})
+	return pr if str(pr.get("situacao", "")) == "procurado" else {}
+
+
 func procurado(p: Pessoa) -> Dictionary:
 	var pr: Dictionary = procurados.get(Relacoes._id_de(p), {})
 	return pr if str(pr.get("situacao", "")) == "procurado" else {}
@@ -287,6 +508,8 @@ func _recompensar(alvo_id: String, quem_id: String, como: String) -> void:
 
 func _ao_morrer(d: Dictionary) -> void:
 	_recompensar(str(d.get("alvo", "")), str(d.get("origem", "")), "morte")
+	if not bool(d.get("bicho", false)):
+		figura_morreu(str(d.get("alvo", "")), str(d.get("origem", "")))
 	if not bool(d.get("bicho", false)) and mundo and mundo.populacao and str(d.get("origem", "")) != "":
 		VidaMundo.vinganca(mundo.populacao.registros, str(d.get("alvo", "")), str(d.get("origem", "")))
 	# matar quem não era inimigo é assassinato
@@ -346,6 +569,44 @@ func _bandidos_do_dia() -> void:
 	if novos.size() >= 2:
 		var p: Array = (mundo.populacao.registros[novos[0]] as Dictionary).get("posicao", [0, 0, 0])
 		criar_acampamento(Vector3(float(p[0]) + rng.randf_range(-80, 80), 0, float(p[2]) + rng.randf_range(-80, 80)), novos)
+
+
+## Fora da lei que andam sozinhos e moram perto se juntam num bando (o mais
+## cruel e ambicioso puxa os outros). Com 3 ou mais o bando vira facção.
+func juntar_soltos() -> Array:
+	if mundo == null or mundo.populacao == null:
+		return []
+	var soltos: Array = []
+	for id: String in mundo.populacao.registros:
+		var f: Dictionary = mundo.populacao.registros[id]
+		if bool(f.get("fora_da_lei", false)) and str(f.get("grupo", "")) == "" and str(f.get("estado", "")) != "morto" and not bool(f.get("preso", false)):
+			soltos.append(f)
+	if soltos.size() < 2:
+		return []
+	soltos.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
+		var px: Dictionary = x.get("personalidade", {})
+		var py: Dictionary = y.get("personalidade", {})
+		return float(px.get("crueldade", 0.2)) + float(px.get("ambicao", 0.5)) > float(py.get("crueldade", 0.2)) + float(py.get("ambicao", 0.5)))
+	var feitos: Array = []
+	var usados := {}
+	for chefe: Dictionary in soltos:
+		if usados.has(str(chefe["id"])):
+			continue
+		var cp: Array = chefe.get("posicao", [0, 0, 0])
+		var membros: Array = [str(chefe["id"])]
+		for o: Dictionary in soltos:
+			if o == chefe or usados.has(str(o["id"])):
+				continue
+			var op: Array = o.get("posicao", [0, 0, 0])
+			if Vector2(float(op[0]) - float(cp[0]), float(op[2]) - float(cp[2])).length() < 400.0:
+				membros.append(str(o["id"]))
+		if membros.size() < 2:
+			continue
+		for mid: String in membros:
+			usados[mid] = true
+		var a := criar_acampamento(Vector3(float(cp[0]) + 30.0, 0, float(cp[2]) + 30.0), membros)
+		feitos.append(a)
+	return feitos
 
 
 static func virar_bandido(f: Dictionary) -> void:
@@ -467,6 +728,13 @@ func _resolver_ataque(a: Dictionary, bandidos: Array, vitimas: Array, onde: Vect
 		f["estado"] = "morto"
 		mortos.append(f)
 		Barramento.emitir("morte", {"alvo": str(f.get("id", "")), "origem": "", "nome": str(f.get("nome", "")), "posicao": onde, "longe": true})
+	# quem ganhou a luta conta a vitória (renome e feitos, como perto)
+	var vencedores: Array = bandidos if venceram else vitimas.filter(func(v5: Dictionary) -> bool: return str(v5.get("profissao", "")) in ["guarda", "soldado"])
+	var lado_perdedor: Array = vitimas if venceram else bandidos
+	if not lado_perdedor.is_empty():
+		for w: Dictionary in vencedores:
+			if str(w.get("estado", "")) != "morto":
+				_vitoria_longe(w, lado_perdedor[0])
 	var levado := 0
 	if venceram:
 		for v2: Dictionary in vitimas:
@@ -489,6 +757,11 @@ func _resolver_ataque(a: Dictionary, bandidos: Array, vitimas: Array, onde: Vect
 	var reino := reino_em(onde)
 	if reinos.has(reino):
 		reinos[reino]["animo"] = clampf(float(reinos[reino]["animo"]) - 0.02 * mortos.size(), 0.0, 1.0)
+	# quem sobreviveu viu: os bandidos viram procurados do reino
+	if vitimas.any(func(v4: Dictionary) -> bool: return str(v4.get("estado", "")) != "morto"):
+		for b3: Dictionary in bandidos:
+			if str(b3.get("estado", "")) != "morto":
+				crime_registro(b3, "assassinato" if not mortos.is_empty() and venceram else "roubo", onde, e)
 	Barramento.emitir("ataque_bandidos", {"acampamento": a.get("id", ""), "venceram": venceram, "mortos": nomes_mortos, "ouro": levado, "posicao": onde})
 	return {"venceram": venceram, "mortos": mortos.size(), "ouro": levado, "texto": texto}
 

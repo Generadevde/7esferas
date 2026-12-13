@@ -227,8 +227,8 @@ do plano:
 | IA-06 | 6 | Crimes por decisão, leis por reino, testemunhas; jogador igual | 8 | parcial (6 de 11 crimes surgem sozinhos; teste_sociedade) |
 | IA-07 | 7 | Procurados e recompensas | 8 | parcial (sem retrato e missões; teste_sociedade) |
 | IA-08 | 8 | Bandidos da população, grupos, organizações | 8 | parcial (sem caravanas; teste_sociedade) |
-| IA-09 | 9 | Guardas e caçadores de recompensa | 8 | parcial (guarda persegue; falta caçador) |
-| IA-10 | 10 | Relações com consequência | 7 | parcial (afinidade, família, amigo/inimigo, sincronia; falta vingança e traição) |
+| IA-09 | 9 | Guardas e caçadores de recompensa | 8 | feito (guarda persegue; caçador perto e longe — teste_ia_mundo 03) |
+| IA-10 | 10 | Relações com consequência | 7 | parcial (afinidade, amizade longe, família, amigo/inimigo, sincronia, vingança, sucessão; falta traição) |
 | IA-11 | 11 | NPC evolui pelas mesmas regras | 7 | parcial (XP e treino por uso já valem para NPC) |
 | IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |
 | IA-13 | 13 | Atividades do dia a dia | 7, 8 | parcial (trabalho, conversa, treino, brincar, descansar, taverna, patrulha) |
@@ -236,4 +236,4 @@ do plano:
 | IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | feito (E8-18, E8-19) |
 | IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | parcial (E8-15, E8-23; falta a parte de eventos) |
 | IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | parcial (inspeção F3; medir desempenho na etapa 10) |
-| IA-19 | 19 | Os 15 testes | 9, 10 | falta |
+| IA-19 | 19 | Os 15 testes | 9, 10 | feito (testes/teste_ia_mundo.gd, 15 de 15) |
