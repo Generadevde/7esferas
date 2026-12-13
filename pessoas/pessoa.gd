@@ -66,6 +66,12 @@ var _empurrao := Vector3.ZERO
 var _desloc := Vector3.ZERO
 var _t_golpe_cabeca := false
 var _esc := 1.0
+## Nível de detalhe (orçamento de gente perto do jogador, por peso): 0 = tudo
+## a cada quadro (perto, em luta, o jogador); 1 = corpo e mente a cada 2
+## quadros; 2 = longe: anda sem física (segue o chão), anima e pensa espaçado.
+var detalhe := 0
+var _lod_acc := 0.0
+var _lod_k := 0
 
 const DIAS_FOME := 5.0     # dias do mundo para a fome ir de cheia a vazia
 
@@ -233,7 +239,31 @@ func pedir_esquiva() -> void:
 	_pedido_esquiva = true
 
 
+func definir_detalhe(n: int) -> void:
+	if eh_jogador or em_combate > 0.0 or estado not in ["normal", "ar", "meditando"]:
+		n = 0
+	if n == detalhe:
+		return
+	detalhe = n
+	_lod_acc = 0.0
+	# longe, as pessoas não se esbarram (só o chão e as paredes): bem mais barato
+	if collision_mask != 0:
+		collision_mask = 1 if n >= 1 else (1 | 2)
+	if corpo is Corpo:
+		(corpo as Corpo).definir_detalhe(n)
+
+
 func _physics_process(delta: float) -> void:
+	if detalhe > 0:
+		if em_combate > 0.0 or estado not in ["normal", "ar", "meditando"]:
+			definir_detalhe(0)
+		else:
+			_lod_acc += delta
+			_lod_k += 1
+			if _lod_k % (detalhe + 1) != 0:
+				return
+			delta = _lod_acc
+			_lod_acc = 0.0
 	var dt := delta * Relogio.fator(get_instance_id())
 	if _congelado > 0.0:
 		_congelado -= delta
@@ -261,7 +291,10 @@ func _physics_process(delta: float) -> void:
 		"montado":
 			_mover_montado(dt)
 		_:
-			_mover_normal(dt)
+			if detalhe >= 2 and estado == "normal":
+				_mover_simples(dt)
+			else:
+				_mover_normal(dt)
 	_regenerar(dt)
 	_fome(dt)
 	_nao_afundar()
@@ -384,7 +417,19 @@ func _mover_normal(dt: float) -> void:
 		velocity.y -= GRAVIDADE * dt
 		_vel_queda = maxf(_vel_queda, -velocity.y)
 	_aplicar_empurroes(dt)
-	move_and_slide()
+	# parado no chão (NPC): não precisa do motor de física neste quadro
+	var parado := not eh_jogador and no_chao and absf(velocity.y) < 0.01 and Vector3(velocity.x, 0, velocity.z).length() < 0.05 \
+		and quer.length() < 0.01 and _empurrao.length() < 0.001
+	if parado:
+		velocity = Vector3.ZERO
+	elif detalhe > 0:
+		# quadro espaçado: anda o tempo dos quadros que pulou
+		var k := dt / maxf(get_physics_process_delta_time(), 0.0001)
+		velocity *= k
+		move_and_slide()
+		velocity /= k
+	else:
+		move_and_slide()
 	_subir_degrau()
 	var agora_chao := is_on_floor()
 	if agora_chao and not no_chao_antes:
@@ -419,6 +464,29 @@ func _mover_normal(dt: float) -> void:
 		else:
 			_animar_locomocao(agora_chao, vh.length(), correndo)
 	_passos(dt, agora_chao, vh.length(), correndo)
+
+
+## Longe do jogador: anda pelo chão sem o motor de física (barato). Num piso
+## (casa, ponte) fica na altura em que está; no chão aberto segue o terreno.
+func _mover_simples(dt: float) -> void:
+	var dir := Vector3(querer_dir.x, 0, querer_dir.z)
+	var vel := 0.0
+	if dir.length() > 0.1:
+		dir = dir.normalized()
+		vel = (VEL_ANDAR if querer_andar else (VEL_CORRER if querer_correr else VEL_TROTAR)) * velocidade_mult()
+	velocity = dir * vel
+	var p := global_position + velocity * dt
+	if mundo:
+		var h := mundo.altura(p.x, p.z)
+		var acima := global_position.y - h
+		if acima < 0.4 or acima > 3.0:
+			p.y = h
+	global_position = p
+	no_chao_antes = true
+	var olhar := querer_olhar if querer_olhar.length() > 0.1 else dir
+	if olhar.length() > 0.2:
+		_virar_para(olhar, dt, 9.0)
+	_animar_locomocao(true, vel, querer_correr)
 
 
 func _animar_locomocao(no_chao: bool, vel: float, correndo: bool) -> void:

@@ -66,6 +66,7 @@ var graficos := {
 	"sombras": true,
 	"fov": 70.0,
 	"tela_cheia": false,
+	"fps_alvo": 60,                # quadros por segundo que o orçamento de gente tenta manter
 }
 var controle := {
 	"sensibilidade": 0.25,

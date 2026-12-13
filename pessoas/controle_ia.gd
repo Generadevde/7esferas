@@ -33,9 +33,21 @@ func personalidade(chave: String, padrao: float) -> float:
 	return float(p.get(chave, padrao))
 
 
+var _lod_acc := 0.0
+var _lod_k := 0
+
+
 func _physics_process(delta: float) -> void:
 	if not ativo or pessoa == null or not pessoa.de_pe():
 		return
+	# sem alvo e longe do jogador: olha em volta menos vezes
+	if pessoa.detalhe > 0 and (alvo == null or not is_instance_valid(alvo)):
+		_lod_acc += delta
+		_lod_k += 1
+		if _lod_k % (pessoa.detalhe * 2) != 0:
+			return
+		delta = _lod_acc
+		_lod_acc = 0.0
 	_t_busca -= delta
 	if _t_busca <= 0.0:
 		_t_busca = 0.4
@@ -253,7 +265,7 @@ func _procurar_alvo() -> void:
 	if pessoa.eh_bicho() and (pessoa.ficha.get("hostis", []) as Array).is_empty() and pessoa.em_combate <= 0.0 and Relacoes.lider(pessoa) == null:
 		return
 	var melhor := 40.0
-	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+	for n: Node in Vizinhanca.perto(pessoa, pessoa.global_position, 40.0):
 		var o := n as Pessoa
 		if o == pessoa or not o.viva():
 			continue

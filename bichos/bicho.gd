@@ -199,6 +199,13 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 
+func _mover_simples(dt: float) -> void:
+	if voando or cavaleiro != null:
+		_mover_normal(dt)
+	else:
+		super._mover_simples(dt)
+
+
 func _mover_normal(dt: float) -> void:
 	if not voando:
 		super._mover_normal(dt)

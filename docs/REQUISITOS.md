@@ -253,5 +253,5 @@ do plano:
 | IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | feito (E9-10) |
 | IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | feito (E8-18, E8-19) |
 | IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | feito (eventos, missões, encontros, ameaça, bichos e chefes, reinos e leis) |
-| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | feito (inspeção F3; docs/DESEMPENHO.md; teste_zdesempenho) |
+| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | feito (inspeção F3 com o orçamento; gente por peso sem teto, mundo/orcamento.gd; vizinhança por grade; docs/DESEMPENHO.md; teste_zdesempenho, teste_orcamento) |
 | IA-19 | 19 | Os 15 testes | 9, 10 | feito (testes/teste_ia_mundo.gd, 15 de 15) |

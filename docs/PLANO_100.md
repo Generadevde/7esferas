@@ -40,8 +40,8 @@ jogabilidade dependem deles); jogabilidade por último, porque é a soma.
 Feita logo depois das Armaduras (vem antes do Loot). O código estava abaixo
 das regras dele (REGRAS, "Gente e desempenho"): teto de 64 pessoas com corpo
 e povoados de 7, 17 e 32 moradores.
-- [ ] Orçamento por peso de processamento: cada pessoa ou bicho tem um peso; o jogo mede o tempo de quadro e põe corpos enquanto o PC aguenta; tira os mais longe quando pesa. Sem teto fixo.
-- [ ] Quem está longe pensa com menos frequência (decisões espalhadas no tempo).
+- [x] Orçamento por peso de processamento (mundo/orcamento.gd): cada pessoa ou bicho tem um peso; o jogo mede os quadros por segundo e põe corpos enquanto o PC aguenta; tira os mais longe quando pesa. Sem teto fixo. Feito em 13/12.
+- [x] Quem está longe pensa e anima espaçado e anda sem física; vizinhança por grade (mundo/vizinhanca.gd) em vez de olhar todo mundo.
 - [ ] Povoados do tamanho das regras: vila com uns 50 e capital com uns 500 moradores.
 - [ ] Mundo novo nasce com povoados por reino (quantos: perguntado a ele).
 
@@ -152,3 +152,9 @@ e povoados de 7, 17 e 32 moradores.
   4 conjuntos, 8 gemas/runas; editor de itens com Proteção, Encaixe,
   Conjuntos e Lugares do corpo; inventário com comparação. Testes:
   teste_armaduras (12). Fotos: roteiro armaduras.
+- 13/12 — Gente por peso, sem teto: mundo/orcamento.gd, mundo/vizinhanca.gd,
+  níveis de detalhe em Pessoa, Corpo, Mente, ControleIA e MenteBicho;
+  população e fauna no mesmo orçamento; F3 mostra o orçamento; Configurações
+  → Gráficos → quadros por segundo desejados. Medido aqui (2 núcleos, sem
+  placa), o que 120 NPCs somam por quadro: juntos perto do jogador 15,8 →
+  10,7 ms; espalhados por 150 m, 0,4 ms. Testes: teste_orcamento (4).

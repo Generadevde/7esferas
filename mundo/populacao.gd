@@ -11,10 +11,12 @@ extends Node
 ##   números.
 ## Quem chega perto ganha corpo a partir do registro (sem duplicar, com o
 ## mesmo equipamento, vida e memória); quem morreu continua morto.
+## Quantos ganham corpo não tem teto: é o orçamento por peso (Orcamento), que
+## mede os quadros por segundo e vai pondo gente enquanto o PC aguenta; os
+## mais perto primeiro. Quem está longe pensa e anima espaçado (detalhe).
 
 const RAIO_ENTRAR := 110.0
 const RAIO_SAIR := 150.0
-const MAX_VIVOS := 64
 const RAIO_REGIAO := 600.0
 ## O que muda numa pessoa e vai para o save (o resto vem da definição no editor).
 const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "barra",
@@ -31,6 +33,9 @@ var _t := 0.0
 var _min_antes := -1.0
 var _min_longe := -1.0
 var contagem := {"perto": 0, "regiao": 0, "longe": 0}
+var _fila: Array = []        # [distância, id, posição] esperando corpo (mais perto primeiro)
+## Quanto tempo de cada quadro pode ir para criar corpos (ms).
+static var limite_criar_ms := 3.0
 
 
 func _init() -> void:
@@ -105,6 +110,8 @@ func estado() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	Orcamento.quadro()
+	_criar_da_fila()
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -113,15 +120,32 @@ func _process(delta: float) -> void:
 		return
 	var centro := alvo.global_position
 	_regional()
-	# quem sai de perto vira registro
+	# quem sai de perto vira registro; quem fica ganha o nível de detalhe pela distância
+	var ficam: Array = []
 	for id: String in vivos.keys():
 		var p := vivos[id] as Pessoa
 		if not is_instance_valid(p):
 			vivos.erase(id)
 			continue
-		if p.global_position.distance_to(centro) > RAIO_SAIR and str(p.ficha.get("companheiro_de", "")) == "":
+		var dd := p.global_position.distance_to(centro)
+		var junto := str(p.ficha.get("companheiro_de", "")) != ""
+		if dd > RAIO_SAIR and not junto:
 			_guardar(id, p)
-	# quem chega perto ganha corpo (os mais perto primeiro)
+			continue
+		p.definir_detalhe(Orcamento.detalhe_para(dd))
+		if not junto:
+			ficam.append([dd, id])
+	# passou do orçamento (os quadros caíram): os mais longe voltam ao registro
+	Orcamento.uso(get_tree())
+	if Orcamento.uso_atual > Orcamento.capacidade * 1.05:
+		ficam.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
+		for it0: Array in ficam:
+			if Orcamento.uso_atual <= Orcamento.capacidade or float(it0[0]) < 15.0:
+				break
+			var p0 := vivos[str(it0[1])] as Pessoa
+			Orcamento.uso_atual -= Orcamento.peso(p0)
+			_guardar(str(it0[1]), p0)
+	# quem chega perto ganha corpo (os mais perto primeiro), um pouco a cada quadro
 	var fila: Array = []
 	for id2: String in registros:
 		if vivos.has(id2):
@@ -134,10 +158,41 @@ func _process(delta: float) -> void:
 		if d < RAIO_ENTRAR:
 			fila.append([d, id2, pos])
 	fila.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-	for it: Array in fila:
-		if vivos.size() >= MAX_VIVOS:
-			break
-		criar(str(it[1]), it[2])
+	_fila = fila
+	Orcamento.demanda = not fila.is_empty()
+	_criar_da_fila()
+
+
+## Cria corpos da fila enquanto cabe no orçamento e no tempo do quadro.
+func _criar_da_fila() -> void:
+	if _fila.is_empty():
+		return
+	var t0 := Time.get_ticks_usec()
+	while not _fila.is_empty():
+		var it: Array = _fila[0]
+		var w := Orcamento.peso_estimado(float(it[0]))
+		if not Orcamento.cabe(w):
+			Orcamento.demanda = true
+			return
+		_fila.pop_front()
+		var id := str(it[1])
+		if vivos.has(id) or not registros.has(id):
+			continue
+		var p := criar(id, it[2])
+		p.definir_detalhe.call_deferred(Orcamento.detalhe_para(float(it[0])))
+		Orcamento.uso_atual += w
+		if (Time.get_ticks_usec() - t0) / 1000.0 > limite_criar_ms:
+			return
+
+
+## Cria todos os que estão na fila agora (testes, carregar o jogo).
+func encher_agora() -> void:
+	_t = 0.0
+	_process(0.0)
+	var antes := -1
+	while not _fila.is_empty() and _fila.size() != antes:
+		antes = _fila.size()
+		_criar_da_fila()
 
 
 ## Onde a pessoa deve estar agora, pela hora: na cama de noite, no trabalho no turno.

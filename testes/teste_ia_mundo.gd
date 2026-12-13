@@ -209,7 +209,7 @@ func teste_06_dois_npcs_afinidade_e_sincronia() -> void:
 	r.checar(_cronica_tem("podem sincronizar"), "a crônica conta")
 	# o jogador chega: ganham corpo e sincronizam na luta
 	m.populacao.alvo.global_position = Vector3(60, 6, 60)
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	var pa := m.populacao.pessoa("t_ia_amigo_a")
 	var pb := m.populacao.pessoa("t_ia_amigo_b")
 	r.checar(pa != null and pb != null, "os dois ganharam corpo")
@@ -385,7 +385,7 @@ func teste_14_sair_e_voltar_da_regiao() -> void:
 	var m := _mundo()
 	var f := _ficha(m, "t_ia_vizinho", {"profissao": "sem_oficio", "ouro": 7, "personalidade": {"coragem": 0.9, "agressividade": 0.8, "ganancia": 0.1}}, Vector3(60, 6, 60))
 	m.populacao.alvo.global_position = Vector3(60, 6, 60)
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	var p := m.populacao.pessoa("t_ia_vizinho")
 	r.checar(p != null, "perto do jogador ganhou corpo")
 	p.ficha["ouro"] = 42
@@ -393,7 +393,7 @@ func teste_14_sair_e_voltar_da_regiao() -> void:
 	# o jogador vai embora
 	m.populacao.alvo.global_position = Vector3(5000, 0, 5000)
 	m.populacao._t = 0.0
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	r.checar(m.populacao.pessoa("t_ia_vizinho") == null, "longe, virou registro")
 	var reg: Dictionary = m.populacao.registros["t_ia_vizinho"]
 	r.igual(Inventario.ouro(reg), 42, "o registro guardou o que mudou perto")
@@ -408,7 +408,7 @@ func teste_14_sair_e_voltar_da_regiao() -> void:
 	# volta
 	m.populacao.alvo.global_position = Vector3(60, 6, 60)
 	m.populacao._t = 0.0
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	var p2 := m.populacao.pessoa("t_ia_vizinho")
 	r.checar(p2 != null, "voltou a ter corpo")
 	if p2:

@@ -161,6 +161,8 @@ func _aba_graficos() -> Control:
 	_deslizador(v, "Capim (densidade)", 0, 2, 0.1, float(g["capim"]), func(x: float) -> void: g["capim"] = x)
 	_deslizador(v, "Campo de visão", 55, 100, 1, float(g["fov"]), func(x: float) -> void: g["fov"] = x)
 	_caixa(v, "Sombras", bool(g["sombras"]), func(b: bool) -> void: g["sombras"] = b)
+	_deslizador(v, "Quadros por segundo desejados (quanta gente aparece perto: o jogo põe gente enquanto mantém isso)", 30, 120, 5,
+		float(g.get("fps_alvo", 60)), func(x: float) -> void: g["fps_alvo"] = int(x))
 	_caixa(v, "Tela cheia", bool(g["tela_cheia"]), func(b: bool) -> void:
 		g["tela_cheia"] = b
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if b else DisplayServer.WINDOW_MODE_WINDOWED))

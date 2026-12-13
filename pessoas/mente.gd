@@ -99,9 +99,20 @@ func vai_lutar(o: Pessoa) -> bool:
 	return sim
 
 
+var _lod_acc := 0.0
+var _lod_k := 0
+
+
 func _process(delta: float) -> void:
 	if pessoa == null or not pessoa.viva():
 		return
+	if pessoa.detalhe > 0:
+		_lod_acc += delta
+		_lod_k += 1
+		if _lod_k % (pessoa.detalhe * 2) != 0:
+			return
+		delta = _lod_acc
+		_lod_acc = 0.0
 	_necessidades()
 	if pessoa.estado == "caido":
 		return
@@ -247,7 +258,7 @@ func _explicar(a: String) -> String:
 func _olhar_perigo() -> void:
 	perigo = null
 	var melhor := RAIO_PERIGO * 1.6
-	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+	for n: Node in Vizinhanca.perto(pessoa, pessoa.global_position, RAIO_PERIGO * 1.6):
 		var o := n as Pessoa
 		if o == pessoa or not o.viva() or o.estado == "caido":
 			continue
@@ -444,7 +455,7 @@ func _ponto_patrulha() -> Vector3:
 func _alguem_para_conversar() -> Pessoa:
 	var melhor: Pessoa = null
 	var md := 22.0
-	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+	for n: Node in Vizinhanca.perto(pessoa, pessoa.global_position, 22.0):
 		var o := n as Pessoa
 		if o == pessoa or not o.de_pe() or o.eh_jogador or Relacoes.hostil(pessoa, o):
 			continue
@@ -663,7 +674,7 @@ func _fazer(delta: float) -> void:
 func _sincronizar_na_luta() -> void:
 	if Sincronia.de(pessoa) or _rng.randf() > 0.35:
 		return
-	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+	for n: Node in Vizinhanca.perto(pessoa, pessoa.global_position, 30.0):
 		var o := n as Pessoa
 		if o == pessoa or o.eh_jogador or o.eh_bicho() or o.em_combate <= 0.0:
 			continue

@@ -10,6 +10,9 @@ var _nome := ""
 
 func _init() -> void:
 	await process_frame
+	# nos testes o orçamento de gente não muda sozinho nem espalha a criação
+	# pelos quadros (o teste do orçamento liga isso de novo)
+	(load("res://mundo/orcamento.gd") as GDScript).call("modo_teste")
 	var filtro := ""
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():

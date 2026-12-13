@@ -83,9 +83,20 @@ func _assusta(o: Pessoa) -> bool:
 
 # ------------------------------------------------------------ ciclo
 
+var _lod_acc := 0.0
+var _lod_k := 0
+
+
 func _process(delta: float) -> void:
 	if bicho == null or not bicho.viva() or bicho.estado in ["caido", "morto"]:
 		return
+	if bicho.detalhe > 0:
+		_lod_acc += delta
+		_lod_k += 1
+		if _lod_k % (bicho.detalhe * 2) != 0:
+			return
+		delta = _lod_acc
+		_lod_acc = 0.0
 	_fome_e_producao()
 	if bicho.cavaleiro != null:
 		bicho.pose = ""
@@ -131,7 +142,7 @@ func _decidir() -> void:
 	var raio := float(c("raio_medo", 6.0))
 	if raio > 0.0 or bicho.ultimo_agressor != null:
 		var melhor := raio
-		for n: Node in arvore.get_nodes_in_group("pessoas"):
+		for n: Node in Vizinhanca.perto(bicho, pos, maxf(raio, 14.0) + 0.5):
 			var o := n as Pessoa
 			var d := o.global_position.distance_to(pos)
 			if d > maxf(raio, 14.0):
@@ -188,7 +199,7 @@ func _decidir() -> void:
 		return
 	if not presas.is_empty() and fome < 55.0 and hora_caca and presa == null:
 		var melhor2 := float(c("raio_caca", 22.0))
-		for n3: Node in arvore.get_nodes_in_group("pessoas"):
+		for n3: Node in Vizinhanca.perto(bicho, pos, melhor2):
 			var o3 := n3 as Pessoa
 			if o3 == bicho or not o3.viva() or o3.estado == "caido":
 				continue

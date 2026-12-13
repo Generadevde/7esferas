@@ -174,9 +174,28 @@ var inspecao := false
 var _etiquetas := {}
 
 
+var _painel_orc: Label
+
+
 func _inspecionar() -> void:
 	var j := _jogador()
 	var vistos := {}
+	# o orçamento de gente (por peso, sem teto)
+	if inspecao and _painel_orc == null:
+		_painel_orc = Label.new()
+		_painel_orc.position = Vector2(20, 210)
+		_painel_orc.add_theme_color_override("font_color", Color(0.9, 0.95, 0.7))
+		_painel_orc.add_theme_color_override("font_outline_color", Color.BLACK)
+		_painel_orc.add_theme_constant_override("outline_size", 6)
+		add_child(_painel_orc)
+	if _painel_orc:
+		_painel_orc.visible = inspecao
+		var mj: Mundo = j.mundo if j else null
+		if inspecao and mj and mj.populacao:
+			var pc: Dictionary = mj.populacao.contagem
+			_painel_orc.text = "Gente com corpo: %d pessoas, %d bichos · peso %.0f de %.0f%s\nQuadros por segundo: %.0f (alvo %.0f)\nNa região: %d · longe: %d · esperando corpo: %d" % [
+				mj.populacao.vivos.size(), mj.fauna.vivos.size() if mj.fauna else 0, Orcamento.uso_atual, Orcamento.capacidade,
+				" (fixo)" if Orcamento.travada else "", Orcamento.fps(), Orcamento.fps_alvo(), int(pc.get("regiao", 0)), int(pc.get("longe", 0)), mj.populacao._fila.size()]
 	if inspecao and j:
 		for n: Node in get_tree().get_nodes_in_group("pessoas"):
 			var p := n as Pessoa

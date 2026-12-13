@@ -34,6 +34,26 @@ IA, magia). O tempo de desenho (GPU) só dá para medir no seu notebook
   notebook isso deixa folga para 60 quadros por segundo se a placa de vídeo
   acompanhar.
 
+## Gente perto do jogador: por peso, sem teto (13/12/2026)
+
+Não existe mais o limite fixo de 64 pessoas e 40 bichos. O jogo vai pondo
+corpos enquanto mantém os quadros por segundo desejados (60 por padrão;
+Configurações → Gráficos) e tira os mais longe quando cai. F3 mostra os
+números ao vivo: quantos corpos, o peso usado e a capacidade, os quadros por
+segundo e quantos estão esperando corpo.
+
+Medido aqui (2 núcleos, sem placa de vídeo), o quanto 120 NPCs somam a cada
+quadro (o mundo vazio já gasta uns 7 ms):
+
+| Cenário | Antes | Agora |
+| --- | --- | --- |
+| 120 juntos a menos de uns 35 m (praça cheia) | 15,8 ms | 10,7 ms |
+| 120 espalhados por uns 150 m (vila grande) | não medido no código antigo; só com a grade nova: 5,3 ms | 0,4 ms (com os níveis de detalhe) |
+
+O que fez a diferença: a vizinhança por grade (cada NPC olha só quem está
+perto, não o mundo inteiro), quem está longe pensar e animar espaçado e andar
+sem física, e quem está parado não chamar o motor de física.
+
 ## Qualidade baixa / média / alta
 
 Configurações → Gráficos → Qualidade muda de uma vez:

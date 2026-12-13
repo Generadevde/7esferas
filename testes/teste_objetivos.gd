@@ -85,7 +85,7 @@ func teste_campeao_por_reino_e_duelo() -> void:
 	# duelo
 	var jog := _jogador(m)
 	m.populacao.alvo.global_position = Eventos._vec(c["posicao"])
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	var cp := m.populacao.pessoa(str(c["id"]))
 	r.checar(cp != null, "o campeão ganhou corpo")
 	r.checar(Objetivos.desafiar(jog, cp).contains("aceitou"), "aceitou o duelo")

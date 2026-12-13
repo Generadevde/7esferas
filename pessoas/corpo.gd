@@ -243,6 +243,34 @@ func progresso() -> float:
 
 
 ## Prende um nó num osso (mão, cabeça…). Devolve o BoneAttachment3D.
+## Longe do jogador a animação anda a cada 3 quadros (o mesmo tempo, menos conta).
+var _anim_acc := 0.0
+var _anim_k := 0
+
+
+func definir_detalhe(n: int) -> void:
+	if anim == null:
+		return
+	if n >= 2:
+		anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		set_process(true)
+	else:
+		anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+		set_process(false)
+		_anim_acc = 0.0
+
+
+func _process(delta: float) -> void:
+	if anim == null or anim.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+		set_process(false)
+		return
+	_anim_acc += delta * anim.speed_scale
+	_anim_k += 1
+	if _anim_k % 3 == 0:
+		anim.advance(_anim_acc)
+		_anim_acc = 0.0
+
+
 func anexar(osso: String, no: Node3D) -> BoneAttachment3D:
 	var ba: BoneAttachment3D = _anexos.get(osso)
 	if ba == null:

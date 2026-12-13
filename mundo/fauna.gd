@@ -12,7 +12,9 @@ const CELULA := 128.0
 const RAIO_GERAR := 200.0
 const RAIO_ENTRAR := 100.0
 const RAIO_SAIR := 140.0
-const MAX_VIVOS := 40
+## Bichos com corpo entram no mesmo orçamento por peso das pessoas (sem teto
+## fixo); ficam com até 40% dele, para a gente vir primeiro.
+const PARTE_DO_ORCAMENTO := 0.4
 const DIAS_FILHOTE := 6
 
 var mundo: Mundo
@@ -85,8 +87,11 @@ func _process(delta: float) -> void:
 			vivos.erase(id)
 			continue
 		var segue := b.dono_id() != "" and str(b.ficha.get("ordem", "")) == "seguir"
-		if b.global_position.distance_to(centro) > RAIO_SAIR and not segue and b.cavaleiro == null:
+		var db := b.global_position.distance_to(centro)
+		if db > RAIO_SAIR and not segue and b.cavaleiro == null:
 			guardar(id, b)
+			continue
+		b.definir_detalhe(Orcamento.detalhe_para(db))
 	var fila: Array = []
 	for id2: String in registros:
 		if vivos.has(id2):
@@ -100,10 +105,22 @@ func _process(delta: float) -> void:
 		if d < RAIO_ENTRAR:
 			fila.append([d, id2, pos])
 	fila.sort_custom(func(a: Array, b2: Array) -> bool: return float(a[0]) < float(b2[0]))
+	var meu := 0.0
+	for b2: Variant in vivos.values():
+		if is_instance_valid(b2):
+			meu += Orcamento.peso(b2 as Pessoa)
+	if not Orcamento.travada:
+		Orcamento.uso(get_tree())
 	for it: Array in fila:
-		if vivos.size() >= MAX_VIVOS:
+		var w := Orcamento.peso_estimado(float(it[0]), true)
+		if meu + w > maxf(12.0, Orcamento.capacidade * PARTE_DO_ORCAMENTO) or not Orcamento.cabe(w):
+			Orcamento.demanda = true
 			break
-		criar(str(it[1]), it[2])
+		var nb := criar(str(it[1]), it[2])
+		if nb:
+			nb.definir_detalhe.call_deferred(Orcamento.detalhe_para(float(it[0])))
+		meu += w
+		Orcamento.uso_atual += w
 
 
 func _chave(cx: int, cz: int) -> String:

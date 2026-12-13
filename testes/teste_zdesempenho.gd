@@ -85,7 +85,7 @@ func teste_custo_por_npc_com_corpo() -> void:
 		m.populacao.registros[f["id"]] = f
 		ps.append(f["id"])
 	m.populacao.alvo.global_position = Vector3(214, 6, 208)
-	m.populacao._process(1.0)
+	m.populacao.encher_agora()
 	var vivos := m.populacao.vivos.size()
 	var t0 := Time.get_ticks_usec()
 	var n := 0
