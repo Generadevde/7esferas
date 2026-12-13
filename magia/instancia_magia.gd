@@ -408,7 +408,7 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 		return false
 	dano_total += float(r.get("dano", d))
 	atingidos[a.get_instance_id()] = true
-	if a is Pessoa:
+	if a is Pessoa and res != "absorvido":
 		var pa := a as Pessoa
 		if levantar > 0.0 and pa.viva():
 			pa.impulso(Vector3(0, levantar, 0))

@@ -73,9 +73,14 @@ func _process(delta: float) -> void:
 		camera.position = Vector3(0, 0, -0.12)
 	else:
 		var foco := alvo.global_position + Vector3(0, 1.5 * esc, 0)
+		var quer_dist := (1.55 if mira else distancia) * maxf(esc, 0.7)
+		# dentro da armadura gigante a câmera sobe e se afasta para ver o gigante
+		var gig := ColossoMagia.de(alvo)
+		if gig and gig.fase >= 1:
+			foco.y += gig.altura * 0.3
+			quer_dist = maxf(quer_dist, gig.altura * (0.9 if mira else 1.25))
 		global_position = global_position.lerp(foco, clampf(18.0 * delta, 0.0, 1.0)) if global_position.distance_to(foco) < 4.0 else foco
 		basis = Basis.from_euler(Vector3(arfagem, guinada, 0))
-		var quer_dist := (1.55 if mira else distancia) * maxf(esc, 0.7)
 		_dist_atual = lerpf(_dist_atual, quer_dist, clampf(10.0 * delta, 0.0, 1.0))
 		braco.spring_length = _dist_atual
 		braco.position = Vector3(ombro * (1.0 if not mira else 0.85) * maxf(esc, 0.7), 0.05, 0)

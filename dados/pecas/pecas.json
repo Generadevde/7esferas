@@ -5321,6 +5321,265 @@
      "dica": "aliados: quem lançou e os aliados dele; si: só quem lançou"
     }
    ]
+  },
+  {
+   "id": "colosso",
+   "nome": "Colosso",
+   "icone": "⛨",
+   "descricao": "Projeta uma armadura gigante de energia em volta de quem lança. Segurando, cresce em fases (esqueleto, tronco e braços, corpo inteiro com espada). Copia os golpes, segura o dano, anda junto e gasta energia sem parar. Lançar de novo desfaz.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "si",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "condicao",
+     "nome": "Só se (condição)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe"
+     ],
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+    },
+    {
+     "id": "condicao_valor",
+     "nome": "Valor da condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "condicao_estado",
+     "nome": "Estado da condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento",
+      "medo",
+      "confuso",
+      "controlado",
+      "provocado",
+      "sono",
+      "silencio",
+      "pressa"
+     ]
+    },
+    {
+     "id": "condicao2",
+     "nome": "E/OU outra condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe"
+     ]
+    },
+    {
+     "id": "condicao2_valor",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "combinar",
+     "nome": "Combinar as condições",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
+    },
+    {
+     "id": "negar",
+     "nome": "Inverter (NÃO)",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "fases",
+     "nome": "Fases (segurando)",
+     "tipo": "numero",
+     "padrao": 3,
+     "min": 1,
+     "max": 3,
+     "passo": 1,
+     "dica": "1: já nasce inteira · 3: esqueleto → tronco e braços → corpo inteiro"
+    },
+    {
+     "id": "tempo_fase",
+     "nome": "Tempo de cada fase (s)",
+     "tipo": "numero",
+     "padrao": 0.9,
+     "min": 0.1,
+     "max": 5,
+     "passo": 0.1
+    },
+    {
+     "id": "altura",
+     "nome": "Altura (m)",
+     "tipo": "numero",
+     "padrao": 7,
+     "min": 3,
+     "max": 30,
+     "passo": 0.5
+    },
+    {
+     "id": "vida",
+     "nome": "Resistência (dano que segura)",
+     "tipo": "numero",
+     "padrao": 400,
+     "min": 10,
+     "max": 100000,
+     "passo": 10
+    },
+    {
+     "id": "gasto",
+     "nome": "Energia por segundo",
+     "tipo": "numero",
+     "padrao": 3,
+     "min": 0,
+     "max": 100,
+     "passo": 0.5
+    },
+    {
+     "id": "dano_golpe",
+     "nome": "Força dos golpes (×)",
+     "tipo": "numero",
+     "padrao": 3,
+     "min": 1,
+     "max": 20,
+     "passo": 0.1
+    },
+    {
+     "id": "alcance_golpe",
+     "nome": "Alcance dos golpes (m)",
+     "tipo": "numero",
+     "padrao": 4.5,
+     "min": 1,
+     "max": 30,
+     "passo": 0.5
+    },
+    {
+     "id": "lentidao",
+     "nome": "Velocidade dentro (×)",
+     "tipo": "numero",
+     "padrao": 0.7,
+     "min": 0.2,
+     "max": 1.5,
+     "passo": 0.05
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração máxima (s; 0 = até a energia acabar)",
+     "tipo": "numero",
+     "padrao": 40,
+     "min": 0,
+     "max": 3600,
+     "passo": 1
+    }
+   ]
   }
  ]
 }

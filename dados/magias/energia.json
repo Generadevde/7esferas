@@ -596,6 +596,40 @@
     }
    ],
    "fonte": "Catálogo 010 (sem reduzir a visão dos inimigos)"
+  },
+  {
+   "id": "armadura_gigante",
+   "nome": "Armadura Gigante",
+   "esfera": "energia",
+   "tipo": "funcao",
+   "descricao": "Projeta em volta de quem lança um gigante de energia da cor da sua esfera. Segurando, ele cresce em três fases. Copia os seus golpes, segura o dano por você, anda junto e gasta energia sem parar. Lançar de novo desfaz.",
+   "raridade": "lendaria",
+   "escala": "pessoal",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 40,
+   "recarga": 20,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "colosso",
+     "origem": "si",
+     "visual": "espiritual",
+     "cor": "esfera",
+     "cor2": "clara",
+     "fases": 3,
+     "tempo_fase": 0.9,
+     "altura": 7,
+     "vida": 400,
+     "gasto": 3,
+     "dano_golpe": 3,
+     "alcance_golpe": 4.5,
+     "lentidao": 0.7,
+     "duracao": 40
+    }
+   ],
+   "fonte": "Pedido do criador (13/12): armadura enorme projetada, em fases segurando, energia da esfera, copia golpes, segura dano, gasta energia, anda junto. Nome provisório.",
+   "nome_provisorio": true
   }
  ]
 }

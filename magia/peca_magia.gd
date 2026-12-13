@@ -59,6 +59,8 @@ static func criar(tipo: String) -> PecaMagia:
 			return PecaAmbiente.new()
 		"torre":
 			return PecaTorre.new()
+		"colosso":
+			return PecaColosso.new()
 	return PecaMagia.new()
 
 

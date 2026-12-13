@@ -138,3 +138,63 @@ func teste_carga_por_fases_segurando() -> void:
 	r.igual(f2.fase, 1, "sem segurar fica na fase 1")
 	Barramento.parar("magia_fase", ouvir)
 	_limpar()
+
+
+func teste_armadura_gigante_fases_dano_golpe_energia() -> void:
+	var a := _pessoa("gigante", Vector3(0, 0.1, 0), {"esfera": "vida", "magias": ["armadura_gigante"]}, true)
+	var b := _pessoa("contra_gigante", Vector3(0, 0.1, -3.5), {"hostis": ["gigante"]})
+	await get_tree().process_frame
+	a.conjurador.livre = true
+	a.conjurador.usar("armadura_gigante", a.global_position + Vector3(0, 1, -3))
+	await _esperar(0.2)
+	var g := ColossoMagia.de(a)
+	r.checar(g != null, "a armadura nasceu")
+	if g == null:
+		_limpar()
+		return
+	r.igual(g.fase, 1, "começa no esqueleto")
+	r.checar(g.cor.is_equal_approx(Magias.cor({"esfera": "vida"}, {}, "cor")), "na cor da esfera de quem lança")
+	await _esperar(2.0)
+	r.igual(g.fase, 3, "segurando: chega à fase 3 (corpo inteiro)")
+	a.conjurador.soltar()
+	await _esperar(0.5)
+	r.checar(a.estado != "acao", "soltou: volta a andar e lutar")
+	r.checar(a.velocidade_mult() < 0.8, "dentro dela é mais lento")
+	# segura o dano
+	var vida := a.atributos.vida
+	var res := a.receber_golpe({"dano": 50.0, "de": b, "dir": Vector3.FORWARD})
+	r.igual(str(res["resultado"]), "absorvido", "o gigante apanhou no lugar")
+	r.perto(a.atributos.vida, vida, 0.01, "quem está dentro não perdeu vida")
+	r.perto(g.vida, g.vida_max - 50.0, 0.5, "a armadura perdeu 50")
+	# copia o golpe: soco vira soco gigante, de longe
+	var vb := b.atributos.vida
+	a.rotation.y = 0.0
+	a.luta.pedir("soco")
+	await _esperar(0.8)
+	r.checar(b.atributos.vida < vb - 15.0, "o soco gigante acertou a 3,5 m (%.1f → %.1f)" % [vb, b.atributos.vida])
+	# gasta energia sem parar
+	var e := a.atributos.energia
+	await _esperar(1.0)
+	r.checar(a.atributos.energia < e - 2.5, "gasta energia sem parar e não recupera (%.1f → %.1f)" % [e, a.atributos.energia])
+	# quebra quando o dano passa da resistência
+	a.receber_golpe({"dano": g.vida + 30.0, "de": b, "dir": Vector3.FORWARD})
+	await get_tree().process_frame
+	r.checar(ColossoMagia.de(a) == null, "quebrou")
+	r.checar(a.atributos.vida < vida, "o que sobrou passou para quem estava dentro")
+	r.checar(a.velocidade_mult() > 0.9, "sem ela, volta a velocidade")
+	# lançar de novo desfaz; energia acabando também
+	await _esperar(1.5)
+	a.conjurador.usar("armadura_gigante", Vector3(0, 1, -3))
+	await _esperar(0.3)
+	a.conjurador.soltar()
+	await _esperar(0.3)
+	r.checar(ColossoMagia.de(a) != null, "de novo")
+	a.conjurador.usar("armadura_gigante", Vector3(0, 1, -3))
+	await get_tree().process_frame
+	r.checar(ColossoMagia.de(a) == null, "lançar de novo desfaz")
+	a.conjurador.usar("armadura_gigante", Vector3(0, 1, -3))
+	await _esperar(0.5)
+	a.atributos.energia = 0.0
+	await _esperar(0.2)
+	r.checar(ColossoMagia.de(a) == null, "sem energia, some")
+	_limpar()

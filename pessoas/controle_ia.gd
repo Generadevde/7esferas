@@ -199,7 +199,13 @@ func _usar_magia(dist: float, vida_rel: float) -> bool:
 			continue
 		var tipos := Magias.pecas_da_senha(def)
 		var v := 0.0
-		if "torre" in tipos:
+		if "colosso" in tipos:
+			# armadura gigante: na luta, com energia sobrando, e se ainda não está dentro de uma
+			if ColossoMagia.de(pessoa) == null and dist < 20.0 and pessoa.atributos.energia > pessoa.atributos.valor("energia_max") * 0.5:
+				v = 45.0 * _rng.randf_range(0.8, 1.2)
+			else:
+				continue
+		elif "torre" in tipos:
 			# torre de reforço: no começo da luta, até o máximo dela
 			var pt: Dictionary = def["pecas"][tipos.find("torre")]
 			if dist < 25.0 and TorreMagia.de(pessoa).size() < int(pt.get("max_torres", 5)):
@@ -242,6 +248,11 @@ func _usar_magia(dist: float, vida_rel: float) -> bool:
 		return false
 	# solta a carga depois de um tempo (quem é mais agressivo carrega menos)
 	var espera := _rng.randf_range(0.0, 1.2) * (1.0 - personalidade("agressividade", 0.5) * 0.5)
+	var dm := Registro.obter("magias", melhor)
+	if "colosso" in Magias.pecas_da_senha(dm):
+		# a armadura gigante: segura até a última fase
+		var pc: Dictionary = dm["pecas"][Magias.pecas_da_senha(dm).find("colosso")]
+		espera = float(pc.get("fases", 3)) * float(pc.get("tempo_fase", 0.9)) + 0.2
 	get_tree().create_timer(espera, false).timeout.connect(c.soltar)
 	return true
 

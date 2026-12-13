@@ -37,6 +37,8 @@ var conjurador: Conjurador
 var marcas: MarcasPessoa
 var eh_jogador := false
 var raio_alvo := 0.32
+## Armadura gigante projetada (peça Colosso) em volta desta pessoa, se tiver.
+var colosso: ColossoMagia
 var montaria: Pessoa = null        # bicho em que está montado
 
 # intenções (o controle preenche)
@@ -661,7 +663,11 @@ func _mover_morto(dt: float) -> void:
 
 
 func velocidade_mult() -> float:
-	return clampf(0.75 + atributos.valor("velocidade") / 40.0, 0.5, 2.5)
+	var v := clampf(0.75 + atributos.valor("velocidade") / 40.0, 0.5, 2.5)
+	# dentro da armadura gigante: mais lento e pesado
+	if colosso != null and is_instance_valid(colosso) and colosso.ativo():
+		v *= colosso.lentidao
+	return v
 
 
 func velocidade_golpe() -> float:
@@ -692,7 +698,9 @@ func _regenerar(dt: float) -> void:
 	if _t_sem_gastar > 0.8:
 		a.estamina = minf(a.valor("estamina_max"), a.estamina + a.valor("regen_estamina") * dt)
 	var fora_combate := 1.0 if em_combate <= 0.0 else 0.35
-	a.energia = minf(a.valor("energia_max"), a.energia + a.valor("regen_energia") * dt)
+	# dentro da armadura gigante a energia não volta: só gasta
+	if colosso == null or not is_instance_valid(colosso) or not colosso.ativo():
+		a.energia = minf(a.valor("energia_max"), a.energia + a.valor("regen_energia") * dt)
 	a.vida = minf(a.valor("vida_max"), a.vida + a.valor("regen_vida") * dt * fora_combate)
 
 
@@ -773,6 +781,15 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		_atacantes[de.get_instance_id()] = agora
 	var dir: Vector3 = info.get("dir", Vector3.ZERO)
 	var ponto: Vector3 = info.get("ponto", global_position + Vector3(0, 1.2 * _esc, 0))
+	# armadura gigante: apanha antes de quem está dentro
+	if colosso != null and is_instance_valid(colosso) and colosso.ativo() and estado != "caido":
+		var sobra := colosso.absorver(float(info.get("dano", 0.0)))
+		VFX.impacto("faisca_forte", ponto + Vector3(0, 1.0, 0), dir)
+		Barramento.emitir("dano", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "valor": float(info.get("dano", 0.0)) - sobra, "posicao": ponto, "tipo": "colosso"})
+		if sobra <= 0.0:
+			return {"resultado": "absorvido", "dano": float(info.get("dano", 0.0))}
+		info = info.duplicate()
+		info["dano"] = sobra
 	# caído: quem bate num derrotado escolhe terminar
 	if estado == "caido":
 		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
@@ -864,6 +881,11 @@ func receber_dano(dano: float, de: Node, tipo := "golpe") -> void:
 	if estado == "caido" and tipo != "energia":
 		morrer(de)
 		return
+	# armadura gigante segura o dano de fora (o gasto de energia não)
+	if colosso != null and is_instance_valid(colosso) and colosso.ativo() and tipo not in ["energia", "queda", "fome"]:
+		dano = colosso.absorver(dano)
+		if dano <= 0.0:
+			return
 	atributos.vida -= dano
 	levou_golpe.emit(self, dano, de)
 	Barramento.emitir("dano", {"origem": _id_de(de), "alvo": ficha.get("id", ""), "valor": dano, "tipo": tipo, "posicao": global_position})

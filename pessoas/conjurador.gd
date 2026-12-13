@@ -126,6 +126,11 @@ func conjurando() -> bool:
 
 ## Lança a magia. `mira_viva` (opcional) é chamada a cada quadro para quem segue a mira (feixes).
 func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable()) -> InstanciaMagia:
+	# lançar a armadura gigante de novo desfaz a que está de pé (sem gastar)
+	var gigante := ColossoMagia.de(pessoa)
+	if gigante and conhece(id) and "colosso" in Magias.pecas_da_senha(Registro.obter("magias", id)):
+		gigante.desfazer(false)
+		return null
 	if motivo(id) != "":
 		return null
 	var def := Magias.normalizar(Registro.obter("magias", id))

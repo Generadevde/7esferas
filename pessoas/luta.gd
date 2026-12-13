@@ -191,6 +191,12 @@ func _virar_para_alvo() -> void:
 
 
 func _tentar_acertar() -> void:
+	# dentro da armadura gigante, o golpe vira golpe do gigante
+	if pessoa.colosso != null and is_instance_valid(pessoa.colosso) and pessoa.colosso.ativo():
+		if not _acertou_neste:
+			_acertou_neste = true
+			pessoa.colosso.golpear(self)
+		return
 	var alcance := float(golpe.get("alcance", 1.3)) * pessoa.escala()
 	var arma := Inventario.arma(pessoa)
 	if not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
