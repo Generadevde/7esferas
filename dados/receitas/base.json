@@ -93,26 +93,6 @@
    "minutos": 20
   },
   {
-   "id": "roupa_couro",
-   "nome": "Costurar roupa de couro",
-   "estacao": "trabalhar",
-   "entradas": [
-    {
-     "id": "couro",
-     "qtd": 3
-    },
-    {
-     "id": "tecido",
-     "qtd": 1
-    }
-   ],
-   "saida": {
-    "id": "roupa_couro",
-    "qtd": 1
-   },
-   "minutos": 60
-  },
-  {
    "id": "pao",
    "nome": "Assar pão",
    "estacao": "cozinhar",
@@ -195,6 +175,406 @@
     "qtd": 2
    },
    "minutos": 30
+  },
+  {
+   "id": "fazer_capuz_tecido",
+   "nome": "Fazer capuz de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "capuz_tecido",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "fazer_mantelete_tecido",
+   "nome": "Fazer mantelete de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "mantelete_tecido",
+    "qtd": 1
+   },
+   "minutos": 51
+  },
+  {
+   "id": "fazer_tunica_tecido",
+   "nome": "Fazer túnica de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 4
+    }
+   ],
+   "saida": {
+    "id": "tunica_tecido",
+    "qtd": 1
+   },
+   "minutos": 90
+  },
+  {
+   "id": "fazer_luvas_tecido",
+   "nome": "Fazer luvas de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "luvas_tecido",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_faixa_tecido",
+   "nome": "Fazer faixa de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "faixa_tecido",
+    "qtd": 1
+   },
+   "minutos": 42
+  },
+  {
+   "id": "fazer_calcas_tecido",
+   "nome": "Fazer calças de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 3
+    }
+   ],
+   "saida": {
+    "id": "calcas_tecido",
+    "qtd": 1
+   },
+   "minutos": 66
+  },
+  {
+   "id": "fazer_sapatos_tecido",
+   "nome": "Fazer sapatos de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "sapatos_tecido",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_capa_tecido",
+   "nome": "Fazer capa de tecido",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "tecido",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "capa_tecido",
+    "qtd": 1
+   },
+   "minutos": 45
+  },
+  {
+   "id": "fazer_capuz",
+   "nome": "Fazer capuz de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "capuz",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "fazer_ombreiras_couro",
+   "nome": "Fazer ombreiras de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "ombreiras_couro",
+    "qtd": 1
+   },
+   "minutos": 51
+  },
+  {
+   "id": "fazer_roupa_couro",
+   "nome": "Fazer roupa de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 4
+    }
+   ],
+   "saida": {
+    "id": "roupa_couro",
+    "qtd": 1
+   },
+   "minutos": 90
+  },
+  {
+   "id": "fazer_bracadeiras_couro",
+   "nome": "Fazer braçadeiras de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "bracadeiras_couro",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_cinto_couro",
+   "nome": "Fazer cinto de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "cinto_couro",
+    "qtd": 1
+   },
+   "minutos": 42
+  },
+  {
+   "id": "fazer_calcas_couro",
+   "nome": "Fazer calças de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 3
+    }
+   ],
+   "saida": {
+    "id": "calcas_couro",
+    "qtd": 1
+   },
+   "minutos": 66
+  },
+  {
+   "id": "fazer_botas_couro",
+   "nome": "Fazer botas de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "botas_couro",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_capa_couro",
+   "nome": "Fazer capa de couro",
+   "estacao": "trabalhar",
+   "entradas": [
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "capa_couro",
+    "qtd": 1
+   },
+   "minutos": 45
+  },
+  {
+   "id": "fazer_elmo_ferro",
+   "nome": "Forjar elmo de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "elmo_ferro",
+    "qtd": 1
+   },
+   "minutos": 60
+  },
+  {
+   "id": "fazer_ombreiras_ferro",
+   "nome": "Forjar ombreiras de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    }
+   ],
+   "saida": {
+    "id": "ombreiras_ferro",
+    "qtd": 1
+   },
+   "minutos": 51
+  },
+  {
+   "id": "fazer_peitoral_ferro",
+   "nome": "Forjar peitoral de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 4
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "peitoral_ferro",
+    "qtd": 1
+   },
+   "minutos": 90
+  },
+  {
+   "id": "fazer_manoplas_ferro",
+   "nome": "Forjar manoplas de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "manoplas_ferro",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_cinturao_ferro",
+   "nome": "Forjar cinturão de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "cinturao_ferro",
+    "qtd": 1
+   },
+   "minutos": 42
+  },
+  {
+   "id": "fazer_grevas_ferro",
+   "nome": "Forjar grevas de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 3
+    }
+   ],
+   "saida": {
+    "id": "grevas_ferro",
+    "qtd": 1
+   },
+   "minutos": 66
+  },
+  {
+   "id": "fazer_botas_ferro",
+   "nome": "Forjar botas de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 2
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "botas_ferro",
+    "qtd": 1
+   },
+   "minutos": 48
+  },
+  {
+   "id": "fazer_escudo_ferro",
+   "nome": "Forjar escudo de ferro",
+   "estacao": "fabricar",
+   "entradas": [
+    {
+     "id": "lingote_ferro",
+     "qtd": 3
+    },
+    {
+     "id": "couro",
+     "qtd": 1
+    }
+   ],
+   "saida": {
+    "id": "escudo_ferro",
+    "qtd": 1
+   },
+   "minutos": 72
   }
  ]
 }

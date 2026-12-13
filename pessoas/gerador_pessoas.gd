@@ -59,6 +59,10 @@ static func gerar(semente: int, opcoes := {}) -> Dictionary:
 	}
 	if opcoes.has("hostis"):
 		f["hostis"] = opcoes["hostis"]
+	if idade >= 14.0 and not opcoes.has("sem_equipamento"):
+		var eq := equipamento_de(str(f["profissao"]), rng)
+		if not eq.is_empty():
+			f["equip"] = eq
 	if nivel > 1:
 		var at := Atributos.new()
 		for k: String in Evolucao.POR_NIVEL:
@@ -69,6 +73,23 @@ static func gerar(semente: int, opcoes := {}) -> Dictionary:
 		f["nivel"] = nivel
 		f["atributos_base"] = at.base.duplicate()
 	return f
+
+
+## O que a pessoa veste pelo ofício (campo "equipamento" da profissão:
+## "id" ou "id:chance"). Cada peça vai no lugar dela; duas no mesmo lugar, fica a primeira.
+static func equipamento_de(prof: String, rng: RandomNumberGenerator) -> Dictionary:
+	var eq := {}
+	var pd := Registro.obter("profissoes", prof) if Registro.existe("profissoes", prof) else {}
+	for e: Variant in pd.get("equipamento", []):
+		var partes := str(e).split(":")
+		var id := partes[0].strip_edges()
+		var chance := float(partes[1]) if partes.size() > 1 else 1.0
+		if not Registro.existe("itens", id) or rng.randf() > chance:
+			continue
+		var slot := Equipamento.slot_para({"equip": eq}, Registro.obter("itens", id))
+		if slot != "" and slot != "sela" and not eq.has(slot):
+			eq[slot] = id
+	return eq
 
 
 ## Os 12 traços (dados/personalidade): sorteio pela distribuição de cada um.

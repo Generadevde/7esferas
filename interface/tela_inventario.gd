@@ -1,13 +1,17 @@
 class_name TelaInventario
 extends TelaJogo
-## Inventário (tecla B): os itens à esquerda, o que está vestido e o ouro à
-## direita, e o item escolhido com Usar, Equipar e Largar.
+## Inventário (tecla B): os itens à esquerda; à direita o que está vestido
+## (com durabilidade, esconder, gemas e a camada de aparência), o resumo da
+## proteção e o item escolhido com a comparação de troca (o que ganha e o que
+## perde, sem esconder penalidade) e Equipar, Vestir por cima, Encaixar,
+## Usar e Largar.
 
 var jogador: Pessoa
 var _grade: GridContainer
 var _equip: VBoxContainer
+var _resumo: RichTextLabel
 var _detalhe: RichTextLabel
-var _acoes: HBoxContainer
+var _acoes: HFlowContainer
 var _sel := -1
 var _topo: Label
 
@@ -16,7 +20,7 @@ func _init() -> void:
 	super()
 	titulo = "Inventário"
 	acao_fechar = "inventario"
-	margem = Vector2(90, 40)
+	margem = Vector2(70, 34)
 
 
 func montar() -> void:
@@ -38,20 +42,29 @@ func montar() -> void:
 	_grade.add_theme_constant_override("h_separation", 6)
 	_grade.add_theme_constant_override("v_separation", 6)
 	rol.add_child(_grade)
+	esq.add_child(HSeparator.new())
+	_detalhe = RichTextLabel.new()
+	_detalhe.bbcode_enabled = true
+	_detalhe.fit_content = true
+	_detalhe.custom_minimum_size = Vector2(0, 120)
+	esq.add_child(_detalhe)
+	_acoes = HFlowContainer.new()
+	esq.add_child(_acoes)
+	var rol2 := ScrollContainer.new()
+	rol2.custom_minimum_size = Vector2(400, 0)
+	rol2.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	h.add_child(rol2)
 	var dir := VBoxContainer.new()
-	dir.custom_minimum_size = Vector2(330, 0)
-	h.add_child(dir)
+	dir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol2.add_child(dir)
 	dir.add_child(Config.titulo("Vestido", 18))
 	_equip = VBoxContainer.new()
 	dir.add_child(_equip)
 	dir.add_child(HSeparator.new())
-	_detalhe = RichTextLabel.new()
-	_detalhe.bbcode_enabled = true
-	_detalhe.fit_content = true
-	_detalhe.custom_minimum_size = Vector2(0, 140)
-	dir.add_child(_detalhe)
-	_acoes = HBoxContainer.new()
-	dir.add_child(_acoes)
+	_resumo = RichTextLabel.new()
+	_resumo.bbcode_enabled = true
+	_resumo.fit_content = true
+	dir.add_child(_resumo)
 	_atualizar()
 
 
@@ -69,7 +82,11 @@ func _atualizar() -> void:
 		if i < l.size():
 			var e: Dictionary = l[i]
 			var d := Inventario.item(str(e["id"]))
-			b.text = "%s\n×%d" % [_curto(str(d.get("nome", e["id"]))), int(e.get("qtd", 1))]
+			var marca := ""
+			if e.has("dur") and Equipamento.dur_max(d) > 0.0:
+				var fr := float(e["dur"]) / Equipamento.dur_max(d)
+				marca = "\n[quebrado]" if fr <= 0.0 else ("\n%d%%" % int(fr * 100.0) if fr < 0.999 else "")
+			b.text = "%s\n×%d%s" % [_curto(str(d.get("nome", e["id"]))), int(e.get("qtd", 1)), marca]
 			b.add_theme_font_size_override("font_size", 11)
 			b.add_theme_color_override("font_color", Color.html(str(d.get("cor", "cccccc"))).lightened(0.35))
 			b.tooltip_text = str(d.get("nome", ""))
@@ -80,30 +97,117 @@ func _atualizar() -> void:
 		else:
 			b.disabled = true
 		_grade.add_child(b)
+	_montar_vestido()
+	_montar_resumo()
+	_mostrar()
+
+
+func _montar_vestido() -> void:
 	for c2: Node in _equip.get_children():
 		c2.queue_free()
+	var f := jogador.ficha
 	var eq: Dictionary = f.get("equip", {})
-	for slot: String in Inventario.SLOTS:
+	var ap: Dictionary = f.get("aparencia_equip", {})
+	var esc: Array = f.get("esconder", [])
+	var est: Dictionary = f.get("equip_estado", {})
+	for sd: Dictionary in Inventario.slots():
+		var slot := str(sd["id"])
 		var hb := HBoxContainer.new()
 		var ln := Label.new()
-		ln.text = str(Inventario.NOMES_SLOT[slot])
-		ln.custom_minimum_size = Vector2(110, 0)
+		ln.text = str(sd.get("nome", slot))
+		ln.custom_minimum_size = Vector2(96, 0)
 		ln.add_theme_color_override("font_color", Color(0.7, 0.68, 0.62))
 		hb.add_child(ln)
 		var li := Label.new()
-		li.text = str(Inventario.item(str(eq.get(slot, ""))).get("nome", "—")) if eq.has(slot) else "—"
 		li.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(li)
+		li.clip_text = true
 		if eq.has(slot):
+			var d := Inventario.item(str(eq[slot]))
+			var t := str(d.get("nome", "?"))
+			var mx := Equipamento.dur_max(d)
+			if mx > 0.0:
+				var fr := Equipamento.dur(f, slot) / mx
+				t += "  (quebrado)" if fr <= 0.0 else ("  %d%%" % int(fr * 100.0) if fr < 0.999 else "")
+				if fr <= 0.0:
+					li.add_theme_color_override("font_color", Color("e08a7a"))
+				elif fr < 0.3:
+					li.add_theme_color_override("font_color", Color("e0c07a"))
+			li.text = t
+			li.tooltip_text = "\n".join(Equipamento.descrever(d, est.get(slot, {})))
+		else:
+			li.text = "—"
+		hb.add_child(li)
+		if eq.has(slot) or ap.has(slot):
+			var vb := Button.new()
+			vb.text = "Mostrar" if esc.has(slot) else "Esconder"
+			vb.tooltip_text = "Só o visual: continua vestido e protegendo."
+			var s0 := slot
+			vb.pressed.connect(func() -> void:
+				Inventario.alternar_esconder(jogador, s0)
+				_atualizar())
+			hb.add_child(vb)
+		if eq.has(slot):
+			var d2 := Inventario.item(str(eq[slot]))
+			if int(d2.get("encaixes", 0)) > 0 and not ((est.get(slot, {}) as Dictionary).get("encaixes", []) as Array).is_empty():
+				var gb := Button.new()
+				gb.text = "Tirar gemas"
+				var s1 := slot
+				gb.pressed.connect(func() -> void:
+					Equipamento.desencaixar(jogador, s1)
+					_atualizar())
+				hb.add_child(gb)
 			var tb := Button.new()
 			tb.text = "Tirar"
 			var s := slot
+			tb.tooltip_text = "\n".join(Equipamento.comparar_tirar(jogador, slot).map(func(x: Dictionary) -> String: return str(x["texto"])))
 			tb.pressed.connect(func() -> void:
 				Inventario.desequipar(jogador, s)
 				_atualizar())
 			hb.add_child(tb)
 		_equip.add_child(hb)
-	_mostrar()
+		if ap.has(slot):
+			var ha := HBoxContainer.new()
+			var la := Label.new()
+			la.text = "    por cima: %s" % Inventario.item(str(ap[slot])).get("nome", ap[slot])
+			la.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			la.add_theme_color_override("font_color", Color(0.75, 0.7, 0.9))
+			ha.add_child(la)
+			var ta := Button.new()
+			ta.text = "Tirar aparência"
+			var s2 := slot
+			ta.pressed.connect(func() -> void:
+				Inventario.tirar_aparencia(jogador, s2)
+				_atualizar())
+			ha.add_child(ta)
+			_equip.add_child(ha)
+
+
+func _montar_resumo() -> void:
+	var r := Equipamento.calc(jogador)
+	if r.is_empty():
+		_resumo.text = ""
+		return
+	var l: Array = ["[b]Proteção[/b]"]
+	var defs: Array = []
+	for t: String in Equipamento.TIPOS_DANO:
+		var v := float((r["defesas"] as Dictionary).get(t, 0.0))
+		if absf(v) >= 0.5:
+			defs.append("[color=%s]%s %d%%[/color]" % ["#9ee07a" if v > 0.0 else "#e08a7a", Equipamento.NOMES_DANO[t], int(roundf(v))])
+	l.append("Defesa geral %d · %s" % [int(jogador.atributos.valor("defesa")), ", ".join(defs) if not defs.is_empty() else "sem defesa por tipo"])
+	if float(r["absorcao"]) > 0.0:
+		l.append("Absorve %.1f por golpe" % float(r["absorcao"]))
+	var peso_cor := "#e08a7a" if float(r["mobilidade"]) < 1.0 else "#c8c0b0"
+	l.append("[color=%s]Peso %.1f de %.0f · mobilidade %d%%[/color]" % [peso_cor, float(r["peso"]), float(r["limite_peso"]), int(roundf(float(r["mobilidade"]) * 100.0))])
+	l.append("Notado de %d%% da distância (barulho)" % int(roundf(float(r["notado"]) * 100.0)))
+	var cl: Dictionary = r["clima"]
+	if float(cl.get("frio", 0.0)) != 0.0 or float(cl.get("calor", 0.0)) != 0.0:
+		l.append("Frio %d%% · Calor %d%%" % [int(roundf(float(cl.get("frio", 0.0)) * 100.0)), int(roundf(float(cl.get("calor", 0.0)) * 100.0))])
+	for c: Dictionary in r["conjuntos"]:
+		var lig: Array = c["ligados"]
+		l.append("[color=#f0dfb0]%s %d/%d[/color]%s" % [c["nome"], int(c["tem"]), int(c["total"]), ("  · bônus de " + ", ".join(lig.map(func(x: int) -> String: return str(x))) + " peças") if not lig.is_empty() else ""])
+	for q: String in r["quebrados"]:
+		l.append("[color=#e08a7a]%s quebrado: não protege (conserte na forja, na bancada ou com o ferreiro)[/color]" % Inventario.nome_slot(q))
+	_resumo.text = "\n".join(l)
 
 
 func _curto(n: String) -> String:
@@ -126,30 +230,63 @@ func _mostrar() -> void:
 		var at: Dictionary = d["ataque"]
 		linhas.append("Golpe: dano %d, alcance %.1f m, %s" % [int(at.get("dano", 0)), float(at.get("alcance", 1.0)), at.get("tipo", "")])
 	for k: String in (d.get("atributos", {}) as Dictionary):
-		linhas.append("+%s %s" % [str(d["atributos"][k]), Atributos.NOMES.get(k, k)])
+		linhas.append("%s %s" % [Equipamento._sinal(float(d["atributos"][k])), Atributos.NOMES.get(k, k)])
+	linhas.append_array(Equipamento.descrever(d, e))
 	if d.has("poder"):
 		linhas.append("Poder: %s (recarga %d s)" % [Registro.obter("magias", str(d["poder"].get("magia", ""))).get("nome", "?"), int(d["poder"].get("recarga", 0))])
 	if d.has("consumivel"):
 		linhas.append("Ao usar: " + ", ".join((d["consumivel"] as Dictionary).keys().map(func(k: String) -> String: return "%s %s" % [k, str(d["consumivel"][k])])))
 	linhas.append("[color=#9a9488]Vale %d de ouro · pesa %.1f[/color]" % [int(d.get("valor", 0)), float(d.get("peso", 0))])
-	_detalhe.text = "\n".join(linhas)
 	var id := str(e["id"])
+	var idx := _sel
+	# comparação: o resultado líquido da troca
+	if d.has("slot") and str(d["slot"]) != "sela" and not bool(d.get("cosmetico", false)):
+		var slot := Equipamento.slot_para(jogador.ficha, d)
+		var no_lugar := str((jogador.ficha.get("equip", {}) as Dictionary).get(slot, ""))
+		linhas.append("[b]Se vestir%s:[/b]" % ((" (no lugar de %s)" % Inventario.item(no_lugar).get("nome", no_lugar)) if no_lugar != "" else ""))
+		var est := {}
+		for k2: String in Inventario.CAMPOS_PECA:
+			if e.has(k2):
+				est[k2] = e[k2]
+		for c: Dictionary in Equipamento.comparar(jogador, id, est, slot):
+			linhas.append("  [color=%s]%s[/color]" % ["#9ee07a" if bool(c["bom"]) else "#e08a7a", c["texto"]])
+	_detalhe.text = "\n".join(linhas)
 	if d.has("slot"):
-		_botao("Equipar", func() -> void:
-			var erro := Inventario.equipar(jogador, id)
-			if erro != "":
-				_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro
-			_sel = -1
-			_atualizar())
+		if not bool(d.get("cosmetico", false)):
+			_botao("Equipar", func() -> void:
+				var erro := Inventario.equipar(jogador, id, "", idx)
+				_sel = -1
+				_atualizar()
+				if erro != "":
+					_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro)
+		if str(d["slot"]) not in ["arma", "sela"]:
+			_botao("Vestir por cima (só aparência)", func() -> void:
+				var erro2 := Inventario.vestir_aparencia(jogador, id, "", idx)
+				_sel = -1
+				_atualizar()
+				if erro2 != "":
+					_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro2)
+	if d.has("encaixe"):
+		var eq: Dictionary = jogador.ficha.get("equip", {})
+		for s: String in eq:
+			var dp := Inventario.item(str(eq[s]))
+			var livres := int(dp.get("encaixes", 0)) - (((jogador.ficha.get("equip_estado", {}) as Dictionary).get(s, {}) as Dictionary).get("encaixes", []) as Array).size()
+			if livres > 0:
+				var s3 := s
+				_botao("Encaixar em %s" % dp.get("nome", ""), func() -> void:
+					var erro3 := Equipamento.encaixar(jogador, s3, id)
+					_sel = -1
+					_atualizar()
+					_detalhe.text += "\n[color=%s]%s[/color]" % ["#e08a7a" if erro3 != "" else "#9ee07a", erro3 if erro3 != "" else "Encaixou."])
 	if d.has("consumivel") or d.has("ensina"):
 		_botao("Usar", func() -> void:
 			var t := Inventario.usar(jogador, id)
 			_atualizar()
 			_detalhe.text += "\n[color=#9ee07a]%s[/color]" % t)
 	_botao("Largar", func() -> void:
-		var q := int(e.get("qtd", 1))
-		Inventario.tirar(jogador.ficha, id, q)
-		ItemNoChao.criar(jogador.global_position + jogador.frente() * 0.8, {"itens": [{"id": id, "qtd": q}], "ouro": 0}, jogador.mundo)
+		var e2: Dictionary = (Inventario.lista(jogador.ficha)[idx] as Dictionary).duplicate(true)
+		Inventario.lista(jogador.ficha).remove_at(idx)
+		ItemNoChao.criar(jogador.global_position + jogador.frente() * 0.8, {"itens": [e2], "ouro": 0}, jogador.mundo)
 		_sel = -1
 		_atualizar())
 

@@ -63,6 +63,16 @@
 			"descricao": "Leva até um povoado conhecido; o preço e o tempo crescem com a distância."
 		},
 		{
+			"id": "consertar",
+			"nome": "Consertar o equipamento",
+			"preco": 3,
+			"acao": "consertar",
+			"prestadores": [
+				"ferreiro"
+			],
+			"descricao": "Deixa como novo tudo o que você veste e carrega gasto. O preço cresce com o estrago e o valor das peças."
+		},
+		{
 			"id": "treinar_montaria",
 			"nome": "Treinar seu bicho",
 			"preco": 20,

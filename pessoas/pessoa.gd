@@ -110,7 +110,7 @@ func _ready() -> void:
 	if not ficha.has("nascimento"):
 		ficha["nascimento"] = Idade.nascimento_para(float(ficha.get("idade", 20)))
 	Idade.aplicar(self)
-	if not (ficha.get("equip", {}) as Dictionary).is_empty():
+	if not (ficha.get("equip", {}) as Dictionary).is_empty() or not (ficha.get("aparencia_equip", {}) as Dictionary).is_empty():
 		Inventario.aplicar.call_deferred(self)
 	if not ficha.has("atributos"):
 		atributos.encher()
@@ -466,7 +466,10 @@ func _virar_para(dir: Vector3, dt: float, rapidez: float) -> void:
 
 
 func _comecar_esquiva(dir: Vector3) -> void:
-	gastar_estamina(CUSTO_ESQUIVA)
+	gastar_estamina(CUSTO_ESQUIVA * float(Equipamento.calc(self).get("custo_esquiva", 1.0)))
+	if Equipamento.tem_especial(self, "imagem_residual"):
+		VFX.imagem_residual(self)
+		set_meta("imagem_residual_ate", Time.get_ticks_msec() / 1000.0 + 1.4)
 	if dir.length() < 0.1:
 		dir = global_transform.basis.z   # para trás
 	_dir_esquiva = Vector3(dir.x, 0, dir.z).normalized()
@@ -626,14 +629,14 @@ func _fome(dt: float) -> void:
 	if _t_perigo <= 0.0 and mundo:
 		_t_perigo = 2.0
 		_perigos = mundo.perigos_em(global_position)
-		var calor := _perigos.has("calor")
-		if calor != atributos.tem_fonte("calor"):
-			if calor:
-				atributos.por_mod("calor", "regen_estamina", "multiplicar", 0.7)
-			else:
-				atributos.tirar_mod("calor")
+		# a roupa protege do clima (ITENS 04): proteção 1 tira o efeito todo
+		var calor := _perigos.has("calor") and Equipamento.protecao_clima(self, "calor") < 1.0
+		if calor:
+			atributos.por_mod("calor", "regen_estamina", "multiplicar", lerpf(0.7, 1.0, Equipamento.protecao_clima(self, "calor")))
+		elif atributos.tem_fonte("calor"):
+			atributos.tirar_mod("calor")
 	if _perigos.has("frio"):
-		ritmo *= 1.5
+		ritmo *= lerpf(1.5, 1.0, Equipamento.protecao_clima(self, "frio"))
 	f = maxf(0.0, f - dt * Relogio.escala * ritmo * 100.0 / (DIAS_FOME * Relogio.mpd()))
 	ficha["fome"] = f
 	var faminto := f <= 0.0
@@ -666,6 +669,12 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		Evolucao.treinar(self, "agilidade", 1.5)
 		Barramento.emitir("esquivou", {"alvo": ficha.get("id", ""), "posicao": global_position})
 		return {"resultado": "esquivou"}
+	# a imagem residual (Botas de Cronávia) leva o próximo golpe de perto
+	if has_meta("imagem_residual_ate") and not bool(info.get("magia", false)) and Time.get_ticks_msec() / 1000.0 < float(get_meta("imagem_residual_ate")):
+		remove_meta("imagem_residual_ate")
+		VFX.quebrar_imagem(self)
+		Barramento.emitir("esquivou", {"alvo": ficha.get("id", ""), "posicao": global_position, "imagem": true})
+		return {"resultado": "imagem", "dano": 0.0}
 	em_combate = 6.0
 	if de is Pessoa:
 		(de as Pessoa).em_combate = 6.0
@@ -706,7 +715,11 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	# defesa e resistência
 	var def := atributos.valor("defesa") + atributos.valor("resistencia") * 0.5
 	dano *= 1.0 - def / (def + 60.0)
-	dano = maxf(0.5, dano)
+	# o que está vestido: defesa por tipo de dano e absorção (ITENS 04)
+	var tipo_dano := Equipamento.tipo_do_golpe(info)
+	dano = Equipamento.reduzir(self, dano, tipo_dano)
+	if not bool(info.get("leve", false)):
+		Equipamento.desgastar(self, dano)
 	var dano_real := minf(dano, maxf(atributos.vida, 0.0))
 	atributos.vida -= dano
 	levou_golpe.emit(self, dano, de)
@@ -724,6 +737,7 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		Sons.tocar_3d("acerto_forte" if forte else "acerto", ponto, 0.0)
 		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
 		var emp := float(info.get("empurrao", 1.0)) / clampf(atributos.valor("resistencia") / 10.0, 0.6, 3.0)
+		emp *= 1.0 - float(Equipamento.calc(self).get("impacto", 0.0)) / 100.0
 		_empurrao += dir * emp
 		if luta:
 			luta.cancelar()
@@ -752,7 +766,7 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 			Evolucao.treinar(quem, "agilidade", 0.3 * treino)
 		Evolucao.ganhar_xp(quem, dano_real * (0.5 if treino >= 1.0 else 0.12), "luta")
 	Barramento.emitir("dano", {"origem": _id_de(de), "alvo": ficha.get("id", ""), "valor": dano, "tipo": str(info.get("tipo", "golpe")),
-		"resultado": res, "posicao": ponto})
+		"tipo_dano": tipo_dano, "resultado": res, "posicao": ponto})
 	if atributos.vida <= 0.0:
 		_derrotar(de)
 	return {"resultado": res, "dano": dano}

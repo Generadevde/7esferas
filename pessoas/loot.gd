@@ -33,9 +33,11 @@ static func entregar(f: Dictionary, l: Dictionary) -> Array:
 	var sobrou: Array = []
 	Inventario.mudar_ouro(f, int(l.get("ouro", 0)))
 	for it: Dictionary in l.get("itens", []):
-		var s := Inventario.dar(f, str(it["id"]), int(it["qtd"]))
+		var s := Inventario.dar_entrada(f, it)
 		if s > 0:
-			sobrou.append({"id": str(it["id"]), "qtd": s})
+			var resto: Dictionary = it.duplicate(true)
+			resto["qtd"] = s
+			sobrou.append(resto)
 	return sobrou
 
 

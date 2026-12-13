@@ -35,8 +35,7 @@ item("machado", "Machado", "arma", "machado", "8d8a84", 18, 2.5, slot="arma", fe
 item("picareta", "Picareta", "arma", "picareta", "8d8a84", 18, 3.0, slot="arma", ferramenta="picareta", ataque={"dano": 10, "alcance": 1.5, "tipo": "impacto", "velocidade": 0.85})
 item("espada_ferro", "Espada de ferro", "arma", "espada", "b8bcc4", 40, 2.0, slot="arma", ataque={"dano": 14, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0})
 item("bastao", "Bastão", "arma", "cajado", "6e4c33", 6, 1.5, slot="arma", ataque={"dano": 8, "alcance": 1.9, "tipo": "impacto", "velocidade": 1.1})
-item("roupa_couro", "Roupa de couro", "armadura", "armadura", "7a5232", 30, 4.0, slot="corpo", atributos={"defesa": 4, "resistencia": 1})
-item("capuz", "Capuz", "armadura", "capuz", "5a4a3a", 10, 0.5, slot="cabeca", atributos={"defesa": 1, "percepcao": 1})
+# (roupa de couro e capuz: viraram peças do conjunto de couro, lá embaixo)
 # os 20 exemplos do documento (I-14)
 item("espada_orbital", "Espada orbital", "arma", "espada", "ff8a3a", 300, 2.0, slot="arma", raridade="rara", ataque={"dano": 16, "alcance": 1.8, "tipo": "corte", "velocidade": 1.0},
      poder={"magia": "espadas_do_sentinela", "quando": "usar", "recarga": 20}, descricao="Invoca lâminas que atacam inimigos próximos.")
@@ -54,11 +53,14 @@ item("adaga_ocular", "Adaga ocular", "arma", "adaga", "9a6cff", 300, 0.8, slot="
      poder={"magia": "teleporte_ocular", "quando": "usar", "recarga": 12}, descricao="Teleporta ao alvo visado válido.")
 item("lanca_estelar", "Lança estelar", "arma", "lanca", "c8ecff", 300, 2.5, slot="arma", raridade="rara", ataque={"dano": 13, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95, "perfura": True},
      descricao="Penetra múltiplos alvos.")
-item("manto_ancestral", "Manto ancestral", "armadura", "manto", "4a3a6a", 200, 1.5, slot="costas", raridade="rara", atributos={"percepcao": 4}, descricao="Revela espíritos.")
-item("botas_gravitacionais", "Botas gravitacionais", "armadura", "botas", "5a5e66", 200, 1.5, slot="pes", raridade="rara", atributos={"agilidade": 2}, queda_leve=True, descricao="Alteram a queda (sem dano de queda).")
+item("manto_ancestral", "Manto ancestral", "armadura", "manto", "4a3a6a", 200, 1.5, slot="capa", raridade="rara", atributos={"percepcao": 4}, material="tecido",
+     cor2="b89ad8", durabilidade=140, clima={"frio": 0.15}, descricao="Revela espíritos.")
+item("botas_gravitacionais", "Botas gravitacionais", "armadura", "botas", "5a5e66", 200, 1.5, slot="pes", raridade="rara", atributos={"agilidade": 2}, queda_leve=True,
+     material="ferro", durabilidade=220, defesas={"impacto": 6}, descricao="Alteram a queda (sem dano de queda).")
 item("armadura_dragao", "Armadura do Dragão", "armadura", "armadura", "9a3a2a", 600, 8.0, slot="corpo", raridade="lendaria", atributos={"defesa": 8, "resistencia": 3},
-     marca="marca_do_dragao", descricao="Concede a Marca de força.")
-item("anel_cronologico", "Anel cronológico", "acessorio", "anel", "d9b860", 260, 0.1, slot="acessorio", raridade="rara", recarga_mult=0.8, descricao="Reduz recarga (as magias recarregam 20% mais rápido).")
+     material="escama", cor2="e0b860", conjunto="dragao", durabilidade=420, encaixes=2, defesas={"fogo": 25, "corte": 22, "perfura": 18, "impacto": 12}, absorcao=1.0, impacto=10,
+     ruido=2.0, descricao="Concede a Marca de força (Marca do Dragão) enquanto o conjunto do Dragão está completo.")
+item("anel_cronologico", "Anel cronológico", "acessorio", "anel", "d9b860", 260, 0.1, slot="anel", raridade="rara", recarga_mult=0.8, cor2="d9b860", descricao="Reduz recarga (as magias recarregam 20% mais rápido).")
 item("pao_rustico", "Pão rústico", "consumivel", "pao", "c8963a", 4, 0.3, pilha=20, consumivel={"fome": 40}, descricao="Recupera fome.")
 item("elixir_lua", "Elixir da Lua", "consumivel", "frasco", "7fb2e0", 30, 0.3, pilha=10, consumivel={"estado": "regenerar", "energia": 30}, descricao="Restaura mana aos poucos.")
 item("nectar_eco", "Néctar do Eco", "consumivel", "frasco", "e8d06a", 40, 0.3, pilha=10, consumivel={"estado": "fortalecer", "fome": 10}, descricao="Percepção e saciedade fictícias.")
@@ -68,13 +70,108 @@ item("tomo_vortice", "Tomo do Vórtice", "livro", "livro", "4a6aa0", 400, 1.0, e
 item("chave_mutavel", "Chave mutável", "chave", "chave", "d9b860", 120, 0.1, chave="*", descricao="Abre fechaduras compatíveis.")
 item("bolsa_dimensional", "Bolsa dimensional", "acessorio", "bolsa", "6a4a9a", 350, 0.5, slot="cinto", armazenamento=20, descricao="Amplia o armazenamento.")
 
+# ---- ITENS 04: armaduras e acessórios ----
+# o resto do conjunto da Armadura do Dragão (a Marca vem com o conjunto completo)
+DRAGAO = dict(material="escama", cor2="e0b860", conjunto="dragao", raridade="lendaria", ruido=1.0)
+item("elmo_dragao", "Elmo do Dragão", "armadura", "elmo", "9a3a2a", 300, 3.0, slot="cabeca", atributos={"defesa": 4}, detalhe="chifres", durabilidade=300, encaixes=1,
+     defesas={"fogo": 15, "corte": 12, "perfura": 10, "impacto": 6}, descricao="Peça do conjunto do Dragão.", **DRAGAO)
+item("manoplas_dragao", "Manoplas do Dragão", "armadura", "luvas", "9a3a2a", 220, 2.0, slot="maos", atributos={"defesa": 2, "forca": 1}, durabilidade=250,
+     defesas={"fogo": 8, "corte": 6, "perfura": 5}, descricao="Peça do conjunto do Dragão.", **DRAGAO)
+item("grevas_dragao", "Grevas do Dragão", "armadura", "calca", "9a3a2a", 260, 4.0, slot="pernas", atributos={"defesa": 3}, durabilidade=300,
+     defesas={"fogo": 12, "corte": 10, "perfura": 8, "impacto": 5}, descricao="Peça do conjunto do Dragão.", **DRAGAO)
+item("botas_dragao", "Botas do Dragão", "armadura", "botas", "9a3a2a", 200, 2.5, slot="pes", atributos={"defesa": 2}, durabilidade=250,
+     defesas={"fogo": 8, "impacto": 5}, descricao="Peça do conjunto do Dragão.", **DRAGAO)
+# os outros dois exemplos funcionais do documento de itens (04)
+item("manto_vazio", "Manto do Vazio", "armadura", "manto", "2a2244", 380, 1.2, slot="capa", raridade="rara", material="tecido", cor2="9a7aff", durabilidade=160,
+     defesas={"espaco": 40}, poder={"magia": "atravessar_barreiras", "quando": "usar", "recarga": 30},
+     descricao="Reduz dano espacial e permite atravessar barreiras elegíveis por tempo limitado.")
+item("botas_cronavia", "Botas de Cronávia", "armadura", "botas", "3a5a8a", 340, 1.6, slot="pes", raridade="rara", material="couro", visual="botas", cor2="a0d8ff",
+     durabilidade=180, atributos={"agilidade": 1}, defesas={"tempo": 15}, especiais=["imagem_residual"],
+     descricao="Deixam uma imagem residual ao esquivar: ela leva o próximo golpe.")
+
+# conjuntos de exemplo por material, em todos os lugares do corpo
+FATOR = {"cabeca": 0.5, "ombros": 0.35, "corpo": 1.0, "maos": 0.3, "cinto": 0.2, "pernas": 0.6, "pes": 0.3, "capa": 0.25, "mao_esquerda": 0.7}
+MAT = {
+    "tecido": {"cor": "b8a888", "defesa": 1.0, "def": {"corte": 6, "impacto": 3, "perfura": 3, "gelo": 6}, "peso": 0.8, "ruido": -1.0, "dur": 60,
+               "clima": {"frio": 0.12, "calor": 0.04}, "valor": 8, "estacao": "trabalhar", "insumo": "tecido"},
+    "couro": {"cor": "7a5232", "defesa": 2.5, "def": {"corte": 10, "impacto": 8, "perfura": 8, "raio": 4, "fogo": 3}, "peso": 2.0, "ruido": 0.5, "dur": 110,
+              "clima": {"frio": 0.1}, "valor": 18, "estacao": "trabalhar", "insumo": "couro"},
+    "ferro": {"cor": "8d9098", "defesa": 5.0, "def": {"corte": 20, "impacto": 12, "perfura": 16, "raio": -12, "gelo": -4}, "peso": 5.0, "ruido": 3.0, "dur": 200,
+              "clima": {"calor": -0.08}, "valor": 45, "estacao": "fabricar", "insumo": "lingote_ferro", "encaixes": 1},
+}
+PECAS_MAT = {
+    "tecido": [("capuz_tecido", "Capuz de tecido", "cabeca", "capuz"), ("mantelete_tecido", "Mantelete de tecido", "ombros", "pano"),
+               ("tunica_tecido", "Túnica de tecido", "corpo", "armadura"), ("luvas_tecido", "Luvas de tecido", "maos", "luvas"),
+               ("faixa_tecido", "Faixa de tecido", "cinto", "cinto"), ("calcas_tecido", "Calças de tecido", "pernas", "calca"),
+               ("sapatos_tecido", "Sapatos de tecido", "pes", "botas"), ("capa_tecido", "Capa de tecido", "capa", "manto")],
+    "couro": [("capuz", "Capuz de couro", "cabeca", "capuz"), ("ombreiras_couro", "Ombreiras de couro", "ombros", "ombreira"),
+              ("roupa_couro", "Roupa de couro", "corpo", "armadura"), ("bracadeiras_couro", "Braçadeiras de couro", "maos", "luvas"),
+              ("cinto_couro", "Cinto de couro", "cinto", "cinto"), ("calcas_couro", "Calças de couro", "pernas", "calca"),
+              ("botas_couro", "Botas de couro", "pes", "botas"), ("capa_couro", "Capa de couro", "capa", "manto")],
+    "ferro": [("elmo_ferro", "Elmo de ferro", "cabeca", "elmo"), ("ombreiras_ferro", "Ombreiras de ferro", "ombros", "ombreira"),
+              ("peitoral_ferro", "Peitoral de ferro", "corpo", "armadura"), ("manoplas_ferro", "Manoplas de ferro", "maos", "luvas"),
+              ("cinturao_ferro", "Cinturão de ferro", "cinto", "cinto"), ("grevas_ferro", "Grevas de ferro", "pernas", "calca"),
+              ("botas_ferro", "Botas de ferro", "pes", "botas"), ("escudo_ferro", "Escudo de ferro", "mao_esquerda", "escudo")],
+}
+REC_ARMADURA = []
+for mat, pecas in PECAS_MAT.items():
+    m = MAT[mat]
+    for (iid, nome, slot, forma) in pecas:
+        f = FATOR[slot]
+        defesas = {k: round(v * f) for k, v in m["def"].items() if round(v * f) != 0}
+        kw = dict(slot=slot, material=mat, atributos={"defesa": round(m["defesa"] * f, 1)}, defesas=defesas,
+                  durabilidade=round(m["dur"] * (0.6 + 0.4 * f)), ruido=round(m["ruido"] * f, 1),
+                  clima={k: round(v * f, 2) for k, v in m["clima"].items()}, descricao="Peça do conjunto de %s." % mat)
+        if m.get("encaixes") and slot in ("corpo", "cabeca", "mao_esquerda"):
+            kw["encaixes"] = m["encaixes"]
+        if slot == "mao_esquerda":
+            kw["impacto"] = 15
+            kw["cor2"] = "6a5a4a"
+        if iid == "capuz":
+            kw["atributos"]["percepcao"] = 1
+        item(iid, nome, "armadura", forma, m["cor"], round(m["valor"] * (0.5 + f)), round(m["peso"] * f + 0.2, 1), **kw)
+        qtd = max(1, round(4 * f + 0.4))
+        entradas = [{"id": m["insumo"], "qtd": qtd}]
+        if mat == "ferro" and slot in ("corpo", "maos", "pes", "mao_esquerda"):
+            entradas.append({"id": "couro", "qtd": 1})
+        REC_ARMADURA.append({"id": "fazer_" + iid, "nome": ("Forjar " if mat == "ferro" else "Fazer ") + nome[0].lower() + nome[1:],
+                             "estacao": m["estacao"], "entradas": entradas, "saida": {"id": iid, "qtd": 1}, "minutos": round(30 + 60 * f)})
+
+item("amuleto_ametista", "Amuleto de ametista", "acessorio", "gema", "8a4ac0", 90, 0.1, slot="amuleto", atributos={"energia_max": 10}, encaixes=1,
+     descricao="Um amuleto simples com encaixe para mais uma gema.")
+
+# gemas e runas (encaixes), com as regras de acúmulo
+item("rubi", "Rubi", "gema", "gema", "c0303a", 60, 0.05, pilha=10, encaixe={"defesas": {"fogo": 10}, "regra": "somar"}, descricao="Defesa contra fogo; somam.")
+item("safira", "Safira", "gema", "gema", "3050c0", 60, 0.05, pilha=10, encaixe={"defesas": {"gelo": 10}, "regra": "somar"}, descricao="Defesa contra gelo; somam.")
+item("topazio", "Topázio", "gema", "gema", "e0b030", 60, 0.05, pilha=10, encaixe={"defesas": {"raio": 10}, "regra": "somar"}, descricao="Defesa contra raio; somam.")
+item("esmeralda", "Esmeralda", "gema", "gema", "30a060", 80, 0.05, pilha=10, encaixe={"atributos_mult": {"regen_vida": 1.15}, "regra": "multiplicar"},
+     descricao="Vida volta 15% mais rápido; multiplicam.")
+item("ametista", "Ametista", "gema", "gema", "8a4ac0", 80, 0.05, pilha=10, encaixe={"atributos": {"energia_max": 15}, "regra": "maior"}, descricao="+15 de energia; só a maior vale.")
+item("runa_protecao", "Runa de proteção", "runa", "runa", "a0a090", 50, 0.1, pilha=10, encaixe={"atributos": {"defesa": 3}, "regra": "limitar", "limite": 6},
+     descricao="+3 de defesa; somam até 6.")
+item("runa_firmeza", "Runa de firmeza", "runa", "runa", "8a7a6a", 50, 0.1, pilha=10, encaixe={"impacto": 25, "regra": "nao_acumular"}, descricao="25% menos empurrão; não acumula.")
+item("runa_vento", "Runa do vento", "runa", "runa", "a8d0c8", 50, 0.1, pilha=10, encaixe={"atributos": {"velocidade": 2}, "regra": "substituir"},
+     descricao="+2 de velocidade; a última encaixada substitui as outras.")
+
+CONJUNTOS = [
+    {"id": "dragao", "nome": "Conjunto do Dragão", "criterio": {"campo": "conjunto", "valor": "dragao"}, "total": 5,
+     "niveis": [{"pecas": 2, "defesas": {"fogo": 10}}, {"pecas": 3, "atributos": {"resistencia": 3}}, {"pecas": 5, "marca": "marca_do_dragao"}]},
+    {"id": "conjunto_tecido", "nome": "Conjunto de tecido", "criterio": {"campo": "material", "valor": "tecido"}, "total": 8,
+     "niveis": [{"pecas": 4, "atributos": {"agilidade": 2}}, {"pecas": 7, "clima": {"frio": 0.3}}]},
+    {"id": "conjunto_couro", "nome": "Conjunto de couro", "criterio": {"campo": "material", "valor": "couro"}, "total": 8,
+     "niveis": [{"pecas": 4, "atributos": {"agilidade": 1, "defesa": 2}}, {"pecas": 7, "defesas": {"perfura": 10, "corte": 5}}]},
+    {"id": "conjunto_ferro", "nome": "Conjunto de ferro", "criterio": {"campo": "material", "valor": "ferro"}, "total": 8,
+     "niveis": [{"pecas": 4, "atributos": {"defesa": 4}}, {"pecas": 7, "defesas": {"corte": 10, "impacto": 10}, "impacto": 20}]},
+]
+
 LOOT = [
     {"id": "bau_comum", "nome": "Baú comum", "rolagens": 3, "ouro": [3, 25], "itens": [
         {"id": "pao_rustico", "chance": 0.6, "qtd": [1, 3]}, {"id": "tora", "chance": 0.3, "qtd": [1, 4]}, {"id": "tecido", "chance": 0.3, "qtd": [1, 2]},
         {"id": "antidoto_verde", "chance": 0.15, "qtd": [1, 1]}, {"id": "lingote_ferro", "chance": 0.15, "qtd": [1, 2]}, {"id": "capuz", "chance": 0.08, "qtd": [1, 1]}]},
     {"id": "bau_raro", "nome": "Baú raro", "rolagens": 2, "ouro": [40, 120], "itens": [
         {"id": "elixir_lua", "chance": 0.5, "qtd": [1, 2]}, {"id": "anel_cronologico", "chance": 0.12, "qtd": [1, 1]}, {"id": "adaga_ocular", "chance": 0.08, "qtd": [1, 1]},
-        {"id": "tomo_vortice", "chance": 0.05, "qtd": [1, 1]}, {"id": "ouro_pepita", "chance": 0.4, "qtd": [1, 3]}]},
+        {"id": "tomo_vortice", "chance": 0.05, "qtd": [1, 1]}, {"id": "ouro_pepita", "chance": 0.4, "qtd": [1, 3]},
+        {"id": "rubi", "chance": 0.12, "qtd": [1, 1]}, {"id": "safira", "chance": 0.12, "qtd": [1, 1]}, {"id": "runa_protecao", "chance": 0.08, "qtd": [1, 1]}]},
     {"id": "pessoa_comum", "nome": "O que uma pessoa leva", "rolagens": 1, "ouro": [0, 12], "itens": [{"id": "pao_rustico", "chance": 0.4, "qtd": [1, 1]}]},
 ]
 REC = [
@@ -83,7 +180,6 @@ REC = [
     {"id": "machado", "nome": "Forjar machado", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 1}], "saida": {"id": "machado", "qtd": 1}, "minutos": 60},
     {"id": "picareta", "nome": "Forjar picareta", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 1}], "saida": {"id": "picareta", "qtd": 1}, "minutos": 60},
     {"id": "bastao", "nome": "Fazer bastão", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 1}], "saida": {"id": "bastao", "qtd": 1}, "minutos": 20},
-    {"id": "roupa_couro", "nome": "Costurar roupa de couro", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 3}, {"id": "tecido", "qtd": 1}], "saida": {"id": "roupa_couro", "qtd": 1}, "minutos": 60},
     {"id": "pao", "nome": "Assar pão", "estacao": "cozinhar", "entradas": [{"id": "trigo", "qtd": 2}], "saida": {"id": "pao_rustico", "qtd": 2}, "minutos": 30},
     {"id": "fiar", "nome": "Fiar lã em tecido", "estacao": "trabalhar", "entradas": [{"id": "la", "qtd": 2}], "saida": {"id": "tecido", "qtd": 1}, "minutos": 30},
     {"id": "sela", "nome": "Fazer sela", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "sela", "qtd": 1}, "minutos": 90},
@@ -97,5 +193,6 @@ def salvar(tipo, lista):
         json.dump({"lista": lista}, f, ensure_ascii=False, indent=1)
 salvar("itens", I)
 salvar("loot", LOOT)
-salvar("receitas", REC)
-print(len(I), "itens,", len(LOOT), "tabelas,", len(REC), "receitas")
+salvar("receitas", REC + REC_ARMADURA)
+salvar("conjuntos", CONJUNTOS)
+print(len(I), "itens,", len(LOOT), "tabelas,", len(REC) + len(REC_ARMADURA), "receitas,", len(CONJUNTOS), "conjuntos")

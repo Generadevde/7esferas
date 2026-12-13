@@ -58,28 +58,86 @@ func adicionar(def_magia: Dictionary, p: Dictionary, criador: Node) -> Dictionar
 	for m: Dictionary in lista:
 		if str(m["magia"]) == str(def_magia.get("id", "")) and str(m["criador"]) == cid:
 			m["restante"] = float(p.get("duracao", 0.0))
+			m["natural"] = true
 			_efeito_chegada(m)
 			return m
 	var m2 := {"uid": novo_uid(), "magia": str(def_magia.get("id", "")), "nome": str(def_magia.get("nome", "")),
 		"esfera": str(def_magia.get("esfera", "")), "criador": cid, "p": p.duplicate(true),
-		"restante": float(p.get("duracao", 0.0)), "cargas": 0, "t_gatilho": 0.0, "renasceu": false, "concedeu": ""}
+		"restante": float(p.get("duracao", 0.0)), "cargas": 0, "t_gatilho": 0.0, "renasceu": false, "concedeu": "",
+		"natural": true}
 	lista.append(m2)
 	_aplicar(m2)
 	_efeito_chegada(m2)
-	Barramento.emitir("marca_posta", {"alvo": str(pessoa.ficha.get("id", "")), "origem": cid, "marca": m2["magia"], "uid": m2["uid"]})
 	return m2
 
 
+# ---------------------------------------------------------------- fontes (itens, conjuntos)
+
+## Fontes que sustentam uma Marca sem gastar energia (item vestido, conjunto
+## completo). Idempotente: a mesma fonte duas vezes não duplica nada; tirar uma
+## fonte não tira a Marca se outra fonte, ou a magia que a pôs, ainda sustenta.
+func fontes(m: Dictionary) -> Array:
+	return m.get("fontes", [])
+
+
 func tem_fonte(f: String) -> bool:
-	return lista.any(func(m: Dictionary) -> bool: return str(m.get("fonte_item", "")) == f)
+	return lista.any(func(m: Dictionary) -> bool: return fontes(m).has(f))
 
 
-## Tira as Marcas de itens que a pessoa não está mais vestindo.
-func tirar_de_itens(ativas: Array) -> void:
+## Deixa as Marcas de fontes com o prefixo dado exatamente como `quer`
+## ([{magia, fonte}]): põe as que faltam, tira as fontes que saíram.
+func sincronizar_fontes(prefixos: Array, quer: Array) -> void:
+	var quer_f := {}
+	for q: Dictionary in quer:
+		quer_f[str(q["fonte"])] = str(q["magia"])
+	# tira as fontes que não valem mais
 	for m: Dictionary in lista.duplicate():
-		var fi := str(m.get("fonte_item", ""))
-		if fi != "" and not ativas.has(fi):
-			remover(str(m["uid"]), "item")
+		var fl: Array = fontes(m)
+		if fl.is_empty():
+			continue
+		for f: Variant in fl.duplicate():
+			var fs := str(f)
+			if prefixos.any(func(px: String) -> bool: return fs.begins_with(px)) and str(quer_f.get(fs, "")) != str(m["magia"]):
+				fl.erase(fs)
+		m["fontes"] = fl
+		if fl.is_empty():
+			m.erase("fontes")
+			if not bool(m.get("natural", false)) or float(m.get("restante", 0.0)) <= 0.0 and float((m["p"] as Dictionary).get("duracao", 0.0)) > 0.0:
+				remover(str(m["uid"]), "item")
+	# põe as que faltam
+	for fonte: String in quer_f:
+		if tem_fonte(fonte):
+			continue
+		var mid := str(quer_f[fonte])
+		if not Registro.existe("magias", mid):
+			continue
+		var md := Registro.obter("magias", mid)
+		var pc0: Dictionary = {}
+		for pc: Dictionary in md.get("pecas", []):
+			if str(pc.get("tipo", "")) == "marcar":
+				pc0 = pc
+				break
+		if pc0.is_empty():
+			continue
+		var achou: Dictionary = {}
+		var cid := InstanciaMagia._id(pessoa)
+		for m3: Dictionary in lista:
+			if str(m3["magia"]) == mid and str(m3["criador"]) == cid:
+				achou = m3
+				break
+		if achou.is_empty():
+			var pc2 := pc0.duplicate(true)
+			pc2["duracao"] = 0.0
+			achou = {"uid": novo_uid(), "magia": mid, "nome": str(md.get("nome", "")), "esfera": str(md.get("esfera", "")),
+				"criador": cid, "p": pc2, "restante": 0.0, "cargas": 0, "t_gatilho": 0.0, "renasceu": false, "concedeu": "",
+				"natural": false}
+			lista.append(achou)
+			_aplicar(achou)
+			_efeito_chegada(achou)
+		var fl2: Array = fontes(achou)
+		if not fl2.has(fonte):
+			fl2.append(fonte)
+		achou["fontes"] = fl2
 
 
 func remover(uid: String, motivo := "") -> void:
@@ -226,14 +284,15 @@ func _process(delta: float) -> void:
 func _tique(m: Dictionary, dt: float) -> void:
 	var p: Dictionary = m["p"]
 	m["t_gatilho"] = maxf(0.0, float(m.get("t_gatilho", 0.0)) - dt)
-	# duração
-	if float(p.get("duracao", 0.0)) > 0.0:
+	var sustentada := not fontes(m).is_empty()
+	# duração (enquanto um item ou conjunto sustenta, o tempo não corre)
+	if float(p.get("duracao", 0.0)) > 0.0 and not sustentada:
 		m["restante"] = float(m["restante"]) - dt
 		if float(m["restante"]) <= 0.0:
 			remover(str(m["uid"]), "acabou")
 			return
 	# energia de quem criou (Marca dada por item não gasta: o item é que sustenta)
-	var dreno := 0.0 if m.has("fonte_item") else float(p.get("dreno", 0.0)) / 60.0 * dt
+	var dreno := 0.0 if sustentada else float(p.get("dreno", 0.0)) / 60.0 * dt
 	if dreno > 0.0:
 		var c := MarcasPessoa.achar_pessoa(str(m["criador"]))
 		if c:

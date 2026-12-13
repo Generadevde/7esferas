@@ -40,11 +40,11 @@ func teste_pilha_e_capacidade() -> void:
 
 func teste_equipar_e_arma() -> void:
 	var m := _mundo()
-	var p := _pessoa(m, GeradorPessoas.gerar(1, {"idade": 25.0}))
+	var p := _pessoa(m, GeradorPessoas.gerar(1, {"idade": 25.0, "sem_equipamento": true}))
 	var defesa := p.atributos.valor("defesa")
 	Inventario.dar(p.ficha, "roupa_couro", 1)
 	r.igual(Inventario.equipar(p, "roupa_couro"), "")
-	r.perto(p.atributos.valor("defesa"), defesa + 4.0, 0.01, "a roupa soma defesa")
+	r.perto(p.atributos.valor("defesa"), defesa + 2.5, 0.01, "a roupa soma defesa")
 	Inventario.desequipar(p, "corpo")
 	r.perto(p.atributos.valor("defesa"), defesa, 0.01, "tirar volta ao normal")
 	r.igual(Inventario.quantos(p.ficha, "roupa_couro"), 1, "e volta para a bolsa")
@@ -59,13 +59,14 @@ func teste_equipar_e_arma() -> void:
 
 func teste_armadura_da_marca() -> void:
 	var m := _mundo()
-	var p := _pessoa(m, GeradorPessoas.gerar(2, {"idade": 25.0}))
+	var p := _pessoa(m, GeradorPessoas.gerar(2, {"idade": 25.0, "sem_equipamento": true}))
 	await (Engine.get_main_loop() as SceneTree).process_frame
-	Inventario.dar(p.ficha, "armadura_dragao", 1)
-	Inventario.equipar(p, "armadura_dragao")
-	r.checar(p.marcas.tem("marca_do_dragao"), "a Armadura do Dragão dá a Marca")
+	for id: String in ["armadura_dragao", "elmo_dragao", "manoplas_dragao", "grevas_dragao", "botas_dragao"]:
+		Inventario.dar(p.ficha, id, 1)
+		Inventario.equipar(p, id)
+	r.checar(p.marcas.tem("marca_do_dragao"), "a Armadura do Dragão completa dá a Marca")
 	Inventario.desequipar(p, "corpo")
-	r.checar(not p.marcas.tem("marca_do_dragao"), "tirar a armadura tira a Marca")
+	r.checar(not p.marcas.tem("marca_do_dragao"), "tirar uma peça do conjunto tira a Marca")
 	m.free()
 
 

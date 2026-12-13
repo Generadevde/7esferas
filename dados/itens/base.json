@@ -242,34 +242,6 @@
    }
   },
   {
-   "id": "roupa_couro",
-   "nome": "Roupa de couro",
-   "tipo": "armadura",
-   "forma": "armadura",
-   "cor": "7a5232",
-   "valor": 30,
-   "peso": 4.0,
-   "slot": "corpo",
-   "atributos": {
-    "defesa": 4,
-    "resistencia": 1
-   }
-  },
-  {
-   "id": "capuz",
-   "nome": "Capuz",
-   "tipo": "armadura",
-   "forma": "capuz",
-   "cor": "5a4a3a",
-   "valor": 10,
-   "peso": 0.5,
-   "slot": "cabeca",
-   "atributos": {
-    "defesa": 1,
-    "percepcao": 1
-   }
-  },
-  {
    "id": "espada_orbital",
    "nome": "Espada orbital",
    "tipo": "arma",
@@ -452,10 +424,16 @@
    "cor": "4a3a6a",
    "valor": 200,
    "peso": 1.5,
-   "slot": "costas",
+   "slot": "capa",
    "raridade": "rara",
    "atributos": {
     "percepcao": 4
+   },
+   "material": "tecido",
+   "cor2": "b89ad8",
+   "durabilidade": 140,
+   "clima": {
+    "frio": 0.15
    },
    "descricao": "Revela espíritos."
   },
@@ -473,6 +451,11 @@
     "agilidade": 2
    },
    "queda_leve": true,
+   "material": "ferro",
+   "durabilidade": 220,
+   "defesas": {
+    "impacto": 6
+   },
    "descricao": "Alteram a queda (sem dano de queda)."
   },
   {
@@ -489,8 +472,21 @@
     "defesa": 8,
     "resistencia": 3
    },
-   "marca": "marca_do_dragao",
-   "descricao": "Concede a Marca de força."
+   "material": "escama",
+   "cor2": "e0b860",
+   "conjunto": "dragao",
+   "durabilidade": 420,
+   "encaixes": 2,
+   "defesas": {
+    "fogo": 25,
+    "corte": 22,
+    "perfura": 18,
+    "impacto": 12
+   },
+   "absorcao": 1.0,
+   "impacto": 10,
+   "ruido": 2.0,
+   "descricao": "Concede a Marca de força (Marca do Dragão) enquanto o conjunto do Dragão está completo."
   },
   {
    "id": "anel_cronologico",
@@ -500,9 +496,10 @@
    "cor": "d9b860",
    "valor": 260,
    "peso": 0.1,
-   "slot": "acessorio",
+   "slot": "anel",
    "raridade": "rara",
    "recarga_mult": 0.8,
+   "cor2": "d9b860",
    "descricao": "Reduz recarga (as magias recarregam 20% mais rápido)."
   },
   {
@@ -606,6 +603,962 @@
    "slot": "cinto",
    "armazenamento": 20,
    "descricao": "Amplia o armazenamento."
+  },
+  {
+   "id": "elmo_dragao",
+   "nome": "Elmo do Dragão",
+   "tipo": "armadura",
+   "forma": "elmo",
+   "cor": "9a3a2a",
+   "valor": 300,
+   "peso": 3.0,
+   "slot": "cabeca",
+   "atributos": {
+    "defesa": 4
+   },
+   "detalhe": "chifres",
+   "durabilidade": 300,
+   "encaixes": 1,
+   "defesas": {
+    "fogo": 15,
+    "corte": 12,
+    "perfura": 10,
+    "impacto": 6
+   },
+   "descricao": "Peça do conjunto do Dragão.",
+   "material": "escama",
+   "cor2": "e0b860",
+   "conjunto": "dragao",
+   "raridade": "lendaria",
+   "ruido": 1.0
+  },
+  {
+   "id": "manoplas_dragao",
+   "nome": "Manoplas do Dragão",
+   "tipo": "armadura",
+   "forma": "luvas",
+   "cor": "9a3a2a",
+   "valor": 220,
+   "peso": 2.0,
+   "slot": "maos",
+   "atributos": {
+    "defesa": 2,
+    "forca": 1
+   },
+   "durabilidade": 250,
+   "defesas": {
+    "fogo": 8,
+    "corte": 6,
+    "perfura": 5
+   },
+   "descricao": "Peça do conjunto do Dragão.",
+   "material": "escama",
+   "cor2": "e0b860",
+   "conjunto": "dragao",
+   "raridade": "lendaria",
+   "ruido": 1.0
+  },
+  {
+   "id": "grevas_dragao",
+   "nome": "Grevas do Dragão",
+   "tipo": "armadura",
+   "forma": "calca",
+   "cor": "9a3a2a",
+   "valor": 260,
+   "peso": 4.0,
+   "slot": "pernas",
+   "atributos": {
+    "defesa": 3
+   },
+   "durabilidade": 300,
+   "defesas": {
+    "fogo": 12,
+    "corte": 10,
+    "perfura": 8,
+    "impacto": 5
+   },
+   "descricao": "Peça do conjunto do Dragão.",
+   "material": "escama",
+   "cor2": "e0b860",
+   "conjunto": "dragao",
+   "raridade": "lendaria",
+   "ruido": 1.0
+  },
+  {
+   "id": "botas_dragao",
+   "nome": "Botas do Dragão",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "9a3a2a",
+   "valor": 200,
+   "peso": 2.5,
+   "slot": "pes",
+   "atributos": {
+    "defesa": 2
+   },
+   "durabilidade": 250,
+   "defesas": {
+    "fogo": 8,
+    "impacto": 5
+   },
+   "descricao": "Peça do conjunto do Dragão.",
+   "material": "escama",
+   "cor2": "e0b860",
+   "conjunto": "dragao",
+   "raridade": "lendaria",
+   "ruido": 1.0
+  },
+  {
+   "id": "manto_vazio",
+   "nome": "Manto do Vazio",
+   "tipo": "armadura",
+   "forma": "manto",
+   "cor": "2a2244",
+   "valor": 380,
+   "peso": 1.2,
+   "slot": "capa",
+   "raridade": "rara",
+   "material": "tecido",
+   "cor2": "9a7aff",
+   "durabilidade": 160,
+   "defesas": {
+    "espaco": 40
+   },
+   "poder": {
+    "magia": "atravessar_barreiras",
+    "quando": "usar",
+    "recarga": 30
+   },
+   "descricao": "Reduz dano espacial e permite atravessar barreiras elegíveis por tempo limitado."
+  },
+  {
+   "id": "botas_cronavia",
+   "nome": "Botas de Cronávia",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "3a5a8a",
+   "valor": 340,
+   "peso": 1.6,
+   "slot": "pes",
+   "raridade": "rara",
+   "material": "couro",
+   "visual": "botas",
+   "cor2": "a0d8ff",
+   "durabilidade": 180,
+   "atributos": {
+    "agilidade": 1
+   },
+   "defesas": {
+    "tempo": 15
+   },
+   "especiais": [
+    "imagem_residual"
+   ],
+   "descricao": "Deixam uma imagem residual ao esquivar: ela leva o próximo golpe."
+  },
+  {
+   "id": "capuz_tecido",
+   "nome": "Capuz de tecido",
+   "tipo": "armadura",
+   "forma": "capuz",
+   "cor": "b8a888",
+   "valor": 8,
+   "peso": 0.6,
+   "slot": "cabeca",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.5
+   },
+   "defesas": {
+    "corte": 3,
+    "impacto": 2,
+    "perfura": 2,
+    "gelo": 3
+   },
+   "durabilidade": 48,
+   "ruido": -0.5,
+   "clima": {
+    "frio": 0.06,
+    "calor": 0.02
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "mantelete_tecido",
+   "nome": "Mantelete de tecido",
+   "tipo": "armadura",
+   "forma": "pano",
+   "cor": "b8a888",
+   "valor": 7,
+   "peso": 0.5,
+   "slot": "ombros",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.3
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 1,
+    "perfura": 1,
+    "gelo": 2
+   },
+   "durabilidade": 44,
+   "ruido": -0.3,
+   "clima": {
+    "frio": 0.04,
+    "calor": 0.01
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "tunica_tecido",
+   "nome": "Túnica de tecido",
+   "tipo": "armadura",
+   "forma": "armadura",
+   "cor": "b8a888",
+   "valor": 12,
+   "peso": 1.0,
+   "slot": "corpo",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 1.0
+   },
+   "defesas": {
+    "corte": 6,
+    "impacto": 3,
+    "perfura": 3,
+    "gelo": 6
+   },
+   "durabilidade": 60,
+   "ruido": -1.0,
+   "clima": {
+    "frio": 0.12,
+    "calor": 0.04
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "luvas_tecido",
+   "nome": "Luvas de tecido",
+   "tipo": "armadura",
+   "forma": "luvas",
+   "cor": "b8a888",
+   "valor": 6,
+   "peso": 0.4,
+   "slot": "maos",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.3
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 1,
+    "perfura": 1,
+    "gelo": 2
+   },
+   "durabilidade": 43,
+   "ruido": -0.3,
+   "clima": {
+    "frio": 0.04,
+    "calor": 0.01
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "faixa_tecido",
+   "nome": "Faixa de tecido",
+   "tipo": "armadura",
+   "forma": "cinto",
+   "cor": "b8a888",
+   "valor": 6,
+   "peso": 0.4,
+   "slot": "cinto",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.2
+   },
+   "defesas": {
+    "corte": 1,
+    "impacto": 1,
+    "perfura": 1,
+    "gelo": 1
+   },
+   "durabilidade": 41,
+   "ruido": -0.2,
+   "clima": {
+    "frio": 0.02,
+    "calor": 0.01
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "calcas_tecido",
+   "nome": "Calças de tecido",
+   "tipo": "armadura",
+   "forma": "calca",
+   "cor": "b8a888",
+   "valor": 9,
+   "peso": 0.7,
+   "slot": "pernas",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.6
+   },
+   "defesas": {
+    "corte": 4,
+    "impacto": 2,
+    "perfura": 2,
+    "gelo": 4
+   },
+   "durabilidade": 50,
+   "ruido": -0.6,
+   "clima": {
+    "frio": 0.07,
+    "calor": 0.02
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "sapatos_tecido",
+   "nome": "Sapatos de tecido",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "b8a888",
+   "valor": 6,
+   "peso": 0.4,
+   "slot": "pes",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.3
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 1,
+    "perfura": 1,
+    "gelo": 2
+   },
+   "durabilidade": 43,
+   "ruido": -0.3,
+   "clima": {
+    "frio": 0.04,
+    "calor": 0.01
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "capa_tecido",
+   "nome": "Capa de tecido",
+   "tipo": "armadura",
+   "forma": "manto",
+   "cor": "b8a888",
+   "valor": 6,
+   "peso": 0.4,
+   "slot": "capa",
+   "material": "tecido",
+   "atributos": {
+    "defesa": 0.2
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 1,
+    "perfura": 1,
+    "gelo": 2
+   },
+   "durabilidade": 42,
+   "ruido": -0.2,
+   "clima": {
+    "frio": 0.03,
+    "calor": 0.01
+   },
+   "descricao": "Peça do conjunto de tecido."
+  },
+  {
+   "id": "capuz",
+   "nome": "Capuz de couro",
+   "tipo": "armadura",
+   "forma": "capuz",
+   "cor": "7a5232",
+   "valor": 18,
+   "peso": 1.2,
+   "slot": "cabeca",
+   "material": "couro",
+   "atributos": {
+    "defesa": 1.2,
+    "percepcao": 1
+   },
+   "defesas": {
+    "corte": 5,
+    "impacto": 4,
+    "perfura": 4,
+    "raio": 2,
+    "fogo": 2
+   },
+   "durabilidade": 88,
+   "ruido": 0.2,
+   "clima": {
+    "frio": 0.05
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "ombreiras_couro",
+   "nome": "Ombreiras de couro",
+   "tipo": "armadura",
+   "forma": "ombreira",
+   "cor": "7a5232",
+   "valor": 15,
+   "peso": 0.9,
+   "slot": "ombros",
+   "material": "couro",
+   "atributos": {
+    "defesa": 0.9
+   },
+   "defesas": {
+    "corte": 4,
+    "impacto": 3,
+    "perfura": 3,
+    "raio": 1,
+    "fogo": 1
+   },
+   "durabilidade": 81,
+   "ruido": 0.2,
+   "clima": {
+    "frio": 0.03
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "roupa_couro",
+   "nome": "Roupa de couro",
+   "tipo": "armadura",
+   "forma": "armadura",
+   "cor": "7a5232",
+   "valor": 27,
+   "peso": 2.2,
+   "slot": "corpo",
+   "material": "couro",
+   "atributos": {
+    "defesa": 2.5
+   },
+   "defesas": {
+    "corte": 10,
+    "impacto": 8,
+    "perfura": 8,
+    "raio": 4,
+    "fogo": 3
+   },
+   "durabilidade": 110,
+   "ruido": 0.5,
+   "clima": {
+    "frio": 0.1
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "bracadeiras_couro",
+   "nome": "Braçadeiras de couro",
+   "tipo": "armadura",
+   "forma": "luvas",
+   "cor": "7a5232",
+   "valor": 14,
+   "peso": 0.8,
+   "slot": "maos",
+   "material": "couro",
+   "atributos": {
+    "defesa": 0.8
+   },
+   "defesas": {
+    "corte": 3,
+    "impacto": 2,
+    "perfura": 2,
+    "raio": 1,
+    "fogo": 1
+   },
+   "durabilidade": 79,
+   "ruido": 0.1,
+   "clima": {
+    "frio": 0.03
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "cinto_couro",
+   "nome": "Cinto de couro",
+   "tipo": "armadura",
+   "forma": "cinto",
+   "cor": "7a5232",
+   "valor": 13,
+   "peso": 0.6,
+   "slot": "cinto",
+   "material": "couro",
+   "atributos": {
+    "defesa": 0.5
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 2,
+    "perfura": 2,
+    "raio": 1,
+    "fogo": 1
+   },
+   "durabilidade": 75,
+   "ruido": 0.1,
+   "clima": {
+    "frio": 0.02
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "calcas_couro",
+   "nome": "Calças de couro",
+   "tipo": "armadura",
+   "forma": "calca",
+   "cor": "7a5232",
+   "valor": 20,
+   "peso": 1.4,
+   "slot": "pernas",
+   "material": "couro",
+   "atributos": {
+    "defesa": 1.5
+   },
+   "defesas": {
+    "corte": 6,
+    "impacto": 5,
+    "perfura": 5,
+    "raio": 2,
+    "fogo": 2
+   },
+   "durabilidade": 92,
+   "ruido": 0.3,
+   "clima": {
+    "frio": 0.06
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "botas_couro",
+   "nome": "Botas de couro",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "7a5232",
+   "valor": 14,
+   "peso": 0.8,
+   "slot": "pes",
+   "material": "couro",
+   "atributos": {
+    "defesa": 0.8
+   },
+   "defesas": {
+    "corte": 3,
+    "impacto": 2,
+    "perfura": 2,
+    "raio": 1,
+    "fogo": 1
+   },
+   "durabilidade": 79,
+   "ruido": 0.1,
+   "clima": {
+    "frio": 0.03
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "capa_couro",
+   "nome": "Capa de couro",
+   "tipo": "armadura",
+   "forma": "manto",
+   "cor": "7a5232",
+   "valor": 14,
+   "peso": 0.7,
+   "slot": "capa",
+   "material": "couro",
+   "atributos": {
+    "defesa": 0.6
+   },
+   "defesas": {
+    "corte": 2,
+    "impacto": 2,
+    "perfura": 2,
+    "raio": 1,
+    "fogo": 1
+   },
+   "durabilidade": 77,
+   "ruido": 0.1,
+   "clima": {
+    "frio": 0.03
+   },
+   "descricao": "Peça do conjunto de couro."
+  },
+  {
+   "id": "elmo_ferro",
+   "nome": "Elmo de ferro",
+   "tipo": "armadura",
+   "forma": "elmo",
+   "cor": "8d9098",
+   "valor": 45,
+   "peso": 2.7,
+   "slot": "cabeca",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 2.5
+   },
+   "defesas": {
+    "corte": 10,
+    "impacto": 6,
+    "perfura": 8,
+    "raio": -6,
+    "gelo": -2
+   },
+   "durabilidade": 160,
+   "ruido": 1.5,
+   "clima": {
+    "calor": -0.04
+   },
+   "descricao": "Peça do conjunto de ferro.",
+   "encaixes": 1
+  },
+  {
+   "id": "ombreiras_ferro",
+   "nome": "Ombreiras de ferro",
+   "tipo": "armadura",
+   "forma": "ombreira",
+   "cor": "8d9098",
+   "valor": 38,
+   "peso": 1.9,
+   "slot": "ombros",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 1.8
+   },
+   "defesas": {
+    "corte": 7,
+    "impacto": 4,
+    "perfura": 6,
+    "raio": -4,
+    "gelo": -1
+   },
+   "durabilidade": 148,
+   "ruido": 1.0,
+   "clima": {
+    "calor": -0.03
+   },
+   "descricao": "Peça do conjunto de ferro."
+  },
+  {
+   "id": "peitoral_ferro",
+   "nome": "Peitoral de ferro",
+   "tipo": "armadura",
+   "forma": "armadura",
+   "cor": "8d9098",
+   "valor": 68,
+   "peso": 5.2,
+   "slot": "corpo",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 5.0
+   },
+   "defesas": {
+    "corte": 20,
+    "impacto": 12,
+    "perfura": 16,
+    "raio": -12,
+    "gelo": -4
+   },
+   "durabilidade": 200,
+   "ruido": 3.0,
+   "clima": {
+    "calor": -0.08
+   },
+   "descricao": "Peça do conjunto de ferro.",
+   "encaixes": 1
+  },
+  {
+   "id": "manoplas_ferro",
+   "nome": "Manoplas de ferro",
+   "tipo": "armadura",
+   "forma": "luvas",
+   "cor": "8d9098",
+   "valor": 36,
+   "peso": 1.7,
+   "slot": "maos",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 1.5
+   },
+   "defesas": {
+    "corte": 6,
+    "impacto": 4,
+    "perfura": 5,
+    "raio": -4,
+    "gelo": -1
+   },
+   "durabilidade": 144,
+   "ruido": 0.9,
+   "clima": {
+    "calor": -0.02
+   },
+   "descricao": "Peça do conjunto de ferro."
+  },
+  {
+   "id": "cinturao_ferro",
+   "nome": "Cinturão de ferro",
+   "tipo": "armadura",
+   "forma": "cinto",
+   "cor": "8d9098",
+   "valor": 31,
+   "peso": 1.2,
+   "slot": "cinto",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 1.0
+   },
+   "defesas": {
+    "corte": 4,
+    "impacto": 2,
+    "perfura": 3,
+    "raio": -2,
+    "gelo": -1
+   },
+   "durabilidade": 136,
+   "ruido": 0.6,
+   "clima": {
+    "calor": -0.02
+   },
+   "descricao": "Peça do conjunto de ferro."
+  },
+  {
+   "id": "grevas_ferro",
+   "nome": "Grevas de ferro",
+   "tipo": "armadura",
+   "forma": "calca",
+   "cor": "8d9098",
+   "valor": 50,
+   "peso": 3.2,
+   "slot": "pernas",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 3.0
+   },
+   "defesas": {
+    "corte": 12,
+    "impacto": 7,
+    "perfura": 10,
+    "raio": -7,
+    "gelo": -2
+   },
+   "durabilidade": 168,
+   "ruido": 1.8,
+   "clima": {
+    "calor": -0.05
+   },
+   "descricao": "Peça do conjunto de ferro."
+  },
+  {
+   "id": "botas_ferro",
+   "nome": "Botas de ferro",
+   "tipo": "armadura",
+   "forma": "botas",
+   "cor": "8d9098",
+   "valor": 36,
+   "peso": 1.7,
+   "slot": "pes",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 1.5
+   },
+   "defesas": {
+    "corte": 6,
+    "impacto": 4,
+    "perfura": 5,
+    "raio": -4,
+    "gelo": -1
+   },
+   "durabilidade": 144,
+   "ruido": 0.9,
+   "clima": {
+    "calor": -0.02
+   },
+   "descricao": "Peça do conjunto de ferro."
+  },
+  {
+   "id": "escudo_ferro",
+   "nome": "Escudo de ferro",
+   "tipo": "armadura",
+   "forma": "escudo",
+   "cor": "8d9098",
+   "valor": 54,
+   "peso": 3.7,
+   "slot": "mao_esquerda",
+   "material": "ferro",
+   "atributos": {
+    "defesa": 3.5
+   },
+   "defesas": {
+    "corte": 14,
+    "impacto": 8,
+    "perfura": 11,
+    "raio": -8,
+    "gelo": -3
+   },
+   "durabilidade": 176,
+   "ruido": 2.1,
+   "clima": {
+    "calor": -0.06
+   },
+   "descricao": "Peça do conjunto de ferro.",
+   "encaixes": 1,
+   "impacto": 15,
+   "cor2": "6a5a4a"
+  },
+  {
+   "id": "amuleto_ametista",
+   "nome": "Amuleto de ametista",
+   "tipo": "acessorio",
+   "forma": "gema",
+   "cor": "8a4ac0",
+   "valor": 90,
+   "peso": 0.1,
+   "slot": "amuleto",
+   "atributos": {
+    "energia_max": 10
+   },
+   "encaixes": 1,
+   "descricao": "Um amuleto simples com encaixe para mais uma gema."
+  },
+  {
+   "id": "rubi",
+   "nome": "Rubi",
+   "tipo": "gema",
+   "forma": "gema",
+   "cor": "c0303a",
+   "valor": 60,
+   "peso": 0.05,
+   "pilha": 10,
+   "encaixe": {
+    "defesas": {
+     "fogo": 10
+    },
+    "regra": "somar"
+   },
+   "descricao": "Defesa contra fogo; somam."
+  },
+  {
+   "id": "safira",
+   "nome": "Safira",
+   "tipo": "gema",
+   "forma": "gema",
+   "cor": "3050c0",
+   "valor": 60,
+   "peso": 0.05,
+   "pilha": 10,
+   "encaixe": {
+    "defesas": {
+     "gelo": 10
+    },
+    "regra": "somar"
+   },
+   "descricao": "Defesa contra gelo; somam."
+  },
+  {
+   "id": "topazio",
+   "nome": "Topázio",
+   "tipo": "gema",
+   "forma": "gema",
+   "cor": "e0b030",
+   "valor": 60,
+   "peso": 0.05,
+   "pilha": 10,
+   "encaixe": {
+    "defesas": {
+     "raio": 10
+    },
+    "regra": "somar"
+   },
+   "descricao": "Defesa contra raio; somam."
+  },
+  {
+   "id": "esmeralda",
+   "nome": "Esmeralda",
+   "tipo": "gema",
+   "forma": "gema",
+   "cor": "30a060",
+   "valor": 80,
+   "peso": 0.05,
+   "pilha": 10,
+   "encaixe": {
+    "atributos_mult": {
+     "regen_vida": 1.15
+    },
+    "regra": "multiplicar"
+   },
+   "descricao": "Vida volta 15% mais rápido; multiplicam."
+  },
+  {
+   "id": "ametista",
+   "nome": "Ametista",
+   "tipo": "gema",
+   "forma": "gema",
+   "cor": "8a4ac0",
+   "valor": 80,
+   "peso": 0.05,
+   "pilha": 10,
+   "encaixe": {
+    "atributos": {
+     "energia_max": 15
+    },
+    "regra": "maior"
+   },
+   "descricao": "+15 de energia; só a maior vale."
+  },
+  {
+   "id": "runa_protecao",
+   "nome": "Runa de proteção",
+   "tipo": "runa",
+   "forma": "runa",
+   "cor": "a0a090",
+   "valor": 50,
+   "peso": 0.1,
+   "pilha": 10,
+   "encaixe": {
+    "atributos": {
+     "defesa": 3
+    },
+    "regra": "limitar",
+    "limite": 6
+   },
+   "descricao": "+3 de defesa; somam até 6."
+  },
+  {
+   "id": "runa_firmeza",
+   "nome": "Runa de firmeza",
+   "tipo": "runa",
+   "forma": "runa",
+   "cor": "8a7a6a",
+   "valor": 50,
+   "peso": 0.1,
+   "pilha": 10,
+   "encaixe": {
+    "impacto": 25,
+    "regra": "nao_acumular"
+   },
+   "descricao": "25% menos empurrão; não acumula."
+  },
+  {
+   "id": "runa_vento",
+   "nome": "Runa do vento",
+   "tipo": "runa",
+   "forma": "runa",
+   "cor": "a8d0c8",
+   "valor": 50,
+   "peso": 0.1,
+   "pilha": 10,
+   "encaixe": {
+    "atributos": {
+     "velocidade": 2
+    },
+    "regra": "substituir"
+   },
+   "descricao": "+2 de velocidade; a última encaixada substitui as outras."
   }
  ]
 }

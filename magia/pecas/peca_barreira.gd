@@ -2,6 +2,10 @@ class_name PecaBarreira
 extends PecaMagia
 ## Barreira: cúpula em volta de quem lançou (ou parede na frente) que segura
 ## projéteis, feixes e explosões de outras magias até a resistência acabar.
+## Também segura gente ("bloqueia": inimigos | todos | ninguem; padrão: parede
+## segura inimigos e deixa aliados passarem, cúpula parada segura todos, cúpula
+## que segue não segura ninguém). Quem está "atravessar" (Manto do Vazio) passa
+## pelas barreiras atravessáveis ("atravessavel", padrão sim).
 
 var b: Dictionary
 var no: MeshInstance3D
@@ -59,6 +63,7 @@ func processar(dt: float) -> void:
 		var c := inst.dono.global_position + Vector3(0, 0.9, 0)
 		b["centro"] = c
 		no.global_position = c
+	_segurar_pessoas()
 	var f := float(b["vida"]) / maxf(1.0, float(b["vida_max"]))
 	mat.set_shader_parameter("intensidade", lerpf(mat.get_shader_parameter("intensidade"), 0.5 + 0.5 * f, minf(1.0, dt * 6.0)))
 	if float(b["vida"]) <= 0.0:
@@ -67,6 +72,59 @@ func processar(dt: float) -> void:
 	elif t >= float(p.get("duracao", 6.0)):
 		_sumir()
 		acabar()
+
+
+func _segurar_pessoas() -> void:
+	var quem := str(p.get("bloqueia", "inimigos" if str(b["tipo"]) == "parede" else ("ninguem" if bool(p.get("segue", true)) else "todos")))
+	if quem == "ninguem" or not is_instance_valid(no):
+		return
+	var c: Vector3 = b["centro"]
+	var alcance := float(b["raio"]) + float(b.get("largura", 0.0)) + 2.0
+	if not b.has("lados"):
+		b["lados"] = {}
+	var lados: Dictionary = b["lados"]
+	for n: Node in no.get_tree().get_nodes_in_group("pessoas"):
+		var pe := n as Pessoa
+		if pe == null or not pe.viva():
+			continue
+		var pos := pe.global_position
+		if Vector2(pos.x - c.x, pos.z - c.z).length() > alcance:
+			lados.erase(pe.get_instance_id())
+			continue
+		if quem == "inimigos" and is_instance_valid(inst.dono) and (pe == inst.dono or (inst.dono is Pessoa and not Relacoes.hostil(inst.dono as Pessoa, pe))):
+			continue
+		var pid := pe.get_instance_id()
+		if bool(p.get("atravessavel", true)) and pe.estados and pe.estados.tem("atravessar"):
+			lados.erase(pid)    # ao sair do estado, vale o lado onde estiver
+			continue
+		if str(b["tipo"]) == "parede":
+			var nrm: Vector3 = b["normal"]
+			var d := pos + Vector3(0, 0.9, 0) - c
+			var lado := nrm.cross(Vector3.UP).normalized()
+			if absf(d.dot(lado)) > float(b["largura"]) * 0.5 + 0.3 or absf(d.y) > float(b["altura"]) * 0.5 + 0.5:
+				continue
+			var dn := d.dot(nrm)
+			if not lados.has(pid):
+				lados[pid] = signf(dn) if absf(dn) > 0.05 else -1.0
+			var s0 := float(lados[pid])
+			var folga := 0.55
+			if dn * s0 < folga:
+				pe.global_position += nrm * (s0 * folga - dn)
+				var vn := pe.velocity.dot(nrm)
+				if vn * s0 < 0.0:
+					pe.velocity -= nrm * vn
+		else:
+			var hd := Vector2(pos.x - c.x, pos.z - c.z)
+			var dist := hd.length()
+			var r := float(b["raio"])
+			if not lados.has(pid):
+				lados[pid] = -1.0 if dist < r else 1.0
+			var dentro_q := float(lados[pid]) < 0.0
+			var dirh := Vector3(hd.x, 0, hd.y).normalized() if dist > 0.01 else Vector3.RIGHT
+			if dentro_q and dist > r - 0.45:
+				pe.global_position -= dirh * (dist - (r - 0.45))
+			elif not dentro_q and dist < r + 0.45:
+				pe.global_position += dirh * ((r + 0.45) - dist)
 
 
 func _sumir() -> void:

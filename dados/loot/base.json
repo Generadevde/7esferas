@@ -107,6 +107,30 @@
       1,
       3
      ]
+    },
+    {
+     "id": "rubi",
+     "chance": 0.12,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "safira",
+     "chance": 0.12,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "runa_protecao",
+     "chance": 0.08,
+     "qtd": [
+      1,
+      1
+     ]
     }
    ]
   },

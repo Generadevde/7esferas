@@ -190,9 +190,13 @@ func _ao_morrer(d: Dictionary) -> void:
 		return
 	var c := {"itens": (p.ficha.get("inventario", []) as Array).duplicate(true), "ouro": Inventario.ouro(p.ficha)}
 	for slot: String in (p.ficha.get("equip", {}) as Dictionary):
-		(c["itens"] as Array).append({"id": str(p.ficha["equip"][slot]), "qtd": 1})
+		(c["itens"] as Array).append(Inventario.entrada_equipada(p.ficha, slot))
+	for slot2: String in (p.ficha.get("aparencia_equip", {}) as Dictionary):
+		(c["itens"] as Array).append({"id": str(p.ficha["aparencia_equip"][slot2]), "qtd": 1})
 	p.ficha["inventario"] = []
 	p.ficha["equip"] = {}
+	p.ficha["equip_estado"] = {}
+	p.ficha["aparencia_equip"] = {}
 	p.ficha["ouro"] = 0
 	ItemNoChao.criar(p.global_position, c, self)
 

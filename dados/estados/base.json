@@ -215,6 +215,15 @@
      "valor": 1.4
     }
    ]
+  },
+  {
+   "id": "atravessar",
+   "nome": "Atravessando",
+   "cor": "9A7AFF",
+   "duracao": 6,
+   "acumula": 1,
+   "mods": [],
+   "descricao": "Passa por barreiras atravessáveis (paredes e cúpulas de magia)."
   }
  ]
 }

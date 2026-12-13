@@ -2,6 +2,7 @@ class_name TelaCraft
 extends TelaJogo
 ## Fabricar numa estação (forja, bancada, lareira): as receitas dela, o que
 ## falta, e Fazer (gasta os itens, passa o tempo do mundo e treina quem faz).
+## Em cima, o que dá para consertar aqui (forja: metal; bancada: tecido e couro).
 
 var jogador: Pessoa
 var funcao := ""
@@ -35,6 +36,33 @@ func montar() -> void:
 func _atualizar() -> void:
 	for c: Node in _lista.get_children():
 		c.queue_free()
+	var gastos := Equipamento.gastos(jogador.ficha).filter(func(g: Dictionary) -> bool: return str((g["custo"] as Dictionary).get("estacao", "")) == funcao)
+	if not gastos.is_empty():
+		_lista.add_child(Config.titulo("Consertar", 16))
+		for g: Dictionary in gastos:
+			var cst: Dictionary = g["custo"]
+			var hb0 := HBoxContainer.new()
+			var t0 := RichTextLabel.new()
+			t0.bbcode_enabled = true
+			t0.fit_content = true
+			t0.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var tem := Inventario.quantos(jogador.ficha, str(cst["item"]))
+			t0.text = "[b]%s[/b] %s — %d%% gasto\n[color=%s]%s %d/%d[/color]" % [Inventario.item(str(g["id"])).get("nome", g["id"]),
+				"(vestido)" if str(g["onde"]) == "equip" else "", int(roundf(float(cst["falta"]) * 100.0)),
+				"#9ee07a" if tem >= int(cst["qtd"]) else "#e08a7a", Inventario.item(str(cst["item"])).get("nome", cst["item"]), tem, int(cst["qtd"])]
+			hb0.add_child(t0)
+			var b0 := Button.new()
+			b0.text = "Consertar"
+			b0.disabled = tem < int(cst["qtd"])
+			var gg := g
+			b0.pressed.connect(func() -> void:
+				_info.text = Equipamento.consertar(jogador, gg, true)
+				if not Relogio.pausado:
+					Relogio.avancar(20.0)
+				_atualizar())
+			hb0.add_child(b0)
+			_lista.add_child(hb0)
+		_lista.add_child(HSeparator.new())
 	for r: Dictionary in Registro.todos("receitas"):
 		if str(r.get("estacao", "")) != funcao:
 			continue

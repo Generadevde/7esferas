@@ -141,7 +141,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | ID | Fonte | Requisito | Código | Estado | Prova |
 | -- | ----- | --------- | ------ | ------ | ----- |
 | E7-01 | ESPEC 18 | Criador de pessoas com abas e prévia frente/lado/costas | editores/editor_pessoas.gd | feito | foto: editor_pessoas (22, 23) |
-| E7-02 | ESPEC 18 | Roupas e armaduras por slots | — | parcial (slots com os itens, etapa 8) | — |
+| E7-02 | ESPEC 18 | Roupas e armaduras por slots | pessoas/visual_equipamento.gd, pessoas/equipamento.gd | feito (Plano 100) | teste_armaduras; foto: armaduras |
 | E7-03 | REGRAS / ESPEC 18 | Espécies como recurso | dados/especies | feito | editor (Espécies) |
 | E7-04 | ESPEC 19 / IA-04 | Decisão por pontuação a intervalos, ações com duração e falha | pessoas/mente.gd | feito | teste: teste_decisoes_por_necessidade_e_hora |
 | E7-05 | ESPEC 19 | Necessidades e memória | mente.gd, memoria.gd | feito | teste: teste_memoria_testemunha_e_boato |
@@ -164,7 +164,8 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | -- | ----- | --------- | ------ | ------ | ----- |
 | E8-01 | I-01..05 | Editor de itens com componentes, armas, armaduras, poderes | editores/editor_itens.gd | feito | foto: itens (29) |
 | E8-02 | I-06 | Inventário, equipar, loot, baús, chão | pessoas/inventario.gd, loot.gd, item_no_chao.gd | feito | teste_itens |
-| E8-03 | I-06 | Craft por estação e receitas | pessoas/craft.gd, tela_craft.gd | parcial (conserto de construções feito; sem conserto de item e desmontagem) | teste_itens, teste_vila_viva_de_ponta_a_ponta |
+| E8-03 | I-06 | Craft por estação e receitas | pessoas/craft.gd, tela_craft.gd | parcial (conserto de construções e de equipamento feitos; desmontagem só da espada) | teste_itens, teste_armaduras, teste_vila_viva_de_ponta_a_ponta |
+| P100-01 | I-04 | Armaduras e acessórios: aparência no corpo, slots, defesa por tipo, absorção, peso, barulho, clima, durabilidade, conjuntos, encaixes, comparação, cosmético, exemplos (Manto do Vazio, Botas de Cronávia, Armadura do Dragão) | pessoas/equipamento.gd, visual_equipamento.gd, malha_equip.gd, capa_pendurada.gd, inventario.gd, editores/editor_itens.gd, interface/tela_inventario.gd | feito | teste_armaduras (12); foto: armaduras |
 | E8-04 | I-14 | Os 20 itens de exemplo | ferramentas/gerar/itens.py | feito | teste_itens |
 | E8-05 | I-16, I-17 | Ouro e lojas com afinidade | pessoas/loja.gd, tela_comercio.gd | parcial (uma moeda) | foto: itens (28) |
 | E8-06 | Sociedade | 7 reinos simulados, editáveis | dados/reinos, mundo/sociedade.gd | feito | teste_reino_simula_um_dia |

@@ -114,6 +114,14 @@ static func avaliar(sid: String, prestador: Pessoa, cliente: Pessoa, opcao := ""
 		"curar":
 			if cliente.atributos.vida >= cliente.atributos.valor("vida_max") and not cliente.estados.tem("veneno"):
 				return {"pode": false, "motivo": "Você não precisa."}
+		"consertar":
+			var gs := Equipamento.gastos(cliente.ficha)
+			if gs.is_empty():
+				return {"pode": false, "motivo": "Nada seu está gasto."}
+			var custo := 0.0
+			for g: Dictionary in gs:
+				custo += float((g["custo"] as Dictionary).get("ouro", 1))
+			return {"pode": true, "alvo": gs, "extra": custo}
 	return {"pode": true}
 
 
@@ -154,6 +162,13 @@ static func _fazer(s: Dictionary, av: Dictionary, prestador: Pessoa, cliente: Pe
 					if cliente.estados.tem(e):
 						cliente.estados.tirar(e)
 			return "Curado."
+		"consertar":
+			var n := 0
+			for g: Dictionary in Equipamento.gastos(cliente.ficha):
+				Equipamento.consertar(cliente, g, false)
+				n += 1
+			Relogio.minutos += 20.0 * n
+			return "%s consertou %d peça%s." % [prestador.ficha.get("nome", ""), n, "" if n == 1 else "s"]
 		"treinar":
 			var minutos := float(s.get("minutos", 60))
 			Relogio.minutos += minutos

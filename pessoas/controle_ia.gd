@@ -252,7 +252,7 @@ func _procurar_alvo() -> void:
 	# bicho calmo (sem inimigos, ninguém batendo, sem dono por perto): nem procura
 	if pessoa.eh_bicho() and (pessoa.ficha.get("hostis", []) as Array).is_empty() and pessoa.em_combate <= 0.0 and Relacoes.lider(pessoa) == null:
 		return
-	var melhor := 25.0
+	var melhor := 40.0
 	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
 		var o := n as Pessoa
 		if o == pessoa or not o.viva():
@@ -266,6 +266,9 @@ func _procurar_alvo() -> void:
 		if mente_bicho and not mente_bicho.vai_lutar(o):
 			continue
 		var dd := o.global_position.distance_to(pessoa.global_position)
+		# roupa barulhenta é notada de mais longe (quem já está brigando não conta)
+		if dd > 25.0 * (Equipamento.fator_notado(o) if o.em_combate <= 0.0 else 1.0):
+			continue
 		if dd < melhor:
 			melhor = dd
 			alvo = o

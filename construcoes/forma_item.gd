@@ -52,6 +52,20 @@ static func partes(forma: String) -> Array:
 				{"forma": "caixa", "tam": [0.03, 0.3, 0.06], "pos": [0.22, -0.1, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.03, 0.3, 0.06], "pos": [-0.22, -0.1, 0], "mat": "base"}]
 		"ovo":
 			return [{"forma": "cilindro", "raio": 0.08, "alt": 0.2, "pos": [0, 0, 0], "lados": 6, "mat": "cristal"}]
+		"gema":
+			return [{"forma": "caixa", "tam": [0.06, 0.06, 0.06], "pos": [0, 0.04, 0], "mat": "base", "rot": [45, 45, 0]}]
+		"runa":
+			return [{"forma": "caixa", "tam": [0.09, 0.025, 0.07], "pos": [0, 0.012, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.05, 0.006, 0.01], "pos": [0, 0.027, 0], "mat": "tecido_claro"}]
+		"elmo":
+			return [{"forma": "cilindro", "raio": 0.13, "alt": 0.16, "pos": [0, 0, 0], "lados": 8, "mat": "base"}, {"forma": "caixa", "tam": [0.03, 0.08, 0.02], "pos": [0, 0.04, 0.13], "mat": "base"}]
+		"luvas":
+			return [{"forma": "caixa", "tam": [0.09, 0.05, 0.16], "pos": [-0.07, 0.025, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.09, 0.05, 0.16], "pos": [0.07, 0.025, 0], "mat": "base"}]
+		"calca":
+			return [{"forma": "caixa", "tam": [0.34, 0.04, 0.5], "pos": [0, 0.02, 0], "mat": "base"}]
+		"cinto":
+			return [{"forma": "caixa", "tam": [0.36, 0.02, 0.05], "pos": [0, 0.01, 0], "mat": "base"}, {"forma": "caixa", "tam": [0.05, 0.025, 0.06], "pos": [0, 0.013, 0], "mat": "ferro"}]
+		"ombreira":
+			return [{"forma": "cilindro", "raio": 0.1, "alt": 0.06, "pos": [-0.13, 0, 0], "lados": 7, "mat": "base"}, {"forma": "cilindro", "raio": 0.1, "alt": 0.06, "pos": [0.13, 0, 0], "lados": 7, "mat": "base"}]
 	return [{"forma": "caixa", "tam": [0.22, 0.18, 0.22], "pos": [0, 0.09, 0], "mat": "base"}]
 
 

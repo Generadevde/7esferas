@@ -17,7 +17,7 @@ const FATOR_ESCALA := {"pessoal": 1.0, "alvo": 1.5, "area": 2.5, "edificio": 5.0
 	"regiao": 300.0, "reino": 1000.0, "continente": 4000.0, "planeta": 1.0e9, "dimensional": 1.0e9}
 const TIPOS := {"funcao": "Função", "marca": "Marca"}
 const RARIDADES := {"comum": "Comum", "rara": "Rara", "lendaria": "Lendária"}
-const APRENDER := {"ensinavel": "Pode ser ensinada", "meditacao": "Só meditando"}
+const APRENDER := {"ensinavel": "Pode ser ensinada", "meditacao": "Só meditando", "item": "Só pelo poder de um item"}
 
 
 static func peca_def(tipo: String) -> Dictionary:

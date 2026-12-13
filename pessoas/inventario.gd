@@ -6,14 +6,68 @@ extends RefCounted
 ## Marca põe a Marca; arma muda o golpe (dano, alcance, tipo); consumível usa
 ## fome, vida, energia e estados. Nada se duplica: tudo passa por aqui.
 
-const SLOTS := ["cabeca", "corpo", "costas", "maos", "pernas", "pes", "acessorio", "cinto", "arma", "mao_esquerda"]
-const NOMES_SLOT := {"cabeca": "Cabeça", "corpo": "Corpo", "costas": "Costas", "maos": "Mãos", "pernas": "Pernas", "pes": "Pés",
-	"acessorio": "Acessório", "cinto": "Cinto", "arma": "Arma", "mao_esquerda": "Mão esquerda"}
+## Lugares do corpo (Registro "slots": o criador pode pôr slots dele). Cada
+## slot aceita tipos de peça ("aceita"); dois anéis usam os slots anel_1 e anel_2.
+const SLOTS_PADRAO := [
+	{"id": "cabeca", "nome": "Cabeça", "aceita": ["cabeca"], "ordem": 1},
+	{"id": "ombros", "nome": "Ombros", "aceita": ["ombros"], "ordem": 2},
+	{"id": "corpo", "nome": "Torso", "aceita": ["corpo"], "ordem": 3},
+	{"id": "capa", "nome": "Capa", "aceita": ["capa"], "ordem": 4},
+	{"id": "costas", "nome": "Costas", "aceita": ["costas"], "ordem": 5},
+	{"id": "maos", "nome": "Mãos", "aceita": ["maos"], "ordem": 6},
+	{"id": "cinto", "nome": "Cintura", "aceita": ["cinto"], "ordem": 7},
+	{"id": "pernas", "nome": "Pernas", "aceita": ["pernas"], "ordem": 8},
+	{"id": "pes", "nome": "Pés", "aceita": ["pes"], "ordem": 9},
+	{"id": "amuleto", "nome": "Amuleto", "aceita": ["amuleto"], "ordem": 10},
+	{"id": "anel_1", "nome": "Anel", "aceita": ["anel"], "ordem": 11},
+	{"id": "anel_2", "nome": "Anel", "aceita": ["anel"], "ordem": 12},
+	{"id": "acessorio", "nome": "Acessório", "aceita": ["acessorio"], "ordem": 13},
+	{"id": "arma", "nome": "Arma", "aceita": ["arma"], "ordem": 14},
+	{"id": "mao_esquerda", "nome": "Mão esquerda", "aceita": ["mao_esquerda"], "ordem": 15},
+]
+## Tipos de peça (o campo "slot" do item) e o nome de cada um.
+const NOMES_TIPO_SLOT := {"cabeca": "Cabeça", "ombros": "Ombros", "corpo": "Torso", "capa": "Capa", "costas": "Costas",
+	"maos": "Mãos", "cinto": "Cintura", "pernas": "Pernas", "pes": "Pés", "amuleto": "Amuleto", "anel": "Anel",
+	"acessorio": "Acessório", "arma": "Arma", "mao_esquerda": "Mão esquerda", "sela": "Sela (bicho)"}
 const CAPACIDADE := 30
 
 
 static func item(id: String) -> Dictionary:
 	return Registro.obter("itens", id) if Registro.existe("itens", id) else {}
+
+
+## Os slots do corpo, em ordem (os do criador por cima dos padrões).
+static func slots() -> Array:
+	var l: Array = Registro.todos("slots")
+	if l.is_empty():
+		return SLOTS_PADRAO
+	l = l.duplicate()
+	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("ordem", 99)) < int(b.get("ordem", 99)))
+	return l
+
+
+static func ids_slots() -> Array:
+	return slots().map(func(s: Dictionary) -> String: return str(s["id"]))
+
+
+static func nome_slot(id: String) -> String:
+	for s: Dictionary in slots():
+		if str(s["id"]) == id:
+			return str(s.get("nome", id))
+	return str(NOMES_TIPO_SLOT.get(id, id))
+
+
+## Tipos de peça que algum slot aceita: [[tipo, nome], …] (editor de itens).
+static func tipos_slot() -> Array:
+	var r: Array = []
+	var vistos := {}
+	for s: Dictionary in slots():
+		for t: Variant in s.get("aceita", [s["id"]]):
+			if not vistos.has(str(t)):
+				vistos[str(t)] = true
+				r.append([str(t), str(NOMES_TIPO_SLOT.get(str(t), s.get("nome", t)))])
+	r.append(["sela", NOMES_TIPO_SLOT["sela"]])
+	return r
 
 
 static func lista(f: Dictionary) -> Array:
@@ -83,6 +137,68 @@ static func tirar(f: Dictionary, id: String, qtd := 1) -> bool:
 	return true
 
 
+## Campos de uma unidade que não empilha (durabilidade, gemas encaixadas).
+const CAMPOS_PECA := ["dur", "encaixes"]
+
+
+## Põe uma entrada {id, qtd, dur?, encaixes?}; devolve quantos não couberam.
+## Peça com estado próprio entra sozinha, sem misturar com as outras.
+static func dar_entrada(f: Dictionary, e: Dictionary) -> int:
+	var id := str(e.get("id", ""))
+	var qtd := int(e.get("qtd", 1))
+	var extras := {}
+	for k: String in CAMPOS_PECA:
+		if e.has(k):
+			extras[k] = e[k]
+	if extras.is_empty():
+		return dar(f, id, qtd)
+	var l := lista(f)
+	if item(id).is_empty() or l.size() >= capacidade(f):
+		return qtd
+	var n := {"id": id, "qtd": 1}
+	n.merge(extras.duplicate(true))
+	l.append(n)
+	if bool(f.get("jogador", false)):
+		Barramento.emitir("item_ganho", {"alvo": str(f.get("id", "")), "item": id, "qtd": 1})
+	return qtd - 1
+
+
+## Tira uma unidade de `id` (a do índice, se dado) e devolve o estado dela.
+static func _tirar_unidade(f: Dictionary, id: String, indice := -1) -> Dictionary:
+	var l := lista(f)
+	var i := indice
+	if i < 0 or i >= l.size() or str(l[i]["id"]) != id:
+		i = -1
+		for j in range(l.size() - 1, -1, -1):
+			if str(l[j]["id"]) == id:
+				i = j
+				break
+	if i < 0:
+		return {"falhou": true}
+	var e: Dictionary = l[i]
+	var extras := {}
+	for k: String in CAMPOS_PECA:
+		if e.has(k):
+			extras[k] = e[k]
+	e["qtd"] = int(e.get("qtd", 1)) - 1
+	if int(e["qtd"]) <= 0:
+		l.remove_at(i)
+	return extras
+
+
+## A peça vestida num slot como entrada de inventário (com o estado dela).
+static func entrada_equipada(f: Dictionary, slot: String) -> Dictionary:
+	var eq: Dictionary = f.get("equip", {})
+	if not eq.has(slot):
+		return {}
+	var e := {"id": str(eq[slot]), "qtd": 1}
+	var est: Dictionary = (f.get("equip_estado", {}) as Dictionary).get(slot, {})
+	for k: String in CAMPOS_PECA:
+		if est.has(k) and not (k == "encaixes" and (est[k] as Array).is_empty()):
+			e[k] = est[k]
+	return e
+
+
 static func ouro(f: Dictionary) -> int:
 	return int(f.get("ouro", 0))
 
@@ -96,59 +212,118 @@ static func mudar_ouro(f: Dictionary, quanto: int) -> bool:
 
 # ---------------------------------------------------------------- equipar
 
-static func equipar(p: Pessoa, id: String) -> String:
+## Veste a peça (a do índice do inventário, se dado). "" = deu certo.
+static func equipar(p: Pessoa, id: String, slot_pref := "", indice := -1) -> String:
 	var d := item(id)
-	var slot := str(d.get("slot", ""))
-	if slot == "":
+	if str(d.get("slot", "")) == "":
 		return "Isso não se veste."
-	if slot == "sela" and not p.eh_bicho():
-		return "A sela vai num bicho de montaria."
+	var motivo := Equipamento.compativel(p, d)
+	if motivo != "":
+		return motivo
+	if bool(d.get("cosmetico", false)):
+		return vestir_aparencia(p, id, slot_pref, indice)
 	if quantos(p.ficha, id) <= 0:
 		return "Não tem esse item."
+	var slot := Equipamento.slot_para(p.ficha, d, slot_pref)
+	if slot == "":
+		return "Não há lugar para isso no corpo."
 	var eq: Dictionary = p.ficha.get("equip", {})
 	if eq.has(slot):
-		desequipar(p, slot)
-	tirar(p.ficha, id, 1)
+		_desequipar(p, slot)
+	var extras := _tirar_unidade(p.ficha, id, indice)
+	if extras.has("falhou"):
+		return "Não tem esse item."
+	if not extras.has("dur") and Equipamento.dur_max(d) > 0.0:
+		extras["dur"] = Equipamento.dur_max(d)
 	eq[slot] = id
 	p.ficha["equip"] = eq
+	var est: Dictionary = p.ficha.get("equip_estado", {})
+	est[slot] = extras
+	p.ficha["equip_estado"] = est
 	aplicar(p)
 	return ""
 
 
 static func desequipar(p: Pessoa, slot: String) -> void:
-	var eq: Dictionary = p.ficha.get("equip", {})
-	if not eq.has(slot):
-		return
-	var id := str(eq[slot])
-	eq.erase(slot)
-	p.ficha["equip"] = eq
-	dar(p.ficha, id, 1)
+	_desequipar(p, slot)
 	aplicar(p)
 
 
-## Refaz os efeitos dos equipamentos (atributos, Marca, arma na mão).
-static func aplicar(p: Pessoa) -> void:
-	for slot: String in SLOTS:
-		p.atributos.tirar_mod("equip:" + slot)
+static func _desequipar(p: Pessoa, slot: String) -> void:
 	var eq: Dictionary = p.ficha.get("equip", {})
-	for slot2: String in eq:
-		var d := item(str(eq[slot2]))
-		var at: Dictionary = d.get("atributos", {})
-		for k: String in at:
-			p.atributos.por_mod("equip:" + slot2, k, "somar", float(at[k]))
-		var marca := str(d.get("marca", ""))
-		if marca != "" and p.marcas and Registro.existe("magias", marca) and not p.marcas.tem_fonte("item:" + marca):
-			var md := Registro.obter("magias", marca)
-			for pc: Dictionary in md.get("pecas", []):
-				if str(pc.get("tipo", "")) == "marcar":
-					var pc2 := pc.duplicate(true)
-					pc2["duracao"] = 0.0
-					var m := p.marcas.adicionar(md, pc2, p)
-					if not m.is_empty():
-						m["fonte_item"] = "item:" + marca
-	# Marcas de itens que saíram somem
+	if not eq.has(slot):
+		return
+	var e := entrada_equipada(p.ficha, slot)
+	eq.erase(slot)
+	p.ficha["equip"] = eq
+	var est: Dictionary = p.ficha.get("equip_estado", {})
+	est.erase(slot)
+	p.ficha["equip_estado"] = est
+	if dar_entrada(p.ficha, e) > 0 and p.mundo:
+		ItemNoChao.criar(p.global_position + p.frente() * 0.6, {"itens": [e], "ouro": 0}, p.mundo)
+
+
+## Aparência (roupa cosmética ou qualquer peça "por cima"): muda só o visual
+## daquele lugar; não soma nada; tirar devolve ao inventário. Regra: a camada
+## de aparência fica por cima da peça de verdade do mesmo slot.
+static func vestir_aparencia(p: Pessoa, id: String, slot_pref := "", indice := -1) -> String:
+	var d := item(id)
+	var slot := Equipamento.slot_para({"equip": p.ficha.get("aparencia_equip", {})}, d, slot_pref)
+	if slot == "" or slot == "arma":
+		return "Isso não serve como aparência."
+	var ap: Dictionary = p.ficha.get("aparencia_equip", {})
+	if ap.has(slot):
+		tirar_aparencia(p, slot)
+	var extras := _tirar_unidade(p.ficha, id, indice)
+	if extras.has("falhou"):
+		return "Não tem esse item."
+	ap[slot] = id
+	p.ficha["aparencia_equip"] = ap
+	_visual(p)
+	return ""
+
+
+static func tirar_aparencia(p: Pessoa, slot: String) -> void:
+	var ap: Dictionary = p.ficha.get("aparencia_equip", {})
+	if not ap.has(slot):
+		return
+	var id := str(ap[slot])
+	ap.erase(slot)
+	p.ficha["aparencia_equip"] = ap
+	dar(p.ficha, id, 1)
+	_visual(p)
+
+
+## Esconde (ou mostra) o que está vestido num slot, sem tirar.
+static func alternar_esconder(p: Pessoa, slot: String) -> void:
+	var l: Array = p.ficha.get("esconder", [])
+	if l.has(slot):
+		l.erase(slot)
+	else:
+		l.append(slot)
+	p.ficha["esconder"] = l
+	_visual(p)
+
+
+## Refaz os efeitos dos equipamentos: atributos, defesas, peso e mobilidade,
+## Marcas de peças e de conjuntos, e o que aparece no corpo.
+static func aplicar(p: Pessoa) -> void:
+	p.atributos.tirar_mod("equip", "", false)
+	p.atributos.tirar_mod("equip_x", "", false)
+	p.atributos.tirar_mod("equip_peso", "", false)
+	for slot: String in ids_slots():
+		p.atributos.tirar_mod("equip:" + slot, "", false)
+	var r := Equipamento.resumo(p.ficha, {}, float(p.atributos.base.get("forca", 10.0)))
+	for k: String in (r["atributos"] as Dictionary):
+		p.atributos.por_mod("equip", k, "somar", float(r["atributos"][k]))
+	for k2: String in (r["mult"] as Dictionary):
+		p.atributos.por_mod("equip_x", k2, "multiplicar", float(r["mult"][k2]))
+	if float(r["mobilidade"]) < 1.0:
+		p.atributos.por_mod("equip_peso", "velocidade", "multiplicar", float(r["mobilidade"]))
+	p.atributos._mudou()
+	p.set_meta("equip_calc", r)
 	if p.marcas:
-		p.marcas.tirar_de_itens(eq.values().map(func(x: Variant) -> String: return "item:" + str(item(str(x)).get("marca", ""))))
+		p.marcas.sincronizar_fontes(["item:", "conjunto:"], r["marcas"])
 	_visual(p)
 
 
@@ -158,24 +333,9 @@ static func arma(p: Pessoa) -> Dictionary:
 
 
 static func _visual(p: Pessoa) -> void:
-	if p.corpo == null:
+	if p.corpo == null or not is_instance_valid(p.corpo):
 		return
-	if p.corpo.has_meta("arma_no"):
-		var velho: Variant = p.corpo.get_meta("arma_no")
-		if velho is Node and is_instance_valid(velho):
-			(velho as Node).queue_free()
-		p.corpo.remove_meta("arma_no")
-	var a := arma(p)
-	if a.is_empty():
-		return
-	var mi := MeshInstance3D.new()
-	mi.mesh = FormaItem.malha(a)
-	FormaPeca.materiais()
-	mi.material_override = FormaPeca.mat_normal
-	mi.rotation_degrees = Vector3(90, 0, 0)
-	mi.position = Vector3(0, 0.06, 0.02)
-	p.corpo.anexar("hand_r", mi)
-	p.corpo.set_meta("arma_no", mi)
+	VisualEquipamento.refazer(p)
 
 
 # ---------------------------------------------------------------- usar

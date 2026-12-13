@@ -1,0 +1,29 @@
+{
+ "lista": [
+  {
+   "id": "atravessar_barreiras",
+   "nome": "Atravessar barreiras",
+   "esfera": "espaco",
+   "tipo": "funcao",
+   "descricao": "Poder do Manto do Vazio: por alguns segundos passa por barreiras elegíveis.",
+   "raridade": "rara",
+   "escala": "pessoal",
+   "aprender": "item",
+   "inicial": false,
+   "custo": 10,
+   "recarga": 30,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "efeito",
+     "alvo": "si",
+     "estado": "atravessar",
+     "duracao": 6,
+     "visual": "vazio",
+     "cor2": "9A7AFF"
+    }
+   ],
+   "fonte": "ITENS 04: Manto do Vazio"
+  }
+ ]
+}

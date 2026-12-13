@@ -246,12 +246,14 @@ func _explicar(a: String) -> String:
 
 func _olhar_perigo() -> void:
 	perigo = null
-	var melhor := RAIO_PERIGO
+	var melhor := RAIO_PERIGO * 1.6
 	for n: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
 		var o := n as Pessoa
 		if o == pessoa or not o.viva() or o.estado == "caido":
 			continue
 		var d := o.global_position.distance_to(pessoa.global_position)
+		if d > RAIO_PERIGO * Equipamento.fator_notado(o):
+			continue
 		if d < melhor and Relacoes.hostil(pessoa, o) and not vai_lutar(o):
 			melhor = d
 			perigo = o

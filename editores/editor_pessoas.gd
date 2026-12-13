@@ -73,7 +73,8 @@ func _montar() -> void:
 		"profissoes":
 			_montar_simples("profissoes", [["nome", "Nome", "texto"], ["acao", "O que faz no turno (trabalhar, patrulhar, treinar)", "texto"],
 				["estacoes", "Onde trabalha (funções das peças, separadas por vírgula)", "lista"], ["horario", "Horário (de, até)", "faixa"],
-				["perfil_fala", "Voz nas falas (Adulto, Soldado, Comerciante)", "texto"], ["luta", "Encara briga", "bool"]])
+				["perfil_fala", "Voz nas falas (Adulto, Soldado, Comerciante)", "texto"], ["luta", "Encara briga", "bool"],
+				["equipamento", "O que costuma vestir (ids de itens com chance, ex.: elmo_ferro:0.8)", "lista"]])
 		"bichos":
 			var eb := EditorBichos.new()
 			_secao_box.add_child(eb)
@@ -462,10 +463,12 @@ func _aba_equipamentos(abas: TabContainer, f: Dictionary) -> void:
 	var v := _aba(abas, "Equipamentos")
 	_rotulo(v, "O que a pessoa veste e carrega (os itens vêm do editor de itens)")
 	var eq: Dictionary = f.get("equip", {})
-	for slot: String in Inventario.SLOTS:
+	for sd: Dictionary in Inventario.slots():
+		var slot := str(sd["id"])
+		var aceita: Array = sd.get("aceita", [slot])
 		var h := HBoxContainer.new()
 		var l := Label.new()
-		l.text = str(Inventario.NOMES_SLOT.get(slot, slot))
+		l.text = str(sd.get("nome", slot))
 		l.custom_minimum_size = Vector2(120, 0)
 		h.add_child(l)
 		var op := OptionButton.new()
@@ -474,7 +477,7 @@ func _aba_equipamentos(abas: TabContainer, f: Dictionary) -> void:
 		op.set_item_metadata(0, "")
 		var sel := 0
 		for it: Dictionary in Registro.todos("itens"):
-			if str(it.get("slot", "")) == slot or (slot == "arma" and str(it.get("tipo", "")) == "arma" and str(it.get("slot", "")) == ""):
+			if aceita.has(str(it.get("slot", ""))) or (slot == "arma" and str(it.get("tipo", "")) == "arma" and str(it.get("slot", "")) == ""):
 				op.add_item(str(it.get("nome", it["id"])))
 				op.set_item_metadata(op.item_count - 1, str(it["id"]))
 				if str(eq.get(slot, "")) == str(it["id"]):

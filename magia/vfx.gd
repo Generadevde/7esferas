@@ -243,3 +243,46 @@ static func impacto(nome: String, pos: Vector3, dir: Vector3) -> void:
 			pass
 		_:
 			faiscas(pos, -dir, Color(1, 1, 1), 8, 0.7)
+
+
+## Imagem residual: uma cópia translúcida da pose de agora, que fica onde a
+## pessoa estava e some devagar (Botas de Cronávia).
+static func imagem_residual(p: Node3D, cor := Color(0.55, 0.75, 1.0, 0.5), dur := 1.4) -> Node3D:
+	if not (p is Pessoa) or not ((p as Pessoa).corpo is Corpo):
+		return null
+	var c := (p as Pessoa).corpo as Corpo
+	if c.esqueleto == null:
+		return null
+	var copia := c.esqueleto.duplicate() as Skeleton3D
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = cor
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.disable_receive_shadows = true
+	for n: Node in copia.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.layers = 1
+	var raiz := Node3D.new()
+	raiz.name = "ImagemResidual"
+	_raiz().add_child(raiz)
+	raiz.global_transform = c.esqueleto.global_transform
+	raiz.add_child(copia)
+	copia.transform = Transform3D.IDENTITY
+	p.set_meta("imagem_residual_no", raiz)
+	var tw := raiz.create_tween()
+	tw.tween_property(m, "albedo_color:a", 0.0, dur).set_ease(Tween.EASE_IN)
+	tw.tween_callback(raiz.queue_free)
+	return raiz
+
+
+## A imagem residual leva o golpe e se desfaz em faíscas.
+static func quebrar_imagem(p: Node3D) -> void:
+	var n: Variant = p.get_meta("imagem_residual_no") if p.has_meta("imagem_residual_no") else null
+	var pos := p.global_position + Vector3(0, 1.0, 0)
+	if n is Node3D and is_instance_valid(n):
+		pos = (n as Node3D).global_position + Vector3(0, 1.0, 0)
+		(n as Node3D).queue_free()
+	faiscas(pos, Vector3.UP, Color(0.6, 0.8, 1.0), 22, 0.8)

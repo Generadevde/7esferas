@@ -1,0 +1,104 @@
+{
+ "lista": [
+  {
+   "id": "dragao",
+   "nome": "Conjunto do Dragão",
+   "criterio": {
+    "campo": "conjunto",
+    "valor": "dragao"
+   },
+   "total": 5,
+   "niveis": [
+    {
+     "pecas": 2,
+     "defesas": {
+      "fogo": 10
+     }
+    },
+    {
+     "pecas": 3,
+     "atributos": {
+      "resistencia": 3
+     }
+    },
+    {
+     "pecas": 5,
+     "marca": "marca_do_dragao"
+    }
+   ]
+  },
+  {
+   "id": "conjunto_tecido",
+   "nome": "Conjunto de tecido",
+   "criterio": {
+    "campo": "material",
+    "valor": "tecido"
+   },
+   "total": 8,
+   "niveis": [
+    {
+     "pecas": 4,
+     "atributos": {
+      "agilidade": 2
+     }
+    },
+    {
+     "pecas": 7,
+     "clima": {
+      "frio": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "conjunto_couro",
+   "nome": "Conjunto de couro",
+   "criterio": {
+    "campo": "material",
+    "valor": "couro"
+   },
+   "total": 8,
+   "niveis": [
+    {
+     "pecas": 4,
+     "atributos": {
+      "agilidade": 1,
+      "defesa": 2
+     }
+    },
+    {
+     "pecas": 7,
+     "defesas": {
+      "perfura": 10,
+      "corte": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "conjunto_ferro",
+   "nome": "Conjunto de ferro",
+   "criterio": {
+    "campo": "material",
+    "valor": "ferro"
+   },
+   "total": 8,
+   "niveis": [
+    {
+     "pecas": 4,
+     "atributos": {
+      "defesa": 4
+     }
+    },
+    {
+     "pecas": 7,
+     "defesas": {
+      "corte": 10,
+      "impacto": 10
+     },
+     "impacto": 20
+    }
+   ]
+  }
+ ]
+}

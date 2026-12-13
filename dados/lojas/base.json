@@ -26,6 +26,18 @@
 				[
 					"bastao",
 					2
+				],
+				[
+					"elmo_ferro",
+					1
+				],
+				[
+					"peitoral_ferro",
+					1
+				],
+				[
+					"escudo_ferro",
+					1
 				]
 			],
 			"caixa": 220,
@@ -36,10 +48,13 @@
 			"compra": [
 				"recurso",
 				"arma",
-				"ferramenta"
+				"ferramenta",
+				"armadura"
 			],
 			"revenda": 0.45,
-			"servicos": []
+			"servicos": [
+				"consertar"
+			]
 		},
 		{
 			"id": "armeiro",
@@ -61,6 +76,34 @@
 				[
 					"bastao",
 					2
+				],
+				[
+					"elmo_ferro",
+					1
+				],
+				[
+					"peitoral_ferro",
+					1
+				],
+				[
+					"grevas_ferro",
+					1
+				],
+				[
+					"manoplas_ferro",
+					1
+				],
+				[
+					"botas_ferro",
+					1
+				],
+				[
+					"ombreiras_ferro",
+					1
+				],
+				[
+					"escudo_ferro",
+					1
 				]
 			],
 			"caixa": 260,
@@ -73,7 +116,9 @@
 				"armadura"
 			],
 			"revenda": 0.45,
-			"servicos": []
+			"servicos": [
+				"consertar"
+			]
 		},
 		{
 			"id": "alfaiate",
@@ -101,6 +146,34 @@
 				[
 					"bastao",
 					2
+				],
+				[
+					"tunica_tecido",
+					2
+				],
+				[
+					"calcas_tecido",
+					2
+				],
+				[
+					"capa_tecido",
+					1
+				],
+				[
+					"capuz_tecido",
+					1
+				],
+				[
+					"calcas_couro",
+					1
+				],
+				[
+					"botas_couro",
+					1
+				],
+				[
+					"capa_couro",
+					1
 				]
 			],
 			"caixa": 120,
@@ -114,7 +187,9 @@
 				"roupa"
 			],
 			"revenda": 0.45,
-			"servicos": []
+			"servicos": [
+				"consertar"
+			]
 		},
 		{
 			"id": "alquimista",
@@ -367,6 +442,38 @@
 				[
 					"ouro_pepita",
 					3
+				],
+				[
+					"rubi",
+					2
+				],
+				[
+					"safira",
+					2
+				],
+				[
+					"topazio",
+					2
+				],
+				[
+					"esmeralda",
+					1
+				],
+				[
+					"ametista",
+					1
+				],
+				[
+					"runa_protecao",
+					2
+				],
+				[
+					"runa_firmeza",
+					1
+				],
+				[
+					"runa_vento",
+					1
 				]
 			],
 			"caixa": 400,
@@ -376,7 +483,9 @@
 			],
 			"compra": [
 				"acessorio",
-				"recurso"
+				"recurso",
+				"gema",
+				"runa"
 			],
 			"revenda": 0.45,
 			"servicos": []

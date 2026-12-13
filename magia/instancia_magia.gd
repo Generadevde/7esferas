@@ -385,7 +385,7 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 				return true
 		return false
 	var info := {"de": dono if is_instance_valid(dono) else null, "dano": d, "dir": dir, "empurrao": empurrao, "tipo": "magia", "efeito": "nenhum",
-		"forte": d > 18.0, "magia": true, "ponto": ponto, "leve": leve}
+		"forte": d > 18.0, "magia": true, "ponto": ponto, "leve": leve, "tipo_dano": Equipamento.tipo_da_magia(p, str(def.get("esfera", "")))}
 	var r: Dictionary = a.call("receber_golpe", info)
 	if a is Pessoa and (a as Pessoa).marcas:
 		var absorve := (a as Pessoa).marcas.especial("absorver_energia")

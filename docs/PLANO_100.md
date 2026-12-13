@@ -35,17 +35,27 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 A ordem segue a dependência: equipamento e loot primeiro (combate, replay e
 jogabilidade dependem deles); jogabilidade por último, porque é a soma.
 
+## Correção pedida no meio (13/12): gente perto do jogador por peso, sem teto
+
+Feita logo depois das Armaduras (vem antes do Loot). O código estava abaixo
+das regras dele (REGRAS, "Gente e desempenho"): teto de 64 pessoas com corpo
+e povoados de 7, 17 e 32 moradores.
+- [ ] Orçamento por peso de processamento: cada pessoa ou bicho tem um peso; o jogo mede o tempo de quadro e põe corpos enquanto o PC aguenta; tira os mais longe quando pesa. Sem teto fixo.
+- [ ] Quem está longe pensa com menos frequência (decisões espalhadas no tempo).
+- [ ] Povoados do tamanho das regras: vila com uns 50 e capital com uns 500 moradores.
+- [ ] Mundo novo nasce com povoados por reino (quantos: perguntado a ele).
+
 ## O que falta em cada parte (lista de trabalho)
 
-### 1. Armaduras (ITENS 04)
-- [ ] Aparece no corpo: cabeça, torso, pernas, pés, mãos, ombros, capa, cintura, escudo; jogador e NPC.
-- [ ] Slots que faltam: ombros, pernas, anéis, amuletos (além dos atuais).
-- [ ] Defesa por tipo de dano (corte, impacto, perfura, fogo, gelo, raio, espacial…), absorção, peso que tira mobilidade, durabilidade.
-- [ ] Conjuntos: bônus por quantidade de peças; Marca do conjunto completo (Armadura do Dragão), idempotente.
-- [ ] Encaixes de gemas/runas com regras de acúmulo.
-- [ ] Exemplos funcionais: Manto do Vazio, Botas de Cronávia, Armadura do Dragão.
-- [ ] Comparação ao trocar (resultado líquido, sem esconder penalidades).
-- [ ] Conjuntos de exemplo por material (tecido, couro, ferro) em todos os slots.
+### 1. Armaduras (ITENS 04) — feito em 13/12
+- [x] Aparece no corpo: cabeça, torso, pernas, pés, mãos, ombros, capa, cintura, escudo, amuleto, anéis; jogador e NPC (peças nos ossos, medidas no próprio corpo; roupa tingida; capa pendurada).
+- [x] Slots: ombros, capa, amuleto, dois anéis, e lugares do criador (Registro "slots").
+- [x] Defesa por tipo de dano, absorção, impacto, clima, peso e mobilidade, barulho, durabilidade com conserto (forja, bancada, ferreiro), compatibilidade com espécie.
+- [x] Conjuntos (peças, material, etiqueta, esfera) com níveis; Marca do conjunto completo, idempotente e preservando outras fontes.
+- [x] Encaixes de gemas e runas com as 6 regras de acúmulo.
+- [x] Exemplos: Manto do Vazio (atravessa barreiras; as paredes de magia agora seguram gente), Botas de Cronávia (imagem residual), Armadura do Dragão (conjunto de 5).
+- [x] Comparação ao trocar e ao tirar, com penalidades em vermelho.
+- [x] Conjuntos de exemplo de tecido, couro e ferro em todos os lugares, com receitas; roupa cosmética por cima e esconder.
 
 ### 2. Loot (ITENS 06)
 - [ ] Raridade em todo item (comum → lendário) com cor, som e brilho.
@@ -106,6 +116,7 @@ jogabilidade dependem deles); jogabilidade por último, porque é a soma.
 ### 12. Reinos
 - [ ] Diplomacia (alianças, tratados, tributo, embaixadas) e entre facções.
 - [ ] Caravanas entre cidades; moedas próprias (opcionais).
+- [ ] Guerra com batalha de verdade: quando a guerra entre reinos passa perto do jogador, os exércitos aparecem e lutam (hoje a guerra é só conta). Pedido de 13/12.
 
 ### 13. Marcas
 - [ ] Duas condições numa Marca; acúmulo por tipo de dano; refletir dano exato; gatilho de cura; gatilho de aliado em perigo.
@@ -116,6 +127,7 @@ jogabilidade dependem deles); jogabilidade por último, porque é a soma.
 
 ### 15. Mapa
 - [ ] Navegação (malha) que se atualiza com construções.
+- [ ] Mundo novo já nasce com povoados por reino (cidade, vilas, aldeias com moradores); hoje só aparecem com "Gerar vila" no editor. Quantos por reino: perguntado a ele em 13/12.
 - [ ] Nomes de lugares pelo gerador (das culturas); ponte por linha; mais materiais de chão.
 
 ### 16. Editores
@@ -134,3 +146,9 @@ jogabilidade dependem deles); jogabilidade por último, porque é a soma.
 ## Registro do andamento
 
 (cada parte terminada ganha uma linha aqui, com o commit e os testes)
+
+- 13/12 — Armaduras: pessoas/equipamento.gd (regras), visual_equipamento.gd +
+  malha_equip.gd + capa_pendurada.gd (no corpo), dados de 37 peças novas,
+  4 conjuntos, 8 gemas/runas; editor de itens com Proteção, Encaixe,
+  Conjuntos e Lugares do corpo; inventário com comparação. Testes:
+  teste_armaduras (12). Fotos: roteiro armaduras.

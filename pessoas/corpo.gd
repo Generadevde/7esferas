@@ -61,6 +61,9 @@ func _montar() -> void:
 	var base: Node3D = (load(base_arq) as PackedScene).instantiate()
 	add_child(base)
 	esqueleto = base.find_child("Skeleton3D", true, false) as Skeleton3D
+	for mb in esqueleto.get_children():
+		if mb is MeshInstance3D:
+			mb.set_meta("regiao", "corpo")
 	# cabeça do corpo base (o resto do corpo fica por baixo da roupa)
 	if not _cabecas.has(sexo):
 		var lista: Array = []
@@ -77,18 +80,19 @@ func _montar() -> void:
 		mi_n.mesh = par[0]
 		mi_n.skin = par[1]
 		mi_n.layers = CAMADA_CABECA
+		mi_n.set_meta("regiao", "pele")
 		esqueleto.add_child(mi_n)
 		mi_n.skeleton = NodePath("..")
 	var partes: Array = aparencia.get("partes", ["Arms", "Legs", "Feet"])
 	for p: Variant in partes:
-		_por_peca(Q + "trajes/%s_%s_%s.gltf" % [sexo, traje, str(p)], str(p).begins_with("Head"))
+		_por_peca(Q + "trajes/%s_%s_%s.gltf" % [sexo, traje, str(p)], str(p).begins_with("Head"), Color(-1, 0, 0), regiao_da_peca(str(p)))
 	var cor_cabelo := Color(str(aparencia.get("cor_cabelo", "3a281c")))
 	var cabelo := str(aparencia.get("cabelo", ""))
 	if cabelo != "":
-		_por_peca(Q + "cabelos/%s.gltf" % cabelo, true, cor_cabelo)
+		_por_peca(Q + "cabelos/%s.gltf" % cabelo, true, cor_cabelo, "cabelo")
 	var sob := str(aparencia.get("sobrancelha", "Eyebrows_Female" if sexo == "Female" else "Eyebrows_Regular"))
 	if sob != "":
-		_por_peca(Q + "cabelos/%s.gltf" % sob, true, cor_cabelo)
+		_por_peca(Q + "cabelos/%s.gltf" % sob, true, cor_cabelo, "sobrancelha")
 	for mi in esqueleto.get_children():
 		if mi is MeshInstance3D:
 			(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -103,25 +107,63 @@ func _montar() -> void:
 	tocar("parado", 0.0)
 
 
-func _por_peca(arq: String, cabeca: bool, tinta := Color(-1, 0, 0)) -> void:
+## Região do corpo de cada peça de traje (o equipamento tinge, esconde e mede por ela).
+static func regiao_da_peca(p: String) -> String:
+	if p.begins_with("Arms"):
+		return "bracos"
+	if p.begins_with("Legs"):
+		return "pernas"
+	if p.begins_with("Feet"):
+		return "pes"
+	if p.begins_with("Head"):
+		return "capuz"
+	if p.begins_with("Acc_Pauldron"):
+		return "ombreira"
+	return "outro"
+
+
+## Põe as malhas de um gltf no esqueleto; devolve as malhas postas.
+func _por_peca(arq: String, cabeca: bool, tinta := Color(-1, 0, 0), regiao := "") -> Array:
+	var postas: Array = []
 	if not ResourceLoader.exists(arq):
-		return
+		return postas
 	var inst: Node = (load(arq) as PackedScene).instantiate()
 	var s2 := inst.find_child("Skeleton3D", true, false) as Skeleton3D
 	if s2 == null:
 		inst.free()
-		return
+		return postas
 	for ch in s2.get_children():
 		if ch is MeshInstance3D:
 			s2.remove_child(ch)
 			ch.owner = null
 			esqueleto.add_child(ch)
 			(ch as MeshInstance3D).skeleton = NodePath("..")
+			if regiao != "":
+				ch.set_meta("regiao", regiao)
 			if cabeca:
 				(ch as MeshInstance3D).layers = CAMADA_CABECA
 			if tinta.r >= 0.0:
 				_tingir(ch as MeshInstance3D, tinta)
+			postas.append(ch)
 	inst.free()
+	return postas
+
+
+## Malhas de uma região (corpo, bracos, pernas, pes, capuz, ombreira, cabelo, pele…).
+func malhas_da_regiao(regiao: String) -> Array:
+	var r: Array = []
+	if esqueleto == null:
+		return r
+	for ch in esqueleto.get_children():
+		if ch is MeshInstance3D and str(ch.get_meta("regiao", "")) == regiao:
+			r.append(ch)
+	return r
+
+
+## Posição de descanso de um osso (no espaço do esqueleto).
+func repouso(osso: String) -> Transform3D:
+	var i := esqueleto.find_bone(osso)
+	return esqueleto.get_bone_global_rest(i) if i >= 0 else Transform3D()
 
 
 ## Pinta uma peça (cabelo, roupa) multiplicando a cor do material.
