@@ -1614,7 +1614,7 @@
 		{
 			"id": "serpente_das_brumas",
 			"nome": "Serpente das brumas",
-			"tipo": "quadrupede",
+			"tipo": "serpente",
 			"bicho": true,
 			"comum": false,
 			"forma": {
@@ -2104,7 +2104,7 @@
 		{
 			"id": "peixe_dimensional",
 			"nome": "Peixe dimensional",
-			"tipo": "quadrupede",
+			"tipo": "peixe",
 			"bicho": true,
 			"comum": false,
 			"forma": {

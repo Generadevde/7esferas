@@ -23,6 +23,10 @@ var _t_acao := 0.0
 var _t_pasto := 0.0
 var _min_antes := -1.0
 var _rng := RandomNumberGenerator.new()
+var _agua := Vector3.INF          # beira de água conhecida (para beber)
+var _t_agua := 0.0
+## Sede abaixo disto: vai beber (bicho de água não precisa).
+const SEDE_BEBER := 35.0
 
 
 func _init(b: Bicho) -> void:
@@ -166,11 +170,31 @@ func _decidir() -> void:
 				if dono and dono.viva():
 					_mudar("seguir_dono", "segue o dono")
 					destino = dono.global_position
+					# bicho de guarda avisa quando alguém hostil chega perto do dono
+					var visto := TreinoBicho.vigiar(bicho, dono)
+					if visto and Time.get_ticks_msec() - int(bicho.get_meta("alertou_em", -99999)) > 15000:
+						bicho.set_meta("alertou_em", Time.get_ticks_msec())
+						bicho.corpo.tocar("rugir", 0.1, 1.0, true)
+						Barramento.emitir("bicho_alerta", {"alvo": str(bicho.ficha.get("id", "")), "quem": Relacoes._id_de(visto), "dono": dn, "posicao": bicho.global_position})
 					return
 			"esperar":
 				_mudar("esperar", "espera")
 				return
-	# 3. território: quem chega perto vira inimigo
+	# 3. sede: vai até a beira da água e bebe (bicho de água bebe nadando)
+	var aquatico := bool(c("nada", false)) or str(bicho.especie.get("tipo", "")) == "peixe"
+	if aquatico:
+		bicho.beber(100.0)
+	elif acao == "beber" or float(bicho.ficha.get("sede", 100.0)) < SEDE_BEBER:
+		if acao == "beber" and float(bicho.ficha.get("sede", 100.0)) >= 98.0:
+			_mudar("vagar", "bebeu")
+			destino = pos
+		else:
+			var ag := achar_agua(pos)
+			if ag != Vector3.INF:
+				destino = ag
+				_mudar("beber", "sede %.0f" % float(bicho.ficha.get("sede", 100.0)))
+				return
+	# 4. território: quem chega perto vira inimigo
 	var terr := float(c("territorio", 0.0))
 	if terr > 0.0:
 		var hs: Array = bicho.ficha.get("hostis", [])
@@ -187,7 +211,7 @@ func _decidir() -> void:
 			elif d2 > terr * 2.5 and hs.has(id2) and o2 != bicho.ultimo_agressor:
 				hs.erase(id2)
 		bicho.ficha["hostis"] = hs
-	# 4. caçar
+	# 5. caçar
 	var presas: Array = c("presas", [])
 	var hora_caca := noturno == noite or fome < 30.0
 	if presa and (not is_instance_valid(presa) or not presa.viva()):
@@ -231,7 +255,7 @@ func _decidir() -> void:
 			return
 	if presa:
 		return
-	# 5. dormir
+	# 6. dormir
 	if noite and not noturno:
 		if pos.distance_to(lar) > raio_lar * 0.6 and acao != "dormir":
 			_mudar("voltar", "vai dormir")
@@ -239,12 +263,12 @@ func _decidir() -> void:
 		else:
 			_mudar("dormir", "noite")
 		return
-	# 6. bando: fica perto de quem lidera
+	# 7. bando: fica perto de quem lidera
 	if lider and is_instance_valid(lider) and lider.viva() and lider.global_position.distance_to(pos) > RAIO_BANDO:
 		_mudar("bando", "volta para o bando")
 		destino = lider.global_position + Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-3, 3))
 		return
-	# 7. pastar ou vagar
+	# 8. pastar ou vagar
 	if acao in ["pastar", "vagar", "esperar_um_pouco"] and _t_acao < _rng.randf_range(6.0, 14.0):
 		return
 	if bool(c("pasta", false)) and fome < 90.0 and _rng.randf() < 0.65:
@@ -256,6 +280,9 @@ func _decidir() -> void:
 		var centro := lider.global_position if lider and is_instance_valid(lider) and lider.viva() else lar
 		var ang := _rng.randf() * TAU
 		destino = centro + Vector3(cos(ang), 0, sin(ang)) * _rng.randf_range(3.0, raio_lar if lider == null else RAIO_BANDO)
+		# bicho de água só vai para onde tem água (fora dela, procura a mais perto)
+		if aquatico:
+			destino = _destino_na_agua(centro, pos)
 		if bool(c("voa", false)) and lider == null and _rng.randf() < 0.6:
 			bicho.decolar(float(c("altura_voo", 20.0)) * _rng.randf_range(0.6, 1.2))
 			destino = lar + Vector3(cos(ang), 0, sin(ang)) * _rng.randf_range(10.0, 45.0)
@@ -380,6 +407,24 @@ func _executar(delta: float) -> void:
 			if pos.distance_to(destino) > 0.4 and _t_pasto > 2.0:
 				bicho.pose = ""
 				_ir(destino, 0.3, true)
+		"beber":
+			var na_beira := bicho.estado == "nadando"
+			var m2 := bicho.mundo
+			if m2 and not na_beira:
+				var aonde := destino - pos
+				aonde.y = 0
+				var pf := pos + (aonde.normalized() if aonde.length() > 0.1 else bicho.frente()) * 2.0
+				na_beira = m2.nivel_agua(pf.x, pf.z) - m2.altura(pf.x, pf.z) > 0.05 and aonde.length() < 4.0
+			if na_beira or _ir(destino, 1.2, false):
+				bicho.querer_dir = Vector3.ZERO
+				bicho.pose = "comer"
+				var olhar := destino - pos
+				olhar.y = 0
+				if olhar.length() > 0.1:
+					bicho.querer_olhar = olhar.normalized()
+				bicho.beber(delta * 10.0)
+			else:
+				bicho.pose = ""
 		"voltar", "bando", "vagar":
 			bicho.pose = ""
 			if bicho.voando:
@@ -411,11 +456,72 @@ func _ir(alvo: Vector3, perto: float, devagar: bool) -> bool:
 	return false
 
 
+## Água perto (até 60 m): a beira em terra, do lado de onde o bicho está.
+## Guarda o lugar por um tempo (o bicho lembra onde bebe).
+func achar_agua(pos: Vector3) -> Vector3:
+	var m := bicho.mundo
+	if m == null:
+		return Vector3.INF
+	if _agua != Vector3.INF and Time.get_ticks_msec() / 1000.0 - _t_agua < 120.0 and _agua.distance_to(pos) < 80.0:
+		return _agua
+	var melhor := Vector3.INF
+	var md := INF
+	for i in 16:
+		var dir := Vector3(cos(TAU * i / 16.0), 0, sin(TAU * i / 16.0))
+		var antes := pos
+		var antes2 := pos
+		var r := 0.0
+		while r < 60.0:
+			r += 1.5
+			var p := pos + dir * r
+			if m.nivel_agua(p.x, p.z) - m.altura(p.x, p.z) > 0.05:
+				if r < md:
+					md = r
+					# um passo antes da beira (barranco não derruba ninguém na água)
+					melhor = antes2 if r > 3.0 else antes
+				break
+			antes2 = antes
+			antes = p
+	if melhor != Vector3.INF:
+		melhor.y = m.altura(melhor.x, melhor.z)
+		_agua = melhor
+		_t_agua = Time.get_ticks_msec() / 1000.0
+	return melhor
+
+
+## Para onde nadar: um ponto com água funda perto do centro (ou o mais perto de onde está).
+func _destino_na_agua(centro: Vector3, pos: Vector3) -> Vector3:
+	var m := bicho.mundo
+	if m == null:
+		return centro
+	for i in 10:
+		var ang := _rng.randf() * TAU
+		var p := centro + Vector3(cos(ang), 0, sin(ang)) * _rng.randf_range(2.0, raio_lar)
+		if m.nivel_agua(p.x, p.z) - m.altura(p.x, p.z) > 0.6:
+			return p
+	var ag := achar_agua(pos)
+	if ag != Vector3.INF:
+		# um pouco para dentro da água
+		var dentro := ag + (ag - pos).normalized() * 3.0
+		return dentro
+	return pos
+
+
 ## Não entra em água funda (a não ser que esteja fugindo e não tenha outro jeito).
+## Bicho de água faz o contrário: não sai dela.
 func _desviar_agua(dir: Vector3) -> Vector3:
 	var m := bicho.mundo
 	if m == null or bicho.voando:
 		return dir
+	if bool(c("nada", false)) or str(bicho.especie.get("tipo", "")) == "peixe":
+		var na_agua := func(q: Vector3) -> bool: return m.nivel_agua(q.x, q.z) - m.altura(q.x, q.z) > 0.4
+		if not na_agua.call(bicho.global_position) or na_agua.call(bicho.global_position + dir * 2.0):
+			return dir
+		for ang2: float in [0.6, -0.6, 1.2, -1.2, 1.8, -1.8, PI]:
+			var d3 := dir.rotated(Vector3.UP, ang2)
+			if na_agua.call(bicho.global_position + d3 * 2.0):
+				return d3
+		return Vector3.ZERO
 	var p := bicho.global_position + dir * 2.5
 	if m.nivel_agua(p.x, p.z) - m.altura(p.x, p.z) < bicho.fundo_nado() * 0.8:
 		return dir

@@ -25,9 +25,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("camera"):
 		camera.trocar_pessoa()
-	elif e.is_action_pressed("pular"):
+	elif e.is_action_pressed("pular") and pessoa.montaria == null:
 		pessoa.pedir_pulo()
-	elif e.is_action_pressed("esquivar"):
+	elif e.is_action_pressed("esquivar") and pessoa.montaria == null:
 		pessoa.pedir_esquiva()
 	elif e.is_action_pressed("soco") or e.is_action_pressed("chute") or e.is_action_pressed("empurrao"):
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -161,6 +161,9 @@ func _physics_process(_d: float) -> void:
 		pessoa.querer_dir = Vector3.ZERO
 		pessoa.querer_correr = false
 		return
+	# montado num bicho que voa: pular sobe, esquivar desce
+	pessoa.querer_subir = pessoa.montaria != null and Input.is_action_pressed("pular")
+	pessoa.querer_descer = pessoa.montaria != null and Input.is_action_pressed("esquivar")
 	var v := Input.get_vector("esquerda", "direita", "tras", "frente")
 	var dir := camera.direita_plana() * v.x + camera.frente_plana() * v.y
 	pessoa.querer_dir = dir.limit_length(1.0)

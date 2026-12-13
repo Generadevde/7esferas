@@ -137,6 +137,10 @@ func _montar_bicho() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed
 	var tipo := str(especie.get("tipo", "quadrupede"))
+	# corpos sem pernas: serpente (segmentos que ondulam) e peixe (cauda e barbatanas)
+	if tipo in ["serpente", "peixe"]:
+		_montar_sem_pernas(tipo, rng)
+		return
 	var ave := tipo == "ave"
 	var tr := _v("tronco", [1.0, 0.5, 0.5])
 	var pe := _v("perna", [0.5, 0.1])
@@ -301,13 +305,19 @@ func _montar_bicho() -> void:
 		for s4: float in [-1.0, 1.0]:
 			var n_asa := "AsaE" if s4 > 0 else "AsaD"
 			var piv := _pivo(n_asa, tronco, Vector3(s4 * larg * 0.42, alt * 0.25, comp * 0.12))
+			# asa de verdade: mais comprida que larga, afinando para a ponta e
+			# um pouco puxada para trás; o osso da frente mais grosso
 			var ma := Malha.new()
 			var ca1 := _cor("asas", cor.to_html(false))
-			ma.caixa(Vector3(s4 * env * 0.3, 0, -comp * 0.1), Vector3(env * 0.6, 0.03, comp * 0.62), ca1, Vector2.ONE, Vector2.ONE)
+			var corda := minf(comp * 0.48, env * 0.75)
+			ma.caixa(Vector3(s4 * env * 0.28, 0, -corda * 0.3), Vector3(env * 0.56, 0.03, corda), ca1)
+			ma.caixa(Vector3(s4 * env * 0.28, 0.01, corda * 0.18), Vector3(env * 0.56, 0.06, 0.06 + corda * 0.08), ca1.darkened(0.25))
 			_por(piv, ma)
-			var ponta_asa := _pivo(n_asa + "P", piv, Vector3(s4 * env * 0.6, 0, 0))
+			var ponta_asa := _pivo(n_asa + "P", piv, Vector3(s4 * env * 0.56, 0, 0), Vector3(0, s4 * -0.25, 0))
 			var ma2 := Malha.new()
-			ma2.caixa(Vector3(s4 * env * 0.2, 0, -comp * 0.15), Vector3(env * 0.42, 0.025, comp * 0.55), ca1.darkened(0.12), Vector2(1.0, 1.0), Vector2(1.0, 1.0))
+			var corda2 := corda * 0.7
+			ma2.caixa(Vector3(s4 * env * 0.3, 0, -corda2 * 0.32), Vector3(env * 0.6, 0.025, corda2), ca1.darkened(0.12), Vector2.ONE, Vector2.ONE)
+			ma2.caixa(Vector3(s4 * env * 0.3, 0.01, corda2 * 0.16), Vector3(env * 0.6, 0.05, 0.05 + corda2 * 0.06), ca1.darkened(0.3))
 			_por(ponta_asa, ma2)
 	altura_total = h + alt * 0.5 + maxf(0.0, sin(ang) * float(pc[0])) + chh * 0.5
 	raio = clampf(minf(maxf(larg, alt) * 0.55, comprimento * 0.4), 0.08, 0.7)
@@ -325,6 +335,267 @@ func _montar_bicho() -> void:
 	anim.add_animation_library("", _libs[chave])
 	anim.play("parado")
 	_atual = "parado"
+
+
+## Serpente: cabeça, pescoço e uma corrente de segmentos que afinam até a
+## ponta da cauda. Peixe: corpo afunilado, cauda com barbatana em pé,
+## barbatana nas costas (crista) e dos lados. Os dois sem pernas.
+func _montar_sem_pernas(tipo: String, rng: RandomNumberGenerator) -> void:
+	var tr := _v("tronco", [1.0, 0.3, 0.3])
+	var comp := float(tr[0])
+	var larg := float(tr[1])
+	var alt := float(tr[2])
+	var cor := _cor("corpo", "5a7a6a")
+	var cor_b := _cor("barriga", cor.to_html(false))
+	var cor_d := _cor("detalhe", cor.darkened(0.4).to_html(false))
+	var raiz := _pivo("Raiz", self, Vector3.ZERO)
+	var cb := _v("cabeca", [0.3, 0.2, 0.2])
+	var cl2 := float(cb[0])
+	var cw := float(cb[1])
+	var chh := float(cb[2])
+	comprimento = comp
+	if tipo == "serpente":
+		var ca := _v("cauda", [comp * 0.5, larg * 0.4, 0.0])
+		var n := 7
+		var seg := comp / float(n)
+		var y := alt * 0.5
+		var tronco := _pivo("Tronco", raiz, Vector3(0, y, comp * 0.5 - seg * 0.5))
+		var pai := tronco
+		for i in n:
+			var no := tronco if i == 0 else _pivo("Seg%d" % i, pai, Vector3(0, 0, -seg))
+			var k := 1.0 - float(i) / float(n) * 0.25
+			var m := Malha.new()
+			m.caixa(Vector3(0, 0, 0), Vector3(larg * k, alt * k, seg * 1.08), cor, Vector2(1.0, 1.0), Vector2(0.94, 0.94))
+			m.caixa(Vector3(0, -alt * k * 0.42, 0), Vector3(larg * k * 0.8, alt * k * 0.16, seg * 1.04), cor_b)
+			if i % 2 == 1:
+				m.caixa(Vector3(0, alt * k * 0.5, 0), Vector3(larg * k * 0.5, 0.02, seg * 0.5), cor_d)
+			_por(no, m)
+			pai = no
+		# cauda: dois pedaços que afinam
+		var lc := float(ca[0])
+		var cauda := _pivo("Cauda", pai, Vector3(0, 0, -seg * 0.5))
+		var mc := Malha.new()
+		mc.caixa(Vector3(0, 0, -lc * 0.25), Vector3(larg * 0.7, alt * 0.7, lc * 0.5), cor, Vector2(1.0, 1.0), Vector2(0.55, 0.55))
+		_por(cauda, mc)
+		var ponta := _pivo("CaudaP", cauda, Vector3(0, 0, -lc * 0.5))
+		var mp := Malha.new()
+		mp.caixa(Vector3(0, 0, -lc * 0.25), Vector3(larg * 0.4, alt * 0.4, lc * 0.5), cor_d.lerp(cor, 0.5), Vector2(1.0, 1.0), Vector2(0.15, 0.15))
+		_por(ponta, mp)
+		# pescoço e cabeça (na frente)
+		var pc := _v("pescoco", [0.3, larg * 0.8, 15])
+		var pesc := _pivo("Pescoco", tronco, Vector3(0, 0, seg * 0.5), Vector3(-deg_to_rad(float(pc[2])), 0, 0))
+		var mn := Malha.new()
+		mn.caixa(Vector3(0, 0, float(pc[0]) * 0.5), Vector3(larg * 0.85, alt * 0.85, float(pc[0])), cor)
+		_por(pesc, mn)
+		var cab := _pivo("Cabeca", pesc, Vector3(0, 0, float(pc[0])), Vector3(deg_to_rad(float(pc[2])), 0, 0))
+		var mh := Malha.new()
+		mh.caixa(Vector3(0, 0, cl2 * 0.45), Vector3(cw, chh, cl2), cor, Vector2(0.7, 0.75), Vector2.ONE)
+		for sl: float in [-1.0, 1.0]:
+			mh.caixa(Vector3(sl * cw * 0.42, chh * 0.25, cl2 * 0.55), Vector3(0.02, chh * 0.22, chh * 0.22), _cor("olhos", "d8c040"))
+		_por(cab, mh)
+		var boca := _pivo("Boca", cab, Vector3(0, -chh * 0.3, cl2 * 0.1))
+		var mb := Malha.new()
+		mb.caixa(Vector3(0, -chh * 0.05, cl2 * 0.4), Vector3(cw * 0.85, chh * 0.2, cl2 * 0.8), cor_b.darkened(0.1), Vector2(0.7, 1.0))
+		mb.caixa(Vector3(0, -chh * 0.02, cl2 * 0.95), Vector3(0.015, 0.012, cl2 * 0.35), Color("b8283a"))
+		_por(boca, mb)
+		perna_total = seg * 0.5
+		altura_total = alt + 0.05
+		raio = clampf(maxf(larg, alt) * 0.8, 0.12, 0.6)
+	else:
+		# peixe: o corpo é o tronco, a cabeça na frente, a cauda atrás
+		var tronco2 := _pivo("Tronco", raiz, Vector3(0, alt * 0.6, 0))
+		var mt := Malha.new()
+		mt.caixa(Vector3(0, 0, 0), Vector3(larg, alt, comp * 0.7), cor, Vector2(0.8, 0.85), Vector2(0.45, 0.5))
+		mt.caixa(Vector3(0, -alt * 0.3, comp * 0.05), Vector3(larg * 0.85, alt * 0.35, comp * 0.55), cor_b, Vector2(0.8, 0.8), Vector2(0.5, 0.5))
+		for i3 in int(forma.get("manchas", 3)):
+			var lado := -1.0 if rng.randf() < 0.5 else 1.0
+			mt.caixa(Vector3(lado * larg * 0.47, rng.randf_range(-0.1, 0.25) * alt, rng.randf_range(-0.25, 0.25) * comp), Vector3(0.015, alt * 0.18, comp * 0.1), cor_d)
+		_por(tronco2, mt)
+		var cab2 := _pivo("Cabeca", tronco2, Vector3(0, 0, comp * 0.35))
+		var mh2 := Malha.new()
+		mh2.caixa(Vector3(0, 0, cl2 * 0.35), Vector3(larg * 0.85, alt * 0.85, cl2 * 0.7), cor, Vector2(0.55, 0.6), Vector2(1.0, 1.0))
+		for sl2: float in [-1.0, 1.0]:
+			mh2.caixa(Vector3(sl2 * larg * 0.36, alt * 0.12, cl2 * 0.4), Vector3(0.02, alt * 0.2, alt * 0.2), _cor("olhos", "141210"))
+		_por(cab2, mh2)
+		var boca2 := _pivo("Boca", cab2, Vector3(0, -alt * 0.18, cl2 * 0.55))
+		var mb2 := Malha.new()
+		mb2.caixa(Vector3(0, 0, cl2 * 0.1), Vector3(larg * 0.4, alt * 0.12, cl2 * 0.2), cor_b.darkened(0.2))
+		_por(boca2, mb2)
+		# cauda com a barbatana em pé
+		var ca2 := _v("cauda", [comp * 0.35, alt * 0.8, 0.0])
+		var cauda2 := _pivo("Cauda", tronco2, Vector3(0, 0, -comp * 0.35))
+		var mc2 := Malha.new()
+		mc2.caixa(Vector3(0, 0, -float(ca2[0]) * 0.2), Vector3(larg * 0.35, alt * 0.35, float(ca2[0]) * 0.4), cor, Vector2(1.0, 1.0), Vector2(0.6, 0.6))
+		var fin := _cor("detalhe", cor.to_html(false))
+		mc2.caixa(Vector3(0, 0, -float(ca2[0]) * 0.65), Vector3(0.025, float(ca2[1]), float(ca2[0]) * 0.5), fin, Vector2(0.4, 0.4), Vector2(1.0, 1.0))
+		_por(cauda2, mc2)
+		# barbatanas: nas costas (crista) e dos lados
+		if bool(forma.get("crista", true)):
+			var md := Malha.new()
+			md.caixa(Vector3(0, alt * 0.55, -comp * 0.02), Vector3(0.02, alt * 0.4, comp * 0.35), _cor("crista", fin.to_html(false)), Vector2(0.3, 0.3), Vector2(1.0, 1.0))
+			_por(tronco2, md)
+		for sl3: float in [-1.0, 1.0]:
+			var nb := "BarbatanaE" if sl3 > 0 else "BarbatanaD"
+			var bp := _pivo(nb, tronco2, Vector3(sl3 * larg * 0.48, -alt * 0.15, comp * 0.18), Vector3(0, 0, sl3 * 0.5))
+			var mf := Malha.new()
+			mf.caixa(Vector3(sl3 * alt * 0.15, 0, -comp * 0.06), Vector3(alt * 0.3, 0.015, comp * 0.14), fin)
+			_por(bp, mf)
+		perna_total = 0.0
+		altura_total = alt * 1.2 + 0.05
+		raio = clampf(maxf(larg, alt) * 0.6, 0.08, 0.6)
+	for nome2: String in pivos:
+		var nd: Node3D = pivos[nome2]
+		base[str(get_path_to(nd)) + ":rotation"] = nd.rotation
+		base[str(get_path_to(nd)) + ":position"] = nd.position
+	anim = AnimationPlayer.new()
+	anim.name = "Anim"
+	add_child(anim)
+	var chave := str(especie.get("id", "")) + str(hash(forma)) + tipo
+	if not _libs.has(chave):
+		_libs[chave] = _animacoes_sem_pernas(tipo)
+	anim.add_animation_library("", _libs[chave])
+	anim.play("parado")
+	_atual = "parado"
+
+
+## Animações da serpente (ondulação de lado, bote, enrolar) e do peixe
+## (cauda que bate, barbatanas, se debater fora da água).
+func _animacoes_sem_pernas(tipo: String) -> AnimationLibrary:
+	var lib := AnimationLibrary.new()
+	var tr := _v("tronco", [1.0, 0.3, 0.3])
+	var alt := float(tr[2])
+	var segs: Array = []
+	for i in 12:
+		var nm := "Tronco" if i == 0 else "Seg%d" % i
+		if pivos.has(nm):
+			segs.append(nm)
+	for extra: String in ["Cauda", "CaudaP"]:
+		if pivos.has(extra):
+			segs.append(extra)
+	if tipo == "serpente":
+		# onda que corre do pescoço para a ponta da cauda; a cabeça fica olhando para a frente
+		var onda := func(d: Dictionary, t: float, amp: float, ciclos: float) -> void:
+			var soma := 0.0
+			for i2 in segs.size():
+				var a := amp * sin(TAU * (t * ciclos) - float(i2) * 0.9)
+				d[_cam(segs[i2])] = Vector3(0, a, 0)
+				soma += a
+			d[_cam("Pescoco")] = Vector3(0, -amp * sin(TAU * t * ciclos) * 0.6, 0)
+		_amostrar(lib, "parado", 3.0, true, 13, func(t: float) -> Dictionary:
+			var d := {}
+			onda.call(d, t, 0.14, 1.0)
+			d[_cam("Cabeca")] = Vector3(sin(t * TAU) * 0.05, sin(t * TAU * 2.0) * 0.15, 0)
+			return d)
+		for par: Array in [["andar", 0.28, 1.0], ["trotar", 0.34, 1.0], ["correr", 0.4, 1.0], ["nadar", 0.38, 1.0]]:
+			var amp: float = par[1]
+			_amostrar(lib, str(par[0]), 1.0, true, 17, func(t: float) -> Dictionary:
+				var d := {}
+				onda.call(d, t, amp, 1.0)
+				return d)
+		_amostrar(lib, "boiar", 2.0, true, 9, func(t: float) -> Dictionary:
+			var d := {}
+			onda.call(d, t, 0.12, 1.0)
+			return d)
+		# enrolada (dormir, se defender): cada segmento dobra para o mesmo lado
+		var enrolar := func(d: Dictionary, k: float) -> void:
+			for i3 in segs.size():
+				d[_cam(segs[i3])] = Vector3(0, (0.75 if i3 > 0 else 0.0) * k, 0)
+		_amostrar(lib, "deitado", 4.0, true, 9, func(t: float) -> Dictionary:
+			var d := {}
+			enrolar.call(d, 1.0)
+			d[_cam("Pescoco")] = Vector3(0.1, -0.6, 0)
+			d[_cam("Cabeca")] = Vector3(sin(t * TAU) * 0.03, 0, 0)
+			return d)
+		_amostrar(lib, "defender", 1.2, true, 7, func(t: float) -> Dictionary:
+			var d := {}
+			enrolar.call(d, 0.6)
+			d[_cam("Pescoco")] = Vector3(-0.9, 0, 0)
+			d[_cam("Cabeca")] = Vector3(0.7, sin(t * TAU) * 0.1, 0)
+			d[_cam("Boca")] = Vector3(0.35, 0, 0)
+			return d)
+		lib.add_animation("comer", lib.get_animation("parado"))
+		# bote: recua o pescoço e dá o bote com a boca aberta
+		_amostrar(lib, "morder", 0.5, false, 9, func(t: float) -> Dictionary:
+			var d := {}
+			var prep := clampf(t / 0.45, 0.0, 1.0)
+			var bote := clampf((t - 0.45) / 0.2, 0.0, 1.0) * (1.0 - clampf((t - 0.75) / 0.25, 0.0, 1.0))
+			d[_cam("Pescoco")] = Vector3(-prep * 0.9 + bote * 1.1, 0, 0)
+			d[_cam("Cabeca")] = Vector3(prep * 0.6 - bote * 0.4, 0, 0)
+			d[_cam("Boca")] = Vector3(prep * 0.7 * (1.0 - bote * 0.6), 0, 0)
+			d[_cam("Raiz", "position")] = Vector3(0, 0, bote * comprimento * 0.12)
+			return d)
+		lib.add_animation("investir", lib.get_animation("morder"))
+		lib.add_animation("patada", lib.get_animation("morder"))
+		_amostrar(lib, "rugir", 1.0, false, 9, func(t: float) -> Dictionary:
+			var d := {}
+			var k := sin(t * PI)
+			d[_cam("Pescoco")] = Vector3(-k * 1.0, 0, 0)
+			d[_cam("Cabeca")] = Vector3(k * 0.8, 0, 0)
+			d[_cam("Boca")] = Vector3(k * 0.8, 0, 0)
+			return d)
+	else:
+		var bater := func(d: Dictionary, t: float, amp: float) -> void:
+			d[_cam("Cauda")] = Vector3(0, amp * sin(t * TAU), 0)
+			d[_cam("Tronco")] = Vector3(0, -amp * 0.25 * sin(t * TAU), 0)
+			d[_cam("BarbatanaE")] = Vector3(0, 0, amp * 0.6 * sin(t * TAU + 1.0))
+			d[_cam("BarbatanaD")] = Vector3(0, 0, -amp * 0.6 * sin(t * TAU + 1.0))
+		_amostrar(lib, "nadar", 0.6, true, 13, func(t: float) -> Dictionary:
+			var d := {}
+			bater.call(d, t, 0.6)
+			return d)
+		_amostrar(lib, "boiar", 2.0, true, 13, func(t: float) -> Dictionary:
+			var d := {}
+			bater.call(d, t, 0.2)
+			d[_cam("Raiz", "position")] = Vector3(0, sin(t * TAU) * 0.02, 0)
+			return d)
+		lib.add_animation("parado", lib.get_animation("boiar"))
+		# fora da água: se debate de lado
+		_amostrar(lib, "andar", 0.5, true, 9, func(t: float) -> Dictionary:
+			var d := {}
+			var k := sin(t * TAU)
+			d[_cam("Raiz")] = Vector3(0, 0, PI * 0.5)
+			d[_cam("Raiz", "position")] = Vector3(0, absf(k) * alt * 0.6 - alt * 0.25, 0)
+			d[_cam("Cauda")] = Vector3(0, k * 0.8, 0)
+			d[_cam("Tronco")] = Vector3(0, -k * 0.3, 0)
+			return d)
+		lib.add_animation("trotar", lib.get_animation("andar"))
+		lib.add_animation("correr", lib.get_animation("nadar"))
+		lib.add_animation("comer", lib.get_animation("boiar"))
+		lib.add_animation("deitado", lib.get_animation("boiar"))
+		lib.add_animation("defender", lib.get_animation("nadar"))
+		_amostrar(lib, "morder", 0.4, false, 7, func(t: float) -> Dictionary:
+			var d := {}
+			var k := sin(t * PI)
+			d[_cam("Raiz", "position")] = Vector3(0, 0, k * comprimento * 0.25)
+			d[_cam("Boca")] = Vector3(k * 0.5, 0, 0)
+			d[_cam("Cauda")] = Vector3(0, k * 0.7, 0)
+			return d)
+		lib.add_animation("investir", lib.get_animation("morder"))
+		lib.add_animation("patada", lib.get_animation("morder"))
+		lib.add_animation("rugir", lib.get_animation("nadar"))
+	# comuns: golpe, morrer, pulo
+	_amostrar(lib, "golpe_peito", 0.4, false, 6, func(t: float) -> Dictionary:
+		var d := {}
+		var k := sin(t * PI)
+		d[_cam("Tronco")] = Vector3(-k * 0.15, k * 0.2, 0)
+		d[_cam("Raiz", "position")] = Vector3(0, 0, -k * 0.06)
+		return d)
+	lib.add_animation("golpe_cabeca", lib.get_animation("golpe_peito"))
+	lib.add_animation("arremessado", lib.get_animation("golpe_peito"))
+	var virar := func(d: Dictionary, k: float) -> void:
+		d[_cam("Raiz")] = Vector3(0, 0, k * PI * (0.5 if tipo == "serpente" else 1.0))
+		d[_cam("Raiz", "position")] = Vector3(0, k * alt * 0.3, 0)
+	_amostrar(lib, "morrer", 0.9, false, 10, func(t: float) -> Dictionary:
+		var d := {}
+		virar.call(d, ease(t, 0.4))
+		return d)
+	_amostrar(lib, "deitado_levantar", 1.0, false, 10, func(t: float) -> Dictionary:
+		var d := {}
+		virar.call(d, 1.0 - ease(t, 2.2))
+		return d)
+	for nm2: String in ["pular_inicio", "no_ar", "aterrissar", "rolar"]:
+		lib.add_animation(nm2, lib.get_animation("golpe_peito" if nm2 != "no_ar" else ("andar" if tipo == "serpente" else "nadar")))
+	return lib
 
 
 ## Sela em cima do tronco (some quando tira).
@@ -400,6 +671,15 @@ func _pernas(d: Dictionary, fases: Dictionary, amp: float, dobra: float, t: floa
 		d[_cam(nome)] = Vector3(-ang, 0, 0)
 		var tras := nome.begins_with("PernaT")
 		d[_cam(nome + "J")] = Vector3((-dobra if tras else dobra) * lift, 0, 0)
+
+
+## No voo as pernas vão para trás, dobradas (as da frente e as de trás).
+func _pernas_no_voo(d: Dictionary) -> void:
+	for nome: String in ["PernaFE", "PernaFD", "PernaTE", "PernaTD"]:
+		if pivos.has(nome):
+			var tras := nome.begins_with("PernaT")
+			d[_cam(nome)] = Vector3(1.25 if not tras else 1.0, 0, 0)
+			d[_cam(nome + "J")] = Vector3(-0.9 if not tras else 0.5, 0, 0)
 
 
 func _fazer_animacoes(ave: bool) -> AnimationLibrary:
@@ -633,8 +913,7 @@ func _fazer_animacoes(ave: bool) -> AnimationLibrary:
 			d[_cam("AsaDP")] = Vector3(0, 0, bat * 0.35)
 			d[_cam("Raiz", "position")] = Vector3(0, -bat * 0.05, 0)
 			d[_cam("Tronco")] = Vector3(inclinacao, 0, 0)
-			for nome: String in ["PernaFE", "PernaFD"]:
-				d[_cam(nome)] = Vector3(1.2, 0, 0)
+			_pernas_no_voo(d)
 			d[_cam("Pescoco")] = Vector3(-0.3, 0, 0)
 			return d)
 		_amostrar(lib, "planar", 3.0, true, 9, func(t: float) -> Dictionary:
@@ -644,8 +923,7 @@ func _fazer_animacoes(ave: bool) -> AnimationLibrary:
 			d[_cam("AsaD")] = Vector3(0, 0, 0.12 - bal * 0.05)
 			d[_cam("Raiz")] = Vector3(0, 0, bal * 0.08)
 			d[_cam("Tronco")] = Vector3(inclinacao, 0, 0)
-			for nome: String in ["PernaFE", "PernaFD"]:
-				d[_cam(nome)] = Vector3(1.2, 0, 0)
+			_pernas_no_voo(d)
 			d[_cam("Pescoco")] = Vector3(-0.3, sin(t * TAU) * 0.2, 0)
 			return d)
 	return lib

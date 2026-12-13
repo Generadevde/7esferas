@@ -321,6 +321,15 @@ func _ouvir_luta() -> void:
 	Barramento.ouvir("abandonou", func(d: Dictionary) -> void:
 		if hud and str(d.get("alvo", "")) == "jogador":
 			hud.avisar("%s perdeu a confiança em você e foi embora." % nome.call(str(d.get("origem", ""))), 3.5))
+	Barramento.ouvir("montou", func(d: Dictionary) -> void:
+		if hud and jogador and str(d.get("origem", "")) == str(jogador.ficha.get("id", "-")) and jogador.montaria is Bicho:
+			var b := jogador.montaria as Bicho
+			if bool((b.especie.get("montaria", {}) as Dictionary).get("voa", false)):
+				hud.avisar("%s sobe · %s desce" % [Config.nome_tecla("pular"), Config.nome_tecla("esquivar")], 4.0))
+	Barramento.ouvir("bicho_alerta", func(d: Dictionary) -> void:
+		if hud and jogador and str(d.get("dono", "")) == str(jogador.ficha.get("id", "-")):
+			var b := MarcasPessoa.achar_pessoa(str(d.get("alvo", "")))
+			hud.avisar("%s rosna: tem alguém hostil por perto." % (str(b.ficha.get("nome", "")) if b else "Seu bicho"), 3.0))
 	Barramento.ouvir("caiu_da_montaria", func(d: Dictionary) -> void:
 		if hud and jogador and str(d.get("alvo", "")) == str(jogador.ficha.get("id", "-")):
 			hud.avisar("Você caiu da montaria!", 2.0))

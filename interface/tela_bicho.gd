@@ -48,8 +48,8 @@ func _atualizar() -> void:
 	var info := Label.new()
 	var idade := Idade.anos(bicho.ficha)
 	var maior := float(bicho.especie.get("maioridade", 1.0))
-	info.text = "%s · %s · %s\nVida %d/%d · Fome %d%%" % [bicho.especie.get("nome", ""), "filhote" if idade < maior else "adulto", str(dm.get("estado", "selvagem")),
-		int(bicho.atributos.vida), int(bicho.atributos.valor("vida_max")), int(float(bicho.ficha.get("fome", 50.0)))]
+	info.text = "%s · %s · %s\nVida %d/%d · Fome %d%% · Sede %d%% · Nível %d" % [bicho.especie.get("nome", ""), "filhote" if idade < maior else "adulto", str(dm.get("estado", "selvagem")),
+		int(bicho.atributos.vida), int(bicho.atributos.valor("vida_max")), int(float(bicho.ficha.get("fome", 50.0))), int(float(bicho.ficha.get("sede", 100.0))), int(bicho.ficha.get("nivel", 1))]
 	_v.add_child(info)
 	var eu := str(jogador.ficha.get("id", ""))
 	var meu := bicho.dono_id() == eu
@@ -93,6 +93,35 @@ func _atualizar() -> void:
 				_atualizar())
 			h.add_child(b)
 		_v.add_child(h)
+		# treino com o dono: especialidade e treinar junto
+		var rg := TreinoBicho.regras()
+		var esps: Dictionary = rg["especialidades"]
+		var lt := Label.new()
+		var esp_atual := TreinoBicho.especialidade(bicho)
+		var graus: Array = rg["graus"]
+		var prox := ""
+		for lim: Variant in graus:
+			if int(bicho.ficha.get("treinos_dono", 0)) < int(lim):
+				prox = " · próximo grau em %d" % (int(lim) - int(bicho.ficha.get("treinos_dono", 0)))
+				break
+		lt.text = "Treino: %s · grau %d · %d treinos%s" % [str((esps.get(esp_atual, {}) as Dictionary).get("nome", "nenhum")), TreinoBicho.grau(bicho), int(bicho.ficha.get("treinos_dono", 0)), prox]
+		_v.add_child(lt)
+		var he := HBoxContainer.new()
+		for eid: String in esps:
+			var be := Button.new()
+			be.text = str((esps[eid] as Dictionary).get("nome", eid))
+			be.toggle_mode = true
+			be.button_pressed = esp_atual == eid
+			var esc := eid
+			be.pressed.connect(func() -> void:
+				TreinoBicho.escolher(bicho, esc)
+				_atualizar())
+			he.add_child(be)
+		_v.add_child(he)
+		if esp_atual != "":
+			_botao("Treinar junto (%d min)" % int(rg["minutos"]), func() -> void:
+				var t := TreinoBicho.treinar(jogador, bicho)
+				_avisar(t.trim_prefix("!")))
 		var mt := bicho.especie.get("montaria", {}) as Dictionary
 		if not mt.is_empty():
 			var sela := str((bicho.ficha.get("equip", {}) as Dictionary).get("sela", ""))

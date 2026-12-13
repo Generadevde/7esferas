@@ -51,6 +51,8 @@ var querer_dir := Vector3.ZERO     # direção no mundo, tamanho 0..1
 var querer_correr := false
 var querer_andar := false
 var querer_olhar := Vector3.ZERO   # para onde virar (mira); zero = vira para onde anda
+var querer_subir := false          # montado num bicho que voa: subir / descer
+var querer_descer := false
 var mirando := false
 var direcao_mira := Vector3.ZERO   # para onde o controle está olhando (câmera do jogador, alvo da IA)
 

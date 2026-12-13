@@ -23,7 +23,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Combate | 85 → feito | 8 |
 | Evolução de NPC | 75 → feito | 9 |
 | Personalidades | 80 → feito | 10 |
-| Animais | 75 | 11 |
+| Animais | 75 → feito | 11 |
 | Reinos | 85 | 12 |
 | Marcas | 85 | 13 |
 | Funções | 85 | 14 |
@@ -116,10 +116,12 @@ e povoados de 7, 17 e 32 moradores.
 - [x] A personalidade muda com o que a pessoa vive: 23 vivências (vencer, perder, se render, poupar, ser cruel, matar, luto, ser traído, trair, casar, ter filho, aprender, descobrir, se formar, desafios, recompensa, amizade), no máximo 0,06 por traço por dia; o jogador não muda sozinho. Editor de pessoas → Vivências (criar, mudar, desligar).
 - [x] Gatilhos novos: alguém trair, companheiro ir embora, o jeito de alguém mudar.
 
-### 11. Animais
-- [ ] Corpos sem pernas (serpente, peixe) e asas certas no voo.
-- [ ] Bichos procuram água; montaria que voa controlada pelo jogador.
-- [ ] Treino do bicho além do serviço.
+### 11. Animais — feito em 13/12
+- [x] Corpos sem pernas: serpente (segmentos que ondulam, bote, enrolada para dormir e se defender) e peixe (cauda que bate, barbatanas, se debate fora d'água). A Serpente das brumas e o Peixe dimensional usam esses corpos.
+- [x] Asas certas no voo: asa mais comprida que larga, afinando para a ponta, com o osso da frente; bate abrindo e fechando e plana reta; as quatro pernas vão para trás no voo.
+- [x] Bichos procuram água: com sede, vão até a beira (lembram onde fica) e bebem; peixe fica na água e, fora dela, perde a vida.
+- [x] Montaria que voa controlada por quem monta: pular sobe, esquivar desce; voar cansa a montaria e, sem fôlego, ela desce.
+- [x] Treino do bicho com o dono: especialidade (luta, corrida, carga, guarda), treinar junto (30 min, fôlego dos dois), graus aos 5, 15 e 30 treinos; o de guarda avisa quando alguém hostil chega perto.
 
 ### 12. Reinos
 - [ ] Diplomacia (alianças, tratados, tributo, embaixadas) e entre facções.
@@ -212,3 +214,7 @@ e povoados de 7, 17 e 32 moradores.
   limite por dia), pessoas/traicao.gd (companheiro, facção, na luta,
   abandono), dados/vivencias (23), avisos na tela, 3 gatilhos, editor de
   Vivências. Testes: teste_personalidade (4).
+- 13/12 — Animais: corpo de serpente e de peixe (corpo_bicho.gd), asas e
+  pernas no voo, sede e beira d'água (mente_bicho.gd), peixe só na água,
+  voo montado (bicho.gd + controle do jogador), bichos/treino_bicho.gd e
+  a tela do bicho. Testes: teste_animais (6). Fotos: roteiro animais.

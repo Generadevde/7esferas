@@ -73,6 +73,8 @@ func _ready() -> void:
 	if cb and float(ficha.get("tosquiado_ate", -1.0)) > Relogio.minutos:
 		cb.mostrar_la(false)
 	atualizar_sela()
+	if ficha.has("especialidade"):
+		TreinoBicho.aplicar_grau(self)
 	if not ficha.has("nome") or str(ficha["nome"]) == "":
 		ficha["nome"] = str(especie.get("nome", "Bicho"))
 	if ficha.has("chefe"):
@@ -114,6 +116,9 @@ func eh_bicho() -> bool:
 
 
 func fundo_nado() -> float:
+	# peixe nada mais fundo (em água rasa, se debate)
+	if str(especie.get("tipo", "")) == "peixe":
+		return 0.7
 	var cb := corpo as CorpoBicho
 	return clampf(cb.altura_total * escala() * 0.6, 0.12, 1.4) if cb else 0.6
 
@@ -189,6 +194,9 @@ func morrer(de: Node = null) -> void:
 
 # ------------------------------------------------------------ movimento (voo e montaria)
 
+var _t_fora_agua := 0.0
+
+
 func _physics_process(delta: float) -> void:
 	if cavaleiro and is_instance_valid(cavaleiro) and viva():
 		querer_dir = cavaleiro.querer_dir
@@ -196,7 +204,40 @@ func _physics_process(delta: float) -> void:
 		querer_andar = cavaleiro.querer_andar
 		querer_olhar = Vector3.ZERO
 		mirando = false
+		_voo_montado(delta)
 	super._physics_process(delta)
+	# bicho de água fora dela: perde o fôlego e depois a vida
+	if aquatico() and viva():
+		if estado == "nadando":
+			_t_fora_agua = 0.0
+		else:
+			_t_fora_agua += delta
+			if _t_fora_agua > 8.0:
+				receber_dano(3.0 * delta, null, "sufoco")
+
+
+## Peixe e quem tem "nada" no comportamento: vive na água.
+func aquatico() -> bool:
+	return str(especie.get("tipo", "")) == "peixe" or bool((especie.get("comportamento", {}) as Dictionary).get("nada", false))
+
+
+## Montaria que voa: quem monta sobe (pular) e desce (esquivar); voar cansa a
+## montaria e, sem fôlego, ela vai descendo.
+func _voo_montado(delta: float) -> void:
+	var mt := especie.get("montaria", {}) as Dictionary
+	if not bool(mt.get("voa", false)) or not bool(comp.get("voa", false)):
+		return
+	var teto := float(mt.get("altura_max", 60.0))
+	if cavaleiro.querer_subir and atributos.estamina > 1.0:
+		if not voando:
+			decolar(1.5)
+		altura_voo = minf(altura_voo + 7.0 * delta, teto)
+	elif cavaleiro.querer_descer and voando:
+		altura_voo = maxf(0.0, altura_voo - 9.0 * delta)
+	if voando:
+		gastar_estamina(float(mt.get("cansa_voando", 1.5)) * delta)
+		if atributos.estamina <= 1.0:
+			altura_voo = maxf(0.0, altura_voo - 4.0 * delta)
 
 
 func _mover_simples(dt: float) -> void:
