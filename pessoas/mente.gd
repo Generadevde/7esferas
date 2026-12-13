@@ -191,6 +191,34 @@ func _pontuar() -> Dictionary:
 		s["voltar_casa"] = 30.0 + traco("prudencia") * 10.0
 	if perigo != null and is_instance_valid(perigo) and perigo.viva():
 		s["fugir"] = 120.0
+	# coisa no chão perto: bandido pega sempre; ganancioso e quem precisa também;
+	# o honesto não pega o que é de outro
+	_bolsa_alvo = null
+	if not crianca:
+		var mais := 0.0
+		for nb: Node in pessoa.get_tree().get_nodes_in_group("itens_no_chao"):
+			var b := nb as ItemNoChao
+			if b == null or b.is_queued_for_deletion() or b.global_position.distance_to(pessoa.global_position) > 15.0:
+				continue
+			var meu := b.dono == _id()
+			var de_outro := b.de_outro(pessoa)
+			if de_outro and traco("honestidade") > 0.7 and not bool(pessoa.ficha.get("fora_da_lei", false)):
+				continue
+			var valor := float(b.conteudo.get("ouro", 0))
+			for e: Dictionary in b.conteudo.get("itens", []):
+				valor += float(Inventario.item(str(e["id"])).get("valor", 0)) * int(e.get("qtd", 1))
+			var nota := 10.0 + traco("ganancia") * 45.0 - (traco("honestidade") * 35.0 if de_outro else 0.0) + minf(valor / 8.0, 25.0)
+			if Inventario.ouro(pessoa.ficha) < 20:
+				nota += 20.0
+			if bool(pessoa.ficha.get("fora_da_lei", false)):
+				nota += 45.0
+			if meu:
+				nota += 60.0
+			if nota > mais:
+				mais = nota
+				_bolsa_alvo = b
+		if _bolsa_alvo:
+			s["pegar_item"] = mais
 	# ordens da facção
 	var fa := Faccoes.de(pessoa.ficha)
 	if not fa.is_empty() and str(fa.get("lider", "")) != _id():
@@ -250,6 +278,7 @@ func _explicar(a: String) -> String:
 		"conversar": return "companhia %.0f, sociabilidade %.2f" % [necessidade("social"), traco("sociabilidade")]
 		"passear": return "lazer %.0f" % necessidade("lazer")
 		"fugir": return "perigo: %s" % (perigo.ficha.get("nome", "?") if perigo else "?")
+		"pegar_item": return "coisa no chão"
 		"seguir": return "segue %s" % (lider.ficha.get("nome", "?") if lider else "?")
 		"voltar_casa": return "fim do dia"
 	return "nada melhor para fazer"
@@ -268,6 +297,9 @@ func _olhar_perigo() -> void:
 		if d < melhor and Relacoes.hostil(pessoa, o) and not vai_lutar(o):
 			melhor = d
 			perigo = o
+
+
+var _bolsa_alvo: ItemNoChao
 
 
 func comecar(a: String, por: String) -> void:
@@ -397,6 +429,12 @@ func _escolher_destino(a: String) -> Dictionary:
 				falha = "ninguém por perto para conversar"
 				return {}
 			return {"pos": par.global_position, "pessoa": par}
+		"pegar_item":
+			_dur = 4.0
+			if _bolsa_alvo and is_instance_valid(_bolsa_alvo):
+				set_meta("bolsa", _bolsa_alvo)
+				return {"pos": _bolsa_alvo.global_position}
+			return {"pos": pessoa.global_position}
 		"passear":
 			_dur = 40.0
 			if Relogio.hora() >= 17.0 and traco("sociabilidade") > 0.5:
@@ -641,6 +679,14 @@ func _ao_chegar() -> void:
 			pessoa.comecar_meditacao()
 		"descansar":
 			pessoa.corpo.tocar("sentar", 0.4)
+		"pegar_item":
+			var b: Variant = get_meta("bolsa", null)
+			if b is ItemNoChao and is_instance_valid(b) and (b as ItemNoChao).global_position.distance_to(pessoa.global_position) < 2.5:
+				pessoa.corpo.tocar("pegar", 0.15)
+				(b as ItemNoChao).pegar(pessoa)
+				Barramento.emitir("npc_pegou", {"alvo": _id(), "posicao": pessoa.global_position})
+			if has_meta("bolsa"):
+				remove_meta("bolsa")
 	_t_acao = 0.0
 
 

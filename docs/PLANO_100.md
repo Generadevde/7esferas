@@ -18,7 +18,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Armas | 70 → feito | 3 |
 | Consumíveis | 75 → feito | 4 |
 | Itens | 80 → feito | 5 |
-| Itens no chão | 70 | 6 |
+| Itens no chão | 70 → feito | 6 |
 | Aleatoriedade | 70 | 7 |
 | Combate | 85 | 8 |
 | Evolução de NPC | 75 | 9 |
@@ -88,10 +88,10 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Fabricar atômico: as entradas vão para uma reserva; não cabe na bolsa = nem começa; fechar a tela, sair de perto ou a estação quebrar devolve tudo. Corrigido: a loja usava a receita de desmontar como se fosse de fazer.
 - [x] Editor de receitas de verdade (Itens → Receitas): estação, tipo, como se aprende, dificuldade, nível e ofício, entradas por item ou filtro, saídas com chance, ferramentas, prévia do desmontar.
 
-### 6. Itens no chão
-- [ ] NPCs pegam (gananciosos, bandidos, quem precisa); dono e furto.
-- [ ] Limpeza com o tempo (comum some, raro fica, bolsa de morte fica mais).
-- [ ] Juntar pilhas perto; nome e raridade visíveis; física ao cair.
+### 6. Itens no chão — feito em 13/12
+- [x] Dono e furto: a bolsa sabe de quem é (quem largou, quem morreu); pegar o de outro à vista vira furto ou saque (de inimigo não). NPCs pegam: bandido sempre, ganancioso e quem está sem dinheiro também; o honesto não pega o que é de outro; o dono busca o que é dele.
+- [x] Limpeza de hora em hora: comum some em um dia, incomum em dois, bolsa de quem morreu em três, raro fica.
+- [x] Bolsas perto (mesmo dono) juntam e as pilhas se somam; nome e raridade visíveis (luz, feixe, nome flutuando); cai com um pulinho até o chão. O save guarda dono, tipo e hora.
 
 ### 7. Aleatoriedade
 - [ ] Variação nos itens (qualidade e atributos sorteados por raridade).
@@ -186,3 +186,6 @@ e povoados de 7, 17 e 32 moradores.
 - 13/12 — Itens: pessoas/craft.gd (reserva, qualidade, falha, desmontar,
   experimentar, fogo, encantar), tela_craft.gd, editor_receitas.gd,
   dados/encantos, loja que produz. Testes: teste_craft (4).
+- 13/12 — Itens no chão: item_no_chao.gd (dono, crime, limpeza, juntar,
+  queda), Mente "pegar_item", mundo limpa de hora em hora. Testes:
+  teste_chao (2).

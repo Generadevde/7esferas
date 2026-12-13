@@ -330,7 +330,7 @@ func _mostrar() -> void:
 	_botao("Largar", func() -> void:
 		var e2: Dictionary = (Inventario.lista(jogador.ficha)[idx] as Dictionary).duplicate(true)
 		Inventario.lista(jogador.ficha).remove_at(idx)
-		ItemNoChao.criar(jogador.global_position + jogador.frente() * 0.8, {"itens": [e2], "ouro": 0}, jogador.mundo)
+		ItemNoChao.criar(jogador.global_position + jogador.frente() * 0.8, {"itens": [e2], "ouro": 0}, jogador.mundo, str(jogador.ficha.get("id", "")), "largado")
 		_sel = -1
 		_atualizar())
 

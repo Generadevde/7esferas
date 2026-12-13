@@ -101,7 +101,13 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	Projeto.coletor("construcoes", estado_construcoes)
 	for ic: Dictionary in Projeto.estado.get(chave("itens_no_chao"), []):
 		var pp: Array = ic.get("pos", [0, 0, 0])
-		ItemNoChao.criar(Vector3(float(pp[0]), float(pp[1]), float(pp[2])), ic.get("conteudo", {}), self)
+		var b := ItemNoChao.criar(Vector3(float(pp[0]), float(pp[1]), float(pp[2])), ic.get("conteudo", {}), self, str(ic.get("dono", "")), str(ic.get("tipo", "loot")))
+		if b:
+			b.criado = float(ic.get("criado", Relogio.minutos))
+			b._caindo = false
+			b.global_position = Vector3(float(pp[0]), float(pp[1]), float(pp[2]))
+	# de hora em hora o chão é limpo (comum some, raro fica)
+	Relogio.hora_mudou.connect(_limpar_chao)
 	Projeto.coletor(chave("itens_no_chao"), func() -> Array:
 		return get_tree().get_nodes_in_group("itens_no_chao").map(func(n: Node) -> Dictionary: return (n as ItemNoChao).estado()))
 	# relíquias que já saíram (uma só no mundo)
@@ -183,6 +189,8 @@ func chao_em(p: Vector3) -> Dictionary:
 
 func _exit_tree() -> void:
 	Barramento.parar("morte", _ao_morrer)
+	if Relogio.hora_mudou.is_connected(_limpar_chao):
+		Relogio.hora_mudou.disconnect(_limpar_chao)
 	Barramento.parar("loot", _ao_loot)
 
 
@@ -211,7 +219,17 @@ func _ao_morrer(d: Dictionary) -> void:
 		c["itens"] = Loot.juntar(c["itens"])
 	if bool(p.ficha.get("invocado", false)):
 		return
-	ItemNoChao.criar(p.global_position, c, self)
+	ItemNoChao.criar(p.global_position, c, self, str(p.ficha.get("id", "")), "morte")
+
+
+## Some o que passou do tempo no chão (ITENS: limpeza; raro não some).
+func _limpar_chao(_h: int) -> void:
+	if not is_inside_tree():
+		return
+	for n: Node in get_tree().get_nodes_in_group("itens_no_chao"):
+		var b := n as ItemNoChao
+		if b and b.vencido():
+			b.queue_free()
 
 
 ## Baú quebrado espalha o que tinha (o aberto vai direto para quem abriu).

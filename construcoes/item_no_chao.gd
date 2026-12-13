@@ -3,20 +3,86 @@ extends Node3D
 ## Coisas caídas no chão (baú quebrado, quem morreu): um saco que se pega com F.
 ## Some quando pega tudo. Vai para o save do mundo (coletor "itens_no_chao").
 ## Mostra o nome e a raridade (cor, brilho e, do raro para cima, um feixe de luz).
+## Tem dono (quem largou ou quem morreu): pegar o que é de outro, à vista de
+## alguém, é furto ou saque. Some com o tempo (comum depressa, a bolsa de quem
+## morreu demora mais, raro fica). Caindo perto de outra bolsa, junta. Cai
+## com um pulinho até o chão. NPCs pegam (bandidos, gananciosos, quem precisa).
+
+const DURA_HORAS := {"comum": 24.0, "incomum": 48.0}
+const DURA_MORTE := 72.0
+const JUNTAR := 1.2
 
 var conteudo := {"itens": [], "ouro": 0}
+var dono := ""            # id de quem largou / quem morreu ("" = de ninguém)
+var tipo := "loot"        # loot, morte, largado
+var criado := 0.0         # Relogio.minutos
 var _t := 0.0
 var _visual: Node3D
+var _vel := Vector3.ZERO
+var _caindo := false
 
 
-static func criar(onde: Vector3, c: Dictionary, m: Mundo) -> ItemNoChao:
+static func criar(onde: Vector3, c: Dictionary, m: Mundo, quem := "", como := "loot") -> ItemNoChao:
 	if (c.get("itens", []) as Array).is_empty() and int(c.get("ouro", 0)) <= 0:
 		return null
+	# perto de outra bolsa do mesmo dono e do mesmo tipo: junta
+	if m and m.is_inside_tree():
+		for o: Node in m.get_tree().get_nodes_in_group("itens_no_chao"):
+			var b := o as ItemNoChao
+			if b and is_instance_valid(b) and not b.is_queued_for_deletion() and b.dono == quem and b.tipo == como and b.global_position.distance_to(onde) < JUNTAR:
+				b.conteudo["ouro"] = int(b.conteudo.get("ouro", 0)) + int(c.get("ouro", 0))
+				var l: Array = b.conteudo.get("itens", [])
+				l.append_array((c.get("itens", []) as Array).duplicate(true))
+				b.conteudo["itens"] = Loot.juntar(l)
+				b.criado = Relogio.minutos
+				if b._visual:
+					b.montar_visual()
+				return b
 	var n := ItemNoChao.new()
 	n.conteudo = c.duplicate(true)
-	(m.entidades if m and m.entidades else null).add_child(n)
-	n.global_position = Vector3(onde.x, (m.dados.altura(onde.x, onde.z) if m else onde.y) + 0.05, onde.z)
+	n.conteudo["itens"] = Loot.juntar(n.conteudo.get("itens", []))
+	n.dono = quem
+	n.tipo = como
+	n.criado = Relogio.minutos
+	var pai: Node = m.entidades if m and m.entidades else (Engine.get_main_loop() as SceneTree).root
+	pai.add_child(n)
+	var chao := m.dados.altura(onde.x, onde.z) if m else onde.y
+	# cai de um pouco acima, com um empurrãozinho
+	n.global_position = Vector3(onde.x, maxf(onde.y, chao) + 0.6, onde.z)
+	n._vel = Vector3(randf_range(-1.0, 1.0), 2.0, randf_range(-1.0, 1.0))
+	n._caindo = true
 	return n
+
+
+## Quanto dura no chão (horas do mundo; -1 = fica).
+func dura() -> float:
+	var r := Raridade.melhor(conteudo.get("itens", []))
+	if int(r.get("ordem", 0)) >= 2:
+		return -1.0
+	if tipo == "morte":
+		return DURA_MORTE
+	return float(DURA_HORAS.get(str(r["id"]), 24.0))
+
+
+## Já passou do tempo? (o mundo limpa de hora em hora)
+func vencido() -> bool:
+	var d := dura()
+	return d > 0.0 and (Relogio.minutos - criado) / 60.0 > d
+
+
+## Pegar isto é crime? (de quem não é você nem inimigo seu)
+func de_outro(p: Pessoa) -> bool:
+	if dono == "" or dono == str(p.ficha.get("id", "")):
+		return false
+	var o := MarcasPessoa.achar_pessoa(dono)
+	if o and (Relacoes.hostil(p, o) or Relacoes.hostil(o, p)):
+		return false
+	if o and Relacoes.lider(o) == p:
+		return false
+	# de um bandido ou inimigo morto, não é crime
+	if tipo == "morte" and o == null:
+		return false
+	return true
 
 
 func _ready() -> void:
@@ -89,8 +155,31 @@ func titulo() -> String:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _caindo:
+		_cair(delta)
 	if _visual:
 		_visual.get_child(0).rotation.y += delta * 0.6
+
+
+## Física simples ao cair: gravidade, um quique e para no chão.
+func _cair(dt: float) -> void:
+	_vel.y -= 9.8 * dt
+	var p := global_position + _vel * dt
+	var m := get_parent().get_parent() as Mundo if get_parent() else null
+	var chao := m.dados.altura(p.x, p.z) + 0.05 if m and m.dados else p.y - 1.0
+	if m == null:
+		chao = global_position.y - 0.6 if _t < 0.01 else chao
+	if p.y <= chao:
+		p.y = chao
+		if absf(_vel.y) > 1.5:
+			_vel = Vector3(_vel.x * 0.4, -_vel.y * 0.3, _vel.z * 0.4)
+			Sons.tocar_3d("passo", p, -12.0, 1.4)
+		else:
+			_caindo = false
+			_vel = Vector3.ZERO
+	global_position = p
+	if _t > 3.0:
+		_caindo = false
 
 
 func nome() -> String:
@@ -98,6 +187,7 @@ func nome() -> String:
 
 
 func pegar(p: Pessoa) -> String:
+	_crime(p)
 	var sobrou := Loot.entregar(p.ficha, conteudo)
 	var pegou := conteudo.duplicate(true)
 	conteudo = {"itens": sobrou, "ouro": 0}
@@ -115,6 +205,7 @@ func pegar_um(p: Pessoa, i: int) -> String:
 	var itens: Array = conteudo.get("itens", [])
 	if i < 0 or i >= itens.size():
 		return ""
+	_crime(p)
 	var e: Dictionary = itens[i]
 	var s := Inventario.dar_entrada(p.ficha, e)
 	var pegou := e.duplicate(true)
@@ -130,7 +221,18 @@ func pegar_um(p: Pessoa, i: int) -> String:
 	return "Não coube tudo." if s > 0 else ""
 
 
+## Pegou o que é de outro: furto (de quem largou) ou saque (de quem morreu).
+func _crime(p: Pessoa) -> void:
+	if not de_outro(p) or bool(get_meta("crime_feito", false)):
+		return
+	set_meta("crime_feito", true)
+	Barramento.emitir("pegou_de_outro", {"quem": str(p.ficha.get("id", "")), "dono": dono, "tipo": tipo, "posicao": global_position})
+	if Sociedade.atual:
+		Sociedade.atual.crime(p, "saque" if tipo == "morte" else "furto", global_position, MarcasPessoa.achar_pessoa(dono))
+
+
 func pegar_ouro(p: Pessoa) -> void:
+	_crime(p)
 	Inventario.mudar_ouro(p.ficha, int(conteudo.get("ouro", 0)))
 	conteudo["ouro"] = 0
 	_depois_de_mudar()
@@ -167,4 +269,4 @@ func _avisar_pegou(p: Pessoa, l: Dictionary) -> void:
 
 
 func estado() -> Dictionary:
-	return {"pos": [global_position.x, global_position.y, global_position.z], "conteudo": conteudo}
+	return {"pos": [global_position.x, global_position.y, global_position.z], "conteudo": conteudo, "dono": dono, "tipo": tipo, "criado": criado}
