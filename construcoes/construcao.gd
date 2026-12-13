@@ -80,9 +80,11 @@ func montar() -> void:
 		if not estado.has(k):
 			estado[k] = {}
 	var lista: Array = def.get("pecas", [])
+	# obra (construir jogando): só as fases prontas aparecem
+	var fase_obra := int((def.get("obra", {}) as Dictionary).get("fase", 99))
 	for i in lista.size():
 		var pd: Dictionary = lista[i]
-		if (estado["destruidas"] as Dictionary).has(str(i)) or not Registro.existe("modulos", str(pd.get("m", ""))):
+		if (estado["destruidas"] as Dictionary).has(str(i)) or not Registro.existe("modulos", str(pd.get("m", ""))) or (fase_obra < 99 and Obra.fase_da_peca(pd) >= fase_obra):
 			pecas.append(null)
 			continue
 		var mod := Registro.obter("modulos", str(pd["m"]))
@@ -107,6 +109,50 @@ func montar() -> void:
 	_calcular_vizinhos()
 	_juntar()
 	_nav = {}
+	_placa_obra()
+
+
+static var _mat_planta: ShaderMaterial
+
+
+## Placa da obra: a fase e o quanto falta (some quando fica pronta), e a
+## planta da fase em andamento (as peças dela, transparentes).
+func _placa_obra() -> void:
+	for nome_v: String in ["PlacaObra", "PlantaObra"]:
+		var velha := get_node_or_null(nome_v)
+		if velha:
+			velha.name = nome_v + "_velha"
+			velha.queue_free()
+	if not def.has("obra"):
+		return
+	if _mat_planta == null:
+		_mat_planta = ShaderMaterial.new()
+		_mat_planta.shader = load("res://construcoes/fantasma.gdshader")
+	var planta := Node3D.new()
+	planta.name = "PlantaObra"
+	add_child(planta)
+	var fase_p := int(def["obra"].get("fase", 0))
+	for pd: Dictionary in def.get("pecas", []):
+		if not Registro.existe("modulos", str(pd.get("m", ""))) or Obra.fase_da_peca(pd) != fase_p:
+			continue
+		var mod := Registro.obter("modulos", str(pd["m"]))
+		var mi := MeshInstance3D.new()
+		mi.mesh = FormaPeca.malha(mod, str(pd.get("mat", mod.get("material", "madeira"))))
+		mi.material_override = _mat_planta
+		mi.transform = transform_peca(pd)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		planta.add_child(mi)
+	var l := Label3D.new()
+	l.name = "PlacaObra"
+	var f := int(def["obra"].get("fase", 0))
+	l.text = "Obra — %s %d%%" % [Obra.FASES[mini(f, Obra.FASES.size() - 1)], int(Obra.progresso(def) * 100.0)]
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.font_size = 40
+	l.pixel_size = 0.006
+	l.outline_size = 8
+	l.modulate = Color("f0dfb0")
+	l.position = Vector3(0, 2.2, 0)
+	add_child(l)
 
 
 func _juntar() -> void:

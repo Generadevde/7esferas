@@ -14,13 +14,14 @@ const MAX_CELULAS := 140
 static var _cache: Array = []      # [Rect2 de cada construção (mundo, já com folga)]
 static var _cache_em := -1
 static var _cache_n := -1
+static var _cache_v := -1
 
 
 ## As pegadas (retângulos no chão) das construções, com folga de 0,6 m.
 static func pegadas(m: Mundo) -> Array:
 	var agora := Time.get_ticks_msec()
 	var cons := m.get_tree().get_nodes_in_group("construcoes") if m.is_inside_tree() else []
-	if not _cache.is_empty() and agora - _cache_em < 2000 and cons.size() == _cache_n:
+	if agora - _cache_em < 2000 and cons.size() == _cache_n and _cache_v == Registro.versao and _cache_em >= 0:
 		return _cache
 	_cache = []
 	for n: Node in cons:
@@ -41,11 +42,13 @@ static func pegadas(m: Mundo) -> Array:
 		_cache.append(r.grow(0.6))
 	_cache_em = agora
 	_cache_n = cons.size()
+	_cache_v = Registro.versao
 	return _cache
 
 
 static func esquecer() -> void:
 	_cache = []
+	_cache_em = -1
 	_pontes_v = -1
 
 

@@ -4,8 +4,19 @@ extends RefCounted
 ## atacou por último. As etapas 7 e 8 somam reinos, facções e afinidade.
 
 
+## `quem` enxerga `o_que`? Uma ilusão com "observadores" só existe para eles.
+static func ve(quem: Pessoa, o_que: Pessoa) -> bool:
+	var obs: Array = o_que.ficha.get("observadores", []) if o_que.ficha else []
+	if obs.is_empty():
+		return true
+	return obs.has(str(quem.ficha.get("id", ""))) or str(quem.ficha.get("id", "")) == str(o_que.ficha.get("aliado_de", ""))
+
+
 static func hostil(a: Pessoa, b: Pessoa) -> bool:
 	if a == b:
+		return false
+	# ilusão por observador: só quem está na lista dela a vê (e luta com ela)
+	if not ve(a, b) or not ve(b, a):
 		return false
 	# quem se rendeu não é inimigo de ninguém enquanto está rendido
 	if a.estado == "rendido" or b.estado == "rendido":

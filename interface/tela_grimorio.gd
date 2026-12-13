@@ -1,7 +1,7 @@
 class_name TelaGrimorio
 extends TelaJogo
 ## Magias (tecla K): as que a pessoa conhece, a ficha de cada uma (o que faz,
-## custo, recarga, dano, alcance, escala e as peças) e a barra 1 2 3 4 Q E R.
+## custo, recarga, dano, alcance, escala e as peças) e a barra 1 2 3 4 5 6 7.
 ## Escolha uma magia e clique num espaço da barra para pôr ela lá; botão
 ## direito tira. Na arena de testes dá para ver e aprender todas.
 

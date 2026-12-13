@@ -60,6 +60,10 @@ static func treinar(p: Pessoa, atributo: String, q: float) -> void:
 
 ## Recompensa por derrotar alguém (depende da diferença de nível).
 static func xp_derrota(vencedor: Pessoa, derrotado: Pessoa) -> float:
-	var nv := float(vencedor.ficha.get("nivel", 1))
-	var nd := float(derrotado.ficha.get("nivel", 1))
+	return xp_derrota_niveis(int(vencedor.ficha.get("nivel", 1)), int(derrotado.ficha.get("nivel", 1)))
+
+
+static func xp_derrota_niveis(nivel_vencedor: int, nivel_derrotado: int) -> float:
+	var nv := float(nivel_vencedor)
+	var nd := float(nivel_derrotado)
 	return 25.0 * nd * clampf(1.0 + (nd - nv) * 0.15, 0.2, 3.0)

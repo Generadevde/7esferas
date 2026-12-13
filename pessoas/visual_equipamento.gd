@@ -149,6 +149,24 @@ static func tipo_mat(d: Dictionary) -> String:
 
 # ---------------------------------------------------------------- vestir
 
+## Como cada família fica na mão direita (posição e giro em graus, no osso da
+## mão; o +Y da malha é o comprimento da arma). Revisão de 13/12: as garras
+## saem dos nós dos dedos, o arco é seguro pelo meio e a besta aponta para a
+## frente, deitada.
+const PEGADAS := {
+	"padrao": [Vector3(0, 0.06, 0.02), Vector3(90, 0, 0)],
+	"garras": [Vector3(0, 0.07, 0.02), Vector3(0, 0, 0)],
+	"arco": [Vector3(0, 0.06, -0.28), Vector3(90, 0, 0)],
+	"besta": [Vector3(0, 0.05, 0.03), Vector3(0, 0, 0)],
+}
+
+
+static func pegada(fam: String) -> Transform3D:
+	var pg: Array = PEGADAS.get(fam, PEGADAS["padrao"])
+	var r: Vector3 = pg[1]
+	return Transform3D(Basis.from_euler(Vector3(deg_to_rad(r.x), deg_to_rad(r.y), deg_to_rad(r.z))), pg[0])
+
+
 static func _vestir(c: Corpo, slot: String, d: Dictionary, estilo: String, gasto: bool) -> void:
 	var cor := Color.html(str(d.get("cor", "888888")))
 	match estilo:
@@ -159,10 +177,10 @@ static func _vestir(c: Corpo, slot: String, d: Dictionary, estilo: String, gasto
 			mi.mesh = FormaItem.malha(d)
 			FormaPeca.materiais()
 			mi.material_override = FormaPeca.mat_normal
-			mi.rotation_degrees = Vector3(90, 0, 0)
-			mi.position = Vector3(0, 0.06, 0.02)
+			mi.transform = pegada(Armas.familia_do_item(d))
 			c.anexar("hand_r", mi)
 			c.set_meta("arma_no", mi)
+			c.set_meta("arma_familia", Armas.familia_do_item(d))
 			c.set_meta("arma_guardada", false)
 			c.set_meta("arma_guardar", str(Registro.obter("familias_arma", Armas.familia_do_item(d)).get("guardar", "cintura")))
 			_guardar(c, mi)
@@ -644,7 +662,7 @@ static func guardar_arma(c: Corpo, guardada: bool) -> void:
 	if m.get_parent():
 		m.get_parent().remove_child(m)
 	if not guardada:
-		m.transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(90), 0, 0)), Vector3(0, 0.06, 0.02))
+		m.transform = pegada(str(c.get_meta("arma_familia", "padrao")))
 		c.anexar("hand_r", m)
 		return
 	var onde := str(c.get_meta("arma_guardar", "cintura"))

@@ -9,7 +9,7 @@ var pessoa: Pessoa
 var camera: CameraOmbro
 var ativo := true
 ## Ações que só avisam (a luta e a magia escutam acao_pedida).
-const ACOES := ["pocao_1", "pocao_2", "interagir", "meditar", "companheiros"]
+const ACOES := ["pocao_1", "pocao_2", "arma_1", "arma_2", "arma_3", "interagir", "meditar", "companheiros"]
 
 
 func _init() -> void:
@@ -71,6 +71,10 @@ func _unhandled_input(e: InputEvent) -> void:
 				if a in ["pocao_1", "pocao_2"]:
 					var txt := Consumo.usar_rapido(pessoa, 0 if a == "pocao_1" else 1)
 					Barramento.emitir("aviso_jogador", {"texto": txt})
+				# atalhos de arma (Q, E, R)
+				if a in ["arma_1", "arma_2", "arma_3"]:
+					var txt2 := Inventario.usar_atalho_arma(pessoa, ["arma_1", "arma_2", "arma_3"].find(a))
+					Barramento.emitir("aviso_jogador", {"texto": txt2})
 				acao_pedida.emit(a)
 				return
 

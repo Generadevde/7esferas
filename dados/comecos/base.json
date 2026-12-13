@@ -1,0 +1,28 @@
+{
+	"lista": [
+		{
+			"id": "padrao",
+			"nome": "Começos do jogador",
+			"fonte": "Plano 100, parte 17 (fator replay): lugar e kit por ofício e ambição; números do Claude, editáveis. O reino vem da esfera.",
+			"oficios": {
+				"sem_oficio": {"lugar": "aldeia", "equip": ["tunica_tecido"], "itens": [["pao_rustico", 1], ["agua", 1]], "ouro": 5},
+				"lavrador": {"lugar": "aldeia", "equip": ["tunica_tecido", "calcas_tecido", "foice"], "itens": [["pao_rustico", 4], ["agua", 2], ["ovo", 2]], "ouro": 10},
+				"ferreiro": {"lugar": "vila", "equip": ["roupa_couro", "bracadeiras_couro", "martelo_guerra"], "itens": [["pao_rustico", 2], ["manual_armeiro", 1]], "ouro": 25},
+				"artesao": {"lugar": "vila", "equip": ["tunica_tecido", "cinto_couro", "luvas_tecido", "machado"], "itens": [["pao_rustico", 2], ["picareta", 1]], "ouro": 20},
+				"taverneiro": {"lugar": "vila", "equip": ["tunica_tecido", "faixa_tecido"], "itens": [["sopa", 2], ["pao_rustico", 3], ["agua", 3]], "ouro": 30},
+				"comerciante": {"lugar": "capital", "equip": ["tunica_tecido", "capa_tecido", "sapatos_tecido"], "itens": [["pao_rustico", 2]], "ouro": 80},
+				"guarda": {"lugar": "capital", "equip": ["elmo_ferro", "peitoral_ferro", "espada_ferro", "escudo_ferro"], "itens": [["pao_rustico", 2]], "ouro": 20},
+				"soldado": {"lugar": "capital", "equip": ["peitoral_ferro", "botas_couro", "lanca_ferro"], "itens": [["carne_assada", 2], ["frasco_cura", 1]], "ouro": 15},
+				"sacerdote": {"lugar": "capital", "equip": ["tunica_tecido", "capa_tecido"], "itens": [["frasco_cura", 3], ["antidoto_verde", 1]], "ouro": 15},
+				"aventureiro": {"lugar": "estrada", "equip": ["roupa_couro", "botas_couro", "arco_caca"], "itens": [["flecha", 20], ["carne_assada", 2], ["frasco_cura", 1], ["adaga_ferro", 1]], "ouro": 10}
+			},
+			"ambicoes": {
+				"mais_forte": {"itens": [["pocao_regeneracao", 1]], "ouro": 0},
+				"lendarias": {"lugar": "longe", "itens": [["agua", 2]], "ouro": 0},
+				"ordem": {"itens": [], "ouro": 40},
+				"trono": {"lugar": "capital", "itens": [], "ouro": 20},
+				"vinganca": {"itens": [["faca_arremesso", 5]], "ouro": 0}
+			}
+		}
+	]
+}

@@ -149,3 +149,69 @@ func teste_prisma_devolve_para_o_lado() -> void:
 	r.checar(absf(v.z) < 0.5 and absf(v.x) > 9.0, "o projétil volta girado 90° (%s)" % str(v))
 	quem.queue_free()
 	inst.free()
+
+
+func teste_rastro_e_ecos_repetem() -> void:
+	var m := _mundo()
+	await m.esperar_chao(Vector3(128, 0, 128))
+	var arv := Engine.get_main_loop() as SceneTree
+	var a := _pessoa(m, "t_fr", Vector3(128, 0, 128))
+	# anda 6 m para o norte em ~1 s, gravando
+	for k in 60:
+		a.global_position = Vector3(128, m.altura(128, 128 - k * 0.1) + 0.05, 128 - k * 0.1)
+		await arv.physics_frame
+	var tr := a.trecho_rastro(1.5)
+	r.checar(tr.size() >= 8, "o rastro gravou o caminho (%d amostras)" % tr.size())
+	r.checar(float(tr[0]["t"]) >= 0.0 and float(tr[tr.size() - 1]["t"]) <= 1.6, "o trecho começa em 0")
+	# um eco refaz uma gravação com um golpe no meio
+	var g := [{"t": 0.0, "pos": Vector3(120, m.altura(120, 120), 120), "giro": 0.0, "acao": "", "anda": 3.0},
+		{"t": 0.5, "pos": Vector3(120, m.altura(120, 124), 124), "giro": 0.0, "acao": "soco", "anda": 3.0},
+		{"t": 1.0, "pos": Vector3(120, m.altura(120, 128), 128), "giro": 0.0, "acao": "", "anda": 3.0}]
+	var eco := _pessoa(m, "t_feco", Vector3(120, 0, 120))
+	eco.add_child(Repeticao.new(eco, g))
+	var golpeou := false
+	for k2 in 40:
+		await arv.physics_frame
+		if not eco.luta.golpe.is_empty():
+			golpeou = true
+	r.checar(eco.global_position.z > 123.0, "o eco andou pelo caminho gravado (z = %.1f)" % eco.global_position.z)
+	r.checar(golpeou, "e deu o golpe gravado")
+	a.queue_free()
+	eco.queue_free()
+	await arv.process_frame
+	m.free()
+
+
+func teste_ilusao_por_observador() -> void:
+	var m := _mundo()
+	await m.esperar_chao(Vector3(128, 0, 128))
+	var arv := Engine.get_main_loop() as SceneTree
+	var c := _pessoa(m, "t_fil_c", Vector3(128, 0, 128))
+	var x := _pessoa(m, "t_fil_x", Vector3(128, 0, 120), {"hostis": ["t_fil_c"]})
+	var y := _pessoa(m, "t_fil_y", Vector3(132, 0, 121), {"hostis": ["t_fil_c"]})
+	c.ficha["hostis"] = ["t_fil_x", "t_fil_y"]
+	var i := _inst(c, x.global_position + Vector3(0, 1, 0), x)
+	i.def = {"id": "t_visao", "esfera": "ancestralidade", "pecas": [{"tipo": "invocar", "origem": "mira", "forma": "ilusao", "duracao": 5, "por_observador": true, "raio": 10}]}
+	m.add_child(i)
+	await arv.physics_frame
+	await arv.physics_frame
+	var ilusoes: Array = []
+	for n: Node in arv.get_nodes_in_group("pessoas"):
+		var pn := n as Pessoa
+		if pn and bool(pn.ficha.get("ilusao", false)):
+			ilusoes.append(pn)
+	r.igual(ilusoes.size(), 2, "uma ilusão para cada inimigo perto")
+	var de_x: Pessoa = null
+	for il: Pessoa in ilusoes:
+		if (il.ficha.get("observadores", []) as Array).has("t_fil_x"):
+			de_x = il
+	r.checar(de_x != null, "uma é só do primeiro inimigo")
+	if de_x:
+		r.checar(Relacoes.ve(x, de_x) and not Relacoes.ve(y, de_x), "só ele a vê")
+		r.checar(Relacoes.hostil(x, de_x) and not Relacoes.hostil(y, de_x), "só ele luta com ela")
+		r.checar(str(de_x.ficha.get("nome", "")) == "Ilusão" and de_x.ficha.get("aparencia") != c.ficha.get("aparencia"), "e ela tem outra cara")
+	i.cancelar()
+	for p: Pessoa in [c, x, y]:
+		p.queue_free()
+	await arv.process_frame
+	m.free()

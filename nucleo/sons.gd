@@ -86,6 +86,130 @@ func tocar(nome: String, volume_db := 0.0, tom := 1.0) -> void:
 	p.play()
 
 
+# ---------------------------------------------------------------- trilha por momento
+
+## Momentos da trilha. As músicas ficam em res://assets/musica/<momento>/ e,
+## para pôr as suas, na pasta do mundo: musica/<momento>/ (ogg, mp3 ou wav).
+const MOMENTOS := ["menu", "explorar", "vila", "luta", "chefe", "perigo", "vitoria"]
+## Silêncio entre uma música e outra (segundos, mínimo e máximo) por momento;
+## luta e chefe emendam direto.
+const PAUSAS := {"menu": [2.0, 4.0], "explorar": [25.0, 70.0], "vila": [8.0, 25.0], "perigo": [20.0, 50.0],
+	"luta": [0.0, 0.0], "chefe": [0.0, 0.0], "vitoria": [0.0, 0.0]}
+const TROCA := 2.5
+
+var momento_atual := ""
+var faixa_atual := ""
+var _tocadores: Array[AudioStreamPlayer] = []
+var _qual_t := 0
+var _espera := -1.0
+var _ultima := {}          # momento -> última faixa (para não repetir)
+var _depois_vitoria := ""
+
+
+## Todas as faixas de um momento (do jogo e da pasta do mundo).
+func faixas(m: String) -> Array:
+	var r: Array = []
+	for raiz: String in ["res://assets/musica/" + m, (Projeto.caminho("musica/" + m) if Projeto.aberto_algum() else "")]:
+		if raiz == "" or not DirAccess.dir_exists_absolute(raiz):
+			continue
+		for arq: String in DirAccess.get_files_at(raiz):
+			var a := arq.trim_suffix(".import").trim_suffix(".remap")
+			if a.get_extension().to_lower() in ["ogg", "mp3", "wav"] and not r.has(raiz.path_join(a)):
+				r.append(raiz.path_join(a))
+	r.sort()
+	return r
+
+
+## Muda o momento da trilha (troca suave). Uma faixa de arquivo também vale
+## (a música própria de uma região).
+func momento(m: String) -> void:
+	if m == momento_atual:
+		return
+	if momento_atual == "vitoria" and _tocando():
+		_depois_vitoria = m
+		return
+	momento_atual = m
+	_proxima(true)
+
+
+func _tocando() -> bool:
+	return not _tocadores.is_empty() and _tocadores[_qual_t].playing
+
+
+func _proxima(trocar_ja: bool) -> void:
+	if _tocadores.is_empty():
+		for i in 2:
+			var p := AudioStreamPlayer.new()
+			p.bus = "Musica"
+			p.volume_db = -60.0
+			add_child(p)
+			p.finished.connect(_acabou.bind(p))
+			_tocadores.append(p)
+	var m := momento_atual
+	var lista: Array = [m] if m.get_extension() != "" else faixas(m)
+	if m == "" or lista.is_empty():
+		_desligar()
+		return
+	var escolha: String = lista[_rng.randi() % lista.size()]
+	if lista.size() > 1:
+		while escolha == str(_ultima.get(m, "")):
+			escolha = lista[_rng.randi() % lista.size()]
+	_ultima[m] = escolha
+	var s := _carregar_audio(escolha)
+	if s == null:
+		_desligar()
+		return
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = false
+	elif s is AudioStreamMP3:
+		(s as AudioStreamMP3).loop = false
+	faixa_atual = escolha
+	_espera = -1.0
+	var velho := _tocadores[_qual_t]
+	_qual_t = 1 - _qual_t
+	var novo := _tocadores[_qual_t]
+	novo.stream = s
+	novo.volume_db = -40.0 if trocar_ja else -60.0
+	novo.play()
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(novo, "volume_db", 0.0, TROCA if trocar_ja else 1.0)
+	if velho.playing:
+		tw.tween_property(velho, "volume_db", -60.0, TROCA)
+		tw.chain().tween_callback(velho.stop)
+
+
+func _desligar() -> void:
+	faixa_atual = ""
+	for p: AudioStreamPlayer in _tocadores:
+		if p.playing:
+			var tw := create_tween()
+			tw.tween_property(p, "volume_db", -60.0, TROCA)
+			tw.tween_callback(p.stop)
+
+
+func _acabou(p: AudioStreamPlayer) -> void:
+	if p != _tocadores[_qual_t]:
+		return
+	if momento_atual == "vitoria":
+		var volta := _depois_vitoria if _depois_vitoria != "" else "explorar"
+		_depois_vitoria = ""
+		momento_atual = volta
+		_proxima(true)
+		return
+	var pz: Array = PAUSAS.get(momento_atual, [20.0, 40.0])
+	_espera = _rng.randf_range(float(pz[0]), float(pz[1]))
+	if _espera <= 0.01:
+		_proxima(false)
+
+
+func _process(delta: float) -> void:
+	if _espera > 0.0:
+		_espera -= delta
+		if _espera <= 0.0:
+			_espera = -1.0
+			_proxima(false)
+
+
 ## Música: caminho de arquivo (res:// ou user://) que o criador pôs num espaço.
 func musica(caminho: String, fade := 1.5) -> void:
 	if caminho == _musica_atual:

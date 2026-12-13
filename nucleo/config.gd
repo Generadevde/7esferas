@@ -24,12 +24,16 @@ const TECLAS_PADRAO := {
 	"magia_2": ["tecla:2"],
 	"magia_3": ["tecla:3"],
 	"magia_4": ["tecla:4"],
-	"magia_q": ["tecla:Q"],
-	"magia_e": ["tecla:E"],
-	"magia_r": ["tecla:R"],
+	"magia_q": ["tecla:5"],
+	"magia_e": ["tecla:6"],
+	"magia_r": ["tecla:7"],
 	"pocao_1": ["tecla:Z"],
 	"pocao_2": ["tecla:X"],
+	"arma_1": ["tecla:Q"],
+	"arma_2": ["tecla:E"],
+	"arma_3": ["tecla:R"],
 	"interagir": ["tecla:F"],
+	"construir": ["tecla:N"],
 	"camera": ["tecla:V"],
 	"mapa": ["tecla:M"],
 	"personagem": ["tecla:I"],
@@ -51,8 +55,8 @@ const NOMES_ACOES := {
 	"direita": "Andar para a direita", "correr": "Correr", "esquivar": "Esquivar", "pular": "Pular",
 	"soco": "Soco", "chute": "Chute", "empurrao": "Empurrão", "defender": "Defender / aparar",
 	"mirar": "Mira de precisão", "magia_1": "Magia 1", "magia_2": "Magia 2", "magia_3": "Magia 3",
-	"magia_4": "Magia 4", "magia_q": "Magia Q", "magia_e": "Magia E", "magia_r": "Magia R",
-	"pocao_1": "Poção 1", "pocao_2": "Poção 2", "interagir": "Interagir / conversar",
+	"magia_4": "Magia 4", "magia_q": "Magia 5", "magia_e": "Magia 6", "magia_r": "Magia 7",
+	"pocao_1": "Poção 1", "pocao_2": "Poção 2", "construir": "Construir", "arma_1": "Arma do atalho 1", "arma_2": "Arma do atalho 2", "arma_3": "Arma do atalho 3", "interagir": "Interagir / conversar",
 	"camera": "1ª / 3ª pessoa", "mapa": "Mapa", "personagem": "Personagem", "inventario": "Inventário",
 	"diario": "Diário (missões)", "grimorio": "Magias",
 	"meditar": "Meditar", "rendicao": "Pedir rendição (tocar) / render-se (segurar)", "companheiros": "Companheiros", "pausa": "Pausa", "salvar_rapido": "Salvar rápido",
@@ -135,6 +139,14 @@ func carregar() -> void:
 	for k: String in (dd.get("teclas", {}) as Dictionary):
 		if TECLAS_PADRAO.has(k):
 			teclas[k] = dd["teclas"][k]
+	# antes Q e E eram magias; agora são as armas (as magias foram para 5 e 6)
+	if not (dd.get("teclas", {}) as Dictionary).has("arma_1"):
+		if teclas.get("magia_q", []) == ["tecla:Q"]:
+			teclas["magia_q"] = TECLAS_PADRAO["magia_q"].duplicate()
+		if teclas.get("magia_e", []) == ["tecla:E"]:
+			teclas["magia_e"] = TECLAS_PADRAO["magia_e"].duplicate()
+	if not (dd.get("teclas", {}) as Dictionary).has("arma_3") and teclas.get("magia_r", []) == ["tecla:R"]:
+		teclas["magia_r"] = TECLAS_PADRAO["magia_r"].duplicate()
 	# configurações antigas (antes da tecla de personagem): I era o inventário
 	if not (dd.get("teclas", {}) as Dictionary).has("personagem") and teclas.get("inventario", []) == ["tecla:I"]:
 		teclas["inventario"] = TECLAS_PADRAO["inventario"].duplicate()

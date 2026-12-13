@@ -18,6 +18,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Mundo.dimensao = ""
+	Sons.momento("")
 	if not Projeto.aberto_algum():
 		Projeto.garantir_principal()
 		Projeto.abrir(Projeto.ID_PRINCIPAL)

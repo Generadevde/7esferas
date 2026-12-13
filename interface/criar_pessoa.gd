@@ -1,7 +1,8 @@
 class_name CriarPessoa
 extends Control
 ## Criar a pessoa do jogador: nome, sexo, esfera (que decide o reino), idade,
-## roupa, cabelo, cor do cabelo e ambição. Prévia 3D girando.
+## roupa, cabelo, cor do cabelo, ofício e ambição. Prévia 3D girando. O
+## ofício e a ambição decidem onde começa e com o quê (Comeco).
 ## O criador completo de pessoas (todas as abas) é o do editor (etapa 7).
 
 signal pronto(ficha: Dictionary)
@@ -24,6 +25,9 @@ var _traje: OptionButton
 var _cabelo: OptionButton
 var _cor := "3a281c"
 var _ambicao: OptionButton
+var _oficio: OptionButton
+var _oficios: Array = []
+var _comeco: Label
 var _giro := 0.0
 
 
@@ -160,11 +164,29 @@ func _ready() -> void:
 			_cor = c
 			_atualizar_corpo())
 		hc.add_child(b2)
+	g.add_child(_rotulo("Ofício"))
+	_oficio = OptionButton.new()
+	_oficios = Registro.todos("profissoes").duplicate()
+	_oficios.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("ordem", 99)) < int(b.get("ordem", 99)))
+	for o: Dictionary in _oficios:
+		_oficio.add_item(str(o.get("nome", o["id"])))
+	var i_sem := _oficios.map(func(o: Dictionary) -> String: return str(o["id"])).find("sem_oficio")
+	_oficio.selected = maxi(0, i_sem)
+	_oficio.item_selected.connect(func(_i: int) -> void: _atualizar_comeco())
+	g.add_child(_oficio)
 	g.add_child(_rotulo("Ambição"))
 	_ambicao = OptionButton.new()
 	for a: String in AMBICOES:
 		_ambicao.add_item(a)
+	_ambicao.item_selected.connect(func(_i: int) -> void: _atualizar_comeco())
 	g.add_child(_ambicao)
+	_comeco = Label.new()
+	_comeco.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_comeco.custom_minimum_size = Vector2(300, 0)
+	_comeco.add_theme_color_override("font_color", Color(0.72, 0.8, 0.66))
+	_comeco.add_theme_font_size_override("font_size", 13)
+	v.add_child(_comeco)
+	_atualizar_comeco()
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	v.add_child(hb)
@@ -185,6 +207,17 @@ func _ready() -> void:
 	_escolher_esfera(str(ficha.get("esfera", "energia")))
 	_preencher_cabelos(str(ficha["aparencia"].get("cabelo", "")))
 	_atualizar_corpo()
+
+
+func _oficio_id() -> String:
+	if _oficio == null or _oficios.is_empty():
+		return "sem_oficio"
+	return str(_oficios[_oficio.selected]["id"])
+
+
+func _atualizar_comeco() -> void:
+	if _comeco and _ambicao:
+		_comeco.text = Comeco.resumo(_oficio_id(), str(Objetivos.AMBICOES.keys()[_ambicao.selected]))
 
 
 func _rotulo(t: String) -> Label:
@@ -303,6 +336,8 @@ func _confirmar() -> void:
 	ficha["nascimento"] = Idade.nascimento_para(_idade.value)
 	ficha["ambicao"] = AMBICOES[_ambicao.selected]
 	ficha["ambicao_id"] = Objetivos.AMBICOES.keys()[_ambicao.selected]
+	ficha["profissao"] = _oficio_id()
+	Comeco.aplicar_kit(ficha)
 	ficha["nivel"] = 1
 	ficha["xp"] = 0.0
 	ficha.erase("atributos")

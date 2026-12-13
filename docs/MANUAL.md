@@ -33,7 +33,9 @@ Radeon 680M.
 | Soco / chute / empurrão | botão esquerdo / botão direito / G |
 | Defender e aparar | C |
 | Mira de precisão | botão do meio ou Alt |
-| Magias da barra | 1 2 3 4 Q E R |
+| Magias da barra | 1 2 3 4 5 6 7 |
+| Armas nos atalhos (escolha no Inventário) | Q E R |
+| Construir (depois trabalhe na obra com F) | N |
 | Poções | Z X |
 | Interagir, conversar, pegar, consertar, atravessar portal | F |
 | 1ª ou 3ª pessoa | V |

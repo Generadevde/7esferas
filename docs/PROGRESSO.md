@@ -5,6 +5,22 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
 
 ## Estado atual
 
+**13/12/2026 — Plano 100 concluído** (docs/PLANO_100.md, com a revisão final
+e as notas novas: média 96). Feito nesse dia, além das 18 partes: Q, E e R
+viraram atalhos de arma (magias em 1 a 7), 29 músicas CC0 por momento
+(docs/MUSICAS.md), revisão das armas (garras, arco e besta corrigidos),
+construir jogando (tecla N), docs/BALANCO.md com a primeira hora simulada.
+
+**Esperando decisão dele:** o perigo do começo (alcateia de 3 lobos no nível
+1 derruba quem só bate; ver BALANCO.md), o chicote duro (corda com física) e
+as parciais do catálogo de funções (docs/CATALOGO.md).
+
+**Próxima versão (pedidos dele):** docs/PROXIMA_VERSAO.md — tipos de mundo,
+mais armas, comestíveis, raças, dia e noite e iluminação, efeitos visuais,
+legendários, falsos deuses, cadeias, máquinas de combate.
+
+### Histórico das etapas
+
 - Etapa 1 (fundação) — pronta e testada em 12/12/2026.
 - Etapa 2 (luta, atributos, morte, fome e HUD novo) — pronta e testada em 12/12/2026.
 - Etapa 3 (magia e editor de funções) — quase toda pronta (12/12/2026); falta a

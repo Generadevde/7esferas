@@ -3,6 +3,9 @@ extends PecaMagia
 ## Invocar: chama aliados que lutam do lado de quem lança (espírito, cópia,
 ## guerreiro) ou uma ilusão que só distrai (some no primeiro golpe). Usam o
 ## mesmo corpo e a mesma IA das pessoas. Somem no fim, sem deixar itens.
+## Ecos (replay de ações): se a peça de antes gravou (tempo com "gravar") ou
+## se "passado" pede os últimos segundos, as cópias e ilusões refazem o
+## caminho e os golpes gravados, em laço (várias em fila, uma depois da outra).
 
 var _invocados: Array = []
 
@@ -18,11 +21,35 @@ func comecar() -> void:
 	var frente := -inst.dono.global_transform.basis.z
 	frente.y = 0
 	frente = frente.normalized() if frente.length() > 0.01 else Vector3.FORWARD
+	# o que os ecos repetem
+	var gravacao: Array = ctx.get("gravacao", [])
+	if float(p.get("passado", 0.0)) > 0.0 and pe:
+		gravacao = pe.trecho_rastro(float(p["passado"]))
+	var repetir := forma in ["copia", "ilusao"] and gravacao.size() >= 2
+	# ilusão por observador: uma ilusão para cada inimigo perto, que só ele vê
+	# (com a cara de outra pessoa, diferente para cada um)
+	var observadores: Array = []
+	if forma == "ilusao" and bool(p.get("por_observador", false)):
+		var centro_o: Vector3 = inst.origem(p, ctx)["pos"]
+		for a: Node3D in inst.alvos_em_raio(centro_o, inst.raio_efetivo(float(p.get("raio", 10.0)))):
+			if a is Pessoa:
+				observadores.append(a)
+		qtd = observadores.size()
 	for i in qtd:
 		var ang := (float(i) - (qtd - 1) * 0.5) * 0.7
 		var pos := inst.no_chao(inst.dono.global_position + frente.rotated(Vector3.UP, ang) * float(p.get("distancia", 2.5)))
+		if not observadores.is_empty():
+			# aparece perto de quem a vê, entre ele e quem lançou
+			var ob := observadores[i] as Pessoa
+			pos = inst.no_chao(ob.global_position + (inst.dono.global_position - ob.global_position).normalized() * 2.5)
 		var f: Dictionary
-		if forma in ["copia", "ilusao"] and pe:
+		if not observadores.is_empty():
+			# o observador vê alguém que não existe (cada um vê um)
+			f = GeradorPessoas.gerar(hash([inst.get_instance_id(), i, "ilusao"]), {"idade": 30.0})
+			f["nome"] = "Ilusão"
+			f["observadores"] = [str((observadores[i] as Pessoa).ficha.get("id", ""))]
+			f["hostis"] = [str((observadores[i] as Pessoa).ficha.get("id", ""))]
+		elif forma in ["copia", "ilusao"] and pe:
 			f = pe.ficha.duplicate(true)
 			f.erase("marcas")
 			f.erase("magias")
@@ -37,7 +64,8 @@ func comecar() -> void:
 		f["aliado_de"] = InstanciaMagia._id(inst.dono)
 		f["invocado"] = true
 		f["ilusao"] = forma == "ilusao"
-		f["hostis"] = []
+		if not f.has("observadores"):
+			f["hostis"] = []
 		var n := Pessoa.new(f)
 		n.mundo = inst.mundo
 		VisualMagia.raiz().add_child(n)
@@ -47,12 +75,20 @@ func comecar() -> void:
 		for k: String in ["vida_max", "forca", "agilidade", "resistencia", "defesa", "fluxo", "forca_funcional"]:
 			n.atributos.por_mod("invocacao", k, "multiplicar", fr if forma != "ilusao" else 0.01)
 		n.atributos.encher()
-		var ia := ControleIA.new(n)
-		n.add_child(ia)
+		if repetir:
+			# eco: refaz o que foi gravado; um atrás do outro, em fila
+			var passo := float(gravacao[gravacao.size() - 1]["t"]) / maxf(1.0, qtd)
+			n.add_child(Repeticao.new(n, gravacao, passo * i, Vector3.ZERO))
+			n.global_position = (gravacao[0]["pos"] as Vector3) + Vector3(0, 0.1, 0)
+		else:
+			var ia := ControleIA.new(n)
+			n.add_child(ia)
 		if forma == "espirito":
 			_fantasma(n, inst.cor(p))
 		elif forma == "ilusao":
-			_fantasma(n, inst.cor2(p), 0.35)
+			# quem não está entre os observadores (o jogador, de fora) quase não vê
+			var de_fora: bool = not observadores.is_empty() and not (observadores[i] as Pessoa).eh_jogador
+			_fantasma(n, inst.cor2(p), 0.85 if de_fora else 0.35)
 			n.levou_golpe.connect(func(_q: Pessoa, _d: float, _de: Node) -> void: _sumir(n))
 		VisualMagia.coluna(pos, inst.cor2(p), 2.4, 0.5)
 		_invocados.append(n)

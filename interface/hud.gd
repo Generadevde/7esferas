@@ -21,6 +21,7 @@ var mundo: Mundo
 var camera: CameraOmbro
 var slots: Array = []
 var pocoes: Array = []
+var armas_slots: Array = []   # atalhos de arma (Q e E)
 var aviso: Label
 var _tex := {}
 var _t_aviso := 0.0
@@ -229,6 +230,14 @@ func _montar_barra_magias() -> void:
 		ancorar(s2, Vector2(0.5, 1), Vector2(largura * 0.5 + 18 + i * 60, -lado - 28), Vector2(50, 50))
 		add_child(s2)
 		pocoes.append(s2)
+	# atalhos de arma (Q E R), depois das poções (do lado esquerdo não cabe:
+	# lá ficam os losangos dos atalhos)
+	for i3 in Inventario.ATALHOS_ARMA:
+		var s3 := SlotHud.new()
+		s3.tecla = Config.nome_tecla(["arma_1", "arma_2", "arma_3"][i3])
+		ancorar(s3, Vector2(0.5, 1), Vector2(largura * 0.5 + 18 + 2 * 60 + 14 + i3 * 54, -lado - 28), Vector2(48, 48))
+		add_child(s3)
+		armas_slots.append(s3)
 
 
 ## Moldura dourada com cantos (barra de magias, painéis).
@@ -646,6 +655,56 @@ func _atualizar_slots() -> void:
 		s.modulate = Color(1, 1, 1) if pessoa.atributos.energia >= float(def.get("custo", 0.0)) else Color(1, 0.75, 0.75)
 
 
+## Atalhos Q, E e R: a arma de cada um (com contorno claro quando está na mão).
+func _atualizar_armas() -> void:
+	var eq: Dictionary = pessoa.ficha.get("equip", {})
+	for i in armas_slots.size():
+		var s: SlotHud = armas_slots[i]
+		var id := Inventario.atalho_arma(pessoa.ficha, i)
+		var tem := id != "" and (Inventario.quantos(pessoa.ficha, id) > 0 or str(eq.get("arma", "")) == id)
+		s.vazio = not tem
+		if not tem:
+			s.desenho = Callable()
+			s.tooltip_text = ""
+			continue
+		var d := Inventario.item(id)
+		var na_mao := str(eq.get("arma", "")) == id
+		s.cor = Color.html(str(d.get("cor", "9a9a9a"))) if Color.html_is_valid(str(d.get("cor", ""))) else Color("9a9a9a")
+		s.tooltip_text = str(d.get("nome", id))
+		var fam := Armas.familia_do_item(d)
+		s.desenho = func(c: Control) -> void: desenhar_arma(c, fam, na_mao)
+
+
+## Desenho simples da arma no espaço (pela família): cabo e lâmina, cabeça
+## do machado ou martelo, arco… Em ouro quando está na mão.
+static func desenhar_arma(c: Control, fam: String, na_mao: bool) -> void:
+	var w := c.size.x
+	var cor := Color("f1dba0") if na_mao else Color(0.85, 0.85, 0.88)
+	var a := Vector2(w * 0.25, w * 0.78)
+	var b := Vector2(w * 0.75, w * 0.22)
+	match fam:
+		"arco", "besta":
+			c.draw_arc(Vector2(w * 0.38, w * 0.5), w * 0.3, -PI * 0.42, PI * 0.42, 14, cor, 3.0, true)
+			c.draw_line(Vector2(w * 0.38 + cos(-PI * 0.42) * w * 0.3, w * 0.5 + sin(-PI * 0.42) * w * 0.3), Vector2(w * 0.38 + cos(PI * 0.42) * w * 0.3, w * 0.5 + sin(PI * 0.42) * w * 0.3), cor.darkened(0.3), 1.5, true)
+		"machado", "arremesso":
+			c.draw_line(a, b, Color("8a6a46"), 3.0, true)
+			c.draw_colored_polygon(PackedVector2Array([b + Vector2(-4, 2), b + Vector2(-14, -4), b + Vector2(-8, 12)]), cor)
+		"martelo":
+			c.draw_line(a, b, Color("8a6a46"), 3.0, true)
+			c.draw_rect(Rect2(b - Vector2(10, 6), Vector2(14, 12)), cor)
+		"lanca", "cajado", "foice":
+			c.draw_line(a - Vector2(4, -4), b + Vector2(4, -4), Color("8a6a46"), 2.5, true)
+			c.draw_colored_polygon(PackedVector2Array([b + Vector2(4, -4), b + Vector2(-6, 0), b + Vector2(0, 6)]), cor)
+		_:
+			# espada, adaga e o resto: lâmina, guarda e cabo
+			var meio := a.lerp(b, 0.3 if fam != "adaga" else 0.45)
+			c.draw_line(meio, b, cor, 4.0, true)
+			c.draw_line(meio + Vector2(-6, -6), meio + Vector2(6, 6), Color("c9a24a"), 3.0, true)
+			c.draw_line(a, meio, Color("6b4a2a"), 3.0, true)
+	if na_mao:
+		c.draw_circle(Vector2(w - 8, 8), 4.0, Color("9ee07a"))
+
+
 ## Atalhos Z e X: o item rápido, quantos tem e a cor dele.
 func _atualizar_rapidos() -> void:
 	for i in pocoes.size():
@@ -701,6 +760,7 @@ func _process(delta: float) -> void:
 		_atualizar_retrato()
 	_atualizar_slots()
 	_atualizar_rapidos()
+	_atualizar_armas()
 	_t_mapa -= delta
 	if _t_mapa <= 0.0:
 		_t_mapa = 0.12

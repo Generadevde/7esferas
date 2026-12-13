@@ -2919,14 +2919,16 @@
 					"duracao": 15,
 					"distancia": 1,
 					"visual": "espiritual",
+					"por_observador": true,
+					"raio": 10,
 					"cor": "9AC8FF",
 					"cor2": "F0F8FF"
 				}
 			],
 			"catalogo": {
 				"numero": 92,
-				"situacao": "parcial",
-				"nota": "todos veem a ilusão; a máscara por observador ainda não existe"
+				"situacao": "aprovado",
+				"nota": "cada inimigo perto vê alguém que não existe: só ele vê e luta com ela; quem está de fora quase não vê"
 			},
 			"fonte": "Catálogo 092 (peças do Claude, editáveis)"
 		},
@@ -3363,12 +3365,24 @@
 					"op": "multiplicar",
 					"valor": 0.6,
 					"duracao": 8
+				},
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quando": "junto",
+					"forma": "ilusao",
+					"duracao": 8,
+					"visual": "sombra",
+					"por_observador": true,
+					"raio": 5,
+					"cor": "3A2A5A",
+					"cor2": "9A7ACA"
 				}
 			],
 			"catalogo": {
 				"numero": 106,
-				"situacao": "parcial",
-				"nota": "medo e menos precisão; a ilusão diferente para cada um ainda não existe"
+				"situacao": "aprovado",
+				"nota": "medo e menos precisão, e cada um vê a sua ilusão (diferente para cada um)"
 			},
 			"fonte": "Catálogo 106 (peças do Claude, editáveis)"
 		},
@@ -5569,8 +5583,8 @@
 			],
 			"catalogo": {
 				"numero": 177,
-				"situacao": "parcial",
-				"nota": "grava e chama ecos que lutam; repetir exatamente o que foi gravado pede replay de ações"
+				"situacao": "aprovado",
+				"nota": "grava 6 s do que você fez; dois ecos refazem o caminho e os golpes, em fila"
 			},
 			"fonte": "Catálogo 177 (peças do Claude, editáveis)"
 		},
@@ -5928,14 +5942,15 @@
 					"duracao": 8,
 					"distancia": 0.5,
 					"visual": "temporal",
+					"passado": 8,
 					"cor": "D8C27A",
 					"cor2": "FFF4C8"
 				}
 			],
 			"catalogo": {
 				"numero": 188,
-				"situacao": "parcial",
-				"nota": "deixa um eco no lugar; refazer o caminho gravado pede replay de movimento"
+				"situacao": "aprovado",
+				"nota": "uma ilusão refaz o caminho dos seus últimos 8 s"
 			},
 			"fonte": "Catálogo 188 (peças do Claude, editáveis)"
 		},
@@ -6128,8 +6143,8 @@
 			],
 			"catalogo": {
 				"numero": 194,
-				"situacao": "parcial",
-				"nota": "cinco ecos de uma vez; repetir cinco vezes o trecho pede replay"
+				"situacao": "aprovado",
+				"nota": "grava 5 s; cinco ecos repetem o trecho, um atrás do outro"
 			},
 			"fonte": "Catálogo 194 (peças do Claude, editáveis)"
 		},

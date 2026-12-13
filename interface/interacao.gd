@@ -9,6 +9,7 @@ var _pessoa: Pessoa
 var _bicho: Bicho
 var _portal: Dictionary = {}
 var _consertar: Construcao
+var _obra: Construcao
 var _t := 0.0
 var _texto: Label
 
@@ -130,6 +131,26 @@ func _process(delta: float) -> void:
 		_alvo = null
 		_pessoa = null
 		_texto.text = "%s — Pegar (%s)" % [Config.nome_tecla("interagir"), _chao.nome()]
+		return
+	# obra (construir jogando) perto: trabalhar
+	_obra = null
+	if _pessoa == null and _bicho == null and _arvore.is_empty():
+		var mo := 9.0
+		for no: Node in get_tree().get_nodes_in_group("construcoes"):
+			var co := no as Construcao
+			if co == null or not co.def.has("obra"):
+				continue
+			var dco := co.global_position.distance_to(j.global_position)
+			if dco < mo:
+				mo = dco
+				_obra = co
+	if _obra:
+		_alvo = null
+		var fo := int(_obra.def["obra"].get("fase", 0))
+		var pago := int(_obra.def["obra"].get("pago", -1)) >= fo
+		var custo: Dictionary = Obra.custo_fases(_obra.def["pecas"])[fo] if not pago else {}
+		_texto.text = "%s — Trabalhar na obra (%s %d%%)%s" % [Config.nome_tecla("interagir"), Obra.FASES[fo], int(Obra.progresso(_obra.def) * 100.0),
+			("  ·  paga ao começar: " + Obra.texto_custo(custo)) if not custo.is_empty() else ""]
 		return
 	# construção quebrada perto (e nada mais na frente): consertar
 	_consertar = null
@@ -327,6 +348,16 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 		if not _arvore.is_empty():
 			_cortar()
+			get_viewport().set_input_as_handled()
+			return
+		if _obra and is_instance_valid(_obra) and _texto.text.contains("Trabalhar na obra"):
+			var hud4: Variant = jogo.get("hud")
+			var msg2 := Obra.trabalhar(_jogador(), str(_obra.def.get("id", "")))
+			_jogador().corpo.tocar("consertar", 0.15)
+			Sons.tocar_3d("acerto", _obra.global_position + Vector3(0, 1, 0), -6.0)
+			if hud4:
+				hud4.avisar(msg2, 2.0)
+			_t = 0.0
 			get_viewport().set_input_as_handled()
 			return
 		if _consertar and is_instance_valid(_consertar) and _texto.text.contains("Consertar"):

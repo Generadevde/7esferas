@@ -87,9 +87,7 @@ func _olhar() -> void:
 		som = str(mundo.dados.bioma_em(pos.x, pos.z).get("som", "campo"))
 	if pos.y < mundo.dados.nivel_mar + 6.0 and mundo.dados.altura(pos.x, pos.z) < mundo.dados.nivel_mar + 2.0:
 		som = "mar"
-	var mus := str(reg.get("musica", ""))
-	if mus != "" or Sons._musica_atual != "":
-		Sons.musica(mus)
+	# a música (inclusive a da região) é da TrilhaJogo
 	if som == lugar:
 		_ajustar_tween(_base[_qual], float(VOL.get(som, -12.0)))
 		return

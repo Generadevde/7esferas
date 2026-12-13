@@ -469,9 +469,28 @@ func _lista_regioes() -> void:
 			Registro.registrar("regioes", d5, true))
 		h2.add_child(so)
 		_props.add_child(h2)
+		# música do lugar: um momento da trilha ou um arquivo seu
+		var hm := HBoxContainer.new()
+		var lm := Label.new()
+		lm.text = "Música"
+		hm.add_child(lm)
+		var om := OptionButton.new()
+		var momentos: Array = [["", "automática (pelo que acontece)"], ["explorar", "explorar"], ["vila", "vila"], ["perigo", "perigo"],
+			["luta", "luta"], ["chefe", "chefe"], ["menu", "a do menu"]]
+		var atual_m := str(r.get("musica", ""))
+		for im in momentos.size():
+			om.add_item(str(momentos[im][1]))
+			if momentos[im][0] == atual_m:
+				om.selected = im
+		om.item_selected.connect(func(i: int) -> void:
+			var d7 := def.duplicate(true)
+			d7["musica"] = str(momentos[i][0])
+			Registro.registrar("regioes", d7, true))
+		hm.add_child(om)
+		_props.add_child(hm)
 		var mus := LineEdit.new()
-		mus.placeholder_text = "Música do lugar (arquivo .ogg)"
-		mus.text = str(r.get("musica", ""))
+		mus.placeholder_text = "ou um arquivo seu (.ogg, .mp3)"
+		mus.text = atual_m if atual_m.get_extension() != "" else ""
 		mus.text_submitted.connect(func(t: String) -> void:
 			var d6 := def.duplicate(true)
 			d6["musica"] = t.strip_edges()

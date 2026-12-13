@@ -12,6 +12,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Projeto.garantir_principal()
+	Sons.momento("menu")
 	_fundo = Control.new()
 	_fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fundo.draw.connect(_desenhar_fundo)

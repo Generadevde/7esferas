@@ -263,6 +263,12 @@ func _mostrar() -> void:
 				_atualizar()
 				if erro != "":
 					_detalhe.text += "\n[color=#e08a7a]%s[/color]" % erro)
+		if str(d["slot"]) == "arma":
+			for i_a in Inventario.ATALHOS_ARMA:
+				var ia := i_a
+				_botao("Atalho %s" % Config.nome_tecla(["arma_1", "arma_2", "arma_3"][ia]), func() -> void:
+					Inventario.definir_atalho_arma(jogador.ficha, ia, id)
+					_detalhe.text += "\n[color=#9ee07a]Está no atalho %s: aperte para pôr na mão.[/color]" % Config.nome_tecla(["arma_1", "arma_2", "arma_3"][ia]))
 		if str(d["slot"]) == "arma" and Armas.maos(d) == "uma":
 			_botao("Na mão esquerda", func() -> void:
 				var erro4 := Inventario.equipar(jogador, id, "mao_esquerda", idx)

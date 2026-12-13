@@ -286,6 +286,48 @@ func definir_detalhe(n: int) -> void:
 		(corpo as Corpo).definir_detalhe(n)
 
 
+## Rastro (replay de ações): de 0,1 em 0,1 s, onde estava, para onde olhava e
+## o golpe que começou; guarda os últimos RASTRO_SEG segundos. As magias de
+## tempo usam para chamar ecos que repetem o que a pessoa fez.
+const RASTRO_SEG := 12.0
+var rastro: Array = []        # [{t, pos, giro, acao, anda}]
+var _rastro_t := 0.0
+var _rastro_relogio := 0.0
+var _rastro_golpe := ""
+
+
+func _gravar_rastro(delta: float) -> void:
+	_rastro_relogio += delta
+	_rastro_t += delta
+	var acao := ""
+	if luta and not luta.golpe.is_empty():
+		var gid := str(luta.golpe.get("id", ""))
+		if gid != _rastro_golpe:
+			_rastro_golpe = gid
+			acao = "forte" if bool(luta.golpe.get("forte", false)) else str(luta.golpe.get("tipo", "soco"))
+	elif luta:
+		_rastro_golpe = ""
+	if _rastro_t < 0.1 and acao == "":
+		return
+	_rastro_t = 0.0
+	var vel := Vector2(velocity.x, velocity.z).length()
+	rastro.append({"t": _rastro_relogio, "pos": global_position, "giro": rotation.y, "acao": acao, "anda": vel})
+	while not rastro.is_empty() and _rastro_relogio - float(rastro[0]["t"]) > RASTRO_SEG:
+		rastro.pop_front()
+
+
+## O trecho do rastro dos últimos `seg` segundos (tempo a partir de 0).
+func trecho_rastro(seg: float) -> Array:
+	var r: Array = []
+	var ini := _rastro_relogio - seg
+	for a: Dictionary in rastro:
+		if float(a["t"]) >= ini:
+			var b := a.duplicate()
+			b["t"] = float(a["t"]) - ini
+			r.append(b)
+	return r
+
+
 func _physics_process(delta: float) -> void:
 	if detalhe > 0:
 		if em_combate > 0.0 or estado not in ["normal", "ar", "meditando"]:
@@ -306,6 +348,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_t_estado += dt
 	_checar_fluido(dt)
+	_gravar_rastro(delta)
 	if luta:
 		luta.processar(dt)
 	match estado:

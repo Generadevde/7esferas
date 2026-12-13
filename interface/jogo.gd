@@ -79,6 +79,11 @@ func _ready() -> void:
 		pos = Vector3(float(p[0]), float(p[1]), float(p[2]))
 	else:
 		pos = mundo.dados.ponto_inicial() if modo == "jogo" else Vector3(256, 0, 256)
+		# começo pelo ofício e pela ambição, no reino da esfera (Comeco)
+		if modo == "jogo" and f.has("comeco"):
+			var rng_c := RandomNumberGenerator.new()
+			rng_c.randomize()
+			pos = Comeco.posicao(mundo, f, rng_c)
 	_criar_jogador(f, pos)
 	camera = CameraOmbro.new()
 	camera.alvo = jogador
@@ -115,6 +120,9 @@ func _ready() -> void:
 		dicas.jogo = self
 		add_child(dicas)
 		_preparar_ambicao()
+	var trilha := TrilhaJogo.new()
+	trilha.jogo = self
+	add_child(trilha)
 	Barramento.ouvir("dano", _numero_dano)
 	Barramento.ouvir("chefe_fase", _aviso_chefe)
 	Barramento.ouvir("maestria_subiu", _aviso_maestria)
@@ -265,6 +273,10 @@ func _nova_vida(f: Dictionary, perto: bool, antigo: Pessoa) -> void:
 		pos += Vector3(cos(ang), 0, sin(ang)) * 12.0
 	else:
 		pos = mundo.dados.ponto_inicial() if modo == "jogo" else Vector3(256, 0, 256)
+		if modo == "jogo" and f.has("comeco"):
+			var rng_c := RandomNumberGenerator.new()
+			rng_c.randomize()
+			pos = Comeco.posicao(mundo, f, rng_c)
 	if not f.has("id") or str(f["id"]).begins_with("p"):
 		f["id"] = str(f.get("id", "jogador")) + "_j"
 	controle.queue_free()
@@ -431,6 +443,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		abrir_tela("inventario")
 	elif e.is_action_pressed("grimorio"):
 		abrir_tela("grimorio")
+	elif e.is_action_pressed("construir") and pronto and modo == "jogo":
+		abrir_tela("construir")
 	elif e.is_action_pressed("meditar"):
 		abrir_tela("meditacao")
 	elif e.is_action_pressed("editor") and pronto and modo == "jogo":
@@ -611,6 +625,14 @@ func abrir_tela(tipo: String) -> void:
 			var iv := TelaInventario.new()
 			iv.jogador = jogador
 			t = iv
+		"construir":
+			if jogador.em_combate > 0.0:
+				hud.avisar("Não dá para construir lutando", 1.5)
+				return
+			var tc := TelaConstruir.new()
+			tc.jogador = jogador
+			tc.ao_escolher = _comecar_colocar
+			t = tc
 		"grimorio":
 			var g := TelaGrimorio.new()
 			g.jogador = jogador
@@ -621,6 +643,91 @@ func abrir_tela(tipo: String) -> void:
 	get_viewport().set_input_as_handled()
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
+
+
+# ---------------------------------------------------------------- construir jogando
+
+var _colocar_pref := ""
+var _colocar_giro := 0.0
+var _fantasma: Node3D
+var _mat_ok: ShaderMaterial
+var _mat_ruim: ShaderMaterial
+var _colocar_ok := ""
+
+
+func _comecar_colocar(pid: String) -> void:
+	_parar_colocar()
+	_colocar_pref = pid
+	_colocar_giro = jogador.rotation_degrees.y + 180.0
+	if _mat_ok == null:
+		_mat_ok = ShaderMaterial.new()
+		_mat_ok.shader = load("res://construcoes/fantasma.gdshader")
+		_mat_ruim = ShaderMaterial.new()
+		_mat_ruim.shader = _mat_ok.shader
+		_mat_ruim.set_shader_parameter("cor", Color(1.0, 0.3, 0.25))
+	_fantasma = Node3D.new()
+	mundo.add_child(_fantasma)
+	for pd: Dictionary in Registro.obter("prefabs", pid).get("pecas", []):
+		if not Registro.existe("modulos", str(pd.get("m", ""))):
+			continue
+		var mod := Registro.obter("modulos", str(pd["m"]))
+		var mi := MeshInstance3D.new()
+		mi.mesh = FormaPeca.malha(mod, str(pd.get("mat", "")) if str(pd.get("mat", "")) != "" else str(mod.get("material", "madeira")))
+		mi.material_override = _mat_ok
+		mi.transform = Construcao.transform_peca(pd)
+		_fantasma.add_child(mi)
+	hud.avisar("Roda do mouse gira · clique põe · botão direito desiste", 3.0)
+
+
+func _parar_colocar() -> void:
+	_colocar_pref = ""
+	if _fantasma and is_instance_valid(_fantasma):
+		_fantasma.queue_free()
+	_fantasma = null
+
+
+func _ponto_colocar() -> Vector3:
+	var p := jogador.global_position + jogador.frente() * 9.0
+	p.y = mundo.altura(p.x, p.z)
+	return p
+
+
+func _process(_dt: float) -> void:
+	_process_colocar()
+
+
+func _process_colocar() -> void:
+	if _colocar_pref == "" or _fantasma == null:
+		return
+	var p := _ponto_colocar()
+	var pref := Registro.obter("prefabs", _colocar_pref)
+	_colocar_ok = Obra.lugar_ok(mundo, pref, p, _colocar_giro)
+	_fantasma.global_transform = Construcao.transform_base_de({"pos": [p.x, p.y, p.z], "r": _colocar_giro})
+	for mi: Node in _fantasma.get_children():
+		(mi as MeshInstance3D).material_override = _mat_ok if _colocar_ok == "" else _mat_ruim
+
+
+func _input(e: InputEvent) -> void:
+	if _colocar_pref == "":
+		return
+	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+		var b := e as InputEventMouseButton
+		if b.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_colocar_giro += 15.0
+		elif b.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_colocar_giro -= 15.0
+		elif b.button_index == MOUSE_BUTTON_RIGHT:
+			_parar_colocar()
+			hud.avisar("Desistiu de construir", 1.5)
+		elif b.button_index == MOUSE_BUTTON_LEFT:
+			if _colocar_ok != "":
+				hud.avisar(_colocar_ok, 2.5)
+			else:
+				var p := _ponto_colocar()
+				Obra.comecar(mundo, Registro.obter("prefabs", _colocar_pref), p, _colocar_giro, jogador.ficha)
+				hud.avisar("Obra começada. Vá até ela e trabalhe com %s." % Config.nome_tecla("interagir"), 3.0)
+				_parar_colocar()
+		get_viewport().set_input_as_handled()
 
 
 func alternar_pausa() -> void:

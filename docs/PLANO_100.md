@@ -43,7 +43,7 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Orçamento por peso de processamento (mundo/orcamento.gd): cada pessoa ou bicho tem um peso; o jogo mede os quadros por segundo e põe corpos enquanto o PC aguenta; tira os mais longe quando pesa. Sem teto fixo. Feito em 13/12.
 - [x] Quem está longe pensa e anima espaçado e anda sem física; vizinhança por grade (mundo/vizinhanca.gd) em vez de olhar todo mundo.
 - [x] Povoados do tamanho das regras: aldeia ~20, vila ~50, cidade ~150, capital ~500 moradores (famílias: cama de casal, beliche; ruas em anel na cidade e na capital). Cada casa é desenhada numa malha só e as peças paradas não processam.
-- [ ] Mundo novo nasce com povoados por reino (quantos: perguntado a ele).
+- [x] Mundo novo nasce com povoados por reino: feito na parte 15 (1 capital, 2 vilas e 3 aldeias por reino; muda na criação do mundo).
 
 ## O que falta em cada parte (lista de trabalho)
 
@@ -143,8 +143,8 @@ e povoados de 7, 17 e 32 moradores.
 - [x] **Carga por fases** (pedido de 13/12, "segurando"): o Condensar tem "Fases da carga" e "Tempo de cada fase"; segurando, cada fase acende, faz barulho, treme e deixa a magia maior (feixe mais largo, projétil e explosão maiores) e mais forte. O Canhão de Aurora ficou com as três fases do catálogo dele (024).
 - [x] **Armadura gigante projetada** (pedido de 13/12, "armadura enorme, tipo um projetado, um megazorde"; respostas dele: nasce em fases segurando, energia da cor da esfera, copia os golpes, segura o dano, gasta energia sem parar, anda junto). Peça nova **Colosso**: esqueleto → tronco e braços → corpo inteiro com pernas, chifres e espada; o soco vira golpe do gigante (alcance 4,5 m, acerta todos na frente, ×3); o dano cai nele primeiro e o que passa vai para quem está dentro; gasta energia e a energia não volta enquanto está de pé; anda junto 30% mais lento, com passos pesados; a câmera se afasta; lançar de novo desfaz. NPC usa na luta. Magia "Armadura Gigante" (Energia; nome provisório).
 - [x] Peças e regras novas (13/12): Chão andável (ponte e escada com colisão), Bolsão (inventário à parte, com tela), Copiar poder (a última função do alvo, por um tempo), ângulo por peça (lado e cima: leque de feixes), prisma que devolve para o lado, condições de lugar (alvo no lugar, água, altura) e de vida do alvo, voo de pessoa (Marca com "voar": pular sobe, esquivar desce), e nas Marcas: duas condições, tipo de dano, reflexo exato, cura, aliado em perigo e "ir até" o aliado.
-- [ ] Ilusão por observador e replay de ações: ainda não (são as peças que faltam para 092, 106, 114, 177, 188, 194).
-- [ ] Meta dos 200 aprovados: hoje 126 aprovados, 66 parciais, 8 bloqueados (eram 112, 77, 11). Os 8 bloqueados dependem de conteúdo dele (fatos, diálogos, cenas) ou de sistemas grandes (membros do corpo, construir prefab por magia). A lista de cada parcial, com o que falta, está em docs/CATALOGO.md.
+- [x] Ilusão por observador e replay de ações (13/12, depois das partes 15–18): toda pessoa guarda o rastro dos últimos 12 s (onde estava, para onde olhava, os golpes); a peça de tempo que grava passa a gravação adiante e os ecos (cópia ou ilusão) refazem o caminho e os golpes em laço, em fila; "Refazer os últimos (s)" no Invocar faz o mesmo sem peça de tempo. "Ilusão por observador" faz uma ilusão para cada inimigo perto, com outra cara, que só ele vê e com quem só ele luta (quem está de fora quase não vê). Aprovadas: 092, 106, 177, 188, 194 (a 114 continua parcial: a cena do sonho é conteúdo dele).
+- [ ] Meta dos 200 aprovados: hoje 131 aprovados, 61 parciais, 8 bloqueados (eram 112, 77, 11). Os 8 bloqueados dependem de conteúdo dele (fatos, diálogos, cenas) ou de sistemas grandes (membros do corpo, construir prefab por magia). A lista de cada parcial, com o que falta, está em docs/CATALOGO.md.
 
 ### 15. Mapa — feito em 13/12
 - [x] Navegação que se atualiza com construções: o caminho por fora desvia das casas, das paredes de magia e da água funda (A* numa grade leve feita na hora, só quando a linha reta está bloqueada); casa nova ou casa que cai muda o caminho na hora; por cima de ponte a água não bloqueia.
@@ -159,13 +159,45 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Pincéis no editor de mundo: Carimbo (morro, cratera, platô, duna, vale ou o que foi copiado; tamanho, altura e giro, R gira); Máscara para todos os pincéis (só no plano, só no declive, acima/abaixo de uma altura, só dentro da seleção); Simetria para todos os pincéis (espelho lado a lado, frente e trás, quatro lados, giro em 4, com centro escolhido); Selecionar área (arrastar) com copiar (relevo e pintura), girar 90°, colar com um clique (a borda se mistura) e regenerar só a seleção (volta ao chão do gerador). Tudo desfaz.
 - [x] Criador de árvores, arbustos, pedras e cristais (aba nova "Natureza" nos editores): forma nova "cristal"; ajustes de cada forma (bolas e tamanho da copa, achatar, altura e grossura do tronco, inclinação; camadas e largura do pinheiro; pedaços e aspereza da pedra; pontas, altura, abertura e base do cristal), cores, tamanho, onde nasce (quantidade, mata, altitude, inclinação, evitar terra/areia) e o que dá ao colher (ferramenta, item, quantidade); prévia com três tamanhos e uma pessoa de 1,8 m. As plantas novas entram nos biomas e nascem no mundo.
 
-### 17. Fator replay
-- [ ] Começos diferentes por esfera, ofício e ambição (lugar e kit).
-- [ ] Tudo das partes 1–7 (variedade de itens, loot e acontecimentos).
+### 17. Fator replay — feito em 13/12
+- [x] Começos diferentes por esfera, ofício e ambição: na criação da pessoa entrou o **Ofício** (os 10 do jogo) e um resumo de onde começa e com o quê. O reino vem da esfera; o ofício decide o kit (roupa, ferramenta ou arma, comida, ouro) e o lugar (lavrador e sem ofício: aldeia; ferreiro, artesão e taverneiro: vila; comerciante, guarda, soldado e sacerdote: capital; aventureiro: na estrada, fora de um povoado); a ambição soma ao kit (poção, ouro, facas) e pode mudar o lugar (o trono começa na capital; as funções lendárias, na aldeia mais longe). Nasce na praça do povoado do reino (mundo povoado) ou no ponto de sempre (mundo antigo). Dados em dados/comecos (editáveis). Vale também para a vida nova depois da morte.
+- [x] Variedade de itens, loot e acontecimentos: feita nas partes 1–7.
 
-### 18. Jogabilidade
-- [ ] Construir jogando (custo, fases).
-- [ ] Balanço com tabela (dano, custo de magia, fome, preços, XP) e teste da primeira hora simulada.
+### 18. Jogabilidade — feito em 13/12
+- [x] Construir jogando (tecla N): escolher a construção (cabana, casa, casa grande, taverna, celeiro, oficina, templo, torres, guarita), ver o material de cada fase e o que tem, pôr no chão com a prévia verde/vermelha (roda gira; não pode em água, em cima de outra construção nem em chão inclinado: o chão não é mexido no jogo) e trabalhar na obra com F. Três fases (alicerce, paredes, telhado e móveis), cada uma paga ao começar e com a planta transparente da fase; a placa mostra o andamento; a força acelera; fica do jogador.
+- [x] Balanço com tabela: docs/BALANCO.md (gerado por ferramentas/balanco.gd com as fórmulas do jogo): armas (dano por golpe e por segundo), comida e bebida (quanto segura), XP por nível, preços por tipo, magias por esfera e as de mais dano por energia, e a **primeira hora simulada** de cada começo (fome, sede, lutas, nível).
+- Achado do balanço (para ele decidir): uma alcateia de 3 lobos no nível 1, só batendo, derruba quase todos os começos; com a magia de nascença, Energia, Matéria e Tempo aguentam; Vida, Ancestralidade, Peculiaridade e Espaço nascem sem magia de dano (as delas são de cura, medo, marca e teleporte, que a simulação não usa). Um lobo sozinho não derruba ninguém. Nenhum número foi mudado.
+
+## Revisão final (13/12) — notas novas
+
+Mesma régua do começo: 100 = tudo o que os documentos dele pedem para a
+parte funciona e foi testado rodando (conteúdo que é dele não conta contra).
+Testes da revisão: suíte inteira (ver o registro abaixo) e fotos de cada
+parte visual.
+
+| Parte | Antes | Agora | O que separa do 100 |
+| --- | --- | --- | --- |
+| Armaduras | 50 | 97 | Peças novas de armadura são conteúdo dele (o sistema aceita). |
+| Loot | 55 | 97 | Tabelas por inimigo e região prontas; as relíquias únicas são dele. |
+| Armas | 70 | 96 | Revisão de 13/12: garras, arco e besta corrigidos; o chicote ainda é duro (a ponta não cai: precisa de corda com física). |
+| Consumíveis | 75 | 97 | Os comestíveis novos que ele vai mandar entram pelo editor. |
+| Itens | 80 | 97 | Sistema completo; itens novos são conteúdo dele. |
+| Itens no chão | 70 | 98 | — |
+| Aleatoriedade | 70 | 96 | Mais encontros e acasos são conteúdo (o diretor e o editor existem). |
+| Combate | 85 | 96 | O balanço (tabela) mostrou que alcateia de 3 lobos no nível 1 derruba quem só bate; números esperando a decisão dele. |
+| Evolução de NPC | 75 | 96 | — |
+| Personalidades | 80 | 96 | — |
+| Animais | 75 | 95 | Os 12 + 12 bichos dele estão no jogo; corda/cauda com física e mais animações finas ficam para depois. |
+| Reinos | 85 | 96 | — |
+| Marcas | 85 | 97 | — |
+| Funções | 85 | 93 | Catálogo: 131 de 200 aprovados (61 parciais, 8 bloqueados por conteúdo dele ou sistemas grandes); a lista do que falta em cada uma está em docs/CATALOGO.md. |
+| Mapa | 80 | 96 | Tipos de mundo (vazio, ilhas flutuantes, deserto) ficaram para a próxima versão, a pedido dele. |
+| Editores | 85 | 96 | — |
+| Fator replay | 65 | 96 | Começos por esfera, ofício e ambição; os kits são números do Claude (editáveis). |
+| Jogabilidade | 60 | 95 | Construir jogando e a primeira hora simulada prontos; o ajuste do perigo do começo espera a decisão dele. |
+
+**Média: 96.** A única abaixo de 95 é Funções (93): subir pede ir aprovando
+as parciais do catálogo uma a uma (cada uma diz o que falta).
 
 ## Registro do andamento
 
@@ -250,3 +282,16 @@ e povoados de 7, 17 e 32 moradores.
   máscara, simetria, seleção); editores/editor_natureza.gd + formas com
   ajustes e cristal (mundo/formas.gd); colheita pela definição da planta.
   Testes: teste_editores (5).
+- 13/12 — Fator replay: pessoas/comeco.gd + dados/comecos (kit e lugar por
+  ofício e ambição), ofício na criação da pessoa. Pedidos dele no meio:
+  Q, E e R viraram atalhos de arma (magias em 1 a 7), músicas CC0 por
+  momento (29 faixas, docs/MUSICAS.md, troca suave em Sons + TrilhaJogo),
+  revisão das armas (garras, arco e besta com pegada nova). Testes:
+  teste_replay (3), teste_atalhos_trilha (2).
+- 13/12 — Jogabilidade: construcoes/obra.gd + interface/tela_construir.gd
+  (construir jogando, tecla N), nucleo/balanco.gd + ferramentas/balanco.gd
+  (docs/BALANCO.md) e a primeira hora simulada. Testes: teste_replay
+  (construir), teste_balanco (2).
+- 13/12 — Funções (volta): magia/repeticao.gd + rastro na Pessoa (replay de
+  ações), ilusão por observador (peca_invocar + Relacoes.ve). Catálogo: 131
+  aprovados. Testes: teste_funcoes (+2).

@@ -113,7 +113,11 @@ func _terminar() -> void:
 		pe.atributos.vida = maxf(pe.atributos.vida, float(_gravado["vida"]))
 		VisualMagia.coluna(pe.global_position, inst.cor2(p), 2.2, 0.4)
 		Barramento.emitir("tempo_voltou", {"alvo": InstanciaMagia._id(pe)})
-	acabar({"pos": centro, "dir": ctx.get("dir", Vector3.FORWARD), "nucleo": nucleo_do_contexto(), "alvo": ctx.get("alvo"), "acertou": not _pegos.is_empty()})
+	var saida := {"pos": centro, "dir": ctx.get("dir", Vector3.FORWARD), "nucleo": nucleo_do_contexto(), "alvo": ctx.get("alvo"), "acertou": not _pegos.is_empty()}
+	# gravou: o que quem lançou fez durante a peça vai para as próximas (ecos)
+	if bool(p.get("gravar", false)) and inst.dono is Pessoa and is_instance_valid(inst.dono):
+		saida["gravacao"] = (inst.dono as Pessoa).trecho_rastro(minf(t, float(p.get("duracao", 4.0))))
+	acabar(saida)
 
 
 func cancelar() -> void:

@@ -5138,6 +5138,33 @@
 					"passo": 0.5
 				},
 				{
+					"id": "por_observador",
+					"nome": "Ilusão por observador",
+					"tipo": "bool",
+					"padrao": false,
+					"dica": "ilusão: uma para cada inimigo perto, que só ele vê (com outra cara); quem está de fora quase não vê"
+				},
+				{
+					"id": "raio",
+					"nome": "Raio dos observadores (m)",
+					"tipo": "numero",
+					"padrao": 10,
+					"min": 1,
+					"max": 40,
+					"passo": 0.5,
+					"dica": "com ilusão por observador: até onde pega"
+				},
+				{
+					"id": "passado",
+					"nome": "Refazer os últimos (s)",
+					"tipo": "numero",
+					"padrao": 0,
+					"min": 0,
+					"max": 12,
+					"passo": 0.5,
+					"dica": "cópia ou ilusão refaz o caminho e os golpes dos últimos segundos de quem lançou (0 = não); depois de uma peça de tempo que grava, os ecos repetem a gravação"
+				},
+				{
 					"id": "som",
 					"nome": "Som ao começar",
 					"tipo": "som",

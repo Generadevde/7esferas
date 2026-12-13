@@ -7,7 +7,7 @@ Situação: **aprovado** = as peças fazem o que a descrição pede e o teste de
 **parcial** = funciona e foi testado, mas uma parte da descrição precisa de uma peça ou sistema que ainda não existe (está na nota);
 **bloqueado** = a parte principal depende de algo que não existe (ou de conteúdo do criador); existe um preset simples no lugar.
 
-Total: 126 aprovados, 66 parciais, 8 bloqueados.
+Total: 131 aprovados, 61 parciais, 8 bloqueados.
 
 Cena de teste: arena vazia, quem lança diante de dois bonecos a 8 m (um com o mesmo corpo de NPC). Resultado esperado: a magia
 termina sem erro e faz o efeito da peça principal (dano, cura, marca, barreira, invocação, tempo ou deslocamento). Medição: o teste
@@ -106,7 +106,7 @@ registra dano total, cura total e duração.
 | 089 | erguer_esqueleto | Erguer Esqueleto | ancestralidade | funcao | invocar | parcial | levanta um guerreiro no ponto; usar o cadáver de verdade ainda não acontece |
 | 090 | guardiao_ancestral | Guardião Ancestral | ancestralidade | funcao | condensar, invocar | aprovado | já existia (etapas 3 e 4) |
 | 091 | exercito_dos_tumulos | Exército dos Túmulos | ancestralidade | funcao | invocar, esperar, invocar | aprovado |  |
-| 092 | visao_falsa | Visão Falsa | ancestralidade | funcao | invocar | parcial | todos veem a ilusão; a máscara por observador ainda não existe |
+| 092 | visao_falsa | Visão Falsa | ancestralidade | funcao | invocar | aprovado | cada inimigo perto vê alguém que não existe: só ele vê e luta com ela; quem está de fora quase não vê |
 | 093 | labirinto_mental | Labirinto Mental | ancestralidade | funcao | lancar, campo | aprovado |  |
 | 094 | comando_do_soberano | Comando do Soberano | ancestralidade | funcao | condensar, efeito | aprovado | já existia (etapas 3 e 4) |
 | 095 | sussurro_do_medo | Sussurro do Medo | ancestralidade | funcao | onda | aprovado | já existia (etapas 3 e 4) |
@@ -120,7 +120,7 @@ registra dano total, cura total e duração.
 | 103 | ritual_de_familiar | Ritual de Familiar | ancestralidade | funcao | invocar | aprovado |  |
 | 104 | olhar_hipnotico | Olhar Hipnótico | ancestralidade | funcao | feixe | aprovado |  |
 | 105 | troca_de_lealdade | Troca de Lealdade | ancestralidade | funcao | lancar, efeito | parcial | o lado muda por um tempo e volta; a facção registrada não muda |
-| 106 | espelho_de_pesadelos | Espelho de Pesadelos | ancestralidade | funcao | campo, efeito | parcial | medo e menos precisão; a ilusão diferente para cada um ainda não existe |
+| 106 | espelho_de_pesadelos | Espelho de Pesadelos | ancestralidade | funcao | campo, efeito, invocar | aprovado | medo e menos precisão, e cada um vê a sua ilusão (diferente para cada um) |
 | 107 | muralha_de_espiritos | Muralha de Espíritos | ancestralidade | funcao | invocar, barreira | aprovado |  |
 | 108 | cacador_espectral | Caçador Espectral | ancestralidade | funcao | invocar | aprovado |  |
 | 109 | memoria_emprestada | Memória Emprestada | ancestralidade | funcao | lancar | bloqueado | dar a um NPC um fato ou objetivo do criador precisa dos fatos dele e de uma peça de memória |
@@ -191,7 +191,7 @@ registra dano total, cura total e duração.
 | 174 | retorno_de_dez_segundos | Retorno de Dez Segundos | tempo | funcao | tempo | aprovado | já existia (etapas 3 e 4) |
 | 175 | ataque_do_amanha | Ataque do Amanhã | tempo | funcao | esperar, explodir | aprovado | já existia (etapas 3 e 4) |
 | 176 | guerreiro_do_futuro | Guerreiro do Futuro | tempo | funcao | invocar | parcial | aparece uma cópia sua; um guerreiro escrito pelo criador entra pelo modelo de pessoa |
-| 177 | ecos_de_batalha | Ecos de Batalha | tempo | funcao | tempo, invocar | parcial | grava e chama ecos que lutam; repetir exatamente o que foi gravado pede replay de ações |
+| 177 | ecos_de_batalha | Ecos de Batalha | tempo | funcao | tempo, invocar | aprovado | grava 6 s do que você fez; dois ecos refazem o caminho e os golpes, em fila |
 | 178 | desfazer_ataque | Desfazer Ataque | tempo | funcao | tempo, efeito | parcial | volta o próprio corpo e cura; desfazer só um golpe registrado pede histórico de dano |
 | 179 | aceleracao_pessoal | Aceleração Pessoal | tempo | funcao | tempo | aprovado | já existia (etapas 3 e 4) |
 | 180 | velhice_subita | Velhice Súbita | tempo | funcao | lancar, efeito, efeito | aprovado |  |
@@ -202,13 +202,13 @@ registra dano total, cura total e duração.
 | 185 | atrasar_ferimento | Atrasar Ferimento | tempo | marca | marcar, efeito | parcial | aguenta agora e não regenera depois; o saldo exato do dano adiado ainda não é guardado |
 | 186 | escudo_de_instantes | Escudo de Instantes | tempo | marca | marcar | aprovado |  |
 | 187 | futuro_condicional | Futuro Condicional | tempo | funcao | esperar, explodir | aprovado |  |
-| 188 | passado_fantasma | Passado Fantasma | tempo | funcao | invocar | parcial | deixa um eco no lugar; refazer o caminho gravado pede replay de movimento |
+| 188 | passado_fantasma | Passado Fantasma | tempo | funcao | invocar | aprovado | uma ilusão refaz o caminho dos seus últimos 8 s |
 | 189 | rejuvenescimento | Rejuvenescimento | tempo | funcao | efeito | aprovado |  |
 | 190 | adiantamento_da_colheita | Adiantamento da Colheita | tempo | funcao | campo | bloqueado | avançar plantas e produção pede peça ligada ao crescimento (existe no poder global) |
 | 191 | pausa_da_maldicao | Pausa da Maldição | tempo | funcao | campo, efeito | parcial | limpa e protege; pausar o relógio de cada estado pede tempo por estado |
 | 192 | relampago_atrasado | Relâmpago Atrasado | tempo | funcao | condensar, explodir | aprovado | já existia (etapas 3 e 4) |
 | 193 | duelo_fora_do_tempo | Duelo Fora do Tempo | tempo | funcao | tempo, tempo | parcial | o mundo quase para e você continua; manter o alvo também ativo pede escolher quem fica de fora |
-| 194 | ciclo_de_cinco_instantes | Ciclo de Cinco Instantes | tempo | funcao | tempo, invocar | parcial | cinco ecos de uma vez; repetir cinco vezes o trecho pede replay |
+| 194 | ciclo_de_cinco_instantes | Ciclo de Cinco Instantes | tempo | funcao | tempo, invocar | aprovado | grava 5 s; cinco ecos repetem o trecho, um atrás do outro |
 | 195 | memoria_do_ferreiro | Memória do Ferreiro | tempo | funcao | invocar | bloqueado | a cena do artesão é conteúdo do criador |
 | 196 | transcendencia_temporal | Transcendência Temporal | tempo | funcao | tempo, efeito, explodir | parcial | sem barra de fúria ainda: custa energia |
 | 197 | relogio_da_ruina | Relógio da Ruína | tempo | funcao | explodir | parcial | desgasta o que é destrutível na hora; as fases de ruína pedem relógio por construção |

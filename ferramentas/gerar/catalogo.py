@@ -207,8 +207,8 @@ m(89, "Erguer Esqueleto", [invocar(origem="mira", quantidade=1, forma="guerreiro
   sit="parcial", nota="levanta um guerreiro no ponto; usar o cadáver de verdade ainda não acontece")
 m(91, "Exército dos Túmulos", [invocar(quantidade=3, forma="guerreiro", forca_relativa=0.35, duracao=30, distancia=3, visual="espiritual"), esperar(segundos=3, runas=False),
   invocar(quantidade=3, forma="guerreiro", forca_relativa=0.35, duracao=25, distancia=4, visual="espiritual")], rar="rara", custo=50, recarga=60)
-m(92, "Visão Falsa", [invocar(origem="mira", quantidade=2, forma="ilusao", duracao=15, distancia=1, visual="espiritual")], custo=16, recarga=14,
-  sit="parcial", nota="todos veem a ilusão; a máscara por observador ainda não existe")
+m(92, "Visão Falsa", [invocar(origem="mira", quantidade=2, forma="ilusao", duracao=15, distancia=1, visual="espiritual", por_observador=True, raio=10)], custo=16, recarga=14,
+  nota="cada inimigo perto vê alguém que não existe: só ele vê e luta com ela; quem está de fora quase não vê")
 m(93, "Labirinto Mental", [lancar(visual="espiritual", velocidade=30, dano=0, estado="confuso"), campo(quando="ao_acertar", origem="anterior", raio=3, duracao=6, intervalo=1, dano=0, estado="confuso", visual="espiritual", cupula=False)],
   custo=20, recarga=12)
 m(96, "Provocação Espectral", [invocar(origem="mira", quantidade=1, forma="espirito", forca_relativa=0.4, duracao=12, visual="espiritual"), campo(quando="junto", origem="mira", raio=6, duracao=4, intervalo=1, dano=0, estado="provocado", visual="espiritual", cupula=False)],
@@ -226,8 +226,9 @@ m(103, "Ritual de Familiar", [invocar(quantidade=1, forma="espirito", forca_rela
 m(104, "Olhar Hipnótico", [feixe(origem="olhos", alcance=18, largura=0.15, duracao=2.0, dano=0, empurrao=0, estado="controlado", visual="espiritual")], rar="rara", custo=34, recarga=30)
 m(105, "Troca de Lealdade", [lancar(visual="espiritual", velocidade=36, dano=0, estado="controlado"), efeito(quando="ao_acertar", alvo="alvo_mira", duracao=20, estado="controlado")],
   rar="rara", custo=40, recarga=45, sit="parcial", nota="o lado muda por um tempo e volta; a facção registrada não muda")
-m(106, "Espelho de Pesadelos", [campo(origem="mira", raio=5, duracao=8, intervalo=1, dano=2, estado="medo", visual="sombra", cupula=False), efeito(quando="junto", alvo="alvo_mira", atributo="precisao", op="multiplicar", valor=0.6, duracao=8)],
-  custo=24, recarga=16, sit="parcial", nota="medo e menos precisão; a ilusão diferente para cada um ainda não existe")
+m(106, "Espelho de Pesadelos", [campo(origem="mira", raio=5, duracao=8, intervalo=1, dano=2, estado="medo", visual="sombra", cupula=False), efeito(quando="junto", alvo="alvo_mira", atributo="precisao", op="multiplicar", valor=0.6, duracao=8),
+  invocar(quando="junto", origem="mira", forma="ilusao", duracao=8, visual="sombra", por_observador=True, raio=5)],
+  custo=24, recarga=16, nota="medo e menos precisão, e cada um vê a sua ilusão (diferente para cada um)")
 m(107, "Muralha de Espíritos", [invocar(origem="mira", quantidade=4, forma="espirito", forca_relativa=0.3, duracao=20, distancia=3, visual="espiritual"),
   barreira(quando="junto", origem="mira", forma="parede", raio=4, duracao=20, vida=200, segue=False, visual="espiritual")], custo=34, recarga=30, rar="rara")
 m(108, "Caçador Espectral", [invocar(quantidade=1, forma="espirito", forca_relativa=0.6, duracao=30, visual="espiritual")], custo=24, recarga=20)
@@ -342,7 +343,7 @@ m(172, "Constelação de Singularidades", [campo(origem="mira", raio=7, duracao=
 m(176, "Guerreiro do Futuro", [invocar(quantidade=1, forma="copia", forca_relativa=1.0, duracao=25, distancia=2, visual="temporal")], rar="rara", custo=40, recarga=60,
   sit="parcial", nota="aparece uma cópia sua; um guerreiro escrito pelo criador entra pelo modelo de pessoa")
 m(177, "Ecos de Batalha", [tempo(origem="si", quem="si", raio=1, fator=1.0, duracao=6, gravar=True), invocar(quantidade=2, forma="copia", forca_relativa=0.4, duracao=10, visual="temporal")],
-  rar="rara", custo=36, recarga=40, sit="parcial", nota="grava e chama ecos que lutam; repetir exatamente o que foi gravado pede replay de ações")
+  rar="rara", custo=36, recarga=40, nota="grava 6 s do que você fez; dois ecos refazem o caminho e os golpes, em fila")
 m(178, "Desfazer Ataque", [tempo(origem="si", quem="si", raio=1, fator=1.0, duracao=3, gravar=True), efeito(quando="junto", alvo="si", cura=25, duracao=1)], rar="rara", custo=30, recarga=30,
   sit="parcial", nota="volta o próprio corpo e cura; desfazer só um golpe registrado pede histórico de dano")
 m(180, "Velhice Súbita", [lancar(visual="temporal", velocidade=34, dano=4), efeito(quando="ao_acertar", alvo="alvo_mira", atributo="velocidade", op="multiplicar", valor=0.6, duracao=15),
@@ -359,8 +360,8 @@ m(186, "Escudo de Instantes", [marcar(alvo="si", comportamento="reativa", gatilh
   tipo="marca", rar="rara", custo=30, recarga=40)
 m(187, "Futuro Condicional", [esperar(origem="mira", segundos=3, runas=True, raio_runas=1.4), explodir(origem="anterior", condicao="alvo_no_lugar", condicao_valor=3, raio=3, dano=45, empurrao=8, visual="temporal")],
   custo=24, recarga=10)
-m(188, "Passado Fantasma", [invocar(quantidade=1, forma="ilusao", duracao=8, distancia=0.5, visual="temporal")], custo=14, recarga=14,
-  sit="parcial", nota="deixa um eco no lugar; refazer o caminho gravado pede replay de movimento")
+m(188, "Passado Fantasma", [invocar(quantidade=1, forma="ilusao", duracao=8, distancia=0.5, visual="temporal", passado=8)], custo=14, recarga=14,
+  nota="uma ilusão refaz o caminho dos seus últimos 8 s")
 m(189, "Rejuvenescimento", [efeito(alvo="si", limpar=True, cura=30, estado="regenerar", duracao=10)], custo=20, recarga=20)
 m(190, "Adiantamento da Colheita", [campo(origem="si", raio=8, duracao=4, intervalo=1, dano=0, cura=0, alvos="aliados", visual="natureza", cupula=False)], custo=16, recarga=60,
   sit="bloqueado", nota="avançar plantas e produção pede peça ligada ao crescimento (existe no poder global)")
@@ -369,7 +370,7 @@ m(191, "Pausa da Maldição", [campo(origem="si", raio=4, duracao=8, intervalo=1
 m(193, "Duelo Fora do Tempo", [tempo(origem="si", raio=30, fator=0.1, duracao=12, quem="todos", projeteis=True), tempo(quando="junto", origem="si", raio=1.5, fator=10.0, duracao=12, quem="si")],
   rar="lendaria", custo=60, recarga=120, sit="parcial", nota="o mundo quase para e você continua; manter o alvo também ativo pede escolher quem fica de fora")
 m(194, "Ciclo de Cinco Instantes", [tempo(origem="si", quem="si", raio=1, fator=1.0, duracao=5, gravar=True), invocar(quantidade=5, forma="copia", forca_relativa=0.2, duracao=5, visual="temporal")],
-  rar="lendaria", custo=60, recarga=90, sit="parcial", nota="cinco ecos de uma vez; repetir cinco vezes o trecho pede replay")
+  rar="lendaria", custo=60, recarga=90, nota="grava 5 s; cinco ecos repetem o trecho, um atrás do outro")
 m(195, "Memória do Ferreiro", [invocar(quantidade=1, forma="espirito", forca_relativa=0.1, duracao=20, visual="temporal")], rar="rara", custo=20, recarga=120,
   sit="bloqueado", nota="a cena do artesão é conteúdo do criador")
 m(196, "Transcendência Temporal", [tempo(origem="si", raio=20, fator=0.05, duracao=6, quem="inimigos", projeteis=True), efeito(quando="junto", alvo="si", atributo="forca", op="multiplicar", valor=2.0, duracao=6),
