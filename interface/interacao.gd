@@ -7,6 +7,7 @@ var jogo: Node
 var _alvo: PecaConstrucao
 var _pessoa: Pessoa
 var _bicho: Bicho
+var _portal: Dictionary = {}
 var _t := 0.0
 var _texto: Label
 
@@ -114,6 +115,16 @@ func _process(delta: float) -> void:
 		_chao = null
 		_texto.text = "%s — Desmontar" % Config.nome_tecla("interagir")
 		return
+	_portal = {}
+	for np: Node in get_tree().get_nodes_in_group("portais_dimensao"):
+		if (np as Node3D).global_position.distance_to(j.global_position) < 2.6:
+			_portal = np.get_meta("portal")
+			_alvo = null
+			_pessoa = null
+			_bicho = null
+			_chao = null
+			_texto.text = "%s — %s" % [Config.nome_tecla("interagir"), str(_portal.get("nome", "Atravessar"))]
+			return
 	if _chao:
 		_alvo = null
 		_pessoa = null
@@ -230,6 +241,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		if jj and jj.montaria:
 			jj.desmontar()
 			get_viewport().set_input_as_handled()
+			return
+		if not _portal.is_empty() and jogo.has_method("viajar_dimensao"):
+			var pp: Array = _portal.get("pos", [0, 0, 0])
+			get_viewport().set_input_as_handled()
+			jogo.viajar_dimensao(str(_portal.get("para", "")), Vector3(float(pp[0]), float(pp[1]), float(pp[2])))
 			return
 		if _bicho and is_instance_valid(_bicho) and _texto.text.contains(str(_bicho.ficha.get("nome", "-"))) and jogo.has_method("abrir_bicho"):
 			jogo.abrir_bicho(_bicho)

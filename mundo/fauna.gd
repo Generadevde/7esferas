@@ -29,10 +29,10 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	var salvo: Dictionary = Projeto.estado.get("fauna", {})
+	var salvo: Dictionary = Projeto.estado.get(Mundo.chave("fauna"), {})
 	celulas = (salvo.get("celulas", {}) as Dictionary).duplicate(true)
 	registros = (salvo.get("bichos", {}) as Dictionary).duplicate(true)
-	Projeto.coletor("fauna", estado)
+	Projeto.coletor(Mundo.chave("fauna"), estado)
 	Relogio.dia_mudou.connect(_novo_dia)
 	_postos()
 
@@ -45,6 +45,8 @@ func _postos() -> void:
 		if p != "":
 			feitos[p] = true
 	for d: Dictionary in Registro.todos("bichos_postos"):
+		if not Mundo.desta_dimensao(d):
+			continue
 		var pid := str(d["id"])
 		if feitos.has(pid) or not Registro.existe("especies", str(d.get("especie", ""))):
 			continue

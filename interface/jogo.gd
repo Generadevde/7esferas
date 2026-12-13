@@ -40,6 +40,7 @@ func _ready() -> void:
 	elif not Projeto.aberto_algum():
 		Projeto.garantir_principal()
 		Projeto.abrir(Projeto.ID_PRINCIPAL)
+	Mundo.dimensao = str((Projeto.estado.get("jogador", {}) as Dictionary).get("dimensao", "")) if modo == "jogo" else ""
 	mundo = Mundo.new()
 	add_child(mundo)
 	if modo == "arena":
@@ -298,6 +299,23 @@ func abrir_comercio(npc: Pessoa) -> void:
 	t.npc = npc
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
+
+
+## Atravessa para outra dimensão (ou volta ao mundo principal): salva, leva a
+## mesma pessoa (identidade, inventário, laços) e remonta o mundo de lá.
+func viajar_dimensao(dim: String, chegada: Vector3) -> void:
+	if dim != "" and not Registro.existe("dimensoes", dim):
+		hud.avisar("Essa dimensão não existe.", 2.0)
+		return
+	Projeto.salvar_jogo()
+	jogador.ficha["dimensao"] = dim
+	var e := jogador.estado_salvo()
+	e["posicao"] = [chegada.x + 2.5, chegada.y + 0.5, chegada.z + 2.5]
+	Projeto.estado["jogador"] = e
+	Mundo.dimensao = dim
+	Barramento.emitir("mudou_dimensao", {"origem": str(jogador.ficha.get("id", "")), "dimensao": dim})
+	Projeto.salvar_jogo()
+	get_tree().change_scene_to_file("res://interface/jogo.tscn")
 
 
 ## Um evento pede uma cena (câmera, faixas e texto; o controle sempre volta).

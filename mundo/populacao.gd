@@ -37,8 +37,10 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	var salvo: Dictionary = Projeto.estado.get("habitantes", {})
+	var salvo: Dictionary = Projeto.estado.get(Mundo.chave("habitantes"), {})
 	for d: Dictionary in Registro.todos("habitantes"):
+		if not Mundo.desta_dimensao(d):
+			continue
 		var id := str(d["id"])
 		var f: Dictionary = (d.get("ficha", {}) as Dictionary).duplicate(true)
 		f["id"] = id
@@ -50,7 +52,7 @@ func _ready() -> void:
 			for k: String in salvo[id]:
 				f[k] = salvo[id][k]
 		registros[id] = f
-	Projeto.coletor("habitantes", estado)
+	Projeto.coletor(Mundo.chave("habitantes"), estado)
 	Registro.mudou.connect(_ao_mudar)
 
 
@@ -64,6 +66,12 @@ func _ao_mudar(tipo: String, id: String) -> void:
 		registros.erase(id)
 		return
 	var d := Registro.obter("habitantes", id)
+	if not Mundo.desta_dimensao(d):
+		if vivos.has(id):
+			(vivos[id] as Node).queue_free()
+			vivos.erase(id)
+		registros.erase(id)
+		return
 	var f: Dictionary = (d.get("ficha", {}) as Dictionary).duplicate(true)
 	f["id"] = id
 	f["casa"] = d.get("casa", {})

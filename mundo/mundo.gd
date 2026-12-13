@@ -32,6 +32,19 @@ var alvo: Node3D:
 
 var populacao: Populacao
 var fauna: Fauna
+var poder_global: PoderGlobal
+## Dimensão em que o jogo está ("" = o mundo principal). Construções,
+## moradores, regiões e portais têm o campo "dimensao"; só os desta aparecem.
+static var dimensao := ""
+
+
+## Chave de save desta dimensão (cada dimensão guarda o seu).
+static func chave(nome: String) -> String:
+	return nome if dimensao == "" else "%s@%s" % [nome, dimensao]
+
+
+static func desta_dimensao(d: Dictionary) -> bool:
+	return str(d.get("dimensao", "")) == dimensao
 var sociedade: Sociedade
 
 
@@ -42,17 +55,22 @@ func _init() -> void:
 
 ## Monta o mundo do projeto aberto (ou um mundo de teste, sem projeto).
 func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
+	var dim := Registro.obter("dimensoes", dimensao) if dimensao != "" else {}
 	if tamanho < 0:
-		tamanho = int(Projeto.info.get("tamanho", 1024))
+		tamanho = int(dim.get("tamanho", Projeto.info.get("tamanho", 1024)))
 	if semente < 0:
-		semente = int(Projeto.info.get("semente", 7))
+		semente = int(dim.get("semente", Projeto.info.get("semente", 7)))
+	if not dim.is_empty():
+		for k0: String in (dim.get("ajustes", {}) as Dictionary):
+			if not ajustes.has(k0):
+				ajustes[k0] = dim["ajustes"][k0]
 	dados = DadosTerreno.new(tamanho, semente)
 	dados.nivel_mar = float(Projeto.info.get("nivel_mar", 0.0))
 	for k: String in ajustes:
 		dados.gerador[k] = ajustes[k]
 	dados.definir_biomas(Registro.todos("biomas"))
 	if Projeto.aberto_algum():
-		dados.carregar(Projeto.caminho("mundo/terreno"))
+		dados.carregar(Projeto.caminho("mundo/terreno" if dimensao == "" else "mundo/dim_%s" % dimensao))
 	ceu = Ceu.new()
 	add_child(ceu)
 	terreno = Terreno.new(dados)
@@ -81,16 +99,19 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	for d: Dictionary in Registro.todos("construcoes"):
 		refazer_construcao(str(d["id"]))
 	Projeto.coletor("construcoes", estado_construcoes)
-	for ic: Dictionary in Projeto.estado.get("itens_no_chao", []):
+	for ic: Dictionary in Projeto.estado.get(chave("itens_no_chao"), []):
 		var pp: Array = ic.get("pos", [0, 0, 0])
 		ItemNoChao.criar(Vector3(float(pp[0]), float(pp[1]), float(pp[2])), ic.get("conteudo", {}), self)
-	Projeto.coletor("itens_no_chao", func() -> Array:
+	Projeto.coletor(chave("itens_no_chao"), func() -> Array:
 		return get_tree().get_nodes_in_group("itens_no_chao").map(func(n: Node) -> Dictionary: return (n as ItemNoChao).estado()))
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("loot", _ao_loot)
 	Registro.mudou.connect(func(tipo: String, _id: String) -> void:
 		if tipo == "construcoes":
 			refazer_construcao(_id)
+			return
+		if tipo == "portais":
+			_montar_portais()
 			return
 		if tipo in ["modulos", "materiais_construcao"]:
 			FormaPeca.limpar_cache()
@@ -120,9 +141,17 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	if Projeto.estado.has("clima"):
 		clima.restaurar(Projeto.estado["clima"])
 	Projeto.coletor("clima", clima.estado)
-	if Projeto.estado.has("natureza"):
-		natureza.restaurar(Projeto.estado["natureza"])
-	Projeto.coletor("natureza", natureza.estado)
+	if Projeto.estado.has(chave("natureza")):
+		natureza.restaurar(Projeto.estado[chave("natureza")])
+	Projeto.coletor(chave("natureza"), natureza.estado)
+	poder_global = PoderGlobal.new()
+	poder_global.mundo = self
+	add_child(poder_global)
+	_montar_portais()
+	_assentar_chegadas()
+	if not dim.is_empty() and ceu:
+		ceu.tinta = Color.html(str(dim.get("cor_ceu", "3a2a5a")))
+		ceu.forca_tinta = clampf(1.0 - float(dim.get("luz", 0.6)), 0.0, 0.9)
 	pronto.emit()
 
 
@@ -186,6 +215,8 @@ func refazer_construcao(id: String) -> void:
 		velha.queue_free()
 	if not Registro.existe("construcoes", id):
 		_estado_construcoes.erase(id)
+		return
+	if not desta_dimensao(Registro.obter("construcoes", id)):
 		return
 	var c := Construcao.criar(Registro.obter("construcoes", id), self, _estado_construcoes.get(id, {}))
 	construcoes.add_child(c)
@@ -286,7 +317,7 @@ func nivel_agua(x: float, z: float) -> float:
 
 func salvar() -> void:
 	if Projeto.aberto_algum() and dados:
-		dados.salvar(Projeto.caminho("mundo/terreno"))
+		dados.salvar(Projeto.caminho("mundo/terreno" if dimensao == "" else "mundo/dim_%s" % dimensao))
 
 
 func altura(x: float, z: float) -> float:
@@ -310,7 +341,7 @@ func regiao_em(p: Vector3) -> Dictionary:
 	var menor := INF
 	for r: Dictionary in Registro.todos("regioes"):
 		var area: Array = r.get("area", [])
-		if area.size() < 3:
+		if area.size() < 3 or not desta_dimensao(r):
 			continue
 		var poli := PackedVector2Array()
 		for v: Variant in area:
@@ -354,3 +385,90 @@ func esperar_chao(p: Vector3, max_seg := 20.0, ao_avancar := Callable()) -> void
 			ao_avancar.call(terreno.progresso())
 		if not terreno.ocupado() and terreno.pedacos_visiveis() > 0:
 			break
+
+
+
+# ---------------------------------------------------------------- portais entre dimensões
+
+## Portais desta dimensão (Registro "portais": pos, de, para): um anel que brilha.
+func _montar_portais() -> void:
+	for velho: Node in get_tree().get_nodes_in_group("portais_dimensao") if is_inside_tree() else []:
+		velho.queue_free()
+	for d: Dictionary in Registro.todos("portais"):
+		if str(d.get("de", "")) != dimensao:
+			continue
+		var p: Array = d.get("pos", [0, 0, 0])
+		var pos := Vector3(float(p[0]), 0.0, float(p[2]))
+		pos.y = altura(pos.x, pos.z)
+		var n := Node3D.new()
+		n.name = "Portal_" + str(d["id"])
+		n.add_to_group("portais_dimensao")
+		n.set_meta("portal", d)
+		add_child(n)
+		n.global_position = pos
+		var anel := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = 1.1
+		t.outer_radius = 1.35
+		t.rings = 24
+		t.ring_segments = 8
+		anel.mesh = t
+		anel.rotation.x = PI * 0.5
+		anel.position.y = 1.4
+		var mt := StandardMaterial3D.new()
+		mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mt.albedo_color = Color(0.75, 0.55, 1.0)
+		mt.emission_enabled = true
+		mt.emission = Color(0.6, 0.4, 1.0)
+		anel.material_override = mt
+		n.add_child(anel)
+		var miolo := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(2.2, 2.2)
+		miolo.mesh = q
+		miolo.position.y = 1.4
+		var mm := StandardMaterial3D.new()
+		mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mm.albedo_color = Color(0.35, 0.2, 0.6, 0.55)
+		mm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		miolo.material_override = mm
+		n.add_child(miolo)
+		var luz := OmniLight3D.new()
+		luz.light_color = Color(0.7, 0.5, 1.0)
+		luz.omni_range = 6.0
+		luz.position.y = 1.4
+		n.add_child(luz)
+
+
+
+## Construções que chegaram de outra dimensão: o chão de cá se nivela embaixo
+## delas e as plantas saem de dentro (uma vez só).
+func _assentar_chegadas() -> void:
+	var areas: Array = []
+	var mex := {}
+	for d: Dictionary in Registro.todos("construcoes"):
+		if not bool(d.get("assentar", false)) or not desta_dimensao(d):
+			continue
+		var p: Array = d.get("pos", [0, 0, 0])
+		var pos := Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var r := 5.0
+		var c := construcao(str(d.get("id", "")))
+		if c:
+			for pc: Variant in c.pecas:
+				if pc and is_instance_valid(pc):
+					var cx := (pc as PecaConstrucao).caixa_mundo()
+					for q: Vector3 in [cx.position, cx.end, Vector3(cx.position.x, 0, cx.end.z), Vector3(cx.end.x, 0, cx.position.z)]:
+						r = maxf(r, Vector2(q.x - pos.x, q.z - pos.z).length())
+		# assenta na altura do chão de cá (não abre buraco nem fica no ar)
+		pos.y = GeradorVila._altura_lote(dados, pos, r)
+		for ch: Vector2i in PincelTerreno.aplicar(dados, "nivelar", pos, r + 1.5, 6.0, 0.35, 1.0, pos.y, 1.0, {}):
+			mex[ch] = true
+		areas.append([pos, r + 2.0])
+		var d2 := d.duplicate(true)
+		d2["pos"] = [pos.x, pos.y, pos.z]
+		d2.erase("assentar")
+		Registro.registrar("construcoes", d2, true)
+	if not areas.is_empty():
+		terreno.refazer(mex.keys())
+		GeradorVila._tirar_plantas(self, areas)

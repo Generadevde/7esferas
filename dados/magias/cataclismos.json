@@ -1,0 +1,686 @@
+{
+	"lista": [
+		{
+			"id": "c01_aurora_do_fim",
+			"nome": "Aurora do Fim",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Apaga a luz natural de um continente; auroras e tempestades energéticas atravessam regiões.",
+			"raridade": "lendaria",
+			"escala": "continente",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "ambiente",
+					"visual": "sombra",
+					"cor": "1A1030",
+					"tinta": 0.85,
+					"escurecer": 0.85,
+					"nuvens": 0.6,
+					"duracao": 20
+				},
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "8A6CFF",
+					"cor2": "E0D0FF",
+					"raio": 24,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "luz",
+						"cor": "1A1030",
+						"forca": 0.85
+					},
+					{
+						"tipo": "clima",
+						"clima": "tempestade"
+					},
+					{
+						"tipo": "populacao",
+						"dano": 6,
+						"alvos": "inimigos",
+						"dano_tipo": "energia"
+					}
+				],
+				"duracao_h": 6,
+				"reversivel": true,
+				"velocidade": 220.0,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c02_sol_de_mil_laminas",
+			"nome": "Sol de Mil Lâminas",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Materializa enxames de espadas luminosas em regiões marcadas, atacando alvos elegíveis por ondas.",
+			"raridade": "lendaria",
+			"escala": "regiao",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "FFD36A",
+					"cor2": "FFF6D0",
+					"raio": 20,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "luz",
+						"cor": "FFE9A0",
+						"forca": 0.35
+					},
+					{
+						"tipo": "magia_alvos",
+						"magia": "espadas_do_sentinela",
+						"por_pedaco": 2
+					}
+				],
+				"duracao_h": 0.5,
+				"reversivel": true,
+				"velocidade": 60,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c03_ruptura_continental",
+			"nome": "Ruptura Continental",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Uma frente de deformação abre fissuras, derruba módulos frágeis e altera rotas e rios compatíveis.",
+			"raridade": "lendaria",
+			"escala": "continente",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "metal",
+					"cor": "B08A5A",
+					"cor2": "E8D2A8",
+					"raio": 22,
+					"velocidade": 12,
+					"dano": 12,
+					"empurrao": 10,
+					"altura": 1.0
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "fissuras",
+						"chance": 0.55,
+						"largura": 2.5,
+						"fundo": 2.2
+					},
+					{
+						"tipo": "estruturas",
+						"dano": 90,
+						"dano_tipo": "impacto"
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 120,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c04_oceano_de_cinzas",
+			"nome": "Oceano de Cinzas",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Converte biomas selecionados em paisagem vulcânica por propagação regional e modifica recursos.",
+			"raridade": "lendaria",
+			"escala": "regiao",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "5A4A42",
+					"cor2": "E07A3A",
+					"raio": 18,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "bioma",
+						"bioma": "vulcao",
+						"chao": "grama"
+					},
+					{
+						"tipo": "clima",
+						"clima": "neblina"
+					},
+					{
+						"tipo": "luz",
+						"cor": "4A4440",
+						"forca": 0.55
+					},
+					{
+						"tipo": "estruturas",
+						"dano": 25,
+						"dano_tipo": "fogo"
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 80,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c05_primavera_absoluta",
+			"nome": "Primavera Absoluta",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Regenera biomas, cura populações elegíveis e acelera crescimento em todo o mundo.",
+			"raridade": "lendaria",
+			"escala": "planeta",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "6AE08A",
+					"cor2": "E0FFE8",
+					"raio": 24,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "populacao",
+						"cura": 1.0,
+						"alvos": "todos"
+					},
+					{
+						"tipo": "crescimento"
+					},
+					{
+						"tipo": "clima",
+						"clima": "limpo"
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 400,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c06_evolucao_planetaria",
+			"nome": "Evolução Planetária",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Aplica mutações definidas a espécies elegíveis por região e geração, preservando histórico.",
+			"raridade": "lendaria",
+			"escala": "planeta",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "4AB06A",
+					"cor2": "C8F0A8",
+					"raio": 20,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "mutacao",
+						"alvos": "bichos",
+						"atributos": {
+							"vida_max": 1.25,
+							"forca": 1.15
+						},
+						"cor": "6AB06A"
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 400,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c07_chamado_das_eras",
+			"nome": "Chamado das Eras",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca espíritos de registros ancestrais em vários territórios, com orçamento e objetivos.",
+			"raridade": "lendaria",
+			"escala": "reino",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "A0C8FF",
+					"cor2": "F0F8FF",
+					"raio": 18,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "invocar",
+						"ancestrais": true,
+						"orcamento": 8,
+						"horas": 2
+					}
+				],
+				"duracao_h": 2,
+				"reversivel": true,
+				"velocidade": 150,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c08_sonho_do_mundo",
+			"nome": "Sonho do Mundo",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Aplica uma ilusão coletiva a observadores elegíveis, com estados mentais e aparência por observador.",
+			"raridade": "lendaria",
+			"escala": "continente",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "ambiente",
+					"visual": "sombra",
+					"cor": "6A4A9A",
+					"tinta": 0.5,
+					"escurecer": 0.2,
+					"nuvens": 0.6,
+					"duracao": 20
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "populacao",
+						"estado": "confuso",
+						"segundos": 60,
+						"alvos": "menos_dono"
+					},
+					{
+						"tipo": "luz",
+						"cor": "8A6ACA",
+						"forca": 0.45
+					}
+				],
+				"duracao_h": 1,
+				"reversivel": true,
+				"velocidade": 220.0,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c09_marca_do_tita_primordial",
+			"nome": "Marca do Titã Primordial",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Uma marca passiva autoriza força estrutural colossal e ondas de choque proporcionais ao impacto.",
+			"raridade": "lendaria",
+			"escala": "pessoal",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "D9A441",
+					"cor2": "FFE8B0",
+					"raio": 6,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "tita",
+						"horas": 6
+					}
+				],
+				"duracao_h": 6,
+				"reversivel": true,
+				"velocidade": 999,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c10_lei_do_inquebravel",
+			"nome": "Lei do Inquebrável",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Marca que protege construções vinculadas de categorias de destruição em todos os territórios registrados.",
+			"raridade": "lendaria",
+			"escala": "planeta",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "C8C8D8",
+					"cor2": "FFFFFF",
+					"raio": 16,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "protecao",
+						"contra": [
+							"impacto",
+							"fogo",
+							"corte"
+						]
+					}
+				],
+				"duracao_h": 24,
+				"reversivel": true,
+				"velocidade": 999,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c11_singularidade_soberana",
+			"nome": "Singularidade Soberana",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Cria um buraco negro de alcance regional a planetário, com atração local e efeitos agregados distantes.",
+			"raridade": "lendaria",
+			"escala": "regiao",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "ambiente",
+					"visual": "sombra",
+					"cor": "0A0A14",
+					"tinta": 0.8,
+					"escurecer": 0.6,
+					"nuvens": 0.6,
+					"duracao": 15
+				},
+				{
+					"tipo": "gravidade",
+					"visual": "vazio",
+					"cor": "2A1A4A",
+					"raio": 14,
+					"forca": 18,
+					"duracao": 8,
+					"dano": 6
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "luz",
+						"cor": "0A0A14",
+						"forca": 0.6
+					},
+					{
+						"tipo": "atracao",
+						"forca": 7.0,
+						"alvos": "menos_dono"
+					},
+					{
+						"tipo": "estruturas",
+						"dano": 70,
+						"dano_tipo": "impacto"
+					},
+					{
+						"tipo": "populacao",
+						"dano": 25,
+						"alvos": "inimigos",
+						"dano_tipo": "impacto"
+					}
+				],
+				"duracao_h": 1,
+				"reversivel": true,
+				"velocidade": 90,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c12_arquipelago_do_vazio",
+			"nome": "Arquipélago do Vazio",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Transfere regiões elegíveis para dimensão própria, preservando vínculos e regras de entrada.",
+			"raridade": "lendaria",
+			"escala": "regiao",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "3A2A5A",
+					"cor2": "B0A0FF",
+					"raio": 20,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "dimensao",
+						"dimensao": "arquipelago_do_vazio",
+						"nome_dimensao": "Arquipélago do Vazio",
+						"cor_ceu": "3A2A5A"
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 999,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c13_silencio_do_relogio",
+			"nome": "Silêncio do Relógio",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Suspende os relógios de simulação selecionados globalmente, exceto entidades autorizadas.",
+			"raridade": "lendaria",
+			"escala": "planeta",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "ambiente",
+					"visual": "sombra",
+					"cor": "C8B88A",
+					"tinta": 0.35,
+					"escurecer": 0.1,
+					"nuvens": 0.6,
+					"duracao": 20
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "relogio",
+						"fator": 0.0,
+						"excluir_dono": true
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": true,
+				"velocidade": 999,
+				"dur_seg": 20
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		},
+		{
+			"id": "c14_retorno_da_era_perdida",
+			"nome": "Retorno da Era Perdida",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Restaura estados registrados de regiões inteiras a um checkpoint, com regras para loot, mortes e conflitos.",
+			"raridade": "lendaria",
+			"escala": "regiao",
+			"aprender": "evento",
+			"inicial": false,
+			"global": true,
+			"custo": 180,
+			"recarga": 900,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "chao",
+					"visual": "energia",
+					"cor": "E8D07A",
+					"cor2": "FFF4C8",
+					"raio": 20,
+					"velocidade": 16,
+					"dano": 0,
+					"empurrao": 2,
+					"altura": 1.2
+				}
+			],
+			"cataclismo": {
+				"operacoes": [
+					{
+						"tipo": "retorno",
+						"reviver": true
+					}
+				],
+				"duracao_h": 0.0,
+				"reversivel": false,
+				"velocidade": 999,
+				"dur_seg": 0.0
+			},
+			"fonte": "Cataclismo da seção 25 (receita com módulos genéricos; valores do Claude, editáveis)"
+		}
+	]
+}

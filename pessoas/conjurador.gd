@@ -137,6 +137,8 @@ func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable(
 	if not pessoa.viva() or pessoa.estado == "caido":
 		return null
 	atual = InstanciaMagia.lancar(pessoa, def, mira, alvo)
+	if def.has("cataclismo") and pessoa.mundo and pessoa.mundo.poder_global:
+		pessoa.mundo.poder_global.executar(def, mira if str(def.get("escala", "")) != "pessoal" else pessoa.global_position, Relacoes._id_de(pessoa) if not pessoa.eh_jogador else str(pessoa.ficha.get("id", "")))
 	atual.segurando = true
 	atual.set_meta("mira_viva", mira_viva)
 	return atual

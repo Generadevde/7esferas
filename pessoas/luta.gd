@@ -222,6 +222,18 @@ func _tentar_acertar() -> void:
 	var info := calcular(melhor)
 	var resultado: Dictionary = melhor.call("receber_golpe", info)
 	acertou.emit(melhor, resultado)
+	# Marca do Titã: o golpe vira força estrutural e onda de choque
+	if bool(pessoa.ficha.get("tita", false)) and pessoa.mundo:
+		var ponto := (melhor as Node3D).global_position + Vector3(0, 1, 0)
+		Destruicao.dano_area(pessoa.mundo, ponto, 3.5, 260.0 * (0.55 + pessoa.atributos.valor("forca") / 22.0), "impacto", pessoa)
+		VFX.anel(ponto, Vector3.UP, Color(0.85, 0.65, 0.25), 4.0, 0.4)
+		VFX.poeira(ponto, 2.0)
+		for n2: Node in pessoa.get_tree().get_nodes_in_group("pessoas"):
+			var o := n2 as Pessoa
+			if o != pessoa and o.viva() and o.global_position.distance_to(ponto) < 5.0:
+				var dd := o.global_position - pessoa.global_position
+				dd.y = 0
+				o.impulso(dd.normalized() * 9.0 + Vector3(0, 3, 0))
 	if str(resultado.get("resultado", "")) == "aparado":
 		aberto = 0.9
 		_terminar(false)

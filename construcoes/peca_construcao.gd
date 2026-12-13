@@ -99,6 +99,9 @@ func caixa_mundo() -> AABB:
 func receber_dano(qtd: float, tipo := "impacto", de: Node = null) -> float:
 	if vida <= 0.0 or qtd <= 0.0:
 		return 0.0
+	# proteção de poder (ex.: Lei do Inquebrável) contra estes tipos de dano
+	if construcao and (construcao.estado.get("protegida", {}) as Dictionary).has(tipo):
+		return 0.0
 	var md := Registro.obter("materiais_construcao", material_id) if Registro.existe("materiais_construcao", material_id) else {}
 	var feito := qtd * float(md.get(tipo, 1.0))
 	vida -= feito

@@ -123,6 +123,8 @@ const ACOES := {
 		["centro", "Lugar a defender (vazio = onde aconteceu)", "ponto", []], ["raio", "Raio (m)", "numero", 20.0], ["intervalo", "Minutos do mundo entre ondas", "numero", 5.0],
 		["evento_vitoria", "Se defender, dispara", "evento", ""], ["evento_derrota", "Se perder, dispara", "evento", ""]]],
 	"cena": ["Cena (câmera)", [["centro", "Câmera em", "ponto", []], ["alvo", "Olhando para", "ponto", []], ["segundos", "Segundos", "numero", 4.0], ["texto", "Texto", "texto", ""]]],
+	"dimensao": ["Levar a outra dimensão", [["dimensao", "Dimensão (vazio = mundo principal)", "texto", ""], ["centro", "Chegada", "ponto", [0, 0, 0]]]],
+	"portal": ["Abrir portal entre dimensões", [["para", "Para a dimensão (vazio = principal)", "texto", ""], ["centro", "Onde (vazio = onde aconteceu)", "ponto", []], ["nome", "Nome", "texto", "Portal"]]],
 	"esperar": ["Esperar", [["horas", "Horas do mundo", "numero", 1.0]]],
 	"se": ["Se… senão…", [["condicoes", "Condições", "condicoes", {}]]],
 	"chance": ["Com chance de", [["valor", "Chance (0 a 1)", "numero", 0.5]]],
@@ -916,6 +918,15 @@ func _acao(ev: Dictionary, a: Dictionary, ctx: Dictionary) -> void:
 			agendados.append({"evento": str(a.get("evento", "")), "quando": Relogio.minutos + float(a.get("horas", 1.0)) * 60.0, "ctx": _ctx_salvavel(ctx)})
 		"ondas":
 			comecar_invasao(ev, a, ctx)
+		"dimensao":
+			var cena := get_tree().current_scene
+			if cena and cena.has_method("viajar_dimensao"):
+				cena.call_deferred("viajar_dimensao", str(a.get("dimensao", "")), _onde(a, ctx))
+		"portal":
+			var pp := _onde(a, ctx)
+			var pid := "ev_portal_%s_%d_%d" % [str(ev.get("id", "")), int(pp.x), int(pp.z)]
+			if not Registro.existe("portais", pid):
+				Registro.registrar("portais", {"id": pid, "nome": str(a.get("nome", "Portal")), "pos": [pp.x, pp.y, pp.z], "de": Mundo.dimensao, "para": str(a.get("para", ""))}, true)
 		"cena":
 			var cam := _vec(a.get("centro", []))
 			var alvo := _vec(a.get("alvo", []))
@@ -1071,6 +1082,8 @@ func descrever_acao(a: Dictionary) -> String:
 		"agendar": return "agendar %s daqui a %s h" % [_nome_de("eventos", str(a.get("evento", ""))), str(a.get("horas", 1))]
 		"esperar": return "esperar %s h" % str(a.get("horas", 1))
 		"ondas": return "invasão: %d ondas de %d %s" % [int(a.get("ondas", 1)), int(a.get("por_onda", 1)), _nome_de("especies", str(a.get("especie", ""))) if str(a.get("quem_vem", "pessoas")) == "bichos" else _nome_de("profissoes", str(a.get("profissao", "")))]
+		"dimensao": return "levar à dimensão %s" % (a.get("dimensao", "") if str(a.get("dimensao", "")) != "" else "principal")
+		"portal": return "abrir portal para %s" % (a.get("para", "") if str(a.get("para", "")) != "" else "o mundo principal")
 		"cena": return "cena de %d s%s" % [int(a.get("segundos", 4)), (": \"%s\"" % a["texto"]) if str(a.get("texto", "")) != "" else ""]
 		"se": return "se %s" % descrever_condicoes(a.get("condicoes", {}))
 		"chance": return "com %d%% de chance" % int(float(a.get("valor", 0.5)) * 100)

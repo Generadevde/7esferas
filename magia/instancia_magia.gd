@@ -363,6 +363,11 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 	if a == null or not is_instance_valid(a) or not a.has_method("receber_golpe"):
 		return false
 	var d := dano * mult_dano()
+	# peça sem dano (só espetáculo ou empurrão) não é agressão
+	if d <= 0.0:
+		if a is Pessoa and empurrao > 0.0 and (a as Pessoa).viva():
+			(a as Pessoa).impulso(dir.normalized() * empurrao * 0.5)
+		return false
 	var info := {"de": dono if is_instance_valid(dono) else null, "dano": d, "dir": dir, "empurrao": empurrao, "tipo": "magia", "efeito": "nenhum",
 		"forte": d > 18.0, "magia": true, "ponto": ponto, "leve": leve}
 	var r: Dictionary = a.call("receber_golpe", info)

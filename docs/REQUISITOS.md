@@ -204,6 +204,12 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E9-12 | ESPEC 16 | Invasão em ondas salva no meio | eventos.gd (ondas) | feito | teste_invasao_em_ondas_sem_duplicar, foto 46 |
 | E9-13 | ESPEC 16 | Cenas com retorno garantido | interface/cena_evento.gd | feito | foto 45 |
 | E9-14 | ESPEC 16 | Diretor de acontecimentos (tabelas de encontros) | eventos.gd (diretor), editor_eventos.gd | feito | teste_diretor_escolhe_encontro_com_intervalo |
+| E9-15 | ESPEC 24 | Escala de poder com alcance por regiões, zonas intocáveis e prévia | mundo/poder_global.gd (alcance, prever), editor_magias.gd | feito | teste_alcance_por_escala_e_zona_intocavel, foto 51 |
+| E9-16 | ESPEC 24 | Operações em lote por frente, idempotentes, salvas no meio; perto e longe | poder_global.gd (_frente, _pedaco, _longe) | feito | teste_primavera_cura_perto_e_longe_e_continua_depois_de_salvar |
+| E9-17 | ESPEC 25 | Cataclismos C01–C14 como receitas | dados/magias/cataclismos.json | feito | teste_os_14_cataclismos_existem, fotos 47 e 48 |
+| E9-18 | ESPEC 25 (C03, C10, C13, C14) | Ruptura, Inquebrável, relógio parado, retorno | poder_global.gd | feito | teste_ruptura_abre_fissuras_e_derruba_sem_repetir, teste_lei_do_inquebravel_protege_e_acaba, teste_silencio_do_relogio_para_o_mundo_e_volta, teste_retorno_da_era_perdida |
+| E9-19 | ESPEC 24, 25 (C12) | Dimensões e portais | poder_global.gd (mover_para_dimensao), mundo.gd, jogo.gd (viajar_dimensao) | feito | teste_arquipelago_leva_para_outra_dimensao, fotos 49 e 50 |
+| E9-20 | ESPEC 25 (C07, C09) | Espíritos ancestrais e Marca do Titã | poder_global.gd (_ancestrais, tita), luta.gd | parcial | teste_chamado_das_eras_e_marca_do_tita; a onda de choque do golpe com a marca ainda sem teste rodando |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 

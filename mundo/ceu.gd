@@ -95,6 +95,10 @@ func atualizar() -> void:
 	var crep := clampf(1.0 - altura_sol * 3.0, 0.0, 1.0) * clampf(dir_sol.y * 6.0 + 1.0, 0.0, 1.0)
 	sol.light_energy = lerpf(0.0, 1.2, smoothstep(-0.05, 0.25, dir_sol.y)) * (1.0 - nublado * 0.6) * (1.0 - escuridao * 0.85)
 	sol.light_color = Color("ffd9a6").lerp(Color("ff9a5a"), crep * 0.8)
+	if forca_tinta > 0.0:
+		# poderes globais tingem a luz e a névoa também (o céu fica escondido pela névoa)
+		sol.light_color = sol.light_color.lerp(tinta.lightened(0.35), forca_tinta * 0.6)
+		sol.light_energy *= 1.0 - forca_tinta * clampf(1.0 - tinta.v, 0.0, 1.0) * 0.75
 	sol.visible = sol.light_energy > 0.01
 	lua.light_energy = (1.0 - dia) * 0.28
 	lua.visible = lua.light_energy > 0.01
@@ -106,7 +110,7 @@ func atualizar() -> void:
 	ceu_mat.set_shader_parameter("tinta_magica", tinta)
 	ceu_mat.set_shader_parameter("forca_tinta", forca_tinta)
 	env.ambient_light_energy = lerpf(0.15, 0.5, dia) * (1.0 - escuridao * 0.7) * (1.0 - nublado * 0.3) + clarao * 2.5
-	env.fog_light_color = Color("eccfa0").lerp(Color("8a9096"), clampf(nublado * 1.1, 0.0, 1.0)).lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4 * (1.0 - nublado))
+	env.fog_light_color = Color("eccfa0").lerp(Color("8a9096"), clampf(nublado * 1.1, 0.0, 1.0)).lerp(Color("1a2236"), 1.0 - dia).lerp(Color("ffb07a"), crep * 0.4 * (1.0 - nublado)).lerp(tinta, forca_tinta * 0.85)
 	env.fog_density = nevoa_base * (1.0 + nublado * 2.0) * lerpf(1.6, 1.0, dia) * fator_nevoa * fator_clima
 	env.glow_intensity = lerpf(0.8, 0.55, dia)
 

@@ -45,9 +45,34 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   validar, testar), editor de missões e log. Parte B pronta: mundo vivo
   (caminhos de vida, descobertas, mestres, migração, rivalidade, vingança,
   boatos, guerra e conquista entre reinos, região destruída), invasões em
-  ondas, cenas de câmera e diretor de encontros. Próximo: escala de poder e
-  cataclismos C01–C14, dimensões e portais, os 15 testes da IA.
+  ondas, cenas de câmera e diretor de encontros. Parte C pronta: escala de
+  poder global (PoderGlobal), os 14 cataclismos como receitas editáveis,
+  dimensões e portais. Próximo: os 15 testes da IA (parte D).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 9 — o que existe (parte C: poderes globais, cataclismos, dimensões)
+
+- mundo/poder_global.gd (Mundo.poder_global): alcance por escala (vila 60 m,
+  cidade 120, região 300, reino = as regiões do reino, continente 2 km,
+  planeta), zonas "intocavel" ficam de fora, prévia (regiões, pedaços,
+  pessoas, construções, tempo, aviso de permanente). Executa por uma frente
+  que anda do centro (pedaços de 64 m, 6 por quadro, idempotente e salva no
+  meio). Perto: detalhe nos corpos; longe: conta nos registros.
+- 16 operações genéricas: luz (tinge céu, sol e névoa), clima, bioma (com o
+  material do chão), fissuras, estruturas, crescimento, população (dano,
+  cura, estado), atração, mutação, invocar (bichos ou espíritos de quem
+  morreu), magia nos alvos, relógio (fator por pessoa, pausa), proteção de
+  construções, retorno a retrato diário (3 guardados), dimensão, titã.
+- dados/magias/cataclismos.json (ferramentas/gerar/cataclismos.py): C01–C14
+  com os nomes e as descrições da seção 25. Lançados pelo mesmo Conjurador.
+- Dimensões: Mundo.dimensao, terreno e saves por dimensão (chave "@dim"),
+  portais de ida e volta (F para atravessar), construções que chegam assentam
+  no chão de lá. Eventos têm as ações "dimensão" e "portal".
+- Editor de magias: seção "Poder global" (operações com valores, ordem,
+  durações, reversível) e prévia do alcance.
+- Peça de magia sem dano não conta mais como agressão (só empurra).
+- Testes: teste_poder_global (9). Fotos: 47 Oceano de Cinzas, 47 Aurora do
+  Fim, 49 portal no lugar da vila, 50 dentro do Arquipélago, 51 editor.
 
 ## Etapa 9 — o que existe (parte B: mundo vivo, invasões, cenas, diretor)
 

@@ -470,6 +470,206 @@ func _props_ficha() -> void:
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD
 	var pid := _rotulo("ID: " + str(def.get("id", "")))
 	pid.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
+	_props_global()
+
+
+# ---------------------------------------------------------------- poder global
+
+func _cat() -> Dictionary:
+	return def.get("cataclismo", {})
+
+
+func _props_global() -> void:
+	_cabecalho("Poder global")
+	if not def.has("cataclismo"):
+		_rotulo("Esta magia age só perto de quem lança. Um poder global espalha operações em lote pela escala escolhida (região, reino, planeta…).").autowrap_mode = TextServer.AUTOWRAP_WORD
+		var b := Button.new()
+		b.text = "Tornar poder global"
+		b.pressed.connect(func() -> void:
+			_mudar("Tornar poder global", func() -> void:
+				def["cataclismo"] = {"operacoes": [], "duracao_h": 1.0, "reversivel": true, "velocidade": 200.0, "dur_seg": 0.0}
+				def["global"] = true)
+			_montar_props())
+		_props.add_child(b)
+		return
+	_num_cat("Duração (horas do jogo; 0 = permanente)", "duracao_h", 0, 720, 0.25)
+	_num_cat("Ou duração em segundos reais (0 = não usa)", "dur_seg", 0, 600, 1)
+	_num_cat("Velocidade da frente (m/s)", "velocidade", 5, 999, 5)
+	var rv := CheckBox.new()
+	rv.text = "Volta ao normal quando acaba"
+	rv.button_pressed = bool(_cat().get("reversivel", false))
+	rv.toggled.connect(func(v: bool) -> void: _mudar("Reversível", func() -> void: def["cataclismo"]["reversivel"] = v))
+	_props.add_child(rv)
+	_rotulo("Operações (na ordem):")
+	var ops: Array = _cat().get("operacoes", [])
+	for i in ops.size():
+		_op_linha(i)
+	var add := OptionButton.new()
+	add.add_item("+ Adicionar operação…")
+	var tipos := PoderGlobal.OPERACOES.keys()
+	for t: String in tipos:
+		add.add_item(str(PoderGlobal.OPERACOES[t][0]))
+	add.item_selected.connect(func(k: int) -> void:
+		if k <= 0:
+			return
+		var t2: String = tipos[k - 1]
+		var nova := {"tipo": t2}
+		nova.merge((PoderGlobal.OPERACOES[t2][1] as Dictionary).duplicate(true))
+		_mudar("Adicionar operação", func() -> void: (def["cataclismo"]["operacoes"] as Array).append(nova))
+		_montar_props())
+	_props.add_child(add)
+	var tira := Button.new()
+	tira.text = "Deixar de ser poder global"
+	tira.pressed.connect(func() -> void:
+		_mudar("Tirar poder global", func() -> void:
+			def.erase("cataclismo")
+			def.erase("global"))
+		_montar_props())
+	_props.add_child(tira)
+	var prev := _rotulo(_texto_previa())
+	prev.autowrap_mode = TextServer.AUTOWRAP_WORD
+	prev.add_theme_color_override("font_color", Config.DOURADO)
+
+
+func _num_cat(nome: String, chave: String, mn: float, mx: float, passo: float) -> void:
+	_rotulo(nome)
+	var s := SpinBox.new()
+	s.min_value = mn
+	s.max_value = mx
+	s.step = passo
+	s.value = float(_cat().get(chave, mn))
+	s.value_changed.connect(func(v: float) -> void: _mudar(nome, func() -> void: def["cataclismo"][chave] = v))
+	_props.add_child(s)
+
+
+## Uma operação: o que faz, os valores dela e botões de ordem/apagar.
+func _op_linha(i: int) -> void:
+	var a: Dictionary = (_cat()["operacoes"] as Array)[i]
+	var caixa := PanelContainer.new()
+	var est := StyleBoxFlat.new()
+	est.bg_color = Color(1, 1, 1, 0.04)
+	est.set_content_margin_all(6)
+	est.set_corner_radius_all(4)
+	caixa.add_theme_stylebox_override("panel", est)
+	_props.add_child(caixa)
+	var v := VBoxContainer.new()
+	caixa.add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var t := Label.new()
+	t.text = "%d. %s" % [i + 1, PoderGlobal.OPERACOES.get(str(a.get("tipo", "")), [str(a.get("tipo", ""))])[0]]
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.add_theme_color_override("font_color", Config.DOURADO)
+	topo.add_child(t)
+	for par: Array in [["▲", -1], ["▼", 1]]:
+		var bm := Button.new()
+		bm.text = str(par[0])
+		bm.flat = true
+		var passo: int = par[1]
+		bm.pressed.connect(func() -> void:
+			var j := i + passo
+			var lista: Array = _cat()["operacoes"]
+			if j < 0 or j >= lista.size():
+				return
+			_mudar("Mudar ordem", func() -> void:
+				var tmp: Variant = lista[i]
+				lista[i] = lista[j]
+				lista[j] = tmp)
+			_montar_props())
+		topo.add_child(bm)
+	var bx := Button.new()
+	bx.text = "✕"
+	bx.flat = true
+	bx.pressed.connect(func() -> void:
+		_mudar("Apagar operação", func() -> void: (def["cataclismo"]["operacoes"] as Array).remove_at(i))
+		_montar_props())
+	topo.add_child(bx)
+	for k: String in a.keys():
+		if k == "tipo":
+			continue
+		var linha := HBoxContainer.new()
+		v.add_child(linha)
+		var rk := Label.new()
+		rk.text = k.replace("_", " ")
+		rk.custom_minimum_size = Vector2(90, 0)
+		linha.add_child(rk)
+		var val: Variant = a[k]
+		var por := func(novo: Variant) -> void:
+			_mudar("Mudar " + k, func() -> void: (def["cataclismo"]["operacoes"] as Array)[i][k] = novo)
+		if val is bool:
+			var c := CheckBox.new()
+			c.button_pressed = val
+			c.toggled.connect(func(b: bool) -> void: por.call(b))
+			linha.add_child(c)
+		elif val is float or val is int:
+			var s := SpinBox.new()
+			s.min_value = -1000
+			s.max_value = 100000
+			s.step = 0.05 if absf(float(val)) < 10.0 else 1.0
+			s.value = float(val)
+			s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			s.value_changed.connect(func(n: float) -> void: por.call(n))
+			linha.add_child(s)
+		elif val is Dictionary:
+			# multiplicadores: "vida_max=1.25, forca=1.15"
+			var le2 := LineEdit.new()
+			var partes: Array = []
+			for kk: String in val:
+				partes.append("%s=%s" % [kk, str(val[kk])])
+			le2.text = ", ".join(partes)
+			le2.tooltip_text = "atributo=multiplicador, separados por vírgula"
+			le2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var ler := func(txt: String) -> Dictionary:
+				var dd := {}
+				for pedaco: String in txt.split(",", false):
+					var kv := pedaco.split("=")
+					if kv.size() == 2 and kv[1].strip_edges().is_valid_float():
+						dd[kv[0].strip_edges()] = float(kv[1].strip_edges())
+				return dd
+			le2.text_submitted.connect(func(txt: String) -> void: por.call(ler.call(txt)))
+			le2.focus_exited.connect(func() -> void: por.call(ler.call(le2.text)))
+			linha.add_child(le2)
+		elif k == "alvos":
+			var o := OptionButton.new()
+			for al: String in PoderGlobal.ALVOS:
+				o.add_item(al.replace("_", " "))
+			o.selected = maxi(0, PoderGlobal.ALVOS.find(str(val)))
+			o.item_selected.connect(func(n: int) -> void: por.call(PoderGlobal.ALVOS[n]))
+			linha.add_child(o)
+		else:
+			var le := LineEdit.new()
+			le.text = ", ".join(val) if val is Array else str(val)
+			le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var era_lista := val is Array
+			le.text_submitted.connect(func(txt: String) -> void:
+				por.call(Array(txt.split(",", false)).map(func(x: String) -> String: return x.strip_edges()) if era_lista else txt))
+			le.focus_exited.connect(func() -> void:
+				var atual: String = ", ".join(val) if era_lista else str(val)
+				if le.text != atual:
+					por.call(Array(le.text.split(",", false)).map(func(x: String) -> String: return x.strip_edges()) if era_lista else le.text))
+			linha.add_child(le)
+
+
+## Prévia do alcance no mundo aberto (centro do mapa) antes de lançar.
+func _texto_previa() -> String:
+	var m := get_tree().get_first_node_in_group("mundo") as Mundo if is_inside_tree() else null
+	var pg := PoderGlobal.new()
+	pg.mundo = m
+	var tam := float(Projeto.info.get("tamanho", 1024))
+	var centro := Vector3(tam * 0.5, 0, tam * 0.5)
+	if m:
+		centro = Vector3(m.dados.tamanho * 0.5, 0, m.dados.tamanho * 0.5)
+	var p := pg.prever(def, centro)
+	pg.free()
+	var esc := str(def.get("escala", "regiao"))
+	var raio_txt := "o mundo todo" if float(p["raio"]) >= 9000.0 else "%d m" % int(p["raio"])
+	var t := "Prévia (lançada no centro do mapa): alcance %s · %d regiões · %d pedaços de chão · espalha em ~%s s" % [raio_txt, (p["regioes"] as Array).size(), int(p["pedacos"]), str(p["segundos"])]
+	if m:
+		t += " · %d pessoas e %d construções no alcance" % [int(p["pessoas"]), int(p["construcoes"])]
+	t += "\nEscala: %s." % Magias.NOMES_ESCALAS.get(esc, esc)
+	if bool(p["permanente"]):
+		t += "\nAtenção: o que ela muda fica para sempre."
+	return t
 
 
 func _props_peca(i: int) -> void:

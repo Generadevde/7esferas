@@ -166,8 +166,8 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Diretor de acontecimentos, eventos emergentes, zonas
 - [x] Missões (objetivos, etapas, falha, recompensas, diário), cenas, ondas e invasões
 - [ ] Objetivos do jogo: ameaça grande, ambição pessoal, legado, mestres das esferas, unir/dominar, missões dos reinos
-- [ ] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14
-- [ ] Dimensões e portais completos
+- [x] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14 (receitas com módulos genéricos; valores editáveis)
+- [x] Dimensões e portais completos (terreno e saves por dimensão, portais de ida e volta, ações de evento)
 - [x] Ferramentas de teste e log
 - [x] Acontecimentos emergentes da IA ligados ao editor de eventos (nascimento, morte, crime, descoberta, profissão, facção, guerra, conquista, destruição, rivalidade, título, liderança, migração, cataclismo) e às falas: NPCs comentam só o que sabem; boato marcado como boato (IA_MUNDO_VIVO 14, 15)
 - [ ] Os 15 testes da IA (IA_MUNDO_VIVO 19): cidadão vira criminoso, vira procurado, NPC aceita recompensa, criminoso forma grupo, NPC descobre função, dois NPCs sincronizam, larga profissão, facção recruta, guerreiro ganha título, fuga de região destruída, NPC vira mestre, muda de reino, morte de figura importante com consequências, sair e voltar da região, salvar e carregar tudo
