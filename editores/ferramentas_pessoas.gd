@@ -4,8 +4,8 @@ extends Node
 ## (uma pessoa por cama) e pôr uma pessoa num ponto. A lista mostra quem mora
 ## no mundo; cada um se edita na aba Pessoas.
 
-const FERRAMENTAS := ["moradores", "pessoa_solta", "bichos"]
-const NOMES := {"moradores": "Moradores de uma casa", "pessoa_solta": "Pôr uma pessoa", "bichos": "Pôr bichos"}
+const FERRAMENTAS := ["vila", "moradores", "pessoa_solta", "bichos"]
+const NOMES := {"vila": "Gerar vila", "moradores": "Moradores de uma casa", "pessoa_solta": "Pôr uma pessoa", "bichos": "Pôr bichos"}
 
 var ed: EditorMundo
 var cultura := ""
@@ -14,6 +14,11 @@ var idade := 30.0
 var especie := "cavalo"
 var quantos := 1
 var manso := false
+var vila_tam := "vila"
+var vila_nome := ""
+var vila_bichos := true
+var vila_defesa := true
+var vila_semente := 1
 
 
 func ativa(f: String) -> bool:
@@ -23,6 +28,9 @@ func ativa(f: String) -> bool:
 func props(f: String, caixa: VBoxContainer) -> void:
 	if f == "bichos":
 		_props_bichos(caixa)
+		return
+	if f == "vila":
+		_props_vila(caixa)
 		return
 	if cultura == "" and not Registro.todos("culturas").is_empty():
 		cultura = str(Registro.todos("culturas")[0]["id"])
@@ -87,6 +95,9 @@ func _lista(caixa: VBoxContainer) -> void:
 
 func clique(mira: Vector3) -> void:
 	if mira == Vector3.INF:
+		return
+	if ed.ferramenta == "vila":
+		gerar_vila(mira)
 		return
 	if ed.ferramenta == "bichos":
 		var d := {"id": Registro.novo_id("bichos_postos", especie), "especie": especie, "n": quantos, "manso": manso, "pos": [mira.x, mira.y, mira.z]}
@@ -188,3 +199,92 @@ func _props_bichos(caixa: VBoxContainer) -> void:
 			ed._montar_props())
 		h.add_child(x)
 		caixa.add_child(h)
+
+
+## Gerar vila: tamanho, cultura, nome, bichos de fazenda e defesa. Um clique
+## no chão é o centro (a praça). Desfaz tudo de uma vez.
+func _props_vila(caixa: VBoxContainer) -> void:
+	if cultura == "" and not Registro.todos("culturas").is_empty():
+		cultura = str(Registro.todos("culturas")[0]["id"])
+	var lt := Label.new()
+	lt.text = "Tamanho"
+	caixa.add_child(lt)
+	var ot := OptionButton.new()
+	var ks := GeradorVila.TAMANHOS.keys()
+	for k: String in ks:
+		var t: Dictionary = GeradorVila.TAMANHOS[k]
+		ot.add_item("%s (%d casas, %d ruas)" % [t["nome"], t["casas"], t["ruas"]])
+	ot.select(maxi(0, ks.find(vila_tam)))
+	ot.item_selected.connect(func(i: int) -> void: vila_tam = str(ks[i]))
+	caixa.add_child(ot)
+	var lc := Label.new()
+	lc.text = "Cultura (moradores e reino)"
+	caixa.add_child(lc)
+	var op := OptionButton.new()
+	var sel := 0
+	for c: Dictionary in Registro.todos("culturas"):
+		op.add_item(str(c.get("nome", c["id"])))
+		op.set_item_metadata(op.item_count - 1, str(c["id"]))
+		if str(c["id"]) == cultura:
+			sel = op.item_count - 1
+	op.select(sel)
+	op.item_selected.connect(func(i: int) -> void: cultura = str(op.get_item_metadata(i)))
+	caixa.add_child(op)
+	var ln := Label.new()
+	ln.text = "Nome (você escolhe; vazio = sem nome)"
+	caixa.add_child(ln)
+	var le := LineEdit.new()
+	le.text = vila_nome
+	le.text_changed.connect(func(t: String) -> void: vila_nome = t)
+	caixa.add_child(le)
+	var cb := CheckBox.new()
+	cb.text = "Bichos de fazenda (mansos)"
+	cb.button_pressed = vila_bichos
+	cb.toggled.connect(func(on: bool) -> void: vila_bichos = on)
+	caixa.add_child(cb)
+	var cd := CheckBox.new()
+	cd.text = "Torres e guaritas nas entradas"
+	cd.button_pressed = vila_defesa
+	cd.toggled.connect(func(on: bool) -> void: vila_defesa = on)
+	caixa.add_child(cd)
+	var hs := HBoxContainer.new()
+	var ls := Label.new()
+	ls.text = "Semente"
+	ls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hs.add_child(ls)
+	var sp := SpinBox.new()
+	sp.max_value = 999999
+	sp.value = vila_semente
+	sp.value_changed.connect(func(v: float) -> void: vila_semente = int(v))
+	hs.add_child(sp)
+	var sorte := Button.new()
+	sorte.text = "Sortear"
+	sorte.pressed.connect(func() -> void:
+		vila_semente = randi() % 999999
+		sp.value = vila_semente)
+	hs.add_child(sorte)
+	caixa.add_child(hs)
+	ed._dica("Clique no chão onde fica a praça. As ruas saem dela; cada casa olha para a rua. Depois dá para mexer em cada prédio com as ferramentas de construção.")
+
+
+func gerar_vila(centro: Vector3) -> Dictionary:
+	var m := ed.mundo
+	var res := GeradorVila.gerar(m, centro, {"tamanho": vila_tam, "cultura": cultura, "nome": vila_nome, "semente": vila_semente, "bichos": vila_bichos, "defesa": vila_defesa})
+	var copia := res.duplicate(true)
+	var defs := {}
+	for tipo: String in ["construcoes", "habitantes", "estradas"]:
+		defs[tipo] = (res[tipo] as Array).map(func(id: String) -> Dictionary: return Registro.obter(tipo, id).duplicate(true))
+	defs["bichos_postos"] = (res["bichos"] as Array).map(func(id: String) -> Dictionary: return Registro.obter("bichos_postos", id).duplicate(true))
+	defs["regioes"] = [Registro.obter("regioes", str(res["regiao"])).duplicate(true)]
+	Comandos.registrar("Gerar vila",
+		func() -> void:
+			m.terreno.refazer(PincelTerreno.reverter(m.dados, copia["terreno"], 1.0))
+			for tipo2: String in defs:
+				for dd: Dictionary in defs[tipo2]:
+					Registro.registrar(tipo2, dd, true),
+		func() -> void: GeradorVila.apagar(m, copia))
+	ed._status.text = "%s: %d prédios, %d moradores, %d ruas." % [Registro.obter("regioes", str(res["regiao"])).get("nome", ""), (res["construcoes"] as Array).size(), (res["habitantes"] as Array).size(), (res["estradas"] as Array).size()]
+	ed._sujo = true
+	vila_semente += 1
+	ed._montar_props()
+	return res

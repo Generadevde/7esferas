@@ -1,14 +1,26 @@
 class_name Populacao
 extends Node
-## Os moradores do mundo (Registro "habitantes", feitos no editor). Perto do
-## jogador (até 110 m) a pessoa existe de verdade: corpo, animação, luta,
-## magia e a Mente. Mais longe vira só registro: as necessidades seguem e a
-## posição é a esperada pela hora (casa de noite, trabalho de dia). O que
-## muda (vida, fome, memória, relações, morte) vai para o save.
+## Os moradores do mundo (Registro "habitantes", feitos no editor), em três
+## níveis (IA_MUNDO_VIVO 16):
+## - perto (até 110 m): a pessoa existe de verdade — corpo, animação, luta,
+##   magia e a Mente;
+## - região (até 600 m): só registro; necessidades, refeições, sono e a
+##   posição esperada pela hora seguem a cada meio segundo;
+## - longe: registro leve, atualizado uma vez por hora do mundo; conflitos
+##   entre grupos são resolvidos por cálculo (Sociedade) e o reino segue em
+##   números.
+## Quem chega perto ganha corpo a partir do registro (sem duplicar, com o
+## mesmo equipamento, vida e memória); quem morreu continua morto.
 
 const RAIO_ENTRAR := 110.0
 const RAIO_SAIR := 150.0
 const MAX_VIVOS := 64
+const RAIO_REGIAO := 600.0
+## O que muda numa pessoa e vai para o save (o resto vem da definição no editor).
+const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "barra",
+	"nivel", "xp", "treino", "renome", "titulos", "companheiro_de", "profissao", "profissao_antes", "equip", "inventario", "ouro", "fora_da_lei",
+	"grupo", "hostis", "acampamento", "casa", "faccao", "reputacao", "nascimento", "marcas", "estados", "sincronia",
+	"estoque_dia", "contratado_ate", "loja"]
 
 var mundo: Mundo
 var alvo: Node3D
@@ -16,6 +28,8 @@ var vivos := {}             # id -> Pessoa
 var registros := {}         # id -> ficha atual (com o que mudou)
 var _t := 0.0
 var _min_antes := -1.0
+var _min_longe := -1.0
+var contagem := {"perto": 0, "regiao": 0, "longe": 0}
 
 
 func _init() -> void:
@@ -67,7 +81,7 @@ func estado() -> Dictionary:
 			registros[id]["trabalho"] = (vivos[id] as Pessoa).ficha.get("trabalho", {})
 		var f: Dictionary = registros[id]
 		r[id] = {}
-		for k: String in ["atributos", "posicao", "giro", "estado", "fome", "necessidades", "memoria", "relacoes", "personalidade", "magias", "barra", "nivel", "xp", "treino", "renome", "titulos", "companheiro_de", "profissao"]:
+		for k: String in CHAVES_SALVAS:
 			if f.has(k):
 				r[id][k] = f[k]
 	return r
@@ -173,28 +187,50 @@ func _guardar(id: String, p: Pessoa) -> void:
 func _regional() -> void:
 	if _min_antes < 0.0:
 		_min_antes = Relogio.minutos
+		_min_longe = Relogio.minutos
 		return
 	var dm := clampf(Relogio.minutos - _min_antes, 0.0, 1440.0)
 	_min_antes = Relogio.minutos
 	if dm <= 0.0:
 		return
+	var dm_longe := clampf(Relogio.minutos - _min_longe, 0.0, 1440.0)
+	var hora_longe := dm_longe >= 60.0
+	if hora_longe:
+		_min_longe = Relogio.minutos
+	var centro := alvo.global_position if alvo and is_instance_valid(alvo) else Vector3.ZERO
 	var h := Relogio.hora()
 	var dormindo := h >= 22.0 or h < 6.0
+	contagem = {"perto": vivos.size(), "regiao": 0, "longe": 0}
 	for id: String in registros:
 		if vivos.has(id):
 			continue
 		var f: Dictionary = registros[id]
-		var nec: Dictionary = f.get("necessidades", {})
-		nec["sono"] = clampf(float(nec.get("sono", 80.0)) + dm * (100.0 / 420.0 if dormindo else -100.0 / 1200.0), 0.0, 100.0)
-		nec["social"] = clampf(float(nec.get("social", 80.0)) + dm * (-100.0 / 840.0 if dormindo else 100.0 / 600.0), 0.0, 100.0)
-		nec["lazer"] = clampf(float(nec.get("lazer", 80.0)) + dm * 0.02, 0.0, 100.0)
-		f["necessidades"] = nec
-		var fome := float(f.get("fome", 100.0)) - dm * 100.0 / (5.0 * 1440.0)
-		if absf(h - 7.0) < 0.5 or absf(h - 12.5) < 0.5 or absf(h - 19.0) < 0.5:
-			fome = maxf(fome, 85.0)
-		f["fome"] = clampf(fome, 0.0, 100.0)
-		var pe := posicao_esperada(f)
-		f["posicao"] = [pe.x, pe.y, pe.z]
+		var pp: Array = f.get("posicao", [0, 0, 0])
+		var longe := Vector2(float(pp[0]) - centro.x, float(pp[2]) - centro.z).length() > RAIO_REGIAO
+		contagem["longe" if longe else "regiao"] = int(contagem["longe" if longe else "regiao"]) + 1
+		if str(f.get("estado", "")) == "morto":
+			continue
+		var dm_f := dm
+		if longe:
+			if not hora_longe:
+				continue
+			dm_f = dm_longe
+		_simular_registro(f, dm_f, h, dormindo)
+
+
+## Um registro passa `dm` minutos: sono, companhia, lazer, fome e onde está.
+func _simular_registro(f: Dictionary, dm: float, h: float, dormindo: bool) -> void:
+	var nec: Dictionary = f.get("necessidades", {})
+	nec["sono"] = clampf(float(nec.get("sono", 80.0)) + dm * (100.0 / 420.0 if dormindo else -100.0 / 1200.0), 0.0, 100.0)
+	nec["social"] = clampf(float(nec.get("social", 80.0)) + dm * (-100.0 / 840.0 if dormindo else 100.0 / 600.0), 0.0, 100.0)
+	nec["lazer"] = clampf(float(nec.get("lazer", 80.0)) + dm * 0.02, 0.0, 100.0)
+	f["necessidades"] = nec
+	var fome := float(f.get("fome", 100.0)) - dm * 100.0 / (5.0 * 1440.0)
+	if absf(h - 7.0) < 0.5 or absf(h - 12.5) < 0.5 or absf(h - 19.0) < 0.5:
+		fome = maxf(fome, 85.0)
+	f["fome"] = clampf(fome, 0.0, 100.0)
+	var pe := posicao_esperada(f)
+	f["posicao"] = [pe.x, pe.y, pe.z]
 
 
 func pessoa(id: String) -> Pessoa:

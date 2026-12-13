@@ -32,9 +32,41 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   poly por peças com animação feita por código), mente própria (pastar,
   bando, fuga, caça, território, sono, voo), fauna por bioma com filhotes,
   produção (ovo, leite, lã), domesticar dando comida, ordens, sela e montar,
-  editor de bichos e "Pôr bichos" no editor de mundo. Próximo: gerar vilas,
-  simulação por distância, economia nas lojas.
+  editor de bichos e "Pôr bichos" no editor de mundo. Parte D pronta:
+  gerar vila por módulos e regras, simulação em três níveis (perto, região,
+  longe) com ataques de bando resolvidos por cálculo longe do jogador,
+  lojas por modelo (13), preço com fatores, horário, serviços (descansar,
+  curar, treinar, ensinar função, escolta, viajar, treinar bicho, vender
+  bicho), editores de lojas, serviços, reinos e leis. Próximo: fechar a
+  etapa 8 (o que sobrou fica anotado no PLANO) e começar a etapa 9.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 8 — o que existe (parte D: povoamento, distância e economia)
+
+- editores/gerador_vila.gd (GeradorVila): praça, ruas que viram estradas,
+  lotes dos dois lados com a porta para a rua, zonas (centro: taverna,
+  oficina, templo; meio: casas; borda: celeiros; entradas: torre e guarita),
+  chão nivelado, plantas tiradas, moradores por cama da cultura, região com
+  o reino ("<Tamanho> sem nome" se ele não der nome), bichos de fazenda
+  mansos. Mesma semente = mesma vila. Ferramenta "Gerar vila" no editor de
+  mundo → Pessoas (desfaz tudo de uma vez).
+- mundo/populacao.gd: três níveis (perto 110 m com corpo; região até 600 m
+  a cada meio segundo; longe de hora em hora), contagem por nível, save com
+  equipamento, inventário, ouro, grupo, hostis, facção, reputação etc.
+- mundo/sociedade.gd: conflitos_distantes (bando ataca quem mora até 260 m
+  do acampamento, só longe do jogador; força pela mesma conta de pontos de
+  luta; mortes, ouro levado, crônica, moradores lembram, ânimo do reino).
+- dados/lojas (13 modelos do I-17) e dados/servicos (11), gerados por
+  ferramentas/gerar/lojas.py. pessoas/loja.gd (modelo pela ficha ou
+  profissão, horário, o que compra, reposição sem trazer item raro de
+  volta), pessoas/economia.gd (preço com fatores, serviços que só cobram
+  quando dá, escolta que acaba no outro dia, destinos de viagem).
+- interface/tela_comercio.gd: comprar, vender (só o que a loja aceita) e
+  serviços na mesma tela; fechado fora do horário; pilhas juntas.
+- Editores: Itens → Lojas e Serviços (editor_lojas.gd); Pessoas → Reinos e
+  Leis e crimes (o que é crime em cada reino); a ficha da pessoa escolhe a loja.
+- Testes: teste_povoamento (2), teste_simulacao (3), teste_economia (4).
+  Roteiros: vila_gerada, economia.
 
 ## Etapa 8 — o que existe (parte C: bichos)
 

@@ -224,10 +224,6 @@ static func usar_poder(p: Pessoa, d: Dictionary) -> String:
 
 
 ## Preço de um item numa loja (o comerciante cobra mais de quem não gosta).
-static func preco(id: String, vendedor: Dictionary, comprador_id: String, vendendo: bool) -> int:
-	var v := float(item(id).get("valor", 1))
-	var af := Relacoes.afinidade_f(vendedor, comprador_id)
-	var mult := 1.25 - clampf(af, -50.0, 80.0) / 400.0
-	if vendendo:
-		mult = 0.45 + clampf(af, -50.0, 80.0) / 800.0
-	return maxi(1, int(roundf(v * mult)))
+## Preço (ver Economia): base × regional × oferta × reputação.
+static func preco(id: String, vendedor: Dictionary, comprador_id: String, vendendo: bool, comprador: Dictionary = {}, onde := Vector3.INF) -> int:
+	return Economia.preco(id, vendedor, comprador_id, comprador, vendendo, onde)

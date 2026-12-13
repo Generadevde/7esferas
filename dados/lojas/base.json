@@ -1,0 +1,448 @@
+{
+	"lista": [
+		{
+			"id": "ferreiro",
+			"nome": "Ferraria",
+			"profissoes": [
+				"ferreiro"
+			],
+			"estoque": [
+				[
+					"machado",
+					1
+				],
+				[
+					"picareta",
+					1
+				],
+				[
+					"espada_ferro",
+					1
+				],
+				[
+					"lingote_ferro",
+					5
+				],
+				[
+					"bastao",
+					2
+				]
+			],
+			"caixa": 220,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"recurso",
+				"arma",
+				"ferramenta"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "armeiro",
+			"nome": "Armeiro",
+			"profissoes": [],
+			"estoque": [
+				[
+					"espada_ferro",
+					2
+				],
+				[
+					"roupa_couro",
+					2
+				],
+				[
+					"capuz",
+					2
+				],
+				[
+					"bastao",
+					2
+				]
+			],
+			"caixa": 260,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"arma",
+				"armadura"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "alfaiate",
+			"nome": "Alfaiate",
+			"profissoes": [
+				"artesao"
+			],
+			"estoque": [
+				[
+					"tecido",
+					5
+				],
+				[
+					"roupa_couro",
+					1
+				],
+				[
+					"capuz",
+					2
+				],
+				[
+					"couro",
+					3
+				],
+				[
+					"bastao",
+					2
+				]
+			],
+			"caixa": 120,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"recurso",
+				"armadura",
+				"roupa"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "alquimista",
+			"nome": "Alquimista",
+			"profissoes": [],
+			"estoque": [
+				[
+					"antidoto_verde",
+					4
+				],
+				[
+					"elixir_lua",
+					3
+				],
+				[
+					"nectar_eco",
+					1
+				]
+			],
+			"caixa": 200,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"consumivel"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "taverna",
+			"nome": "Taverna",
+			"profissoes": [
+				"taverneiro"
+			],
+			"estoque": [
+				[
+					"pao_rustico",
+					10
+				],
+				[
+					"carne_assada",
+					6
+				],
+				[
+					"leite",
+					4
+				],
+				[
+					"elixir_lua",
+					1
+				]
+			],
+			"caixa": 140,
+			"horario": [
+				8,
+				23
+			],
+			"compra": [
+				"consumivel"
+			],
+			"revenda": 0.45,
+			"servicos": [
+				"descansar"
+			]
+		},
+		{
+			"id": "mercado",
+			"nome": "Mercado",
+			"profissoes": [
+				"comerciante"
+			],
+			"estoque": [
+				[
+					"tecido",
+					5
+				],
+				[
+					"couro",
+					4
+				],
+				[
+					"antidoto_verde",
+					3
+				],
+				[
+					"capuz",
+					1
+				],
+				[
+					"roupa_couro",
+					1
+				],
+				[
+					"pao_rustico",
+					5
+				],
+				[
+					"trigo",
+					8
+				],
+				[
+					"sela",
+					1
+				]
+			],
+			"caixa": 300,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [],
+			"revenda": 0.45,
+			"servicos": [
+				"viajar"
+			]
+		},
+		{
+			"id": "mercearia",
+			"nome": "Mercearia",
+			"profissoes": [
+				"lavrador"
+			],
+			"estoque": [
+				[
+					"trigo",
+					10
+				],
+				[
+					"carne_crua",
+					3
+				],
+				[
+					"palha",
+					6
+				],
+				[
+					"ovo",
+					6
+				],
+				[
+					"leite",
+					3
+				]
+			],
+			"caixa": 60,
+			"horario": [
+				6,
+				18
+			],
+			"compra": [
+				"consumivel",
+				"recurso"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "estabulo",
+			"nome": "Estábulo",
+			"profissoes": [],
+			"estoque": [
+				[
+					"sela",
+					2
+				],
+				[
+					"palha",
+					10
+				],
+				[
+					"trigo",
+					10
+				]
+			],
+			"caixa": 150,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"recurso"
+			],
+			"revenda": 0.45,
+			"servicos": [
+				"treinar_montaria"
+			]
+		},
+		{
+			"id": "vendedor_animais",
+			"nome": "Vendedor de animais",
+			"profissoes": [],
+			"estoque": [
+				[
+					"trigo",
+					6
+				],
+				[
+					"palha",
+					6
+				]
+			],
+			"caixa": 120,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"recurso"
+			],
+			"revenda": 0.45,
+			"servicos": [
+				"comprar_galinha",
+				"comprar_ovelha",
+				"comprar_cao",
+				"comprar_cavalo"
+			]
+		},
+		{
+			"id": "livreiro",
+			"nome": "Livreiro",
+			"profissoes": [],
+			"estoque": [
+				[
+					"tomo_vortice",
+					1
+				]
+			],
+			"caixa": 200,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"livro"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "joalheiro",
+			"nome": "Joalheiro",
+			"profissoes": [],
+			"estoque": [
+				[
+					"anel_cronologico",
+					1
+				],
+				[
+					"ouro_pepita",
+					3
+				]
+			],
+			"caixa": 400,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"acessorio",
+				"recurso"
+			],
+			"revenda": 0.45,
+			"servicos": []
+		},
+		{
+			"id": "mercador_arcano",
+			"nome": "Mercador arcano",
+			"profissoes": [],
+			"estoque": [
+				[
+					"elixir_lua",
+					3
+				],
+				[
+					"cajado_vital",
+					1
+				],
+				[
+					"tomo_vortice",
+					1
+				]
+			],
+			"caixa": 400,
+			"horario": [
+				7,
+				19
+			],
+			"compra": [
+				"consumivel",
+				"livro"
+			],
+			"revenda": 0.45,
+			"servicos": [
+				"aprender_magia"
+			]
+		},
+		{
+			"id": "ambulante",
+			"nome": "Vendedor ambulante",
+			"profissoes": [],
+			"estoque": [
+				[
+					"pao_rustico",
+					3
+				],
+				[
+					"antidoto_verde",
+					2
+				],
+				[
+					"tecido",
+					2
+				],
+				[
+					"couro",
+					2
+				]
+			],
+			"caixa": 80,
+			"horario": [
+				0,
+				24
+			],
+			"compra": [],
+			"revenda": 0.45,
+			"servicos": []
+		}
+	]
+}

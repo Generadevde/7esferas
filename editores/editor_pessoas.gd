@@ -1,13 +1,14 @@
 class_name EditorPessoas
 extends Control
 ## Editor de pessoas (um modo só). No topo escolhe o que editar: Pessoas,
-## Culturas, Personalidade, Falas, Profissões, Espécies e Bichos.
+## Culturas, Personalidade, Falas, Profissões, Espécies, Bichos, Reinos
+## (números da simulação e da economia) e Leis e crimes.
 ## Pessoas: lista à esquerda, o corpo em 3D no meio (frente, lado, costas) e
 ## as abas à direita: Aparência, Identidade, Comportamento, Habilidades,
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -76,6 +77,14 @@ func _montar() -> void:
 		"bichos":
 			var eb := EditorBichos.new()
 			_secao_box.add_child(eb)
+		"reinos":
+			_montar_simples("reinos", [["nome", "Nome", "texto"], ["tesouro", "Tesouro (ouro)", "numero"], ["comida", "Comida", "numero"],
+				["exercito", "Exército", "numero"], ["populacao", "População", "numero"], ["animo", "Ânimo (0 a 1)", "numero"], ["imposto", "Imposto (0 a 1)", "numero"],
+				["aceita_esferas", "Aceita gente destas outras esferas (vírgula)", "lista"], ["funcoes_proibidas", "Funções proibidas (ids, vírgula)", "lista"],
+				["preco_regional", "Preço regional (1 = normal)", "numero"], ["taxa_comercio", "Taxa de comércio (0 a 1)", "numero"],
+				["oferta_demanda", "Oferta e demanda (preço muda com a falta)", "bool"]])
+		"leis":
+			_montar_leis()
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -354,6 +363,10 @@ func _aba_identidade(abas: TabContainer, f: Dictionary, d: Dictionary) -> void:
 	else:
 		_rotulo(v, "Esfera: %s (da cultura)" % f.get("esfera", ""))
 	_opcoes(v, "Profissão", Registro.todos("profissoes").map(func(p: Dictionary) -> Array: return [str(p["id"]), str(p.get("nome", p["id"]))]), str(f.get("profissao", "sem_oficio")), func(x: String) -> void: mudar.call("profissao", x))
+	var lojas: Array = [["", "Pela profissão"]]
+	for l: Dictionary in Registro.todos("lojas"):
+		lojas.append([str(l["id"]), str(l.get("nome", l["id"]))])
+	_opcoes(v, "Loja (o que vende e os serviços)", lojas, str(f.get("loja", "")), func(x: String) -> void: mudar.call("loja", x))
 	_opcoes(v, "Espécie", Registro.todos("especies").map(func(e: Dictionary) -> Array: return [str(e["id"]), str(e.get("nome", e["id"]))]), str(f.get("especie", "humano")), func(x: String) -> void: mudar.call("especie", x))
 	_texto(v, "História", str(f.get("historia", "")), func(x: String) -> void: mudar.call("historia", x), true)
 	var casa: Dictionary = d.get("casa", {})
@@ -771,14 +784,16 @@ func _montar_falas() -> void:
 
 # ================================================================ simples
 
-func _montar_simples(tipo: String, campos: Array) -> void:
-	var rol := ScrollContainer.new()
-	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_secao_box.add_child(rol)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rol.add_child(v)
+func _montar_simples(tipo: String, campos: Array, dentro: VBoxContainer = null) -> void:
+	var v := dentro
+	if v == null:
+		var rol := ScrollContainer.new()
+		rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+		rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_secao_box.add_child(rol)
+		v = VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rol.add_child(v)
 	for d: Dictionary in Registro.todos(tipo):
 		if bool(d.get("bicho", false)):
 			continue
@@ -841,3 +856,58 @@ func _montar_simples(tipo: String, campos: Array) -> void:
 					cb.button_pressed = bool(d.get(k, false))
 					cb.toggled.connect(func(x: bool) -> void: mudar.call(k, x))
 					g.add_child(cb)
+
+
+# ================================================================ leis e crimes
+
+## Leis: em cada reino, o que é crime (marcado) e, embaixo, cada crime com
+## gravidade, multa e recompensa por quem fez.
+func _montar_leis() -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	v.add_child(Config.titulo("O que é crime em cada reino", 17))
+	var crimes := Registro.todos("crimes")
+	var reinos := Registro.todos("reinos")
+	var g := GridContainer.new()
+	g.columns = reinos.size() + 1
+	g.add_child(Label.new())
+	for rd: Dictionary in reinos:
+		var l := Label.new()
+		l.text = str(rd.get("nome", rd["id"]))
+		g.add_child(l)
+	for c: Dictionary in crimes:
+		var lc := Label.new()
+		lc.text = str(c.get("nome", c["id"]))
+		lc.custom_minimum_size = Vector2(200, 0)
+		g.add_child(lc)
+		for rd2: Dictionary in reinos:
+			var cb := CheckBox.new()
+			var cid := str(c["id"])
+			var rid := str(rd2["id"])
+			cb.button_pressed = bool((rd2.get("leis", {}) as Dictionary).get(cid, true))
+			cb.toggled.connect(func(on: bool) -> void:
+				var antes := Registro.obter("reinos", rid).duplicate(true)
+				var depois := antes.duplicate(true)
+				var leis: Dictionary = depois.get("leis", {})
+				leis[cid] = on
+				depois["leis"] = leis
+				Comandos.executar("Lei", func() -> void: _aplicar_reino(depois), func() -> void: _aplicar_reino(antes)))
+			g.add_child(cb)
+	v.add_child(g)
+	v.add_child(HSeparator.new())
+	v.add_child(Config.titulo("Crimes", 17))
+	_montar_simples("crimes", [["nome", "Nome", "texto"], ["gravidade", "Gravidade (1 a 5)", "numero"], ["multa", "Multa (ouro)", "numero"], ["recompensa", "Recompensa por quem fez (ouro)", "numero"]], v)
+
+
+## Muda o reino no Registro e na simulação que está rodando.
+func _aplicar_reino(d: Dictionary) -> void:
+	Registro.registrar("reinos", d, true)
+	if Sociedade.atual and Sociedade.atual.reinos.has(str(d["id"])):
+		for k: String in d:
+			if not k in ["tesouro", "comida", "exercito", "populacao", "animo"]:
+				Sociedade.atual.reinos[str(d["id"])][k] = d[k]

@@ -178,6 +178,13 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E8-14 | I-11 | Domesticação, ordens, sela, montar | bicho.gd, tela_bicho.gd, pessoa.gd (montar) | parcial (sem treino do bicho) | teste_domesticar_dando_comida, teste_montar_com_sela, foto 32 e 33 |
 | E8-15 | I-09..12 | Editor de bichos com prévia e "Pôr bichos" | editores/editor_bichos.gd, ferramentas_pessoas.gd | feito | foto: editor_bichos (34–36) |
 | E8-16 | I-12 | Criaturas fantásticas e chefes | — | falta (editor já cria; catálogo na etapa 10) | — |
+| E8-17 | ESPEC 07 | Gerar vilas por módulos e regras, lotes e caminhos, ajustar cada prédio | editores/gerador_vila.gd | feito | teste_gerar_vila, foto vila_gerada (37, 38) |
+| E8-18 | IA-16 / ESPEC 19 | Três níveis de simulação; sair e voltar sem duplicar nem perder | mundo/populacao.gd | feito | teste_tres_niveis, teste_sair_e_voltar_sem_duplicar_nem_perder |
+| E8-19 | IA-16 | Conflito longe resolvido por cálculo | sociedade.gd (conflitos_distantes) | feito | teste_ataque_longe_por_calculo |
+| E8-20 | I-17, I-18 | Lojas por modelo, horário, compra por categoria, preço com fatores | pessoas/loja.gd, economia.gd | feito | teste_preco_com_fatores, teste_loja_pelo_modelo_horario_e_compra, foto 39 |
+| E8-21 | I-19 | Serviços na mesma tela, cobrar só quando dá | economia.gd, tela_comercio.gd | parcial (sem reparar, encantar, identificar, Marca, construir) | teste_servicos_cobram_so_quando_da, teste_escolta_e_bicho_comprado |
+| E8-22 | I-16 | Moeda | Inventario (ouro) | parcial (modo simples, uma moeda) | teste_itens |
+| E8-23 | IA-17 | Reinos e leis no editor | editor_pessoas.gd (reinos, leis), editor_lojas.gd | parcial | foto 40, 41 |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
 
@@ -201,7 +208,7 @@ do plano:
 | IA-12 | 12 | Luta da IA completa (funções, Marcas, render-se, pedir ajuda) | 3, 4, 7 | parcial (atacar, defender, aparar, esquivar, fugir, poupar) |
 | IA-13 | 13 | Atividades do dia a dia | 7, 8 | parcial (trabalho, conversa, treino, brincar, descansar, taverna, patrulha) |
 | IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | falta |
-| IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | falta |
-| IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | falta |
+| IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | feito (E8-18, E8-19) |
+| IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | parcial (E8-15, E8-23; falta a parte de eventos) |
 | IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | parcial (inspeção F3; medir desempenho na etapa 10) |
 | IA-19 | 19 | Os 15 testes | 9, 10 | falta |

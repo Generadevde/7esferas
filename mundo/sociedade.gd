@@ -82,6 +82,9 @@ func _novo_dia(_d: int) -> void:
 		for id: String in reinos:
 			simular_dia(reinos[id])
 	_bandidos_do_dia()
+	conflitos_distantes()
+	if is_inside_tree():
+		Economia.fim_dos_contratos(get_tree())
 	var fichas := fichas_todas()
 	for fid: String in faccoes:
 		Faccoes.dia(faccoes[fid], fichas)
@@ -359,3 +362,110 @@ func _montar_acampamento(a: Dictionary) -> void:
 	var d := Construcao.de_prefab(Registro.obter("prefabs", "acampamento"), str(a["id"]), Vector3(float(p[0]), float(p[1]), float(p[2])), 0.0)
 	d["nome"] = "Acampamento de fora da lei"
 	Registro.registrar("construcoes", d, false)
+
+
+# ---------------------------------------------------------------- longe do jogador
+
+const RAIO_ALVO_BANDO := 260.0     # até onde um bando vai atacar
+const PERTO_DO_JOGADOR := 220.0     # perto do jogador a luta é de verdade, não por cálculo
+
+
+## Força de luta de uma ficha (mesma conta de Atributos.pontos_combate).
+static func pontos_ficha(f: Dictionary) -> float:
+	var a := Atributos.new()
+	if f.has("atributos"):
+		a.restaurar(f["atributos"])
+	else:
+		for k: String in (f.get("atributos_base", {}) as Dictionary):
+			a.base[k] = float(f["atributos_base"][k])
+		a._mudou()
+	return a.pontos_combate()
+
+
+## Bandos longe do jogador atacam quem mora perto e a luta é resolvida por
+## cálculo (força dos dois lados), com mortes, ouro levado, crônica e o que
+## os moradores lembram. Perto do jogador nada disso: lá a luta é de verdade.
+func conflitos_distantes(rng: RandomNumberGenerator = null, forcar := false) -> Array:
+	var r: Array = []
+	if mundo == null or mundo.populacao == null:
+		return r
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var regs: Dictionary = mundo.populacao.registros
+	var jog := mundo.populacao.alvo
+	for a: Dictionary in acampamentos:
+		var p: Array = a["pos"]
+		var pos := Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var bandidos: Array = []
+		for id: String in regs:
+			var f: Dictionary = regs[id]
+			if str(f.get("grupo", "")) == str(a["grupo"]) and str(f.get("estado", "")) != "morto" and not mundo.populacao.vivos.has(id):
+				bandidos.append(f)
+		if bandidos.is_empty():
+			continue
+		var vitimas: Array = []
+		for id2: String in regs:
+			var f2: Dictionary = regs[id2]
+			if bool(f2.get("fora_da_lei", false)) or str(f2.get("estado", "")) == "morto" or mundo.populacao.vivos.has(id2):
+				continue
+			var q: Array = f2.get("posicao", [0, 0, 0])
+			if Vector2(float(q[0]) - pos.x, float(q[2]) - pos.z).length() < RAIO_ALVO_BANDO:
+				vitimas.append(f2)
+		if vitimas.is_empty():
+			continue
+		var alvo_pos: Array = vitimas[0].get("posicao", p)
+		var onde := Vector3(float(alvo_pos[0]), float(alvo_pos[1]), float(alvo_pos[2]))
+		if jog and is_instance_valid(jog) and (jog.global_position.distance_to(onde) < PERTO_DO_JOGADOR or jog.global_position.distance_to(pos) < PERTO_DO_JOGADOR):
+			continue
+		if not forcar and rng.randf() > 0.15 * bandidos.size():
+			continue
+		r.append(_resolver_ataque(a, bandidos, vitimas, onde, rng))
+	return r
+
+
+func _resolver_ataque(a: Dictionary, bandidos: Array, vitimas: Array, onde: Vector3, rng: RandomNumberGenerator) -> Dictionary:
+	var forca_b := 0.0
+	for b: Dictionary in bandidos:
+		forca_b += pontos_ficha(b)
+	var forca_v := 0.0
+	for v: Dictionary in vitimas:
+		var peso := 1.0 if str(v.get("profissao", "")) in ["guarda", "soldado"] else (0.0 if Idade.anos(v) < 13.0 else 0.35)
+		forca_v += pontos_ficha(v) * peso
+	var chance_b := forca_b / maxf(forca_b + forca_v, 1.0)
+	var venceram := rng.randf() < chance_b
+	var perdedores: Array = vitimas.filter(func(v: Dictionary) -> bool: return Idade.anos(v) >= 13.0) if venceram else bandidos.duplicate()
+	if perdedores.is_empty():
+		perdedores = vitimas.duplicate()
+	var mortes := 1 + (1 if absf(chance_b - 0.5) > 0.3 else 0)
+	var mortos: Array = []
+	for i in mini(mortes, perdedores.size()):
+		var f: Dictionary = perdedores[rng.randi() % perdedores.size()]
+		perdedores.erase(f)
+		f["estado"] = "morto"
+		mortos.append(f)
+		Barramento.emitir("morte", {"alvo": str(f.get("id", "")), "origem": "", "nome": str(f.get("nome", "")), "posicao": onde, "longe": true})
+	var levado := 0
+	if venceram:
+		for v2: Dictionary in vitimas:
+			var o := Inventario.ouro(v2)
+			if o > 0 and str(v2.get("estado", "")) != "morto":
+				var tira := int(ceil(o * 0.5))
+				Inventario.mudar_ouro(v2, -tira)
+				levado += tira
+		var vivos_b: Array = bandidos.filter(func(b2: Dictionary) -> bool: return str(b2.get("estado", "")) != "morto")
+		for i2 in vivos_b.size():
+			Inventario.mudar_ouro(vivos_b[i2], int(levado / vivos_b.size()))
+	var lugar := mundo.nome_lugar(onde) if mundo else ""
+	var nomes_mortos: Array = mortos.map(func(m: Dictionary) -> String: return str(m.get("nome", "")))
+	var texto := "Fora da lei atacaram %s e %s. Morreram: %s." % [lugar if lugar != "" else "um povoado", "levaram %d de ouro" % levado if venceram else "foram expulsos", ", ".join(nomes_mortos)]
+	var e := Cronica.registrar("ataque", texto, mortos.map(func(m2: Dictionary) -> String: return str(m2.get("id", ""))), lugar, "regiao", {"longe": true})
+	# quem mora lá lembra (viu), e o reino sente
+	for v3: Dictionary in vitimas:
+		if str(v3.get("estado", "")) != "morto":
+			Memoria.lembrar(v3, {"tipo": "ataque", "evento": e.get("id", ""), "texto": texto, "local": lugar, "viu": true, "confianca": 1.0, "peso": 3.0})
+	var reino := reino_em(onde)
+	if reinos.has(reino):
+		reinos[reino]["animo"] = clampf(float(reinos[reino]["animo"]) - 0.02 * mortos.size(), 0.0, 1.0)
+	Barramento.emitir("ataque_bandidos", {"acampamento": a.get("id", ""), "venceram": venceram, "mortos": nomes_mortos, "ouro": levado, "posicao": onde})
+	return {"venceram": venceram, "mortos": mortos.size(), "ouro": levado, "texto": texto}

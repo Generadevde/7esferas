@@ -1,13 +1,13 @@
 class_name EditorItens
 extends Control
-## Editor de itens (um modo só): Itens, Tabelas de loot e Receitas.
+## Editor de itens (um modo só): Itens, Tabelas de loot, Receitas, Lojas e Serviços.
 ## Item: lista à esquerda, prévia 3D no meio, ficha à direita com os
 ## componentes opcionais (golpe da arma, atributos, poder, consumível,
 ## ensina, Marca, ferramenta, chave, armazenamento).
 
-const TIPOS := ["arma", "armadura", "roupa", "acessorio", "consumivel", "recurso", "ferramenta", "chave", "livro", "especial"]
+const TIPOS := ["arma", "armadura", "roupa", "acessorio", "consumivel", "recurso", "ferramenta", "chave", "livro", "especial", "equipamento"]
 const FORMAS := ["espada", "adaga", "machado", "picareta", "martelo", "lanca", "cajado", "arco", "escudo", "frasco", "pao", "carne", "tora",
-	"lingote", "livro", "chave", "anel", "ovo", "armadura", "capuz", "manto", "botas", "bolsa", "pedra", "feixe", "pano"]
+	"lingote", "livro", "chave", "anel", "ovo", "ovo_comum", "pena", "sela", "armadura", "capuz", "manto", "botas", "bolsa", "pedra", "feixe", "pano"]
 
 var secao := "itens"
 var atual := ""
@@ -27,7 +27,7 @@ func _ready() -> void:
 	var topo := HBoxContainer.new()
 	v.add_child(topo)
 	var g := ButtonGroup.new()
-	for s: Array in [["itens", "Itens"], ["loot", "Tabelas de loot"], ["receitas", "Receitas"]]:
+	for s: Array in [["itens", "Itens"], ["loot", "Tabelas de loot"], ["receitas", "Receitas"], ["lojas", "Lojas"], ["servicos", "Serviços"]]:
 		var b := Button.new()
 		b.text = s[1]
 		b.toggle_mode = true
@@ -54,6 +54,10 @@ func _montar() -> void:
 			_montar_loot()
 		"receitas":
 			_montar_receitas()
+		"lojas", "servicos":
+			var el := EditorLojas.new()
+			el.tipo = secao
+			_box.add_child(el)
 
 
 func _salvar(tipo: String, depois: Dictionary, desc: String) -> void:

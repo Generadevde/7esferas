@@ -95,7 +95,10 @@ func _menu(nivel: String) -> void:
 				_dizer(_linha(["social"]), "")
 				fechar()])
 		"negocios":
-			itens.append(["Comerciar", _comerciar])
+			if Loja.vende(npc.ficha):
+				itens.append(["Comerciar", _comerciar])
+			elif not Economia.servicos_de(npc.ficha).is_empty():
+				itens.append(["Serviços", _comerciar])
 			if guarda and procurado:
 				itens.append(["Pagar a multa (%d de ouro)" % int(Sociedade.atual.procurado(jogador).get("multa", 0)), func() -> void:
 					_dizer(_linha(["perigo", "social"]), Sociedade.atual.pagar_multa(jogador))
@@ -146,7 +149,7 @@ func _menu(nivel: String) -> void:
 
 
 func _comerciar() -> void:
-	if not Loja.vende(npc.ficha):
+	if not Loja.vende(npc.ficha) and Economia.servicos_de(npc.ficha).is_empty():
 		_dizer(_linha(["oficio", "social"]), "%s não tem nada para vender." % npc.ficha.get("nome", ""))
 		return
 	var jogo := get_tree().current_scene

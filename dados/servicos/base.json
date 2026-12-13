@@ -1,0 +1,110 @@
+{
+	"lista": [
+		{
+			"id": "descansar",
+			"nome": "Pernoitar",
+			"preco": 8,
+			"acao": "descansar",
+			"prestadores": [],
+			"descricao": "Dorme até de manhã: vida e estamina cheias, fome mais alta."
+		},
+		{
+			"id": "curar",
+			"nome": "Ser curado",
+			"preco": 12,
+			"acao": "curar",
+			"prestadores": [
+				"sacerdote"
+			],
+			"descricao": "Vida cheia e tira venenos e males."
+		},
+		{
+			"id": "treinar",
+			"nome": "Treinar com quem sabe",
+			"preco": 15,
+			"acao": "treinar",
+			"prestadores": [
+				"guarda",
+				"soldado"
+			],
+			"descricao": "Uma hora de treino: força e agilidade sobem com o tempo.",
+			"minutos": 60
+		},
+		{
+			"id": "aprender_magia",
+			"nome": "Aprender uma função",
+			"preco": 60,
+			"acao": "ensinar",
+			"prestadores": [
+				"sacerdote",
+				"aventureiro"
+			],
+			"descricao": "Aprende uma função que o mestre sabe, da sua esfera. Cobra só se der para aprender; preço sobe com o poder."
+		},
+		{
+			"id": "contratar_guarda",
+			"nome": "Contratar como escolta",
+			"preco": 20,
+			"acao": "contratar",
+			"prestadores": [
+				"guarda",
+				"soldado",
+				"aventureiro"
+			],
+			"descricao": "Vai com você por um dia (conta como companheiro).",
+			"dias": 1
+		},
+		{
+			"id": "viajar",
+			"nome": "Viajar com caravana",
+			"preco": 10,
+			"acao": "viajar",
+			"prestadores": [],
+			"descricao": "Leva até um povoado conhecido; o preço e o tempo crescem com a distância."
+		},
+		{
+			"id": "treinar_montaria",
+			"nome": "Treinar seu bicho",
+			"preco": 20,
+			"acao": "treinar_bicho",
+			"prestadores": [],
+			"descricao": "Seu bicho que está com você fica mais rápido e resistente (até 5 vezes)."
+		},
+		{
+			"id": "comprar_galinha",
+			"nome": "Comprar galinha",
+			"preco": 12,
+			"acao": "dar_bicho",
+			"prestadores": [],
+			"descricao": "Já domesticada.",
+			"especie": "galinha"
+		},
+		{
+			"id": "comprar_ovelha",
+			"nome": "Comprar ovelha",
+			"preco": 30,
+			"acao": "dar_bicho",
+			"prestadores": [],
+			"descricao": "Já domesticada.",
+			"especie": "ovelha"
+		},
+		{
+			"id": "comprar_cao",
+			"nome": "Comprar cão",
+			"preco": 45,
+			"acao": "dar_bicho",
+			"prestadores": [],
+			"descricao": "Já domesticado; guarda você.",
+			"especie": "cao"
+		},
+		{
+			"id": "comprar_cavalo",
+			"nome": "Comprar cavalo",
+			"preco": 160,
+			"acao": "dar_bicho",
+			"prestadores": [],
+			"descricao": "Já domesticado; precisa de sela para montar.",
+			"especie": "cavalo"
+		}
+	]
+}
