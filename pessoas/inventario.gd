@@ -147,7 +147,7 @@ static func tirar(f: Dictionary, id: String, qtd := 1) -> bool:
 
 
 ## Campos de uma unidade que não empilha (durabilidade, gemas encaixadas).
-const CAMPOS_PECA := ["dur", "encaixes"]
+const CAMPOS_PECA := ["dur", "encaixes", "qualidade", "encanto"]
 
 
 ## Põe uma entrada {id, qtd, dur?, encaixes?}; devolve quantos não couberam.
@@ -368,6 +368,15 @@ static func usar(p: Pessoa, id: String) -> String:
 		if p.corpo:
 			p.corpo.tocar("comer", 0.2)
 		return t
+	if d.has("ensina_receitas"):
+		var novas: Array = []
+		for rid: Variant in d["ensina_receitas"]:
+			if Craft.aprender(p, str(rid), "livro"):
+				novas.append(str(Registro.obter("receitas", str(rid)).get("nome", rid)))
+		if novas.is_empty():
+			return "Você já sabe essas receitas."
+		tirar(p.ficha, id, 1)
+		return "Aprendeu: %s." % ", ".join(novas)
 	if d.has("ensina"):
 		var mid := str(d["ensina"])
 		if p.conjurador.conhece(mid):

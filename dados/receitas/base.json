@@ -3,7 +3,15 @@
   {
    "id": "lingote",
    "nome": "Fundir ferro",
+   "tipo": "refinar",
    "estacao": "fabricar",
+   "saidas": [
+    {
+     "id": "ouro_pepita",
+     "qtd": 1,
+     "chance": 0.05
+    }
+   ],
    "entradas": [
     {
      "id": "minerio_ferro",
@@ -163,6 +171,7 @@
   {
    "id": "purificar",
    "nome": "Ferver água",
+   "tipo": "refinar",
    "estacao": "cozinhar",
    "entradas": [
     {
@@ -179,6 +188,7 @@
   {
    "id": "pao_ferramar",
    "nome": "Assar pão de Ferramar",
+   "aprender": "livro",
    "estacao": "cozinhar",
    "entradas": [
     {
@@ -199,6 +209,7 @@
   {
    "id": "sopa",
    "nome": "Fazer sopa",
+   "aprender": "experimentar",
    "estacao": "cozinhar",
    "entradas": [
     {
@@ -243,6 +254,7 @@
   {
    "id": "virotes",
    "nome": "Fazer virotes",
+   "aprender": "livro",
    "estacao": "fabricar",
    "entradas": [
     {
@@ -303,6 +315,7 @@
   {
    "id": "martelo",
    "nome": "Forjar martelo de guerra",
+   "dificuldade": 0.15,
    "estacao": "fabricar",
    "entradas": [
     {
@@ -343,6 +356,8 @@
   {
    "id": "garras",
    "nome": "Forjar garras",
+   "aprender": "experimentar",
+   "dificuldade": 0.25,
    "estacao": "fabricar",
    "entradas": [
     {
@@ -399,6 +414,8 @@
   {
    "id": "besta",
    "nome": "Fazer besta",
+   "aprender": "npc",
+   "dificuldade": 0.3,
    "estacao": "trabalhar",
    "entradas": [
     {
@@ -455,6 +472,7 @@
   {
    "id": "consertar",
    "nome": "Desmontar espada (volta ferro)",
+   "tipo": "desmontar",
    "estacao": "fabricar",
    "entradas": [
     {

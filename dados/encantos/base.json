@@ -1,0 +1,9 @@
+{
+ "lista": [
+  {"id": "fogo", "nome": "Encanto de fogo", "em": "arma", "estado": "queimadura", "chance": 0.25, "cor": "ff7a3a", "custo": [{"id": "rubi", "qtd": 1}, {"id": "elixir_lua", "qtd": 1}], "descricao": "Os golpes podem queimar."},
+  {"id": "gelo", "nome": "Encanto de gelo", "em": "arma", "estado": "gelo", "chance": 0.2, "cor": "8ad0ff", "custo": [{"id": "safira", "qtd": 1}, {"id": "elixir_lua", "qtd": 1}], "descricao": "Os golpes podem congelar."},
+  {"id": "trovao", "nome": "Encanto de trovão", "em": "arma", "estado": "lentidao", "chance": 0.25, "cor": "f0e070", "custo": [{"id": "topazio", "qtd": 1}, {"id": "elixir_lua", "qtd": 1}], "descricao": "Os golpes podem deixar lento."},
+  {"id": "vigor", "nome": "Encanto de vigor", "em": "armadura", "atributos_mult": {"regen_vida": 1.3}, "cor": "6ad06a", "custo": [{"id": "esmeralda", "qtd": 1}, {"id": "pocao_regeneracao", "qtd": 1}], "descricao": "A vida volta mais rápido."},
+  {"id": "guarda", "nome": "Encanto de guarda", "em": "armadura", "atributos": {"defesa": 3}, "cor": "c8c4bc", "custo": [{"id": "runa_protecao", "qtd": 1}, {"id": "lingote_ferro", "qtd": 1}], "descricao": "Mais defesa."}
+ ]
+}

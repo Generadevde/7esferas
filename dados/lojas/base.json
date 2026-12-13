@@ -53,7 +53,8 @@
 			],
 			"revenda": 0.45,
 			"servicos": [
-				"consertar"
+				"consertar",
+				"ensinar_receita"
 			]
 		},
 		{
@@ -334,7 +335,8 @@
 			],
 			"revenda": 0.45,
 			"servicos": [
-				"descansar"
+				"descansar",
+				"ensinar_receita"
 			]
 		},
 		{
@@ -508,6 +510,14 @@
 			"estoque": [
 				[
 					"tomo_vortice",
+					1
+				],
+				[
+					"caderno_ferramar",
+					1
+				],
+				[
+					"manual_armeiro",
 					1
 				]
 			],

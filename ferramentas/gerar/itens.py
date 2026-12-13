@@ -48,6 +48,9 @@ item("sal_conservacao", "Sal de conservação", "recurso", "pedra", "f0f0ea", 4,
 item("sopa", "Sopa", "consumivel", "frasco", "c0803a", 10, 0.6, pilha=5, consumivel={"fome": 50, "sede": 25, "temperatura": 15, "estraga_em": 24}, descricao="Quente: alimenta, mata a sede e esquenta no frio.")
 item("veneno_lamina", "Veneno de lâmina", "consumivel", "frasco", "5a8a3a", 20, 0.2, pilha=10, consumivel={"untar": {"estado": "veneno", "golpes": 5}, "devolve": "frasco_vazio"}, descricao="Unte a arma: os próximos cinco golpes envenenam.")
 item("frasco_cura", "Frasco de cura", "consumivel", "frasco", "ff8aa0", 35, 0.3, pilha=5, consumivel={"uso": "arremessar", "arremessavel": True, "raio": 3.0, "vida": 30}, descricao="Jogue: quebra e cura todo mundo perto de onde cair.")
+# livros de receitas (ITENS 06: receita aprendida por livro)
+item("caderno_ferramar", "Caderno de receitas de Ferramar", "livro", "livro", "b08a4a", 40, 0.3, ensina_receitas=["pao_ferramar"], descricao="Ensina a assar o pão de Ferramar.")
+item("manual_armeiro", "Manual do armeiro", "livro", "livro", "6a6e76", 60, 0.5, ensina_receitas=["virotes"], descricao="Ensina a fazer virotes.")
 # famílias de armas (ITENS 03): uma de cada, mais munição e arremessáveis
 item("adaga_ferro", "Adaga de ferro", "arma", "adaga", "b8bcc4", 22, 0.6, slot="arma", familia="adaga", critico=0.08, ataque={"dano": 8, "alcance": 1.2, "tipo": "corte", "velocidade": 1.3})
 item("lanca_ferro", "Lança de ferro", "arma", "lanca", "b8bcc4", 35, 2.5, slot="arma", familia="lanca", maos="duas", ataque={"dano": 12, "alcance": 2.4, "tipo": "perfura", "velocidade": 0.95})
@@ -254,7 +257,7 @@ LOOT = [
         {"de": {"material": "tecido"}, "peso": 8, "grupo": "roupa"}, {"id": "antidoto_verde", "peso": 6}, {"id": "la", "peso": 10}]},
 ]
 REC = [
-    {"id": "lingote", "nome": "Fundir ferro", "estacao": "fabricar", "entradas": [{"id": "minerio_ferro", "qtd": 2}], "saida": {"id": "lingote_ferro", "qtd": 1}, "minutos": 30},
+    {"id": "lingote", "nome": "Fundir ferro", "tipo": "refinar", "estacao": "fabricar", "saidas": [{"id": "ouro_pepita", "qtd": 1, "chance": 0.05}], "entradas": [{"id": "minerio_ferro", "qtd": 2}], "saida": {"id": "lingote_ferro", "qtd": 1}, "minutos": 30},
     {"id": "espada", "nome": "Forjar espada de ferro", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 3}, {"id": "tora", "qtd": 1}], "saida": {"id": "espada_ferro", "qtd": 1}, "minutos": 90},
     {"id": "machado", "nome": "Forjar machado", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 1}], "saida": {"id": "machado", "qtd": 1}, "minutos": 60},
     {"id": "picareta", "nome": "Forjar picareta", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 1}], "saida": {"id": "picareta", "qtd": 1}, "minutos": 60},
@@ -264,23 +267,23 @@ REC = [
     {"id": "sela", "nome": "Fazer sela", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "sela", "qtd": 1}, "minutos": 90},
     {"id": "carne", "nome": "Assar carne", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}], "saida": {"id": "carne_assada", "qtd": 1}, "minutos": 15},
     # cozinha (ITENS 05)
-    {"id": "purificar", "nome": "Ferver água", "estacao": "cozinhar", "entradas": [{"id": "agua", "qtd": 1}], "saida": {"id": "agua_purificada", "qtd": 1}, "minutos": 15},
-    {"id": "pao_ferramar", "nome": "Assar pão de Ferramar", "estacao": "cozinhar", "entradas": [{"id": "trigo", "qtd": 2}, {"id": "ovo", "qtd": 1}], "saida": {"id": "pao_ferramar", "qtd": 2}, "minutos": 40},
-    {"id": "sopa", "nome": "Fazer sopa", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}, {"id": "trigo", "qtd": 1}, {"id": "agua", "qtd": 1}], "saida": {"id": "sopa", "qtd": 2}, "minutos": 30},
+    {"id": "purificar", "nome": "Ferver água", "tipo": "refinar", "estacao": "cozinhar", "entradas": [{"id": "agua", "qtd": 1}], "saida": {"id": "agua_purificada", "qtd": 1}, "minutos": 15},
+    {"id": "pao_ferramar", "nome": "Assar pão de Ferramar", "aprender": "livro", "estacao": "cozinhar", "entradas": [{"id": "trigo", "qtd": 2}, {"id": "ovo", "qtd": 1}], "saida": {"id": "pao_ferramar", "qtd": 2}, "minutos": 40},
+    {"id": "sopa", "nome": "Fazer sopa", "aprender": "experimentar", "estacao": "cozinhar", "entradas": [{"id": "carne_crua", "qtd": 1}, {"id": "trigo", "qtd": 1}, {"id": "agua", "qtd": 1}], "saida": {"id": "sopa", "qtd": 2}, "minutos": 30},
     # armas novas (ITENS 03)
     {"id": "flechas", "nome": "Fazer flechas", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "pena", "qtd": 2}], "saida": {"id": "flecha", "qtd": 10}, "minutos": 30},
-    {"id": "virotes", "nome": "Fazer virotes", "estacao": "fabricar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "virote", "qtd": 10}, "minutos": 40},
+    {"id": "virotes", "nome": "Fazer virotes", "aprender": "livro", "estacao": "fabricar", "entradas": [{"id": "tora", "qtd": 1}, {"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "virote", "qtd": 10}, "minutos": 40},
     {"id": "adaga", "nome": "Forjar adaga", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}, {"id": "couro", "qtd": 1}], "saida": {"id": "adaga_ferro", "qtd": 1}, "minutos": 45},
     {"id": "lanca", "nome": "Forjar lança", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}, {"id": "tora", "qtd": 2}], "saida": {"id": "lanca_ferro", "qtd": 1}, "minutos": 60},
-    {"id": "martelo", "nome": "Forjar martelo de guerra", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "martelo_guerra", "qtd": 1}, "minutos": 120},
+    {"id": "martelo", "nome": "Forjar martelo de guerra", "dificuldade": 0.15, "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 4}, {"id": "tora", "qtd": 1}], "saida": {"id": "martelo_guerra", "qtd": 1}, "minutos": 120},
     {"id": "foice", "nome": "Forjar foice", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "tora", "qtd": 2}], "saida": {"id": "foice", "qtd": 1}, "minutos": 75},
-    {"id": "garras", "nome": "Forjar garras", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "couro", "qtd": 1}], "saida": {"id": "garras_ferro", "qtd": 1}, "minutos": 60},
+    {"id": "garras", "nome": "Forjar garras", "aprender": "experimentar", "dificuldade": 0.25, "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 2}, {"id": "couro", "qtd": 1}], "saida": {"id": "garras_ferro", "qtd": 1}, "minutos": 60},
     {"id": "facas", "nome": "Forjar facas de arremesso", "estacao": "fabricar", "entradas": [{"id": "lingote_ferro", "qtd": 1}], "saida": {"id": "faca_arremesso", "qtd": 4}, "minutos": 40},
     {"id": "arco", "nome": "Fazer arco", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 2}, {"id": "couro", "qtd": 1}], "saida": {"id": "arco_caca", "qtd": 1}, "minutos": 60},
-    {"id": "besta", "nome": "Fazer besta", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 2}, {"id": "lingote_ferro", "qtd": 2}], "saida": {"id": "besta", "qtd": 1}, "minutos": 120},
+    {"id": "besta", "nome": "Fazer besta", "aprender": "npc", "dificuldade": 0.3, "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 2}, {"id": "lingote_ferro", "qtd": 2}], "saida": {"id": "besta", "qtd": 1}, "minutos": 120},
     {"id": "chicote", "nome": "Trançar chicote", "estacao": "trabalhar", "entradas": [{"id": "couro", "qtd": 3}], "saida": {"id": "chicote", "qtd": 1}, "minutos": 45},
     {"id": "escudo", "nome": "Fazer escudo de madeira", "estacao": "trabalhar", "entradas": [{"id": "tora", "qtd": 3}, {"id": "couro", "qtd": 1}], "saida": {"id": "escudo_madeira", "qtd": 1}, "minutos": 50},
-    {"id": "consertar", "nome": "Desmontar espada (volta ferro)", "estacao": "fabricar", "entradas": [{"id": "espada_ferro", "qtd": 1}], "saida": {"id": "lingote_ferro", "qtd": 2}, "minutos": 30},
+    {"id": "consertar", "nome": "Desmontar espada (volta ferro)", "tipo": "desmontar", "estacao": "fabricar", "entradas": [{"id": "espada_ferro", "qtd": 1}], "saida": {"id": "lingote_ferro", "qtd": 2}, "minutos": 30},
 ]
 # raridade em todo item (ITENS 06): quem não disse, ganha pelo valor
 def raridade_auto(d):

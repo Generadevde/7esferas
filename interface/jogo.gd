@@ -412,12 +412,13 @@ func abrir_faccao() -> void:
 	interface.add_child.call_deferred(t)
 
 
-func abrir_craft(funcao: String) -> void:
+func abrir_craft(funcao: String, estacao: Node3D = null) -> void:
 	if not pronto or (tela_aberta and is_instance_valid(tela_aberta)):
 		return
 	var t := TelaCraft.new()
 	t.jogador = jogador
 	t.funcao = funcao
+	t.estacao = estacao
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
 

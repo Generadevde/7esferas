@@ -334,9 +334,9 @@ func calcular(alvo: Node3D) -> Dictionary:
 	var at: Dictionary = arma.get("ataque", {}) if not arma.is_empty() else {}
 	var de_familia := str(golpe.get("familia", "")) != "" and str(golpe.get("familia", "")) != "escudo"
 	if not arma.is_empty() and de_familia:
-		base = float(at.get("dano", base)) * float(golpe.get("mult", 1.0))
+		base = float(at.get("dano", base)) * float(golpe.get("mult", 1.0)) * Armas.qualidade(pessoa)
 	elif not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
-		base = float(at.get("dano", base))
+		base = float(at.get("dano", base)) * Armas.qualidade(pessoa)
 	elif str(golpe.get("familia", "")) == "escudo":
 		var esc := Armas.arma_esquerda(pessoa)
 		base = float((esc.get("atributos", {}) as Dictionary).get("defesa", 4)) * 2.0 * float(golpe.get("mult", 1.0))
@@ -446,6 +446,10 @@ func _aplicar(alvo: Node3D) -> Dictionary:
 			pa.estados.por("sangramento", pessoa)
 		if float(golpe.get("atordoar", 0.0)) > 0.0:
 			pa.atordoar(float(golpe["atordoar"]), "golpe")
+		# encanto da arma (fogo, gelo, trovão)
+		var enc := Armas.encanto(pessoa)
+		if not enc.is_empty() and pa.estados and randf() < float(enc.get("chance", 0.2)):
+			pa.estados.por(str(enc.get("estado", "")), pessoa)
 		# arma untada (veneno de lâmina): os próximos golpes põem o estado
 		var un: Dictionary = pessoa.ficha.get("arma_untada", {})
 		if not un.is_empty() and pa.estados:
@@ -596,7 +600,7 @@ func atirar(mira: Vector3) -> ProjetilFisico:
 	var v := lerpf(float(vel[0]), float(vel[1]), ten)
 	var de := pessoa.global_position + Vector3(0, 1.45 * pessoa.escala(), 0) + pessoa.frente() * 0.4
 	var dir := (mira - de).normalized()
-	var dano := float(at.get("dano", 8)) * (0.35 + 0.65 * ten) * (0.6 + pessoa.atributos.valor("precisao") / 25.0)
+	var dano := float(at.get("dano", 8)) * (0.35 + 0.65 * ten) * (0.6 + pessoa.atributos.valor("precisao") / 25.0) * Armas.qualidade(pessoa)
 	var crit := randf() < float(a.get("critico", 0.05)) + pessoa.atributos.valor("percepcao") / 400.0
 	if crit:
 		dano *= float(a.get("critico_mult", 1.8))

@@ -76,7 +76,7 @@ func montar() -> void:
 		c.queue_free()
 	pecas.clear()
 	transform = transform_base()
-	for k: String in ["vida", "destruidas", "abertas", "saqueadas", "ligadas"]:
+	for k: String in ["vida", "destruidas", "abertas", "saqueadas", "ligadas", "combustivel"]:
 		if not estado.has(k):
 			estado[k] = {}
 	var lista: Array = def.get("pecas", [])

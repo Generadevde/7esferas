@@ -93,6 +93,16 @@ static func tem_municao(p: Pessoa) -> bool:
 	return Inventario.quantos(p.ficha, m) > 0
 
 
+## Qualidade da arma na mão (quem fez) e o encanto dela.
+static func qualidade(p: Pessoa) -> float:
+	return float(((p.ficha.get("equip_estado", {}) as Dictionary).get("arma", {}) as Dictionary).get("qualidade", 1.0))
+
+
+static func encanto(p: Pessoa) -> Dictionary:
+	var id := str(((p.ficha.get("equip_estado", {}) as Dictionary).get("arma", {}) as Dictionary).get("encanto", ""))
+	return Registro.obter("encantos", id) if id != "" and Registro.existe("encantos", id) else {}
+
+
 ## Dano, alcance e tipo do ataque da arma (sem arma: os punhos).
 static func ataque(p: Pessoa) -> Dictionary:
 	var a := Inventario.arma(p)

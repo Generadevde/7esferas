@@ -67,7 +67,13 @@ static func resumo(f: Dictionary, troca := {}, forca := 10.0) -> Dictionary:
 			(r["quebrados"] as Array).append(slot)
 			continue
 		ativos.append([slot, d])
-		_somar(r, d)
+		# qualidade de quem fez (ITENS 06) e encanto da peça
+		var q := float((est.get(slot, {}) as Dictionary).get("qualidade", 1.0))
+		_somar(r, d, q)
+		r["ruido"] = float(r["ruido"]) - float(d.get("ruido", 0.0)) * (q - 1.0)
+		var enc := str((est.get(slot, {}) as Dictionary).get("encanto", ""))
+		if enc != "" and Registro.existe("encantos", enc):
+			_somar(r, Registro.obter("encantos", enc))
 		for es: Variant in d.get("especiais", []):
 			if not (r["especiais"] as Array).has(str(es)):
 				(r["especiais"] as Array).append(str(es))

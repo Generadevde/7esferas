@@ -742,20 +742,6 @@ func _montar_loot() -> void:
 # ================================================================ receitas
 
 func _montar_receitas() -> void:
-	var rol := ScrollContainer.new()
-	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_box.add_child(rol)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rol.add_child(v)
-	for r: Dictionary in Registro.todos("receitas"):
-		var ent: Array = (r.get("entradas", []) as Array).map(func(e: Dictionary) -> String: return "%d× %s" % [int(e["qtd"]), Inventario.item(str(e["id"])).get("nome", e["id"])])
-		var s: Dictionary = r.get("saida", {})
-		var l := Label.new()
-		l.text = "%s  [%s, %d min]:  %s  →  %d× %s" % [r.get("nome", ""), {"fabricar": "forja", "trabalhar": "bancada", "cozinhar": "cozinha"}.get(str(r.get("estacao", "")), r.get("estacao", "")),
-			int(r.get("minutos", 0)), ", ".join(ent), int(s.get("qtd", 1)), Inventario.item(str(s.get("id", ""))).get("nome", "")]
-		v.add_child(l)
-	var dica := Label.new()
-	dica.text = "As receitas ficam em dados/receitas (uma por linha: entradas, saída, estação e minutos)."
-	dica.add_theme_color_override("font_color", Color(0.6, 0.58, 0.52))
-	v.add_child(dica)
+	var er := EditorReceitas.new()
+	_box.add_child(er)
+

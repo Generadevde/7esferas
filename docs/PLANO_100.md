@@ -17,7 +17,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Loot | 55 → feito | 2 |
 | Armas | 70 → feito | 3 |
 | Consumíveis | 75 → feito | 4 |
-| Itens | 80 | 5 |
+| Itens | 80 → feito | 5 |
 | Itens no chão | 70 | 6 |
 | Aleatoriedade | 70 | 7 |
 | Combate | 85 | 8 |
@@ -81,11 +81,12 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Tempo de uso (comer, beber, aplicar) e um golpe interrompe sem perder o item; dar a um companheiro; arremessar (frasco de cura quebra e cura em volta); untar a arma (veneno de lâmina: os próximos golpes envenenam); atalhos Z e X ligados (antes não faziam nada), escolhidos no inventário ou automáticos (melhor de vida e de energia). NPC ferido bebe poção.
 - [x] Exemplos do documento: pão de Ferramar, fruta luminescente, poção de regeneração, antídoto de Verdelume, elixir de metamorfose, água purificada, sal de conservação; e os de I-14 com o comportamento descrito (Elixir da Lua aos poucos, Néctar do Eco).
 
-### 5. Itens (ITENS 02, 06)
-- [ ] Desmontar, refinar, consertar item, encantar; qualidade e falha opcional.
-- [ ] Receitas descobertas, aprendidas por livro/NPC, por evento, por experimentar.
-- [ ] Combustível nas estações; produção que abastece as lojas.
-- [ ] Craft atômico (inventário cheio, cancelar, estação destruída).
+### 5. Itens (ITENS 02, 06) — feito em 13/12
+- [x] Desmontar (gerado da receita: volta metade, ou o que o item disser), refinar (fundir ferro, ferver água), consertar (já havia), encantar (Registro "encantos": fogo, gelo, trovão na arma; vigor e guarda na armadura; um por peça). Qualidade pela perícia de quem faz (Ruim → Obra-prima; pesa no dano e na defesa) e falha opcional (dificuldade da receita contra perícia e percepção: perde metade do material). Subprodutos com chance (fundir ferro às vezes dá pepita).
+- [x] Receitas aprendidas: por livro (Caderno de Ferramar, Manual do armeiro), com um mestre (serviço "Aprender uma receita" do ferreiro, artesão e taverneiro), por acontecimento (ação de evento "Ensinar receita") e experimentando (juntar itens na estação).
+- [x] Combustível: forja e lareira precisam de fogo (lenha: uma tora = 40%), fazer gasta, o fogo fica salvo na construção. Produção que abastece as lojas: o que se fabrica é feito no dia com 8 h de trabalho e material comprado com o caixa (antes aparecia do nada).
+- [x] Fabricar atômico: as entradas vão para uma reserva; não cabe na bolsa = nem começa; fechar a tela, sair de perto ou a estação quebrar devolve tudo. Corrigido: a loja usava a receita de desmontar como se fosse de fazer.
+- [x] Editor de receitas de verdade (Itens → Receitas): estação, tipo, como se aprende, dificuldade, nível e ofício, entradas por item ou filtro, saídas com chance, ferramentas, prévia do desmontar.
 
 ### 6. Itens no chão
 - [ ] NPCs pegam (gananciosos, bandidos, quem precisa); dono e furto.
@@ -182,3 +183,6 @@ e povoados de 7, 17 e 32 moradores.
 - 13/12 — Consumíveis: pessoas/consumo.gd (efeitos, substâncias, frescor,
   atalhos, frascos, untar), sede e temperatura em Pessoa, HUD, beber no rio;
   12 itens novos, 3 receitas. Testes: teste_consumiveis (7).
+- 13/12 — Itens: pessoas/craft.gd (reserva, qualidade, falha, desmontar,
+  experimentar, fogo, encantar), tela_craft.gd, editor_receitas.gd,
+  dados/encantos, loja que produz. Testes: teste_craft (4).

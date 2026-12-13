@@ -395,7 +395,8 @@ func _evento(d: Dictionary, ev: String) -> void:
 						jogo.abrir_saque(bolsa)
 		"usar_estacao":
 			if d.get("quem") == j and jogo.has_method("abrir_craft"):
-				jogo.abrir_craft(str(d.get("funcao", "")))
+				var cons := j.mundo.construcao(str(d.get("construcao", ""))) if j.mundo else null
+				jogo.abrir_craft(str(d.get("funcao", "")), cons.peca(int(d.get("peca", -1))) if cons else null)
 		"porta_trancada":
 			if hud:
 				hud.avisar("Está trancada", 2.0)

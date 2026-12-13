@@ -63,6 +63,18 @@
 			"descricao": "Leva até um povoado conhecido; o preço e o tempo crescem com a distância."
 		},
 		{
+			"id": "ensinar_receita",
+			"nome": "Aprender uma receita",
+			"preco": 30,
+			"acao": "ensinar_receita",
+			"prestadores": [
+				"ferreiro",
+				"artesao",
+				"taverneiro"
+			],
+			"descricao": "Ensina uma receita que ele sabe e você não (do ofício dele)."
+		},
+		{
 			"id": "consertar",
 			"nome": "Consertar o equipamento",
 			"preco": 3,

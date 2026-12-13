@@ -527,6 +527,34 @@
    "raridade": "incomum"
   },
   {
+   "id": "caderno_ferramar",
+   "nome": "Caderno de receitas de Ferramar",
+   "tipo": "livro",
+   "forma": "livro",
+   "cor": "b08a4a",
+   "valor": 40,
+   "peso": 0.3,
+   "ensina_receitas": [
+    "pao_ferramar"
+   ],
+   "descricao": "Ensina a assar o pão de Ferramar.",
+   "raridade": "incomum"
+  },
+  {
+   "id": "manual_armeiro",
+   "nome": "Manual do armeiro",
+   "tipo": "livro",
+   "forma": "livro",
+   "cor": "6a6e76",
+   "valor": 60,
+   "peso": 0.5,
+   "ensina_receitas": [
+    "virotes"
+   ],
+   "descricao": "Ensina a fazer virotes.",
+   "raridade": "incomum"
+  },
+  {
    "id": "adaga_ferro",
    "nome": "Adaga de ferro",
    "tipo": "arma",

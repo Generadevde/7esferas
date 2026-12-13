@@ -101,6 +101,7 @@ const ACOES := {
 	"tirar_item": ["Tirar item do jogador", [["item", "Item", "item", ""], ["qtd", "Quantos", "numero", 1.0]]],
 	"dar_ouro": ["Dar ouro (negativo tira)", [["qtd", "Ouro", "numero", 10.0]]],
 	"dar_magia": ["Ensinar magia ao jogador", [["magia", "Magia", "magia", ""]]],
+	"dar_receita": ["Ensinar receita ao jogador", [["receita", "Receita (id)", "texto", ""]]],
 	"reputacao": ["Mudar reputação", [["reino", "Reino", "reino", ""], ["valor", "Quanto", "numero", 10.0]]],
 	"clima": ["Mudar o tempo", [["clima", "Tempo", "clima", "chuva"], ["horas", "Por quantas horas (0 = segue normal)", "numero", 0.0]]],
 	"hora": ["Mudar a hora", [["hora", "Hora", "numero", 6.0]]],
@@ -828,6 +829,9 @@ func _acao(ev: Dictionary, a: Dictionary, ctx: Dictionary) -> void:
 			Cronica.registrar("evento", str(a.get("texto", "")), [str(ctx.get("sujeito", ""))], m.nome_lugar(_onde(a, ctx)) if m else "", "regiao")
 		"variavel":
 			variaveis[str(a.get("nome", ""))] = _nova_var(_var(str(a.get("nome", "")), {}), a)
+		"dar_receita":
+			if j and Craft.aprender(j, str(a.get("receita", "")), "evento"):
+				_avisar("Aprendeu a receita: %s" % Registro.obter("receitas", str(a.get("receita", ""))).get("nome", ""))
 		"dar_item":
 			if j:
 				Inventario.dar(j.ficha, str(a.get("item", "")), int(a.get("qtd", 1)))
@@ -1067,6 +1071,7 @@ func descrever_acao(a: Dictionary) -> String:
 		"tirar_item": return "tirar %d %s" % [int(a.get("qtd", 1)), _nome_de("itens", str(a.get("item", "")))]
 		"dar_ouro": return "%s %d de ouro" % ["dar" if int(a.get("qtd", 0)) >= 0 else "tirar", absi(int(a.get("qtd", 0)))]
 		"dar_magia": return "ensinar %s" % _nome_de("magias", str(a.get("magia", "")))
+		"dar_receita": return "ensinar a receita %s" % _nome_de("receitas", str(a.get("receita", "")))
 		"reputacao": return "reputação em %s %+d" % [_nome_de("reinos", str(a.get("reino", ""))), int(a.get("valor", 0))]
 		"clima": return "tempo vira %s%s" % [a.get("clima", ""), (" por %d h" % int(a.get("horas", 0))) if float(a.get("horas", 0)) > 0 else ""]
 		"hora": return "hora vira %d h" % int(a.get("hora", 0))

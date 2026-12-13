@@ -74,6 +74,17 @@ static func preco_servico(sid: String, prestador: Dictionary, cliente_id: String
 static func avaliar(sid: String, prestador: Pessoa, cliente: Pessoa, opcao := "") -> Dictionary:
 	var s := Registro.obter("servicos", sid)
 	match str(s.get("acao", "")):
+		"ensinar_receita":
+			# as receitas "por NPC" da estação do ofício dele que o cliente não sabe
+			var ests: Array = Registro.obter("profissoes", str(prestador.ficha.get("profissao", ""))).get("estacoes", [])
+			var ops: Array = []
+			for rc: Dictionary in Registro.todos("receitas"):
+				if str(rc.get("aprender", "")) in ["npc", "experimentar"] and ests.has(str(rc.get("estacao", ""))) and not Craft.conhece(cliente.ficha, rc):
+					ops.append(str(rc["id"]))
+			if ops.is_empty():
+				return {"pode": false, "motivo": "Não tem receita nova para ensinar."}
+			var al := opcao if ops.has(opcao) else str(ops[0])
+			return {"pode": true, "alvo": al, "opcoes": ops, "extra": 20.0}
 		"ensinar":
 			var esf := str(cliente.ficha.get("esfera", ""))
 			var opcoes: Array = []
@@ -176,6 +187,11 @@ static func _fazer(s: Dictionary, av: Dictionary, prestador: Pessoa, cliente: Pe
 			Evolucao.treinar(cliente, "agilidade", 4.0)
 			Evolucao.ganhar_xp(cliente, 20.0, "treino")
 			return "Treinou %d minutos com %s." % [int(minutos), prestador.ficha.get("nome", "")]
+		"ensinar_receita":
+			var rid := str(av["alvo"])
+			if not Craft.aprender(cliente, rid, "npc"):
+				return "!Já sabia."
+			return "Aprendeu a receita: %s." % Registro.obter("receitas", rid).get("nome", rid)
 		"ensinar":
 			var mid := str(av["alvo"])
 			if not cliente.conjurador.aprender(mid):
