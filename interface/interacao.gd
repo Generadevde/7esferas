@@ -8,6 +8,7 @@ var _alvo: PecaConstrucao
 var _pessoa: Pessoa
 var _bicho: Bicho
 var _portal: Dictionary = {}
+var _consertar: Construcao
 var _t := 0.0
 var _texto: Label
 
@@ -129,6 +130,25 @@ func _process(delta: float) -> void:
 		_alvo = null
 		_pessoa = null
 		_texto.text = "%s — Pegar (%s)" % [Config.nome_tecla("interagir"), _chao.nome()]
+		return
+	# construção quebrada perto (e nada mais na frente): consertar
+	_consertar = null
+	if _pessoa == null and _bicho == null and _arvore.is_empty():
+		var mc := 7.0
+		for nc: Node in get_tree().get_nodes_in_group("construcoes"):
+			var cons := nc as Construcao
+			if cons == null or cons.danificadas().is_empty():
+				continue
+			var dc := cons.global_position.distance_to(j.global_position)
+			if dc < mc:
+				mc = dc
+				_consertar = cons
+	if _consertar and (_alvo == null or _alvo.construcao == _consertar or _alvo.acao_texto() == ""):
+		var ds := _consertar.danificadas()
+		var custo: Array = Construcao.CUSTO_REPARO.get(_consertar.material_de(ds[0]), [])
+		var preco := (" (%d %s)" % [int(custo[1]), str(Registro.obter("itens", str(custo[0])).get("nome", custo[0])).to_lower()]) if not custo.is_empty() else ""
+		_alvo = null
+		_texto.text = "%s — Consertar %s%s" % [Config.nome_tecla("interagir"), _consertar.def.get("nome", "a construção"), preco]
 		return
 	if not _arvore.is_empty():
 		_alvo = null
@@ -260,6 +280,15 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 		if not _arvore.is_empty():
 			_cortar()
+			get_viewport().set_input_as_handled()
+			return
+		if _consertar and is_instance_valid(_consertar) and _texto.text.contains("Consertar"):
+			var hud3: Variant = jogo.get("hud")
+			var msg := _consertar.reparar_por(_jogador())
+			_jogador().corpo.tocar("interagir", 0.15)
+			if hud3:
+				hud3.avisar(msg, 2.0)
+			_t = 0.0
 			get_viewport().set_input_as_handled()
 			return
 	if e is InputEventKey and e.pressed and not e.echo and (e as InputEventKey).keycode == KEY_F3:

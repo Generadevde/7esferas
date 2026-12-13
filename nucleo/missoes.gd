@@ -31,7 +31,7 @@ var _seq := 0
 
 const TIPOS_OBJETIVO := {"alcancar": "Chegar a um lugar", "coletar": "Juntar itens", "entregar": "Entregar item a alguém", "derrotar": "Derrotar",
 	"conversar": "Conversar com alguém", "usar_magia": "Usar uma magia", "fabricar": "Fabricar", "proteger": "Proteger alguém",
-	"sobreviver": "Sobreviver", "investigar": "Investigar um lugar", "condicao": "Cumprir condições"}
+	"sobreviver": "Sobreviver", "investigar": "Investigar um lugar", "condicao": "Cumprir condições", "reparar": "Consertar construções"}
 
 var _t := 0.0
 var ameaca := {}               # ameaça grande em andamento: {id, capitulo}
@@ -40,7 +40,7 @@ var ameaca_vencidas: Array = []
 
 func _ready() -> void:
 	Projeto.aberto.connect(_ao_abrir)
-	for nome: String in ["item_ganho", "morte", "derrota", "conversa", "magia_lancada", "fabricou", "interagiu"]:
+	for nome: String in ["item_ganho", "morte", "derrota", "conversa", "magia_lancada", "fabricou", "interagiu", "reparou"]:
 		Barramento.ouvir(nome, _ao_evento.bind(nome))
 
 
@@ -225,7 +225,7 @@ func _copiar_objetivos(objs: Array) -> Array:
 		c["feito"] = false
 		c["atual"] = 0
 		if not c.has("total"):
-			c["total"] = int(o.get("qtd", 0)) if str(o.get("tipo", "")) in ["coletar", "derrotar", "fabricar"] else 0
+			c["total"] = int(o.get("qtd", 0)) if str(o.get("tipo", "")) in ["coletar", "derrotar", "fabricar", "reparar"] else 0
 		r.append(c)
 	return r
 
@@ -245,6 +245,7 @@ func texto_objetivo(o: Dictionary) -> String:
 		"proteger": return "Proteger %s por %d h" % [Eventos._nome_pessoa(str(o.get("pessoa", ""))), int(o.get("horas", 1))]
 		"sobreviver": return "Sobreviver por %d h" % int(o.get("horas", 1))
 		"investigar": return "Investigar o lugar marcado"
+		"reparar": return "Consertar %d peças" % int(o.get("qtd", 1))
 		"condicao": return str(o.get("texto", "Cumprir as condições"))
 	return str(o.get("tipo", ""))
 
@@ -385,6 +386,9 @@ func _ao_evento(d: Dictionary, nome: String) -> void:
 						continue
 					if str(o.get("item", "")) == "" or str(o.get("item", "")) == str(d.get("item", d.get("saida", ""))):
 						_avancar_obj(m, i, int(d.get("qtd", 1)))
+				["reparar", "reparou"]:
+					if str(d.get("origem", "")) == jid and (str(o.get("construcao", "")) == "" or str(o.get("construcao", "")) == str(d.get("construcao", ""))):
+						_avancar_obj(m, i, 1)
 				["investigar", "interagiu"]:
 					if bool(o.get("chegou", false)):
 						_avancar_obj(m, i, 1)

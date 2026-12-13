@@ -433,6 +433,16 @@ static func missoes_do_reino(soc: Sociedade, r: String, origem := "") -> Array:
 			mk.call("bando", "Bando em %s" % nome_r, "Um bando de fora da lei acampou nas terras do reino. Acabe com ele.",
 				[{"tipo": "derrotar", "alvo": "grupo:" + str(a["grupo"]), "qtd": maxi(1, (a.get("membros", []) as Array).size()), "texto": "Derrotar o bando (%d)" % maxi(1, (a.get("membros", []) as Array).size())}], {"ouro": 60, "reputacao": 20.0, "renome": 20.0}, ap)
 			break
+	# reconstrução: o que quebrou nas terras do reino
+	if soc.mundo:
+		for nc: Node in soc.mundo.construcoes.get_children():
+			var cons := nc as Construcao
+			if cons and not cons.danificadas().is_empty() and soc.reino_em(cons.global_position) == r:
+				var qtd := mini(cons.danificadas().size(), 6)
+				mk.call("reparo", "Reconstruir %s" % cons.def.get("nome", "a construção"), "Algo foi destruído nas terras de %s. Conserte (precisa de material)." % nome_r,
+					[{"tipo": "reparar", "construcao": str(cons.def.get("id", "")), "qtd": qtd, "texto": "Consertar %d peças de %s" % [qtd, cons.def.get("nome", "")]}],
+					{"ouro": 15 * qtd, "reputacao": 10.0 + qtd}, cons.global_position)
+				break
 	# justiça: o procurado de maior recompensa
 	var pior := ""
 	var mais := 0

@@ -135,7 +135,10 @@ func _mover(pr: Dictionary, dt: float) -> void:
 	var n: NucleoMagia = pr["no"]
 	if is_instance_valid(n):
 		n.global_position = novo
-	# chão (olhando alguns pontos do caminho, para não atravessar morros)
+	# chão (olhando alguns pontos do caminho, para não atravessar morros). O
+	# caminho do quadro para no chão, mas quem está antes dele ainda é acertado
+	# primeiro (com o jogo lento, um quadro anda muitos metros).
+	var bateu_chao := false
 	if mov != "rasteiro":
 		var passos := clampi(int(antes.distance_to(novo) / 0.8), 1, 12)
 		for k in range(1, passos + 1):
@@ -143,11 +146,12 @@ func _mover(pr: Dictionary, dt: float) -> void:
 			var chao := inst.altura_chao(q)
 			if q.y <= chao + 0.05:
 				q.y = chao + 0.1
+				novo = q
 				pr["pos"] = q
 				if is_instance_valid(n):
 					n.global_position = q
-				_impacto(pr, q, null)
-				return
+				bateu_chao = true
+				break
 	# barreiras de outros
 	for b: Dictionary in InstanciaMagia.barreiras:
 		if b["inst"] == inst or float(b["vida"]) <= 0.0:
@@ -205,6 +209,9 @@ func _mover(pr: Dictionary, dt: float) -> void:
 				n.global_position = ponto
 			_impacto(pr, ponto, a, ok)
 			return
+	if bateu_chao and pr["vivo"]:
+		_impacto(pr, novo, null)
+		return
 	if float(pr["dist"]) >= float(p.get("alcance", 60.0)):
 		_impacto(pr, novo, null, false, true)
 

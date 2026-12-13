@@ -105,7 +105,7 @@ func processar(dt: float) -> void:
 		var dano := float(p.get("dano", 5.0))
 		var cura := float(p.get("cura", 0.0))
 		for al2: Node3D in inst.alvos_em_raio(centro, raio, quem, quem != "inimigos"):
-			if dano > 0.0 and al2 != inst.dono:
+			if (dano > 0.0 or str(p.get("estado", "")) != "") and al2 != inst.dono:
 				var dir := (al2.global_position - centro).normalized()
 				if inst.acertar(al2, dano, dir, 0.0, p, al2.global_position + Vector3(0, 0.9, 0), 0.0, true):
 					acertou = true

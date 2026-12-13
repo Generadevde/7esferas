@@ -448,5 +448,52 @@ func reparar(i: int) -> void:
 	mudou.emit()
 
 
+## O que custa consertar uma peça de cada material: [item, quantidade].
+const CUSTO_REPARO := {"madeira": ["tora", 1], "madeira_escura": ["tora", 1], "palha": ["palha", 2], "pedra": ["pedra_bruta", 1], "rocha": ["pedra_bruta", 2],
+	"tijolo": ["pedra_bruta", 1], "ferro": ["lingote_ferro", 1], "cristal": ["pedra_bruta", 2], "tecido": ["tecido", 1], "tecido_claro": ["tecido", 1]}
+
+
+## Peças quebradas ou caídas, as caídas primeiro (de baixo para cima, para apoiar).
+func danificadas() -> Array:
+	var r: Array = []
+	var lista: Array = def.get("pecas", [])
+	for k: String in (estado.get("destruidas", {}) as Dictionary):
+		r.append(int(k))
+	r.sort_custom(func(a: int, b: int) -> bool:
+		return float((lista[a] as Dictionary).get("p", [0, 0, 0])[1]) < float((lista[b] as Dictionary).get("p", [0, 0, 0])[1]) if a < lista.size() and b < lista.size() else a < b)
+	for k2: String in (estado.get("vida", {}) as Dictionary):
+		var i := int(k2)
+		if i < pecas.size() and pecas[i] and float(estado["vida"][k2]) < (pecas[i] as PecaConstrucao).vida_max - 0.5:
+			r.append(i)
+	return r
+
+
+func material_de(i: int) -> String:
+	var lista: Array = def.get("pecas", [])
+	if i < 0 or i >= lista.size():
+		return ""
+	var pd: Dictionary = lista[i]
+	return str(pd.get("mat", Registro.obter("modulos", str(pd.get("m", ""))).get("material", "madeira")))
+
+
+## Conserta a próxima peça pagando com o inventário de quem conserta. Devolve
+## o que aconteceu, para o aviso.
+func reparar_por(quem: Pessoa) -> String:
+	var ds := danificadas()
+	if ds.is_empty():
+		return "Não tem nada para consertar."
+	var i: int = ds[0]
+	var custo: Array = CUSTO_REPARO.get(material_de(i), [])
+	if not custo.is_empty() and quem and Inventario.quantos(quem.ficha, str(custo[0])) < int(custo[1]):
+		return "Precisa de %d %s para consertar." % [int(custo[1]), str(Registro.obter("itens", str(custo[0])).get("nome", custo[0])).to_lower()]
+	if not custo.is_empty() and quem:
+		Inventario.tirar(quem.ficha, str(custo[0]), int(custo[1]))
+	reparar(i)
+	if quem:
+		Evolucao.treinar(quem, "forca", 0.2)
+	Barramento.emitir("reparou", {"origem": str(quem.ficha.get("id", "")) if quem else "", "construcao": str(def.get("id", "")), "indice": i, "posicao": global_position})
+	return "Consertado (%d %s)." % [ds.size() - 1, "falta" if ds.size() - 1 == 1 else "faltam"] if ds.size() > 1 else "Tudo consertado."
+
+
 func estado_salvo() -> Dictionary:
 	return estado.duplicate(true)

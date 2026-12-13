@@ -97,6 +97,7 @@ func _novo_dia(_d: int) -> void:
 			simular_dia(reinos[id])
 	_bandidos_do_dia()
 	juntar_soltos()
+	consertos_do_dia()
 	conflitos_distantes()
 	cacadas_distantes()
 	_tensoes_e_guerras()
@@ -573,6 +574,40 @@ func _bandidos_do_dia() -> void:
 	if novos.size() >= 2:
 		var p: Array = (mundo.populacao.registros[novos[0]] as Dictionary).get("posicao", [0, 0, 0])
 		criar_acampamento(Vector3(float(p[0]) + rng.randf_range(-80, 80), 0, float(p[2]) + rng.randf_range(-80, 80)), novos)
+
+
+## Quem mora perto conserta o que quebrou: até 3 peças por construção por
+## dia, longe dos olhos do jogador (perto, é ele quem conserta ou vê consertar).
+func consertos_do_dia(forcar := false) -> int:
+	if mundo == null or mundo.populacao == null:
+		return 0
+	var n := 0
+	var jog := mundo.populacao.alvo
+	for nc: Node in mundo.construcoes.get_children():
+		var cons := nc as Construcao
+		if cons == null:
+			continue
+		var ds := cons.danificadas()
+		if ds.is_empty():
+			continue
+		if not forcar and jog and is_instance_valid(jog) and jog.global_position.distance_to(cons.global_position) < 40.0:
+			continue
+		var moradores := 0
+		for f: Dictionary in mundo.populacao.registros.values():
+			if str(f.get("estado", "")) == "morto" or bool(f.get("fora_da_lei", false)):
+				continue
+			var p: Array = f.get("posicao", [0, 0, 0])
+			if Vector2(float(p[0]) - cons.global_position.x, float(p[2]) - cons.global_position.z).length() < 80.0:
+				moradores += 1
+		if moradores == 0:
+			continue
+		for i: int in ds.slice(0, mini(3, moradores)):
+			cons.reparar(i)
+			n += 1
+		if cons.danificadas().is_empty():
+			Cronica.registrar("reparo", "Os moradores consertaram %s." % cons.def.get("nome", "uma construção"), [], mundo.nome_lugar(cons.global_position), "local")
+		Barramento.emitir("reparou", {"origem": "", "construcao": str(cons.def.get("id", "")), "longe": true, "posicao": cons.global_position})
+	return n
 
 
 ## Fora da lei que andam sozinhos e moram perto se juntam num bando (o mais

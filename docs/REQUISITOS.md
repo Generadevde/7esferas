@@ -126,7 +126,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E6-02 | ESPEC 06 | Prefabs com paletas; construção vira prefab | dados/prefabs, construcao.gd (de_prefab) | feito | teste: teste_casa_fica_de_pe |
 | E6-03 | ESPEC 06 | Muros, cercas e torres por linha, adaptados ao relevo, portão | ferramentas_construcao.gd (criar_linha) | feito | foto: construcoes (10) |
 | E6-04 | ESPEC 06 / I-07 | Móveis com funções, interiores, reservas | peca_construcao.gd, construcao.gd (pontos, reservar) | feito | teste: teste_reservas; foto: construcoes (11) |
-| E6-05 | ESPEC 06 | Construir jogando (receitas, custos, fases, reparo) | construcao.gd (reparar) | parcial (sem itens ainda) | — |
+| E6-05 | ESPEC 06 | Construir jogando (receitas, custos, fases, reparo) | construcao.gd (reparar_por) | parcial (reparo com material feito; construir jogando ainda não) | teste_vila_viva_de_ponta_a_ponta |
 | E6-06 | ESPEC 23 | Vida estrutural, resistência por tipo de dano, fogo | peca_construcao.gd | feito | teste: teste_dano_por_material_e_explosao; foto: construcoes (15) |
 | E6-07 | ESPEC 23 | Suporte: torre perde apoio e cai; destroços | construcao.gd (apoiadas), destroco.gd | feito | teste: teste_torre_desaba_sem_os_pilares; foto: construcoes (13, 14) |
 | E6-08 | ESPEC 23 / I-07 | Loot uma vez só, salvar e carregar | construcao.gd, mundo.gd (estado_construcoes) | feito | teste: teste_loot_uma_vez_e_salvar |
@@ -215,6 +215,9 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E9-24 | R Objetivos | Missões dos reinos | objetivos.gd (missoes_do_reino), missoes.gd (_def) | feito | teste_missoes_do_reino, foto 53 |
 | E9-25 | R Objetivos | Ameaça grande em capítulos (história do criador) | objetivos.gd, editor_eventos.gd (Ameaça grande) | feito (sem conteúdo) | teste_ameaca_em_capitulos |
 | E9-26 | R Objetivos | Legado depois da morte | objetivos.gd (legado), jogo.gd, tela_morte.gd | feito | teste_legado_depois_da_morte |
+| E10-01 | ESPEC catálogo, 22 | Os 200 poderes como presets e matriz de situação | dados/magias/catalogo.json, docs/CATALOGO.md | feito (112 aprovados, 77 parciais, 11 bloqueados) | teste_200_no_catalogo, teste_arena_dos_200 |
+| E10-02 | ESPEC 22 | Receitas de referência (Espadas, Teleporte, Buraco Negro, Ecos, vila viva) | testes/teste_receitas.gd | feito (Ecos parcial) | teste_receitas (5) |
+| E10-03 | ESPEC 06, I-06 | Conserto de construções (jogador, moradores, missão) | construcao.gd, interacao.gd, sociedade.gd, missoes.gd, objetivos.gd | feito | teste_vila_viva_de_ponta_a_ponta |
 | E9-20 | ESPEC 25 (C07, C09) | Espíritos ancestrais e Marca do Titã | poder_global.gd (_ancestrais, tita), luta.gd | parcial | teste_chamado_das_eras_e_marca_do_tita; a onda de choque do golpe com a marca ainda sem teste rodando |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)

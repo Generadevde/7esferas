@@ -1,0 +1,5963 @@
+{
+	"lista": [
+		{
+			"id": "muralha_de_luz",
+			"nome": "Muralha de Luz",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Cria uma parede luminosa que impede travessia inimiga e permite passagem aliada.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 5,
+					"duracao": 10,
+					"vida": 220,
+					"segue": false,
+					"visual": "plasma"
+				}
+			],
+			"catalogo": {
+				"numero": 6,
+				"situacao": "parcial",
+				"nota": "a parede bloqueia todos; passagem só de aliados ainda não existe"
+			},
+			"fonte": "Catálogo 006 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "flechas_autonomas",
+			"nome": "Flechas Autônomas",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Invoca flechas energéticas que aguardam marcação e perseguem os alvos selecionados.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 5,
+					"forma": "lanca",
+					"raio_orbita": 1.2,
+					"duracao": 12,
+					"alcance_busca": 24,
+					"dano": 10,
+					"velocidade": 34,
+					"intervalo": 0.6,
+					"visual": "plasma"
+				}
+			],
+			"catalogo": {
+				"numero": 7,
+				"situacao": "parcial",
+				"nota": "perseguem o inimigo mais perto; a marcação manual de alvos ainda não existe"
+			},
+			"fonte": "Catálogo 007 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "lamina_fotonica",
+			"nome": "Lâmina Fotônica",
+			"esfera": "energia",
+			"tipo": "marca",
+			"descricao": "Veste a arma com energia luminosa; cada golpe emite uma onda curta.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "pulso_arcano",
+					"chance": 100,
+					"recarga_interna": 1.2,
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.15,
+					"duracao": 30,
+					"dreno": 2,
+					"simbolo": "mao",
+					"visual": "plasma"
+				}
+			],
+			"catalogo": {
+				"numero": 11,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 011 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "prisma_divisor",
+			"nome": "Prisma Divisor",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Um raio atravessa um prisma invocado e se divide em três feixes direcionados.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 28,
+			"recarga": 9,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "mao",
+					"duracao": 0.7,
+					"tamanho": 0.6,
+					"forma": "cristal"
+				},
+				{
+					"tipo": "feixe",
+					"origem": "anterior",
+					"alcance": 30,
+					"duracao": 1.0,
+					"dano": 14,
+					"largura": 0.35,
+					"seguir_mira": false
+				},
+				{
+					"tipo": "feixe",
+					"origem": "anterior",
+					"alcance": 30,
+					"duracao": 1.0,
+					"dano": 14,
+					"quando": "junto",
+					"largura": 0.35,
+					"seguir_mira": false
+				},
+				{
+					"tipo": "feixe",
+					"origem": "anterior",
+					"alcance": 30,
+					"duracao": 1.0,
+					"dano": 14,
+					"quando": "junto",
+					"largura": 0.35,
+					"seguir_mira": false
+				}
+			],
+			"catalogo": {
+				"numero": 14,
+				"situacao": "parcial",
+				"nota": "os três feixes saem do prisma na direção da mira; abrir em leque precisa de um ângulo por feixe"
+			},
+			"fonte": "Catálogo 014 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "farol_vivo",
+			"nome": "Farol Vivo",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Invoca luz flutuante que acompanha o usuário e revela entidades ocultas compatíveis.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 12,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "esfera",
+					"raio_orbita": 1.0,
+					"duracao": 60,
+					"alcance_busca": 10,
+					"dano": 0,
+					"velocidade": 10,
+					"intervalo": 2.0,
+					"visual": "plasma",
+					"brilho": 2.4
+				}
+			],
+			"catalogo": {
+				"numero": 16,
+				"situacao": "parcial",
+				"nota": "a luz acompanha; revelar ocultos depende de um sistema de furtividade que ainda não existe"
+			},
+			"fonte": "Catálogo 016 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "corte_de_sombra",
+			"nome": "Corte de Sombra",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Dispara arco escuro que deixa marca energética; segundo acerto detona a marca.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 5,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 40,
+					"alcance": 60,
+					"dano": 16,
+					"visual": "sombra",
+					"tamanho": 0.6,
+					"estado": "fraqueza"
+				},
+				{
+					"tipo": "explodir",
+					"raio": 2.5,
+					"dano": 30,
+					"quando": "ao_acertar",
+					"condicao": "alvo_com_estado",
+					"condicao_estado": "fraqueza",
+					"visual": "sombra"
+				}
+			],
+			"catalogo": {
+				"numero": 17,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 017 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "trovao_ascendente",
+			"nome": "Trovão Ascendente",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Cria pilares elétricos do chão até o céu em posições inimigas marcadas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "esperar",
+					"segundos": 0.6,
+					"runas": true,
+					"raio_runas": 1.2,
+					"origem": "mira"
+				},
+				{
+					"tipo": "feixe",
+					"origem": "chao",
+					"alcance": 30,
+					"duracao": 0.5,
+					"dano": 36,
+					"largura": 1.2,
+					"visual": "eletricidade",
+					"seguir_mira": false,
+					"estado": "atordoar"
+				},
+				{
+					"tipo": "corrente",
+					"saltos": 3,
+					"alcance_salto": 10,
+					"dano": 18,
+					"queda": 25,
+					"visual": "eletricidade"
+				}
+			],
+			"catalogo": {
+				"numero": 18,
+				"situacao": "parcial",
+				"nota": "o pilar sai do chão na mira e salta para os vizinhos; vários pilares de uma vez pedem marcação de alvos"
+			},
+			"fonte": "Catálogo 018 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "manto_de_fotons",
+			"nome": "Manto de Fótons",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Distorce a luz ao redor do usuário e reduz sua visibilidade por tempo limitado.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"estado": "pressa",
+					"duracao": 8,
+					"atributo": "defesa",
+					"op": "multiplicar",
+					"valor": 1.4,
+					"visual": "plasma"
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.25,
+					"escurecer": 0.1,
+					"duracao": 8
+				}
+			],
+			"catalogo": {
+				"numero": 19,
+				"situacao": "parcial",
+				"nota": "ainda não há visibilidade reduzida para a IA"
+			},
+			"fonte": "Catálogo 019 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "rede_voltaica",
+			"nome": "Rede Voltaica",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Liga quatro nós energéticos; inimigos que cruzam as linhas recebem descarga.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 6,
+					"duracao": 8,
+					"dano": 6,
+					"intervalo": 0.4,
+					"estado": "lentidao",
+					"visual": "eletricidade",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 20,
+				"situacao": "parcial",
+				"nota": "área com descarga; as quatro linhas entre nós ainda são um campo único"
+			},
+			"fonte": "Catálogo 020 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "selo_luminoso",
+			"nome": "Selo Luminoso",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Marca aliado com escudo que explode em luz quando sua proteção se esgota.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "si",
+					"forma": "cupula",
+					"raio": 1.6,
+					"duracao": 15,
+					"vida": 90,
+					"segue": true,
+					"visual": "plasma"
+				},
+				{
+					"tipo": "explodir",
+					"raio": 5,
+					"dano": 28,
+					"quando": "depois",
+					"origem": "si",
+					"empurrao": 10,
+					"visual": "plasma"
+				}
+			],
+			"catalogo": {
+				"numero": 21,
+				"situacao": "parcial",
+				"nota": "protege quem lança; marcar um aliado pede alvo aliado na barreira"
+			},
+			"fonte": "Catálogo 021 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "orbe_de_vigilia",
+			"nome": "Orbe de Vigília",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Cria esfera estacionária que detecta inimigos e dispara pulsos automaticamente.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 18,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "mira",
+					"quantidade": 1,
+					"forma": "esfera",
+					"raio_orbita": 0.3,
+					"duracao": 20,
+					"alcance_busca": 16,
+					"dano": 9,
+					"velocidade": 30,
+					"intervalo": 1.2,
+					"visual": "plasma"
+				}
+			],
+			"catalogo": {
+				"numero": 22,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 022 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "chicote_de_plasma",
+			"nome": "Chicote de Plasma",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Estende um feixe curvo que acompanha o movimento da mão e puxa o alvo atingido.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 14,
+			"recarga": 4,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "feixe",
+					"origem": "mao",
+					"alcance": 10,
+					"duracao": 0.6,
+					"dano": 14,
+					"largura": 0.3,
+					"empurrao": -14,
+					"visual": "plasma",
+					"seguir_mira": true
+				}
+			],
+			"catalogo": {
+				"numero": 23,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 023 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "mare_de_escuridao",
+			"nome": "Maré de Escuridão",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Propaga onda escura rasteira que enfraquece a emissão luminosa da região.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 16,
+					"dano": 6,
+					"velocidade": 14,
+					"empurrao": 3,
+					"altura": 0.5,
+					"estado": "fraqueza",
+					"visual": "sombra"
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.35,
+					"escurecer": 0.35,
+					"duracao": 12
+				}
+			],
+			"catalogo": {
+				"numero": 26,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 026 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "fusao_de_nucleos",
+			"nome": "Fusão de Núcleos",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Funde duas esferas próprias em um projétil maior, consumindo ambas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 32,
+			"recarga": 9,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "mao",
+					"duracao": 0.4,
+					"tamanho": 0.35
+				},
+				{
+					"tipo": "condensar",
+					"origem": "mao",
+					"duracao": 0.4,
+					"tamanho": 0.35,
+					"quando": "junto"
+				},
+				{
+					"tipo": "condensar",
+					"origem": "anterior",
+					"duracao": 0.5,
+					"tamanho": 0.9
+				},
+				{
+					"tipo": "lancar",
+					"velocidade": 26,
+					"alcance": 60,
+					"dano": 26,
+					"tamanho": 0.9
+				},
+				{
+					"tipo": "explodir",
+					"raio": 5.5,
+					"dano": 40,
+					"empurrao": 12,
+					"cratera": 1.0
+				}
+			],
+			"catalogo": {
+				"numero": 27,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 027 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "constelacao_guardia",
+			"nome": "Constelação Guardiã",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Posiciona estrelas orbitais que interceptam ataques até gastar suas cargas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 22,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 7,
+					"forma": "cristal",
+					"raio_orbita": 1.8,
+					"duracao": 18,
+					"alcance_busca": 6,
+					"dano": 6,
+					"velocidade": 26,
+					"intervalo": 0.9,
+					"visual": "cosmica"
+				},
+				{
+					"tipo": "barreira",
+					"origem": "si",
+					"quando": "junto",
+					"forma": "cupula",
+					"raio": 1.9,
+					"duracao": 18,
+					"vida": 70,
+					"segue": true,
+					"absorve": 30,
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 29,
+				"situacao": "parcial",
+				"nota": "interceptar ataques usa a barreira; as estrelas atacam quem chega perto"
+			},
+			"fonte": "Catálogo 029 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "coroa_do_alvorecer",
+			"nome": "Coroa do Alvorecer",
+			"esfera": "energia",
+			"tipo": "funcao",
+			"descricao": "Cria espetáculo de luz e anéis solares em fases, sem dano ou efeito de combate.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 10,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "ceu",
+					"duracao": 1.5,
+					"tamanho": 2.4,
+					"forma": "anel",
+					"circulo": true,
+					"brilho": 2.4
+				},
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 14,
+					"dano": 0,
+					"velocidade": 10,
+					"empurrao": 0,
+					"altura": 2.0,
+					"visual": "plasma",
+					"brilho": 2.0
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.5,
+					"escurecer": 0.0,
+					"duracao": 6
+				}
+			],
+			"catalogo": {
+				"numero": 30,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 030 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "lancas_de_gelo",
+			"nome": "Lanças de Gelo",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Ergue estacas sob alvos marcados após aviso visual no chão.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 6,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "esperar",
+					"origem": "mira",
+					"segundos": 0.7,
+					"runas": true,
+					"raio_runas": 1.4
+				},
+				{
+					"tipo": "explodir",
+					"raio": 2.2,
+					"dano": 30,
+					"origem": "chao",
+					"empurrao": 4,
+					"levantar": true,
+					"visual": "gelo",
+					"estado": "gelo"
+				}
+			],
+			"catalogo": {
+				"numero": 33,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 033 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "muralha_de_pedra",
+			"nome": "Muralha de Pedra",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Levanta segmentos sólidos que bloqueiam passagem e alteram navegação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 6,
+					"duracao": 20,
+					"vida": 400,
+					"segue": false,
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 34,
+				"situacao": "parcial",
+				"nota": "bloqueia a passagem; a navegação dos NPCs ainda não desvia dela"
+			},
+			"fonte": "Catálogo 034 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "prisao_glacial",
+			"nome": "Prisão Glacial",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Forma cápsula de gelo ao redor do alvo; rompe por dano ou duração.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 36,
+					"alcance": 60,
+					"dano": 6,
+					"visual": "gelo",
+					"estado": "gelo"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 1.4,
+					"duracao": 4,
+					"dano": 0,
+					"quando": "ao_acertar",
+					"intervalo": 0.5,
+					"estado": "gelo",
+					"visual": "gelo"
+				}
+			],
+			"catalogo": {
+				"numero": 35,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 035 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "rio_ascendente",
+			"nome": "Rio Ascendente",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Conduz água por uma curva ascendente e empurra criaturas em contato.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 12,
+					"dano": 6,
+					"velocidade": 16,
+					"empurrao": 22,
+					"altura": 2.5,
+					"visual": "agua"
+				}
+			],
+			"catalogo": {
+				"numero": 36,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 036 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "armadura_de_granito",
+			"nome": "Armadura de Granito",
+			"esfera": "materia",
+			"tipo": "marca",
+			"descricao": "Reveste o corpo com placas pétreas, aumenta defesa e reduz velocidade.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "passiva",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 2.2,
+					"atributo2": "velocidade",
+					"op2": "multiplicar",
+					"valor2": 0.75,
+					"duracao": 40,
+					"dreno": 3,
+					"simbolo": "peito",
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 37,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 037 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "punhos_de_magma",
+			"nome": "Punhos de Magma",
+			"esfera": "materia",
+			"tipo": "marca",
+			"descricao": "Cada golpe deixa uma poça de lava temporária com dano periódico.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "coluna_de_chamas",
+					"chance": 100,
+					"recarga_interna": 1.5,
+					"duracao": 30,
+					"dreno": 3,
+					"simbolo": "mao",
+					"visual": "lava"
+				}
+			],
+			"catalogo": {
+				"numero": 38,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 038 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "tempestade_de_areia",
+			"nome": "Tempestade de Areia",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Cria volume de areia que reduz visibilidade e causa desgaste periódico.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 18,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 8,
+					"duracao": 10,
+					"dano": 3,
+					"intervalo": 1.0,
+					"estado": "lentidao",
+					"visual": "natureza",
+					"cor": "C9A46A",
+					"cupula": false
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.3,
+					"escurecer": 0.2,
+					"nuvens": 0.5,
+					"duracao": 10
+				}
+			],
+			"catalogo": {
+				"numero": 39,
+				"situacao": "parcial",
+				"nota": "desgaste e lentidão; visibilidade da IA ainda não muda"
+			},
+			"fonte": "Catálogo 039 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ponte_de_cristal",
+			"nome": "Ponte de Cristal",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Gera módulos de cristal entre duas superfícies válidas, com duração e colisão.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 4,
+					"duracao": 25,
+					"vida": 300,
+					"segue": false,
+					"visual": "cristal"
+				}
+			],
+			"catalogo": {
+				"numero": 40,
+				"situacao": "bloqueado",
+				"nota": "precisa de peça que crie chão andável entre duas superfícies; por ora é um painel de cristal"
+			},
+			"fonte": "Catálogo 040 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "serpente_de_agua",
+			"nome": "Serpente de Água",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Projétil serpenteante segue o terreno e se divide em dois ao atingir obstáculo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 5,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 22,
+					"alcance": 60,
+					"dano": 14,
+					"visual": "agua",
+					"movimento": "rasteiro",
+					"quantidade": 1
+				},
+				{
+					"tipo": "lancar",
+					"velocidade": 20,
+					"alcance": 20,
+					"dano": 8,
+					"quando": "ao_acertar",
+					"origem": "anterior",
+					"visual": "agua",
+					"movimento": "espiral",
+					"quantidade": 2,
+					"dispersao": 40
+				}
+			],
+			"catalogo": {
+				"numero": 41,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 041 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "mare_congelante",
+			"nome": "Maré Congelante",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Onda de água avança e aplica estado de congelamento em superfícies compatíveis.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 14,
+					"dano": 8,
+					"velocidade": 12,
+					"empurrao": 8,
+					"altura": 0.8,
+					"estado": "gelo",
+					"visual": "gelo"
+				}
+			],
+			"catalogo": {
+				"numero": 42,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 042 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "espadas_de_gelo",
+			"nome": "Espadas de Gelo",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Cria lâminas físicas orbitais; cada disparo fragmenta no impacto.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 4,
+					"forma": "espada",
+					"raio_orbita": 1.4,
+					"duracao": 12,
+					"alcance_busca": 16,
+					"dano": 12,
+					"velocidade": 30,
+					"intervalo": 0.9,
+					"visual": "gelo"
+				}
+			],
+			"catalogo": {
+				"numero": 43,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 043 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "coluna_de_chamas",
+			"nome": "Coluna de Chamas",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Ergue fogo vertical em posição marcada, com atraso e duração controlados.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "esperar",
+					"origem": "mira",
+					"segundos": 0.8,
+					"runas": true,
+					"raio_runas": 1.5
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 1.8,
+					"duracao": 3,
+					"dano": 8,
+					"intervalo": 0.3,
+					"estado": "queimadura",
+					"visual": "fogo",
+					"cupula": false
+				},
+				{
+					"tipo": "feixe",
+					"origem": "chao",
+					"alcance": 12,
+					"duracao": 3,
+					"dano": 10,
+					"quando": "junto",
+					"largura": 1.4,
+					"visual": "fogo",
+					"seguir_mira": false
+				}
+			],
+			"catalogo": {
+				"numero": 44,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 044 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "caverna_instantanea",
+			"nome": "Caverna Instantânea",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Esculpe um volume no terreno editável e valida entrada, suporte e saída.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "explodir",
+					"raio": 3.5,
+					"dano": 0,
+					"origem": "mira",
+					"empurrao": 2,
+					"cratera": 6,
+					"tremor": 0.6,
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 46,
+				"situacao": "parcial",
+				"nota": "cava o terreno; validar entrada e suporte ainda não acontece"
+			},
+			"fonte": "Catálogo 046 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "maos_de_argila",
+			"nome": "Mãos de Argila",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Modela mãos de terra que prendem temporariamente os pés do alvo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 2.2,
+					"duracao": 3,
+					"dano": 2,
+					"intervalo": 0.5,
+					"puxar": 4,
+					"estado": "lentidao",
+					"visual": "natureza",
+					"cor": "8A6A4A",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 47,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 047 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "arco_de_metal",
+			"nome": "Arco de Metal",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Invoca arco e flechas metálicas temporárias que desaparecem após uso.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 14,
+			"recarga": 4,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 60,
+					"alcance": 60,
+					"dano": 12,
+					"visual": "metal",
+					"quantidade": 3,
+					"dispersao": 8,
+					"tamanho": 0.2,
+					"perfura": false
+				}
+			],
+			"catalogo": {
+				"numero": 48,
+				"situacao": "parcial",
+				"nota": "as flechas saem da mão; o arco visível ainda não é invocado"
+			},
+			"fonte": "Catálogo 048 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "prisao_de_vidro",
+			"nome": "Prisão de Vidro",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Forma painéis transparentes quebráveis ao redor de uma área.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "cupula",
+					"raio": 3.5,
+					"duracao": 8,
+					"vida": 120,
+					"segue": false,
+					"visual": "cristal"
+				}
+			],
+			"catalogo": {
+				"numero": 49,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 049 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "avalanche",
+			"nome": "Avalanche",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Solta massas de neve e rochas por encosta definida, com colisão e dissipação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 24,
+					"alcance": 60,
+					"dano": 18,
+					"origem": "ceu",
+					"visual": "gelo",
+					"movimento": "arco",
+					"quantidade": 6,
+					"dispersao": 30,
+					"tamanho": 0.8
+				},
+				{
+					"tipo": "explodir",
+					"raio": 3,
+					"dano": 18,
+					"empurrao": 14,
+					"visual": "gelo"
+				}
+			],
+			"catalogo": {
+				"numero": 50,
+				"situacao": "parcial",
+				"nota": "cai na área mirada; seguir a encosta ainda não acontece"
+			},
+			"fonte": "Catálogo 050 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "lotus_de_fogo",
+			"nome": "Lótus de Fogo",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Cria círculo de chamas cujas pétalas se abrem em ondas sucessivas.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "si",
+					"duracao": 0.6,
+					"tamanho": 1.8,
+					"forma": "anel",
+					"circulo": true,
+					"visual": "fogo"
+				},
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 7,
+					"dano": 12,
+					"velocidade": 12,
+					"empurrao": 6,
+					"visual": "fogo",
+					"estado": "queimadura"
+				},
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 10,
+					"dano": 10,
+					"velocidade": 12,
+					"empurrao": 6,
+					"visual": "fogo"
+				},
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 13,
+					"dano": 8,
+					"velocidade": 12,
+					"empurrao": 6,
+					"visual": "fogo"
+				}
+			],
+			"catalogo": {
+				"numero": 51,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 051 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "escada_de_pedra",
+			"nome": "Escada de Pedra",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Gera degraus até ponto elevado validado, com links de navegação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 2,
+					"duracao": 30,
+					"vida": 300,
+					"segue": false,
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 52,
+				"situacao": "bloqueado",
+				"nota": "precisa de peça que crie degraus andáveis com caminho para a IA"
+			},
+			"fonte": "Catálogo 052 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "nevoa_de_vapor",
+			"nome": "Névoa de Vapor",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Converte água de uma zona suportada em nuvem que oculta visão e depois condensa.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.3,
+					"escurecer": 0.05,
+					"nuvens": 0.8,
+					"duracao": 15
+				},
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 7,
+					"duracao": 10,
+					"dano": 0,
+					"intervalo": 1,
+					"estado": "confuso",
+					"visual": "agua",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 53,
+				"situacao": "parcial",
+				"nota": "esconde e confunde; converter água de verdade ainda não acontece"
+			},
+			"fonte": "Catálogo 053 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "martelo_vulcanico",
+			"nome": "Martelo Vulcânico",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Materializa martelo de rocha quente; impacto gera fissura visual e onda física.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 9,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "mao",
+					"duracao": 0.8,
+					"tamanho": 0.9,
+					"forma": "cubo",
+					"visual": "lava"
+				},
+				{
+					"tipo": "avancar",
+					"modo": "investida",
+					"distancia": 5,
+					"dano": 20,
+					"empurrao": 6
+				},
+				{
+					"tipo": "explodir",
+					"raio": 5,
+					"dano": 36,
+					"origem": "si",
+					"empurrao": 14,
+					"cratera": 1.5,
+					"tremor": 1.2,
+					"visual": "lava"
+				}
+			],
+			"catalogo": {
+				"numero": 54,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 054 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "cupula_de_agua",
+			"nome": "Cúpula de Água",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Aprisiona fluido em volume esférico; aplica resistência de movimento e nado.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 3,
+					"duracao": 6,
+					"dano": 1,
+					"intervalo": 0.5,
+					"puxar": 3,
+					"estado": "lentidao",
+					"visual": "agua",
+					"cupula": true
+				}
+			],
+			"catalogo": {
+				"numero": 55,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 055 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "correntes_de_ferro",
+			"nome": "Correntes de Ferro",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Invoca correntes físicas simplificadas que limitam distância entre entidades.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 40,
+					"alcance": 60,
+					"dano": 8,
+					"visual": "metal",
+					"estado": "lentidao"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 3,
+					"duracao": 5,
+					"dano": 0,
+					"quando": "ao_acertar",
+					"intervalo": 0.4,
+					"puxar": 10,
+					"visual": "metal",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 56,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 056 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "fragmentacao_mineral",
+			"nome": "Fragmentação Mineral",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Desfaz rocha elegível em fragmentos físicos e loot conforme regra.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 6,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "explodir",
+					"raio": 2.5,
+					"dano": 60,
+					"origem": "mira",
+					"empurrao": 4,
+					"cratera": 0.5,
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 57,
+				"situacao": "parcial",
+				"nota": "quebra o que é destrutível; loot da pedra vem das regras de quebrar pedra"
+			},
+			"fonte": "Catálogo 057 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "caminho_de_geada",
+			"nome": "Caminho de Geada",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Congela trilha atrás do usuário, modificando atrito até derreter.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 2.5,
+					"duracao": 8,
+					"dano": 2,
+					"intervalo": 0.4,
+					"estado": "lentidao",
+					"visual": "gelo",
+					"cupula": false
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"estado": "pressa",
+					"duracao": 8
+				}
+			],
+			"catalogo": {
+				"numero": 58,
+				"situacao": "parcial",
+				"nota": "o campo fica onde foi lançado; a trilha que segue o corpo precisa de origem móvel"
+			},
+			"fonte": "Catálogo 058 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "jardim_de_cristais",
+			"nome": "Jardim de Cristais",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Faz crescer cristais por fases, criando cobertura e reflexos coloridos.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 28,
+			"recarga": 22,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "mira",
+					"quantidade": 6,
+					"forma": "cristal",
+					"raio_orbita": 3.0,
+					"duracao": 20,
+					"alcance_busca": 5,
+					"dano": 6,
+					"velocidade": 10,
+					"intervalo": 1.5,
+					"visual": "cristal"
+				},
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"quando": "junto",
+					"forma": "cupula",
+					"raio": 3.2,
+					"duracao": 20,
+					"vida": 160,
+					"segue": false,
+					"visual": "cristal"
+				}
+			],
+			"catalogo": {
+				"numero": 59,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 059 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "fortaleza_emergente",
+			"nome": "Fortaleza Emergente",
+			"esfera": "materia",
+			"tipo": "funcao",
+			"descricao": "Monta prefab de muralhas, torre e portão no terreno validado; registra propriedade e duração.",
+			"raridade": "lendaria",
+			"escala": "edificio",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 70,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 8,
+					"duracao": 60,
+					"vida": 900,
+					"segue": false,
+					"visual": "metal",
+					"cor": "8A7A66"
+				},
+				{
+					"tipo": "barreira",
+					"origem": "si",
+					"quando": "junto",
+					"forma": "cupula",
+					"raio": 6,
+					"duracao": 60,
+					"vida": 600,
+					"segue": false,
+					"visual": "metal",
+					"cor": "8A7A66"
+				}
+			],
+			"catalogo": {
+				"numero": 60,
+				"situacao": "bloqueado",
+				"nota": "montar um prefab de verdade precisa de peça que construa (existe no editor e no gerador de vila, não numa magia)"
+			},
+			"fonte": "Catálogo 060 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "drenagem_vital",
+			"nome": "Drenagem Vital",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Canaliza transferência de vida do inimigo ao usuário com limite por segundo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "feixe",
+					"origem": "mao",
+					"alcance": 14,
+					"duracao": 2.5,
+					"dano": 8,
+					"largura": 0.25,
+					"empurrao": 0,
+					"visual": "natureza",
+					"seguir_mira": true
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "si",
+					"cura": 20,
+					"duracao": 1
+				}
+			],
+			"catalogo": {
+				"numero": 63,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 063 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "mutacao_predatoria",
+			"nome": "Mutação Predatória",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Troca modelo e componentes de combate por forma bestial temporária.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.6,
+					"atributo2": "velocidade",
+					"op2": "multiplicar",
+					"valor2": 1.3,
+					"atributo3": "defesa",
+					"op3": "multiplicar",
+					"valor3": 0.8,
+					"escala_corpo": 1.25,
+					"duracao": 25,
+					"dreno": 5,
+					"simbolo": "aura",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 66,
+				"situacao": "parcial",
+				"nota": "o corpo cresce e muda os atributos; trocar o modelo por um bicho depende do corpo de bicho para pessoas"
+			},
+			"fonte": "Catálogo 066 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pele_de_espinhos",
+			"nome": "Pele de Espinhos",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Estado reativo devolve parte do dano corpo a corpo recebido.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_receber_dano",
+					"magia_gatilho": "pulso_arcano",
+					"chance": 60,
+					"recarga_interna": 1.0,
+					"duracao": 30,
+					"dreno": 2,
+					"simbolo": "peito",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 67,
+				"situacao": "parcial",
+				"nota": "responde com um pulso; devolver a fração exata do dano precisa de efeito de reflexo"
+			},
+			"fonte": "Catálogo 067 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "semente_curativa",
+			"nome": "Semente Curativa",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Planta organismo temporário que libera cura quando aliado entra em alcance.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "si",
+					"duracao": 0.5,
+					"tamanho": 0.3,
+					"forma": "cristal",
+					"visual": "natureza"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 3,
+					"duracao": 15,
+					"dano": 0,
+					"intervalo": 1.0,
+					"cura": 6,
+					"alvos": "aliados",
+					"visual": "natureza",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 68,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 068 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "asas_organicas",
+			"nome": "Asas Orgânicas",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Concede forma alada e locomoção de voo enquanto consome recurso.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "passiva",
+					"atributo1": "velocidade",
+					"op1": "multiplicar",
+					"valor1": 1.4,
+					"atributo2": "agilidade",
+					"op2": "multiplicar",
+					"valor2": 1.3,
+					"duracao": 30,
+					"dreno": 6,
+					"simbolo": "aura",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 69,
+				"situacao": "parcial",
+				"nota": "voo para pessoas ainda não existe (os bichos voam); por ora dá velocidade e agilidade"
+			},
+			"fonte": "Catálogo 069 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "regeneracao_de_membros",
+			"nome": "Regeneração de Membros",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Restaura componente corporal danificado quando sistema de membros estiver disponível.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"cura": 60,
+					"estado": "regenerar",
+					"duracao": 10
+				}
+			],
+			"catalogo": {
+				"numero": 70,
+				"situacao": "bloqueado",
+				"nota": "o corpo ainda não tem membros separados para restaurar; cura e regeneração no lugar"
+			},
+			"fonte": "Catálogo 070 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "aura_de_fertilidade",
+			"nome": "Aura de Fertilidade",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Acelera crescimento de plantas elegíveis na região sem duplicar colheitas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 10,
+					"duracao": 30,
+					"dano": 0,
+					"intervalo": 2,
+					"cura": 1,
+					"alvos": "aliados",
+					"visual": "natureza",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 71,
+				"situacao": "parcial",
+				"nota": "acelerar plantas é operação do poder global (crescimento); aqui é a aura"
+			},
+			"fonte": "Catálogo 071 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "esporos_sonolentos",
+			"nome": "Esporos Sonolentos",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Nuvem de esporos acumula sonolência e interrompe ação ao alcançar limiar.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 18,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "natureza",
+					"movimento": "arco"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 4,
+					"duracao": 6,
+					"dano": 0,
+					"intervalo": 1.0,
+					"estado": "sono",
+					"visual": "natureza",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 72,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 072 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_da_decadencia",
+			"nome": "Marca da Decadência",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Reduz cura recebida e aplica dano vital periódico até ser removida.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 34,
+					"alcance": 60,
+					"dano": 4,
+					"visual": "sombra",
+					"cor": "5A6A3A",
+					"estado": "veneno"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "alvo_mira",
+					"atributo": "regen_vida",
+					"op": "multiplicar",
+					"valor": 0.0,
+					"duracao": 12,
+					"estado": "fraqueza"
+				}
+			],
+			"catalogo": {
+				"numero": 73,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 073 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pacto_de_sangue",
+			"nome": "Pacto de Sangue",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Gasta vida para restaurar mana de um aliado com limite mínimo de vida.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 0,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "aliados_perto",
+					"raio": 8,
+					"energia": 40,
+					"duracao": 1
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"atributo": "vida_max",
+					"op": "multiplicar",
+					"valor": 0.85,
+					"duracao": 20
+				}
+			],
+			"catalogo": {
+				"numero": 74,
+				"situacao": "parcial",
+				"nota": "o preço é vida máxima por um tempo (o custo em vida direto ainda não é parâmetro)"
+			},
+			"fonte": "Catálogo 074 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "vinculo_vital",
+			"nome": "Vínculo Vital",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Distribui parte do dano entre aliados vinculados, sem recursão.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "aliados_perto",
+					"raio_aliados": 8,
+					"comportamento": "passiva",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 1.3,
+					"atributo2": "regen_vida",
+					"op2": "multiplicar",
+					"valor2": 1.5,
+					"duracao": 20,
+					"dreno": 4,
+					"simbolo": "aura",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 75,
+				"situacao": "parcial",
+				"nota": "dividir o dano entre os vinculados ainda não existe; dá defesa e regeneração ao grupo"
+			},
+			"fonte": "Catálogo 075 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ressurreicao",
+			"nome": "Ressurreição",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Revive entidade elegível com vida parcial, respeitando regras de morte e loot.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 80,
+			"recarga": 300,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "aliados_perto",
+					"raio": 4,
+					"cura": 500,
+					"estado": "regenerar",
+					"duracao": 10,
+					"limpar": true
+				}
+			],
+			"catalogo": {
+				"numero": 76,
+				"situacao": "parcial",
+				"nota": "levanta quem está caído e cura; morto de verdade não volta (regra de morte do jogo)"
+			},
+			"fonte": "Catálogo 076 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "enxame_simbiotico",
+			"nome": "Enxame Simbiótico",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Invoca organismos vinculados que interceptam dano e se dissipam ao gastar cargas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 4,
+					"forma": "espirito",
+					"forca_relativa": 0.2,
+					"duracao": 25,
+					"distancia": 1.5,
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 77,
+				"situacao": "parcial",
+				"nota": "os organismos lutam; interceptar o dano pede peça de guarda-costas"
+			},
+			"fonte": "Catálogo 077 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "forma_microscopica",
+			"nome": "Forma Microscópica",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Reduz tamanho e colisão do corpo, altera atributos e restaura ao terminar.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"escala_corpo": 0.45,
+					"atributo1": "agilidade",
+					"op1": "multiplicar",
+					"valor1": 1.5,
+					"atributo2": "forca",
+					"op2": "multiplicar",
+					"valor2": 0.5,
+					"duracao": 20,
+					"dreno": 3,
+					"simbolo": "nenhum",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 79,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 079 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "adaptacao_elemental",
+			"nome": "Adaptação Elemental",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Detecta tipo de dano recebido e acumula resistência temporária correspondente.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"atributo1": "defesa",
+					"op1": "somar",
+					"valor1": 2.0,
+					"cargas_max": 8,
+					"perde_carga": 6,
+					"duracao": 60,
+					"dreno": 2,
+					"simbolo": "peito",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 80,
+				"situacao": "parcial",
+				"nota": "acumula defesa a cada golpe; separar por tipo de dano ainda não acontece"
+			},
+			"fonte": "Catálogo 080 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pulso_de_purificacao",
+			"nome": "Pulso de Purificação",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Remove estados negativos filtrados dos aliados em uma onda circular.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 10,
+					"dano": 0,
+					"velocidade": 20,
+					"empurrao": 0,
+					"visual": "natureza"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "aliados_perto",
+					"raio": 10,
+					"limpar": true,
+					"cura": 10,
+					"duracao": 1
+				}
+			],
+			"catalogo": {
+				"numero": 81,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 081 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "coracao_reserva",
+			"nome": "Coração Reserva",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Ao sofrer golpe fatal elegível, consome carga para impedir morte e recuperar vida.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 40,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"especial": "renascer",
+					"gatilho": "ao_morrer",
+					"chance": 100,
+					"cargas_max": 1,
+					"duracao": 0,
+					"dreno": 4,
+					"simbolo": "peito",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 82,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 082 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "febre_mutagenica",
+			"nome": "Febre Mutagênica",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Aplica estado que alterna modificadores de atributo conforme fases da mutação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 30,
+					"alcance": 60,
+					"dano": 4,
+					"visual": "natureza",
+					"cor": "9AB04A",
+					"estado": "fraqueza"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "alvo_mira",
+					"atributo": "agilidade",
+					"op": "multiplicar",
+					"valor": 0.7,
+					"duracao": 8
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "depois",
+					"alvo": "alvo_mira",
+					"atributo": "forca",
+					"op": "multiplicar",
+					"valor": 0.7,
+					"duracao": 8
+				}
+			],
+			"catalogo": {
+				"numero": 83,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 083 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "sacrificio_verde",
+			"nome": "Sacrifício Verde",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Consome uma planta marcada para converter recurso natural em cura local.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 14,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 6,
+					"duracao": 4,
+					"dano": 0,
+					"intervalo": 0.5,
+					"cura": 10,
+					"alvos": "aliados",
+					"visual": "natureza",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 84,
+				"situacao": "parcial",
+				"nota": "consumir uma planta marcada do mundo ainda não acontece; cura em volta"
+			},
+			"fonte": "Catálogo 084 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "parasita_arcano",
+			"nome": "Parasita Arcano",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Marca alvo; quando ele gasta mana, uma fração é drenada ao usuário.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 34,
+					"alcance": 60,
+					"dano": 2,
+					"visual": "sombra",
+					"cor": "6A4A9A"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "alvo_mira",
+					"atributo": "regen_energia",
+					"op": "multiplicar",
+					"valor": 0.3,
+					"duracao": 15
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"atributo": "regen_energia",
+					"op": "multiplicar",
+					"valor": 1.6,
+					"duracao": 15
+				}
+			],
+			"catalogo": {
+				"numero": 85,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 085 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "morte_silenciosa",
+			"nome": "Morte Silenciosa",
+			"esfera": "vida",
+			"tipo": "funcao",
+			"descricao": "Aplica marca vital que finaliza alvo abaixo de limiar permitido, salvo imunidade.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 36,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 50,
+					"alcance": 60,
+					"dano": 20,
+					"visual": "sombra",
+					"condicao": "alvo_perto",
+					"condicao_valor": 20
+				},
+				{
+					"tipo": "explodir",
+					"raio": 1.2,
+					"dano": 120,
+					"quando": "ao_acertar",
+					"empurrao": 0,
+					"levantar": false,
+					"visual": "sombra"
+				}
+			],
+			"catalogo": {
+				"numero": 86,
+				"situacao": "parcial",
+				"nota": "o golpe final forte; o limiar de vida do alvo ainda não é condição de peça"
+			},
+			"fonte": "Catálogo 086 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "renascimento_floral",
+			"nome": "Renascimento Floral",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Após morte elegível, gera flor que revive usuário uma vez após atraso.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 50,
+			"recarga": 300,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"especial": "renascer",
+					"gatilho": "ao_morrer",
+					"chance": 100,
+					"cargas_max": 1,
+					"duracao": 0,
+					"dreno": 3,
+					"simbolo": "aura",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 87,
+				"situacao": "parcial",
+				"nota": "renasce na hora; a flor com atraso ainda não aparece"
+			},
+			"fonte": "Catálogo 087 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "evolucao_quimerica",
+			"nome": "Evolução Quimérica",
+			"esfera": "vida",
+			"tipo": "marca",
+			"descricao": "Escolhe mutações compatíveis (garras, carapaça, asas) e combina modificadores temporários.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 45,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.4,
+					"atributo2": "defesa",
+					"op2": "multiplicar",
+					"valor2": 1.5,
+					"atributo3": "velocidade",
+					"op3": "multiplicar",
+					"valor3": 1.2,
+					"escala_corpo": 1.15,
+					"duracao": 30,
+					"dreno": 6,
+					"simbolo": "aura",
+					"visual": "natureza"
+				}
+			],
+			"catalogo": {
+				"numero": 88,
+				"situacao": "parcial",
+				"nota": "garras, carapaça e asas entram como atributos; escolher as partes pede tela própria"
+			},
+			"fonte": "Catálogo 088 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "erguer_esqueleto",
+			"nome": "Erguer Esqueleto",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca morto-vivo aliado a partir de cadáver elegível, consumindo a referência conforme regra.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 1,
+					"forma": "guerreiro",
+					"forca_relativa": 0.5,
+					"duracao": 40,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 89,
+				"situacao": "parcial",
+				"nota": "levanta um guerreiro no ponto; usar o cadáver de verdade ainda não acontece"
+			},
+			"fonte": "Catálogo 089 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "exercito_dos_tumulos",
+			"nome": "Exército dos Túmulos",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca grupos de mortos-vivos por ondas até o limite de entidades.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 50,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 3,
+					"forma": "guerreiro",
+					"forca_relativa": 0.35,
+					"duracao": 30,
+					"distancia": 3,
+					"visual": "espiritual"
+				},
+				{
+					"tipo": "esperar",
+					"segundos": 3,
+					"runas": false
+				},
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 3,
+					"forma": "guerreiro",
+					"forca_relativa": 0.35,
+					"duracao": 25,
+					"distancia": 4,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 91,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 091 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "visao_falsa",
+			"nome": "Visão Falsa",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Cria imagem ilusória visível apenas a observadores afetados.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 2,
+					"forma": "ilusao",
+					"duracao": 15,
+					"distancia": 1,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 92,
+				"situacao": "parcial",
+				"nota": "todos veem a ilusão; a máscara por observador ainda não existe"
+			},
+			"fonte": "Catálogo 092 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "labirinto_mental",
+			"nome": "Labirinto Mental",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Aplica confusão e objetivos falsos à IA, sem alterar a navegação real.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 30,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "espiritual",
+					"estado": "confuso"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 3,
+					"duracao": 6,
+					"dano": 0,
+					"quando": "ao_acertar",
+					"intervalo": 1,
+					"estado": "confuso",
+					"visual": "espiritual",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 93,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 093 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "provocacao_espectral",
+			"nome": "Provocação Espectral",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Cria espírito que atrai ameaça inimiga e desaparece ao receber dano limite.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 1,
+					"forma": "espirito",
+					"forca_relativa": 0.4,
+					"duracao": 12,
+					"visual": "espiritual"
+				},
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 6,
+					"duracao": 4,
+					"dano": 0,
+					"quando": "junto",
+					"intervalo": 1,
+					"estado": "provocado",
+					"visual": "espiritual",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 96,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 096 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "possessao",
+			"nome": "Possessão",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Transfere controle para entidade permitida, mantendo corpo original protegido por regra configurável.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 60,
+			"recarga": 90,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 40,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "espiritual",
+					"estado": "controlado"
+				}
+			],
+			"catalogo": {
+				"numero": 98,
+				"situacao": "parcial",
+				"nota": "o alvo luta do seu lado; passar o controle do jogador para outro corpo ainda não existe"
+			},
+			"fonte": "Catálogo 098 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "conselho_dos_mortos",
+			"nome": "Conselho dos Mortos",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca espírito que inicia diálogo e revela fato autoral registrado.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "espirito",
+					"forca_relativa": 0.1,
+					"duracao": 20,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 99,
+				"situacao": "bloqueado",
+				"nota": "revelar um fato escrito pelo criador precisa dos fatos dele e de diálogo com o espírito"
+			},
+			"fonte": "Catálogo 099 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "correntes_da_alma",
+			"nome": "Correntes da Alma",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Vincula dois alvos; sair do raio aplica enfraquecimento espiritual.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 36,
+					"alcance": 60,
+					"dano": 6,
+					"visual": "espiritual"
+				},
+				{
+					"tipo": "campo",
+					"origem": "anterior",
+					"raio": 4,
+					"duracao": 8,
+					"dano": 2,
+					"quando": "ao_acertar",
+					"intervalo": 0.5,
+					"puxar": 6,
+					"estado": "fraqueza",
+					"visual": "espiritual",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 100,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 100 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "manto_do_esquecimento",
+			"nome": "Manto do Esquecimento",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Reduz reconhecimento do usuário por NPCs afetados sem apagar permanentemente memória.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"estado": "pressa",
+					"duracao": 10
+				},
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 8,
+					"duracao": 2,
+					"dano": 0,
+					"quando": "junto",
+					"intervalo": 1,
+					"estado": "confuso",
+					"visual": "espiritual",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 101,
+				"situacao": "parcial",
+				"nota": "confunde quem está perto; esquecer quem você é pede ligação com a memória dos NPCs"
+			},
+			"fonte": "Catálogo 101 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "grito_dos_ancestrais",
+			"nome": "Grito dos Ancestrais",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Onda sonora espiritual interrompe conjuração e causa medo temporário.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "onda",
+					"origem": "si",
+					"raio": 10,
+					"dano": 6,
+					"velocidade": 26,
+					"empurrao": 12,
+					"estado": "medo",
+					"visual": "espiritual"
+				},
+				{
+					"tipo": "anular",
+					"origem": "si",
+					"quando": "junto",
+					"raio": 10,
+					"potencia": 0.6
+				}
+			],
+			"catalogo": {
+				"numero": 102,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 102 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ritual_de_familiar",
+			"nome": "Ritual de Familiar",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca criatura companheira com follow, proteção e comando de retorno.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "espirito",
+					"forca_relativa": 0.5,
+					"duracao": 300,
+					"distancia": 1.5,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 103,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 103 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "olhar_hipnotico",
+			"nome": "Olhar Hipnótico",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Canaliza controle mental ocular em alvo visível até perder alcance ou sofrer interrupção.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "feixe",
+					"origem": "olhos",
+					"alcance": 18,
+					"duracao": 2.0,
+					"dano": 0,
+					"largura": 0.15,
+					"empurrao": 0,
+					"estado": "controlado",
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 104,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 104 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "troca_de_lealdade",
+			"nome": "Troca de Lealdade",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Muda facção temporariamente; preserva facção original para restauração.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 40,
+			"recarga": 45,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 36,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "espiritual",
+					"estado": "controlado"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "alvo_mira",
+					"duracao": 20,
+					"estado": "controlado"
+				}
+			],
+			"catalogo": {
+				"numero": 105,
+				"situacao": "parcial",
+				"nota": "o lado muda por um tempo e volta; a facção registrada não muda"
+			},
+			"fonte": "Catálogo 105 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "espelho_de_pesadelos",
+			"nome": "Espelho de Pesadelos",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Exibe ilusões personalizadas por observador e reduz precisão de ataques.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 5,
+					"duracao": 8,
+					"dano": 2,
+					"intervalo": 1,
+					"estado": "medo",
+					"visual": "sombra",
+					"cupula": false
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "alvo_mira",
+					"atributo": "precisao",
+					"op": "multiplicar",
+					"valor": 0.6,
+					"duracao": 8
+				}
+			],
+			"catalogo": {
+				"numero": 106,
+				"situacao": "parcial",
+				"nota": "medo e menos precisão; a ilusão diferente para cada um ainda não existe"
+			},
+			"fonte": "Catálogo 106 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "muralha_de_espiritos",
+			"nome": "Muralha de Espíritos",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Alinha invocações defensivas que bloqueiam alvos conforme regras de colisão.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 4,
+					"forma": "espirito",
+					"forca_relativa": 0.3,
+					"duracao": 20,
+					"distancia": 3,
+					"visual": "espiritual"
+				},
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"quando": "junto",
+					"forma": "parede",
+					"raio": 4,
+					"duracao": 20,
+					"vida": 200,
+					"segue": false,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 107,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 107 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "cacador_espectral",
+			"nome": "Caçador Espectral",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca criatura que persegue inimigo marcado e retorna ao dono após cumprir objetivo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "espirito",
+					"forca_relativa": 0.6,
+					"duracao": 30,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 108,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 108 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "memoria_emprestada",
+			"nome": "Memória Emprestada",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Concede temporariamente a um NPC um fato ou objetivo autoral sem sobrescrever sua história.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 30,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "espiritual",
+					"estado": "confuso"
+				}
+			],
+			"catalogo": {
+				"numero": 109,
+				"situacao": "bloqueado",
+				"nota": "dar a um NPC um fato ou objetivo do criador precisa dos fatos dele e de uma peça de memória"
+			},
+			"fonte": "Catálogo 109 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "chamado_da_linhagem",
+			"nome": "Chamado da Linhagem",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca seres ancestrais diferentes conforme espécie ou facção do usuário.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 2,
+					"forma": "copia",
+					"forca_relativa": 0.4,
+					"duracao": 30,
+					"distancia": 2.5,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 111,
+				"situacao": "parcial",
+				"nota": "traz cópias do próprio sangue; variar por espécie depende de outras espécies jogáveis"
+			},
+			"fonte": "Catálogo 111 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marcha_dos_insepultos",
+			"nome": "Marcha dos Insepultos",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Cria sequência de invocações que percorrem uma rota e defendem um destino.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 45,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 5,
+					"forma": "guerreiro",
+					"forca_relativa": 0.3,
+					"duracao": 40,
+					"distancia": 4,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 112,
+				"situacao": "parcial",
+				"nota": "defendem o ponto; seguir uma rota pede peça de caminho"
+			},
+			"fonte": "Catálogo 112 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "vigilia_das_almas",
+			"nome": "Vigília das Almas",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Espíritos patrulham região, emitem evento ao detectar invasores e alertam guardas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 3,
+					"forma": "espirito",
+					"forca_relativa": 0.3,
+					"duracao": 120,
+					"distancia": 6,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 113,
+				"situacao": "parcial",
+				"nota": "os espíritos guardam e lutam; avisar os guardas por evento ainda não acontece"
+			},
+			"fonte": "Catálogo 113 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "sonho_compartilhado",
+			"nome": "Sonho Compartilhado",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Inicia cena ilusória sincronizada para grupo de alvos com saída segura.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 36,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 6,
+					"duracao": 10,
+					"dano": 0,
+					"intervalo": 1,
+					"estado": "sono",
+					"visual": "espiritual",
+					"cupula": true
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.5,
+					"escurecer": 0.2,
+					"duracao": 10
+				}
+			],
+			"catalogo": {
+				"numero": 114,
+				"situacao": "parcial",
+				"nota": "todos dormem juntos; a cena ilusória ainda não existe"
+			},
+			"fonte": "Catálogo 114 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "tribunal_espectral",
+			"nome": "Tribunal Espectral",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Invoca figuras que interrogam NPC por árvore de diálogo e emitem resultado de evento.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "mira",
+					"quantidade": 3,
+					"forma": "espirito",
+					"forca_relativa": 0.2,
+					"duracao": 20,
+					"distancia": 2,
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 115,
+				"situacao": "bloqueado",
+				"nota": "interrogar por árvore de diálogo precisa de diálogo escrito pelo criador"
+			},
+			"fonte": "Catálogo 115 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "rei_dos_espectros",
+			"nome": "Rei dos Espectros",
+			"esfera": "ancestralidade",
+			"tipo": "funcao",
+			"descricao": "Transforma invocações próprias elegíveis em entidade superior, consumindo-as.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 80,
+			"recarga": 180,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "guerreiro",
+					"forca_relativa": 1.5,
+					"nivel": 0,
+					"duracao": 45,
+					"distancia": 2.5,
+					"visual": "espiritual",
+					"brilho": 2.0
+				}
+			],
+			"catalogo": {
+				"numero": 116,
+				"situacao": "parcial",
+				"nota": "aparece um espectro forte; consumir as invocações que já estão em campo ainda não acontece"
+			},
+			"fonte": "Catálogo 116 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "punho_do_eco",
+			"nome": "Punho do Eco",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Cada terceiro golpe reproduz um impacto reduzido na posição original após atraso.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "relampago_atrasado",
+					"chance": 34,
+					"recarga_interna": 0.5,
+					"duracao": 30,
+					"dreno": 2,
+					"simbolo": "mao"
+				}
+			],
+			"catalogo": {
+				"numero": 119,
+				"situacao": "parcial",
+				"nota": "um em cada três golpes (na média) volta com atraso"
+			},
+			"fonte": "Catálogo 119 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "olho_do_duelista",
+			"nome": "Olho do Duelista",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Marca oponente único; aumenta precisão contra ele e reduz eficácia contra outros.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 60,
+					"alcance": 60,
+					"dano": 0,
+					"origem": "olhos",
+					"estado": "fraqueza"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"atributo": "precisao",
+					"op": "multiplicar",
+					"valor": 1.5,
+					"duracao": 20
+				}
+			],
+			"catalogo": {
+				"numero": 121,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 121 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "juramento_do_colosso",
+			"nome": "Juramento do Colosso",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Aumenta defesa e massa enquanto personagem permanece imóvel.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "condicional",
+					"quando_vale": "parado",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 2.5,
+					"atributo2": "resistencia",
+					"op2": "multiplicar",
+					"valor2": 1.5,
+					"duracao": 0,
+					"dreno": 2,
+					"simbolo": "pes"
+				}
+			],
+			"catalogo": {
+				"numero": 122,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 122 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_da_lua_partida",
+			"nome": "Marca da Lua Partida",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Alterna dois conjuntos de atributos conforme fase lunar ou condição autoral.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "condicional",
+					"quando_vale": "noite",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.5,
+					"atributo2": "agilidade",
+					"op2": "multiplicar",
+					"valor2": 1.4,
+					"duracao": 0,
+					"dreno": 2,
+					"simbolo": "aura"
+				}
+			],
+			"catalogo": {
+				"numero": 123,
+				"situacao": "parcial",
+				"nota": "de noite um conjunto; o segundo conjunto de dia pede duas condições por marca"
+			},
+			"fonte": "Catálogo 123 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "fome_de_magia",
+			"nome": "Fome de Magia",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Absorve projéteis elegíveis e transforma carga acumulada em força física.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 28,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"especial": "absorver_energia",
+					"gatilho": "ao_receber_dano",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.3,
+					"duracao": 30,
+					"dreno": 3,
+					"simbolo": "peito"
+				}
+			],
+			"catalogo": {
+				"numero": 124,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 124 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "passo_do_fantasma",
+			"nome": "Passo do Fantasma",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "A cada esquiva perfeita, concede breve intangibilidade e deixa duplicata ilusória.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_esquivar",
+					"magia_gatilho": "copia_ilusoria",
+					"chance": 100,
+					"recarga_interna": 3,
+					"duracao": 40,
+					"dreno": 2,
+					"simbolo": "pes",
+					"visual": "espiritual"
+				}
+			],
+			"catalogo": {
+				"numero": 125,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 125 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "coracao_de_relogio",
+			"nome": "Coração de Relógio",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Converte dano recebido em carga; ao atingir limiar, reduz relógio local de inimigos.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"magia_gatilho": "campo_de_lentidao",
+					"cargas_max": 6,
+					"perde_carga": 10,
+					"duracao": 60,
+					"dreno": 3,
+					"simbolo": "peito",
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 126,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 126 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_do_abismo",
+			"nome": "Marca do Abismo",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Ao derrotar inimigo marcado, cria pequeno vórtice gravitacional por duração limitada.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_derrotar",
+					"magia_gatilho": "pressao_gravitacional",
+					"chance": 100,
+					"recarga_interna": 2,
+					"duracao": 60,
+					"dreno": 2,
+					"simbolo": "mao",
+					"visual": "vazio"
+				}
+			],
+			"catalogo": {
+				"numero": 127,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 127 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "braco_de_cristal_vivo",
+			"nome": "Braço de Cristal Vivo",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Forma híbrida concede arma orgânico-mineral que cresce ao receber cura.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.5,
+					"atributo2": "defesa",
+					"op2": "multiplicar",
+					"valor2": 1.3,
+					"escala_corpo": 1.05,
+					"duracao": 40,
+					"dreno": 4,
+					"simbolo": "mao",
+					"visual": "cristal"
+				}
+			],
+			"catalogo": {
+				"numero": 128,
+				"situacao": "parcial",
+				"nota": "crescer com cura ainda não é gatilho de marca"
+			},
+			"fonte": "Catálogo 128 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "rei_das_correntes",
+			"nome": "Rei das Correntes",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Golpes consecutivos criam vínculos que puxam alvos em direção ao último atingido.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "correntes_de_ferro",
+					"chance": 50,
+					"recarga_interna": 2,
+					"duracao": 30,
+					"dreno": 3,
+					"simbolo": "mao",
+					"visual": "metal"
+				}
+			],
+			"catalogo": {
+				"numero": 129,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 129 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "sangue_solar",
+			"nome": "Sangue Solar",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Gastar vida carrega feixes de luz; cura interrompe a carga conforme regra.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 10,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"atributo": "vida_max",
+					"op": "multiplicar",
+					"valor": 0.8,
+					"duracao": 15
+				},
+				{
+					"tipo": "feixe",
+					"origem": "mao",
+					"alcance": 40,
+					"duracao": 1.5,
+					"dano": 55,
+					"largura": 0.6,
+					"visual": "plasma",
+					"cor": "FFB040"
+				}
+			],
+			"catalogo": {
+				"numero": 130,
+				"situacao": "parcial",
+				"nota": "paga com vida máxima por um tempo; a cura interromper a carga ainda não acontece"
+			},
+			"fonte": "Catálogo 130 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "olho_da_troca",
+			"nome": "Olho da Troca",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Ao marcar dois alvos com o olhar, troca suas posições se ambas forem válidas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 12,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "trocar",
+					"origem": "olhos",
+					"alcance": 40,
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 131,
+				"situacao": "parcial",
+				"nota": "troca você com o alvo; trocar dois alvos entre si pede marcar dois"
+			},
+			"fonte": "Catálogo 131 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_do_silencio",
+			"nome": "Marca do Silêncio",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Concede força crescente enquanto usuário não utiliza habilidades ativas.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "condicional",
+					"quando_vale": "em_combate",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.4,
+					"duracao": 0,
+					"dreno": 1,
+					"simbolo": "nenhum"
+				}
+			],
+			"catalogo": {
+				"numero": 132,
+				"situacao": "parcial",
+				"nota": "força em combate; crescer enquanto não usa magia pede condição própria"
+			},
+			"fonte": "Catálogo 132 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pacto_do_cacador",
+			"nome": "Pacto do Caçador",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Escolhe uma espécie; acumula bônus temporário contra ela por derrotas elegíveis.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_derrotar",
+					"atributo1": "forca",
+					"op1": "somar",
+					"valor1": 1.5,
+					"cargas_max": 10,
+					"perde_carga": 120,
+					"duracao": 0,
+					"dreno": 1,
+					"simbolo": "mao"
+				}
+			],
+			"catalogo": {
+				"numero": 133,
+				"situacao": "parcial",
+				"nota": "acumula a cada vitória; escolher a espécie ainda não filtra"
+			},
+			"fonte": "Catálogo 133 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pele_camaleonica",
+			"nome": "Pele Camaleônica",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Copia paleta do ambiente e reduz detecção; movimento rápido rompe efeito.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"atributo": "agilidade",
+					"op": "multiplicar",
+					"valor": 1.2,
+					"duracao": 15
+				},
+				{
+					"tipo": "ambiente",
+					"origem": "si",
+					"tinta": 0.15,
+					"escurecer": 0.05,
+					"duracao": 15
+				}
+			],
+			"catalogo": {
+				"numero": 134,
+				"situacao": "parcial",
+				"nota": "detecção da IA ainda não muda com a aparência"
+			},
+			"fonte": "Catálogo 134 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "espada_de_juramento",
+			"nome": "Espada de Juramento",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Invoca lâmina que aumenta poder ao proteger aliado e enfraquece ao abandoná-lo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "espada",
+					"raio_orbita": 1.0,
+					"duracao": 30,
+					"alcance_busca": 10,
+					"dano": 18,
+					"velocidade": 28,
+					"intervalo": 0.8
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "aliados_perto",
+					"raio": 8,
+					"atributo": "defesa",
+					"op": "multiplicar",
+					"valor": 1.25,
+					"duracao": 30
+				}
+			],
+			"catalogo": {
+				"numero": 135,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 135 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_do_gigante",
+			"nome": "Marca do Gigante",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Acumula escala e massa por golpes recebidos; retorna ao normal após combate.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 28,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"atributo1": "resistencia",
+					"op1": "somar",
+					"valor1": 2.0,
+					"escala_corpo": 1.4,
+					"cargas_max": 6,
+					"perde_carga": 8,
+					"duracao": 0,
+					"dreno": 2,
+					"simbolo": "peito"
+				}
+			],
+			"catalogo": {
+				"numero": 136,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 136 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "coroa_dos_sete_selos",
+			"nome": "Coroa dos Sete Selos",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Sete cargas autorais liberam efeitos distintos conforme a sequência de ativação.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 50,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "pulso_arcano",
+					"atributo1": "todos",
+					"op1": "multiplicar",
+					"valor1": 1.05,
+					"cargas_max": 7,
+					"perde_carga": 20,
+					"duracao": 0,
+					"dreno": 4,
+					"simbolo": "aura",
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 137,
+				"situacao": "parcial",
+				"nota": "sete cargas que somam; efeitos diferentes por ordem de ativação pedem uma tabela de selos"
+			},
+			"fonte": "Catálogo 137 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "divida_de_dor",
+			"nome": "Dívida de Dor",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Adia parte do dano recebido e aplica saldo ao terminar a transformação.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 3.0,
+					"duracao": 12,
+					"dreno": 4,
+					"simbolo": "peito"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "depois",
+					"alvo": "si",
+					"atributo": "defesa",
+					"op": "multiplicar",
+					"valor": 0.6,
+					"duracao": 8
+				}
+			],
+			"catalogo": {
+				"numero": 138,
+				"situacao": "parcial",
+				"nota": "aguenta agora e fica fraco depois; o saldo exato do dano adiado ainda não é guardado"
+			},
+			"fonte": "Catálogo 138 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "voto_do_guardiao",
+			"nome": "Voto do Guardião",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Vincula aliado escolhido; teleporta usuário para defendê-lo em condição crítica.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 28,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "aliados_perto",
+					"raio_aliados": 10,
+					"comportamento": "passiva",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 1.3,
+					"duracao": 60,
+					"dreno": 2,
+					"simbolo": "aura"
+				},
+				{
+					"tipo": "avancar",
+					"modo": "teleporte",
+					"distancia": 10
+				}
+			],
+			"catalogo": {
+				"numero": 139,
+				"situacao": "parcial",
+				"nota": "protege o aliado; teleportar sozinho quando ele estiver em perigo pede gatilho do aliado"
+			},
+			"fonte": "Catálogo 139 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ladrao_de_assinaturas",
+			"nome": "Ladrão de Assinaturas",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Copia temporariamente um poder elegível com custo e aparência modificados.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 45,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 40,
+					"alcance": 60,
+					"dano": 0,
+					"visual": "cosmica"
+				},
+				{
+					"tipo": "anular",
+					"origem": "anterior",
+					"quando": "ao_acertar",
+					"raio": 2,
+					"potencia": 1.0,
+					"tira_marcas": true
+				}
+			],
+			"catalogo": {
+				"numero": 140,
+				"situacao": "parcial",
+				"nota": "tira as marcas do alvo; copiar o poder dele pede uma peça de cópia"
+			},
+			"fonte": "Catálogo 140 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "marca_da_cacada_infinita",
+			"nome": "Marca da Caçada Infinita",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Alvo derrotado transfere marca ao próximo inimigo válido, com bônus limitado.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_derrotar",
+					"atributo1": "velocidade",
+					"op1": "somar",
+					"valor1": 1.0,
+					"atributo2": "forca",
+					"op2": "somar",
+					"valor2": 1.0,
+					"cargas_max": 5,
+					"perde_carga": 30,
+					"duracao": 0,
+					"dreno": 2,
+					"simbolo": "mao"
+				}
+			],
+			"catalogo": {
+				"numero": 141,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 141 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "armadura_de_sombras_vivas",
+			"nome": "Armadura de Sombras Vivas",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Invoca proteção ancestral que absorve luz energética e se fortalece até limite.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 32,
+			"recarga": 35,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "si",
+					"forma": "cupula",
+					"raio": 1.4,
+					"duracao": 20,
+					"vida": 160,
+					"segue": true,
+					"absorve": 40,
+					"visual": "sombra"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"atributo": "defesa",
+					"op": "multiplicar",
+					"valor": 1.4,
+					"duracao": 20
+				}
+			],
+			"catalogo": {
+				"numero": 142,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 142 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "danca_das_armas",
+			"nome": "Dança das Armas",
+			"esfera": "peculiaridade",
+			"tipo": "funcao",
+			"descricao": "Troca automaticamente arma invocada conforme sequência de golpes e condição de alvo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quantidade": 3,
+					"forma": "espada",
+					"raio_orbita": 1.2,
+					"duracao": 15,
+					"alcance_busca": 8,
+					"dano": 10,
+					"velocidade": 30,
+					"intervalo": 0.5
+				},
+				{
+					"tipo": "orbitais",
+					"origem": "si",
+					"quando": "junto",
+					"quantidade": 2,
+					"forma": "lanca",
+					"raio_orbita": 2.0,
+					"duracao": 15,
+					"alcance_busca": 14,
+					"dano": 12,
+					"velocidade": 34,
+					"intervalo": 1.0
+				}
+			],
+			"catalogo": {
+				"numero": 143,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 143 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "nome_proibido",
+			"nome": "Nome Proibido",
+			"esfera": "peculiaridade",
+			"tipo": "marca",
+			"descricao": "Ao receber evento de palavra autoral em diálogo, ativa estado singular com custo e cooldown.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 60,
+			"recarga": 300,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "passiva",
+					"atributo1": "todos",
+					"op1": "multiplicar",
+					"valor1": 1.3,
+					"duracao": 20,
+					"dreno": 8,
+					"simbolo": "aura",
+					"visual": "vazio"
+				}
+			],
+			"catalogo": {
+				"numero": 144,
+				"situacao": "bloqueado",
+				"nota": "ativar por uma palavra dita no diálogo precisa da palavra do criador e de gatilho de diálogo"
+			},
+			"fonte": "Catálogo 144 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "passo_dimensional",
+			"nome": "Passo Dimensional",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Desloca usuário para dimensão vinculada e registra ponto de retorno seguro.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "portal",
+					"origem": "si",
+					"duracao": 6,
+					"raio": 1.3,
+					"distancia_frente": 3
+				},
+				{
+					"tipo": "avancar",
+					"quando": "junto",
+					"modo": "teleporte",
+					"distancia": 25
+				}
+			],
+			"catalogo": {
+				"numero": 150,
+				"situacao": "parcial",
+				"nota": "some e reaparece à frente; ir para a dimensão de verdade é ação de evento (portal) e do poder global"
+			},
+			"fonte": "Catálogo 150 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "prisao_de_distancia",
+			"nome": "Prisão de Distância",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Cria campo que aumenta custo de movimento de quem tenta escapar.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 6,
+					"duracao": 8,
+					"dano": 0,
+					"intervalo": 0.5,
+					"puxar": 8,
+					"estado": "lentidao",
+					"visual": "vazio",
+					"cupula": true
+				}
+			],
+			"catalogo": {
+				"numero": 152,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 152 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "orbita_forcada",
+			"nome": "Órbita Forçada",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Captura entidades elegíveis em trajetórias orbitais ao redor de âncora espacial.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 18,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "gravidade",
+					"origem": "mira",
+					"raio": 7,
+					"forca": 10,
+					"duracao": 5,
+					"dano": 3,
+					"quem": "inimigos",
+					"visual": "vazio"
+				},
+				{
+					"tipo": "orbitais",
+					"origem": "mira",
+					"quando": "junto",
+					"quantidade": 4,
+					"forma": "esfera",
+					"raio_orbita": 4,
+					"duracao": 5,
+					"alcance_busca": 7,
+					"dano": 6,
+					"velocidade": 20,
+					"intervalo": 0.6,
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 153,
+				"situacao": "parcial",
+				"nota": "puxa para o centro com esferas girando; trajetória orbital exata ainda não acontece"
+			},
+			"fonte": "Catálogo 153 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "mao_distante",
+			"nome": "Mão Distante",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Interage com objeto marcado dentro do alcance permitido, sem mover o personagem.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 12,
+			"recarga": 4,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 60,
+					"alcance": 30,
+					"dano": 0,
+					"visual": "cosmica",
+					"empurrao": -10
+				}
+			],
+			"catalogo": {
+				"numero": 154,
+				"situacao": "parcial",
+				"nota": "puxa o que acerta; usar objetos (portas, alavancas) de longe pede ligação com interagir"
+			},
+			"fonte": "Catálogo 154 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "encurtar_caminho",
+			"nome": "Encurtar Caminho",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Conecta duas âncoras por passagem temporária que reduz percurso de navegação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "portal",
+					"origem": "si",
+					"duracao": 20,
+					"raio": 1.4,
+					"distancia_frente": 4
+				}
+			],
+			"catalogo": {
+				"numero": 155,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 155 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "gravidade_lateral",
+			"nome": "Gravidade Lateral",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Volume aplica força horizontal constante e altera movimento de objetos físicos.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 6,
+					"duracao": 6,
+					"dano": 0,
+					"intervalo": 0.2,
+					"puxar": -14,
+					"visual": "vazio",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 156,
+				"situacao": "parcial",
+				"nota": "empurra para fora do centro; uma direção fixa pede vetor na peça"
+			},
+			"fonte": "Catálogo 156 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "bolsao_dimensional",
+			"nome": "Bolsão Dimensional",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Armazena objetos elegíveis em inventário separado de capacidade limitada.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 10,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "condensar",
+					"origem": "mao",
+					"duracao": 1.0,
+					"tamanho": 0.6,
+					"forma": "anel",
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 157,
+				"situacao": "bloqueado",
+				"nota": "guardar itens num inventário à parte pede peça de inventário"
+			},
+			"fonte": "Catálogo 157 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "devolver_ao_ponto",
+			"nome": "Devolver ao Ponto",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Registra coordenada espacial e permite retornar sem restaurar vida ou tempo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "esperar",
+					"segundos": 8,
+					"runas": true,
+					"raio_runas": 1.2,
+					"origem": "si"
+				},
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"quem": "si",
+					"raio": 1,
+					"fator": 1.0,
+					"duracao": 0.5,
+					"gravar": true
+				}
+			],
+			"catalogo": {
+				"numero": 158,
+				"situacao": "parcial",
+				"nota": "usa o retrato da peça Tempo (volta posição); a coordenada guardada para usar depois pede carga na marca"
+			},
+			"fonte": "Catálogo 158 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ruptura_do_horizonte",
+			"nome": "Ruptura do Horizonte",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Cria sequência de portais que redireciona projétil entre pontos marcados.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "portal",
+					"origem": "mira",
+					"duracao": 8,
+					"raio": 1.5,
+					"distancia_frente": 6,
+					"leva_projeteis": true
+				},
+				{
+					"tipo": "portal",
+					"origem": "si",
+					"quando": "junto",
+					"duracao": 8,
+					"raio": 1.5,
+					"distancia_frente": 3,
+					"leva_projeteis": true
+				}
+			],
+			"catalogo": {
+				"numero": 159,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 159 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "sala_impossivel",
+			"nome": "Sala Impossível",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Transfere alvo permitido para arena instanciada e devolve ao término.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 60,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 4,
+					"duracao": 10,
+					"dano": 0,
+					"intervalo": 0.5,
+					"puxar": 12,
+					"visual": "vazio",
+					"cupula": true
+				},
+				{
+					"tipo": "tempo",
+					"origem": "mira",
+					"quando": "junto",
+					"raio": 4,
+					"fator": 0.5,
+					"duracao": 10,
+					"quem": "inimigos"
+				}
+			],
+			"catalogo": {
+				"numero": 162,
+				"situacao": "parcial",
+				"nota": "prende o alvo numa cúpula; a arena em outra dimensão é ação de evento"
+			},
+			"fonte": "Catálogo 162 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "prisma_de_direcoes",
+			"nome": "Prisma de Direções",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Redireciona projéteis que atravessam um volume para orientação configurada.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "barreira",
+					"origem": "mira",
+					"forma": "parede",
+					"raio": 3,
+					"duracao": 10,
+					"vida": 200,
+					"segue": false,
+					"reflete": true,
+					"visual": "cristal"
+				}
+			],
+			"catalogo": {
+				"numero": 163,
+				"situacao": "parcial",
+				"nota": "devolve os projéteis; mandar para outra direção pede ângulo na barreira"
+			},
+			"fonte": "Catálogo 163 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "fenda_de_extracao",
+			"nome": "Fenda de Extração",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Puxa objeto distante elegível por portal até posição segura próxima do usuário.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 18,
+			"recarga": 8,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 70,
+					"alcance": 50,
+					"dano": 4,
+					"visual": "vazio",
+					"empurrao": -24
+				}
+			],
+			"catalogo": {
+				"numero": 164,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 164 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ancora_espacial",
+			"nome": "Âncora Espacial",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Impede teleporte e deslocamentos especiais de alvos em região marcada.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 26,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "anular",
+					"origem": "mira",
+					"raio": 8,
+					"potencia": 2.0
+				},
+				{
+					"tipo": "campo",
+					"origem": "mira",
+					"raio": 8,
+					"duracao": 12,
+					"dano": 0,
+					"quando": "junto",
+					"intervalo": 1,
+					"estado": "lentidao",
+					"visual": "vazio",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 165,
+				"situacao": "parcial",
+				"nota": "anula e prende; bloquear teleporte dos outros pede uma regra de área"
+			},
+			"fonte": "Catálogo 165 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "chuva_de_portais",
+			"nome": "Chuva de Portais",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Abre portais aéreos que emitem projéteis previamente configurados em posições variadas.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 36,
+			"recarga": 18,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 30,
+					"alcance": 60,
+					"dano": 14,
+					"origem": "ceu",
+					"visual": "cosmica",
+					"quantidade": 8,
+					"dispersao": 40,
+					"movimento": "arco",
+					"tamanho": 0.35
+				},
+				{
+					"tipo": "explodir",
+					"raio": 2,
+					"dano": 10,
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 166,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 166 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "satelite_gravitacional",
+			"nome": "Satélite Gravitacional",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Cria ponto móvel de atração que segue curva e transporta objetos elegíveis.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 18,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 8,
+					"alcance": 30,
+					"dano": 0,
+					"visual": "vazio",
+					"movimento": "espiral",
+					"tamanho": 0.8
+				},
+				{
+					"tipo": "gravidade",
+					"origem": "anterior",
+					"quando": "junto",
+					"raio": 5,
+					"forca": 9,
+					"duracao": 4,
+					"dano": 2,
+					"quem": "inimigos"
+				}
+			],
+			"catalogo": {
+				"numero": 167,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 167 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "dobra_de_escala",
+			"nome": "Dobra de Escala",
+			"esfera": "espaco",
+			"tipo": "marca",
+			"descricao": "Altera tamanho físico e visual de entidade com validação de colisão e restauração.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 32,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"escala_corpo": 1.8,
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.4,
+					"atributo2": "agilidade",
+					"op2": "multiplicar",
+					"valor2": 0.8,
+					"duracao": 20,
+					"dreno": 4,
+					"simbolo": "nenhum",
+					"visual": "cosmica"
+				}
+			],
+			"catalogo": {
+				"numero": 168,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 168 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "corredor_espelhado",
+			"nome": "Corredor Espelhado",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Conecta pares de entradas entre regiões, mantendo orientação transformada ao atravessar.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 45,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "portal",
+					"origem": "si",
+					"duracao": 25,
+					"raio": 1.6,
+					"distancia_frente": 5
+				}
+			],
+			"catalogo": {
+				"numero": 169,
+				"situacao": "parcial",
+				"nota": "liga dois pontos perto; entre regiões e dimensões é o portal de evento"
+			},
+			"fonte": "Catálogo 169 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "salto_coletivo",
+			"nome": "Salto Coletivo",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Teleporta grupo aliado para posições distribuídas em torno de um destino válido.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 34,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "avancar",
+					"modo": "teleporte",
+					"distancia": 20
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "aliados_perto",
+					"raio": 8,
+					"estado": "pressa",
+					"duracao": 4
+				}
+			],
+			"catalogo": {
+				"numero": 170,
+				"situacao": "parcial",
+				"nota": "você salta e os aliados ganham pressa; levar o grupo pede teleporte em área"
+			},
+			"fonte": "Catálogo 170 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "colapso_de_dimensao",
+			"nome": "Colapso de Dimensão",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Encerra região temporária, evacua entidades e libera VFX de colapso sem perder saves.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 70,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "gravidade",
+					"origem": "mira",
+					"raio": 10,
+					"forca": 14,
+					"duracao": 2.5,
+					"dano": 8,
+					"quem": "todos"
+				},
+				{
+					"tipo": "explodir",
+					"raio": 12,
+					"dano": 50,
+					"origem": "mira",
+					"empurrao": 24,
+					"tremor": 2,
+					"visual": "vazio"
+				}
+			],
+			"catalogo": {
+				"numero": 171,
+				"situacao": "parcial",
+				"nota": "o colapso visual e o dano; encerrar uma dimensão de verdade é do poder global"
+			},
+			"fonte": "Catálogo 171 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "constelacao_de_singularidades",
+			"nome": "Constelação de Singularidades",
+			"esfera": "espaco",
+			"tipo": "funcao",
+			"descricao": "Cria três buracos negros com órbita conjunta e limites de força/entidades.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 70,
+			"recarga": 90,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "gravidade",
+					"origem": "mira",
+					"raio": 7,
+					"forca": 12,
+					"duracao": 6,
+					"dano": 4,
+					"quem": "inimigos",
+					"visual": "vazio"
+				},
+				{
+					"tipo": "orbitais",
+					"origem": "mira",
+					"quando": "junto",
+					"quantidade": 3,
+					"forma": "esfera",
+					"raio_orbita": 5,
+					"duracao": 6,
+					"alcance_busca": 8,
+					"dano": 10,
+					"velocidade": 14,
+					"intervalo": 0.8,
+					"visual": "vazio"
+				}
+			],
+			"catalogo": {
+				"numero": 172,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 172 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "guerreiro_do_futuro",
+			"nome": "Guerreiro do Futuro",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Invoca versão futura autoral de um guerreiro por template, com equipamentos e duração.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 40,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "copia",
+					"forca_relativa": 1.0,
+					"duracao": 25,
+					"distancia": 2,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 176,
+				"situacao": "parcial",
+				"nota": "aparece uma cópia sua; um guerreiro escrito pelo criador entra pelo modelo de pessoa"
+			},
+			"fonte": "Catálogo 176 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ecos_de_batalha",
+			"nome": "Ecos de Batalha",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Reproduz ações registradas de uma batalha passada por entidades fantasma e regras de dano.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 36,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"quem": "si",
+					"raio": 1,
+					"fator": 1.0,
+					"duracao": 6,
+					"gravar": true
+				},
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 2,
+					"forma": "copia",
+					"forca_relativa": 0.4,
+					"duracao": 10,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 177,
+				"situacao": "parcial",
+				"nota": "grava e chama ecos que lutam; repetir exatamente o que foi gravado pede replay de ações"
+			},
+			"fonte": "Catálogo 177 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "desfazer_ataque",
+			"nome": "Desfazer Ataque",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Cancela efeitos reversíveis de um golpe registrado, preservando acontecimentos independentes.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"quem": "si",
+					"raio": 1,
+					"fator": 1.0,
+					"duracao": 3,
+					"gravar": true
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"cura": 25,
+					"duracao": 1
+				}
+			],
+			"catalogo": {
+				"numero": 178,
+				"situacao": "parcial",
+				"nota": "volta o próprio corpo e cura; desfazer só um golpe registrado pede histórico de dano"
+			},
+			"fonte": "Catálogo 178 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "velhice_subita",
+			"nome": "Velhice Súbita",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Aplica modificadores de desgaste temporário e aparência envelhecida, sem mudar idade canônica obrigatoriamente.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "lancar",
+					"velocidade": 34,
+					"alcance": 60,
+					"dano": 4,
+					"visual": "temporal"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "ao_acertar",
+					"alvo": "alvo_mira",
+					"atributo": "velocidade",
+					"op": "multiplicar",
+					"valor": 0.6,
+					"duracao": 15
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "alvo_mira",
+					"atributo": "forca",
+					"op": "multiplicar",
+					"valor": 0.7,
+					"duracao": 15
+				}
+			],
+			"catalogo": {
+				"numero": 180,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 180 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "projeteis_suspensos",
+			"nome": "Projéteis Suspensos",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Congela projéteis elegíveis e os libera com velocidade armazenada ao terminar.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 16,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"raio": 8,
+					"fator": 0.0,
+					"duracao": 4,
+					"quem": "inimigos",
+					"projeteis": true
+				}
+			],
+			"catalogo": {
+				"numero": 182,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 182 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "golpe_repetido",
+			"nome": "Golpe Repetido",
+			"esfera": "tempo",
+			"tipo": "marca",
+			"descricao": "Registra ataque atual e agenda uma repetição com dano e alvo ajustáveis.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 25,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_causar_dano",
+					"magia_gatilho": "ataque_do_amanha",
+					"chance": 40,
+					"recarga_interna": 3,
+					"duracao": 20,
+					"dreno": 2,
+					"simbolo": "mao",
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 183,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 183 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "relogio_quebrado",
+			"nome": "Relógio Quebrado",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Alterna períodos de aceleração e congelamento em uma área com aviso visual.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "mira",
+					"raio": 6,
+					"fator": 2.0,
+					"duracao": 2,
+					"quem": "todos"
+				},
+				{
+					"tipo": "tempo",
+					"origem": "mira",
+					"raio": 6,
+					"fator": 0.0,
+					"duracao": 1.5,
+					"quem": "inimigos"
+				},
+				{
+					"tipo": "tempo",
+					"origem": "mira",
+					"raio": 6,
+					"fator": 2.0,
+					"duracao": 2,
+					"quem": "todos"
+				}
+			],
+			"catalogo": {
+				"numero": 184,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 184 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "atrasar_ferimento",
+			"nome": "Atrasar Ferimento",
+			"esfera": "tempo",
+			"tipo": "marca",
+			"descricao": "Registra parte do dano em saldo e aplica em instante futuro, sem repetir recompensa.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "transformadora",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 2.0,
+					"duracao": 10,
+					"dreno": 3,
+					"simbolo": "peito",
+					"visual": "temporal"
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "depois",
+					"alvo": "si",
+					"atributo": "regen_vida",
+					"op": "multiplicar",
+					"valor": 0.0,
+					"duracao": 6
+				}
+			],
+			"catalogo": {
+				"numero": 185,
+				"situacao": "parcial",
+				"nota": "aguenta agora e não regenera depois; o saldo exato do dano adiado ainda não é guardado"
+			},
+			"fonte": "Catálogo 185 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "escudo_de_instantes",
+			"nome": "Escudo de Instantes",
+			"esfera": "tempo",
+			"tipo": "marca",
+			"descricao": "Restaura posição anterior após impacto elegível uma vez por carga.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "ao_receber_dano",
+					"magia_gatilho": "retorno_de_dez_segundos",
+					"chance": 100,
+					"recarga_interna": 8,
+					"cargas_max": 2,
+					"duracao": 40,
+					"dreno": 2,
+					"simbolo": "peito",
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 186,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 186 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "futuro_condicional",
+			"nome": "Futuro Condicional",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Agenda ação que só dispara se condição de alvo ainda for verdadeira no prazo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 24,
+			"recarga": 10,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "esperar",
+					"origem": "mira",
+					"segundos": 3,
+					"runas": true,
+					"raio_runas": 1.4
+				},
+				{
+					"tipo": "explodir",
+					"raio": 3,
+					"dano": 45,
+					"origem": "anterior",
+					"empurrao": 8,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 187,
+				"situacao": "parcial",
+				"nota": "dispara no prazo; conferir se o alvo ainda está lá pede condição de lugar na peça"
+			},
+			"fonte": "Catálogo 187 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "passado_fantasma",
+			"nome": "Passado Fantasma",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Cria eco visual de percurso registrado que reproduz movimento sem colisão.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 14,
+			"recarga": 14,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "ilusao",
+					"duracao": 8,
+					"distancia": 0.5,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 188,
+				"situacao": "parcial",
+				"nota": "deixa um eco no lugar; refazer o caminho gravado pede replay de movimento"
+			},
+			"fonte": "Catálogo 188 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "rejuvenescimento",
+			"nome": "Rejuvenescimento",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Remove estados de desgaste elegíveis e restaura aparência/atributos configurados.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"limpar": true,
+					"cura": 30,
+					"estado": "regenerar",
+					"duracao": 10
+				}
+			],
+			"catalogo": {
+				"numero": 189,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 189 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "adiantamento_da_colheita",
+			"nome": "Adiantamento da Colheita",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Avança relógio de crescimento de plantas selecionadas, respeitando produção e estoque.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 16,
+			"recarga": 60,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 8,
+					"duracao": 4,
+					"dano": 0,
+					"intervalo": 1,
+					"cura": 0,
+					"alvos": "aliados",
+					"visual": "natureza",
+					"cupula": false
+				}
+			],
+			"catalogo": {
+				"numero": 190,
+				"situacao": "bloqueado",
+				"nota": "avançar plantas e produção pede peça ligada ao crescimento (existe no poder global)"
+			},
+			"fonte": "Catálogo 190 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "pausa_da_maldicao",
+			"nome": "Pausa da Maldição",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Suspende timers de estados selecionados enquanto entidade permanece no campo.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 22,
+			"recarga": 20,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "campo",
+					"origem": "si",
+					"raio": 4,
+					"duracao": 8,
+					"dano": 0,
+					"intervalo": 1,
+					"cura": 4,
+					"alvos": "aliados",
+					"visual": "temporal",
+					"cupula": true
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "aliados_perto",
+					"raio": 4,
+					"limpar": true,
+					"duracao": 1
+				}
+			],
+			"catalogo": {
+				"numero": 191,
+				"situacao": "parcial",
+				"nota": "limpa e protege; pausar o relógio de cada estado pede tempo por estado"
+			},
+			"fonte": "Catálogo 191 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "duelo_fora_do_tempo",
+			"nome": "Duelo Fora do Tempo",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Suspende relógios locais externos à arena e mantém participantes ativos até fim seguro.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 60,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"raio": 30,
+					"fator": 0.1,
+					"duracao": 12,
+					"quem": "todos",
+					"projeteis": true
+				},
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"quando": "junto",
+					"raio": 1.5,
+					"fator": 10.0,
+					"duracao": 12,
+					"quem": "si"
+				}
+			],
+			"catalogo": {
+				"numero": 193,
+				"situacao": "parcial",
+				"nota": "o mundo quase para e você continua; manter o alvo também ativo pede escolher quem fica de fora"
+			},
+			"fonte": "Catálogo 193 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ciclo_de_cinco_instantes",
+			"nome": "Ciclo de Cinco Instantes",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Repete trecho de ações gravadas de um eco cinco vezes com orçamento limitado.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 60,
+			"recarga": 90,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"quem": "si",
+					"raio": 1,
+					"fator": 1.0,
+					"duracao": 5,
+					"gravar": true
+				},
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 5,
+					"forma": "copia",
+					"forca_relativa": 0.2,
+					"duracao": 5,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 194,
+				"situacao": "parcial",
+				"nota": "cinco ecos de uma vez; repetir cinco vezes o trecho pede replay"
+			},
+			"fonte": "Catálogo 194 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "memoria_do_ferreiro",
+			"nome": "Memória do Ferreiro",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Reproduz animação e ações autorais de antigo artesão em cena interativa.",
+			"raridade": "rara",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 20,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 1,
+					"forma": "espirito",
+					"forca_relativa": 0.1,
+					"duracao": 20,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 195,
+				"situacao": "bloqueado",
+				"nota": "a cena do artesão é conteúdo do criador"
+			},
+			"fonte": "Catálogo 195 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "transcendencia_temporal",
+			"nome": "Transcendência Temporal",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Com fúria cheia, suspende inimigos, amplia golpes físicos e libera impactos acumulados ao terminar.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 70,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "tempo",
+					"origem": "si",
+					"raio": 20,
+					"fator": 0.05,
+					"duracao": 6,
+					"quem": "inimigos",
+					"projeteis": true
+				},
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"atributo": "forca",
+					"op": "multiplicar",
+					"valor": 2.0,
+					"duracao": 6
+				},
+				{
+					"tipo": "explodir",
+					"raio": 10,
+					"dano": 60,
+					"quando": "depois",
+					"origem": "si",
+					"empurrao": 20,
+					"tremor": 1.5,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 196,
+				"situacao": "parcial",
+				"nota": "sem barra de fúria ainda: custa energia"
+			},
+			"fonte": "Catálogo 196 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "relogio_da_ruina",
+			"nome": "Relógio da Ruína",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Acelera fases de deterioração de estrutura elegível, respeitando resistência e eventos.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 30,
+			"recarga": 30,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "explodir",
+					"raio": 4,
+					"dano": 120,
+					"origem": "mira",
+					"empurrao": 0,
+					"levantar": false,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 197,
+				"situacao": "parcial",
+				"nota": "desgasta o que é destrutível na hora; as fases de ruína pedem relógio por construção"
+			},
+			"fonte": "Catálogo 197 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "intervalo_roubado",
+			"nome": "Intervalo Roubado",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Reduz recarga de magia escolhida mediante custo e limite por ativação.",
+			"raridade": "comum",
+			"escala": "area",
+			"aprender": "ensinavel",
+			"inicial": false,
+			"custo": 10,
+			"recarga": 40,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "efeito",
+					"origem": "si",
+					"alvo": "si",
+					"atributo": "regen_energia",
+					"op": "multiplicar",
+					"valor": 2.5,
+					"duracao": 10
+				}
+			],
+			"catalogo": {
+				"numero": 198,
+				"situacao": "parcial",
+				"nota": "mais energia por um tempo; diminuir a recarga de uma magia escolhida pede peça de recarga"
+			},
+			"fonte": "Catálogo 198 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "exercito_de_ecos",
+			"nome": "Exército de Ecos",
+			"esfera": "tempo",
+			"tipo": "funcao",
+			"descricao": "Invoca registros de combatentes de batalhas passadas em ondas, sem duplicar loot.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 70,
+			"recarga": 120,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 4,
+					"forma": "guerreiro",
+					"forca_relativa": 0.4,
+					"duracao": 30,
+					"distancia": 3,
+					"visual": "temporal"
+				},
+				{
+					"tipo": "esperar",
+					"segundos": 4,
+					"runas": false
+				},
+				{
+					"tipo": "invocar",
+					"origem": "si",
+					"quantidade": 4,
+					"forma": "guerreiro",
+					"forca_relativa": 0.4,
+					"duracao": 25,
+					"distancia": 4,
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 199,
+				"situacao": "parcial",
+				"nota": "ecos em ondas; de batalhas passadas de verdade pede a crônica de lutas"
+			},
+			"fonte": "Catálogo 199 (peças do Claude, editáveis)"
+		},
+		{
+			"id": "ultimo_segundo",
+			"nome": "Último Segundo",
+			"esfera": "tempo",
+			"tipo": "marca",
+			"descricao": "Ao detectar derrota elegível, restaura snapshot limitado e consome carga irrepetível por encontro.",
+			"raridade": "lendaria",
+			"escala": "area",
+			"aprender": "meditacao",
+			"inicial": false,
+			"custo": 50,
+			"recarga": 600,
+			"cargas": 1,
+			"pecas": [
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"especial": "renascer",
+					"gatilho": "ao_morrer",
+					"chance": 100,
+					"cargas_max": 1,
+					"duracao": 0,
+					"dreno": 3,
+					"simbolo": "peito",
+					"visual": "temporal"
+				}
+			],
+			"catalogo": {
+				"numero": 200,
+				"situacao": "aprovado",
+				"nota": ""
+			},
+			"fonte": "Catálogo 200 (peças do Claude, editáveis)"
+		}
+	]
+}

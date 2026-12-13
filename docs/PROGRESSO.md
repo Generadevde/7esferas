@@ -52,8 +52,36 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   bandidos soltos que se juntam, largar o ofício, amizade longe, facção que
   recruta todo dia, morte de figura importante, vitórias longe dando título,
   save de quem nasceu de evento). Parte E pronta: objetivos do jogo
-  (nucleo/objetivos.gd). A etapa 9 está completa. Próximo: etapa 10.
+  (nucleo/objetivos.gd). A etapa 9 está completa.
+- Etapa 10 (catálogo, revisão e acabamento) — em andamento. Parte A pronta:
+  os 200 poderes do catálogo como presets (156 novos em
+  dados/magias/catalogo.json, gerados por ferramentas/gerar/catalogo.py),
+  matriz em docs/CATALOGO.md, todos testados na arena; as receitas de
+  referência da seção 22 (teste_receitas, com a vila viva); conserto de
+  construções (jogador com material, moradores longe, missão do reino).
+  Próximo: revisão 1 (abrangência).
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 10 — o que existe (parte A: catálogo, receitas, conserto)
+
+- 200 poderes: 44 já existiam, 156 novos só com peças genéricas. Cada novo
+  tem "catalogo": número, situação e nota. docs/CATALOGO.md é a matriz (ID,
+  esfera, tipo, peças, situação, nota) com a cena de teste e a medição.
+- testes/teste_catalogo.gd: valida os 200 e lança cada um na arena (6× mais
+  rápido, para pegar quadros longos); mede dano, cura e tempo
+  (user://medicao_catalogo.json).
+- Bugs achados pelo catálogo e consertados: o projétil batia no chão antes de
+  conferir quem estava no caminho do quadro (com o jogo lento, errava o
+  alvo); peça sem dano agora põe o estado (sono, controle, confusão) e só
+  conta como agressão se o estado é ruim; o Campo põe estado mesmo sem dano.
+- Conserto: Construcao.danificadas, material_de, reparar_por (custo por
+  material: tora, palha, pedra, lingote, tecido); F — Consertar; os
+  moradores consertam até 3 peças por dia longe do jogador; objetivo de
+  missão "reparar"; missão do reino "Reconstruir"; evento "reparou".
+- testes/teste_receitas.gd: Espadas do Sentinela, Teleporte Ocular, Buraco
+  Negro, Ecos de Batalha e a vila viva (vila, moradores, facção, invasão,
+  magia na casa, peças caídas, missão de reparo com material, moradores
+  consertando, salvar e carregar).
 
 ## Etapa 9 — o que existe (parte E: objetivos do jogo)
 

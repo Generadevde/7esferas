@@ -148,7 +148,7 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Simulação por distância (perto, região, longe), milhares de pessoas, salvar só o que mudou
 - [x] Editor de itens (I-01 a I-05): componentes opcionais, consumíveis, armas com editor de ataques, armaduras por slots, conjuntos, encantamentos, poderes em armas, substâncias fictícias
 - [x] Inventário, equipamentos, loot, baús, tabelas de loot com prévia de probabilidade (I-06)
-- [~] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06) — falta reparo e desmontagem
+- [~] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06) — reparo de construções feito (etapa 10); falta desmontagem
 - [~] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes — falta chefes, escalar e cavar, treino do bicho e catálogo fantástico (etapa 10)
 - [~] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19) — uma moeda só (ouro); faltam moedas próprias, caravanas e bancos (opcionais)
 - [~] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15) — feitos os 20 itens e os 12 animais; faltam os 12 objetos
@@ -174,8 +174,8 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 10 — Catálogo, revisão e acabamento (21, 22, 28)
 
-- [ ] Os 200 poderes como presets, matriz de situação por poder (não testado / parcial / aprovado / bloqueado)
-- [ ] Receitas de referência da seção 22
+- [x] Os 200 poderes como presets, matriz de situação por poder (docs/CATALOGO.md: 112 aprovados, 77 parciais, 11 bloqueados; todos rodam na arena)
+- [x] Receitas de referência da seção 22 (testes/teste_receitas.gd, com a vila viva de ponta a ponta)
 - [ ] Revisão 1 (abrangência) e revisão 2 (qualidade) com testes integrados
 - [ ] Desempenho medido, qualidade baixa/média/alta
 - [ ] Acessibilidade (1366×768, flashes, tremor, fonte)
