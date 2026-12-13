@@ -103,6 +103,14 @@ static func avaliar(sid: String, prestador: Pessoa, cliente: Pessoa, opcao := ""
 			var alvo := opcao if opcoes.has(opcao) else str(opcoes[0])
 			var md2 := Magias.normalizar(Registro.obter("magias", alvo))
 			return {"pode": true, "alvo": alvo, "opcoes": opcoes, "extra": float(md2.get("custo", 10)) * 3.0}
+		"trocar_moedas":
+			var reino := Sociedade.atual.reino_em(prestador.global_position) if Sociedade.atual else ""
+			if reino == "":
+				reino = str(prestador.ficha.get("reino", ""))
+			var mt := Moedas.do_reino(reino)
+			if mt.is_empty():
+				return {"pode": false, "motivo": "Aqui só se usa ouro."}
+			return {"pode": true, "moeda": mt, "nome": str(mt.get("nome", mt["id"])), "modo": opcao if opcao != "" else "comprar"}
 		"contratar":
 			if prestador.ficha.has("companheiro_de"):
 				return {"pode": false, "motivo": "Já está acompanhando alguém."}
@@ -149,13 +157,18 @@ static func contratar_servico(sid: String, prestador: Pessoa, cliente: Pessoa, o
 	if not bool(av.get("pode", false)):
 		return str(av.get("motivo", "Não dá."))
 	var preco_v := preco_servico(sid, prestador.ficha, Relacoes._id_de(cliente), cliente.ficha, float(av.get("extra", 0.0)), prestador.global_position)
-	if Inventario.ouro(cliente.ficha) < preco_v:
-		return "Custa %d de ouro; você não tem." % preco_v
+	var reino := Sociedade.atual.reino_em(prestador.global_position) if Sociedade.atual else str(prestador.ficha.get("reino", ""))
+	if reino == "":
+		reino = str(prestador.ficha.get("reino", ""))
+	var m := Moedas.do_reino(reino)
+	var pode_pagar := Inventario.ouro(cliente.ficha) >= preco_v if m.is_empty() else (Moedas.saldo(cliente.ficha, str(m["id"])) >= Moedas.em_moeda(preco_v, m) or Inventario.ouro(cliente.ficha) >= int(ceil(preco_v * (1.0 + float(m.get("taxa", 0.1))))))
+	if preco_v > 0 and not pode_pagar:
+		return "Custa %s; você não tem." % Moedas.texto(preco_v, reino)
 	var feito := _fazer(s, av, prestador, cliente)
 	if feito.begins_with("!"):
 		return feito.substr(1)
-	Inventario.mudar_ouro(cliente.ficha, -preco_v)
-	Inventario.mudar_ouro(prestador.ficha, preco_v)
+	if preco_v > 0:
+		Moedas.pagar(cliente.ficha, prestador.ficha, preco_v, reino)
 	Relacoes.mudar_afinidade(prestador, cliente, 1.0)
 	Barramento.emitir("servico", {"servico": sid, "origem": cliente.ficha.get("id", ""), "alvo": prestador.ficha.get("id", ""), "preco": preco_v})
 	return feito
@@ -193,6 +206,11 @@ static func _fazer(s: Dictionary, av: Dictionary, prestador: Pessoa, cliente: Pe
 			Evolucao.treinar(cliente, "agilidade", 4.0)
 			Evolucao.ganhar_xp(cliente, 20.0, "treino")
 			return "Treinou %d minutos com %s." % [int(minutos), prestador.ficha.get("nome", "")]
+		"trocar_moedas":
+			var mt: Dictionary = av["moeda"]
+			if str(av.get("modo", "comprar")) == "vender":
+				return Moedas.trocar(cliente.ficha, str(mt["id"]), Moedas.saldo(cliente.ficha, str(mt["id"])))
+			return Moedas.trocar(cliente.ficha, str(mt["id"]), -10)
 		"ensinar_receita":
 			var rid := str(av["alvo"])
 			if not Craft.aprender(cliente, rid, "npc"):

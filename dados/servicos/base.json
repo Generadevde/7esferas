@@ -127,6 +127,17 @@
 			"prestadores": [],
 			"descricao": "Já domesticado; precisa de sela para montar.",
 			"especie": "cavalo"
+		},
+		{
+			"id": "trocar_moedas",
+			"nome": "Trocar moedas",
+			"preco": 0,
+			"acao": "trocar_moedas",
+			"prestadores": [
+				"comerciante",
+				"taverneiro"
+			],
+			"descricao": "Troca ouro pela moeda do reino (ou o contrário), com a taxa da moeda. Só onde o reino tem moeda própria."
 		}
 	]
 }

@@ -68,6 +68,8 @@ S = [
     serv("comprar_ovelha", "Comprar ovelha", 30, "dar_bicho", [], "Já domesticada.", especie="ovelha"),
     serv("comprar_cao", "Comprar cão", 45, "dar_bicho", [], "Já domesticado; guarda você.", especie="cao"),
     serv("comprar_cavalo", "Comprar cavalo", 160, "dar_bicho", [], "Já domesticado; precisa de sela para montar.", especie="cavalo"),
+    serv("trocar_moedas", "Trocar moedas", 0, "trocar_moedas", ["comerciante", "taverneiro"],
+         "Troca ouro pela moeda do reino (ou o contrário), com a taxa da moeda. Só onde o reino tem moeda própria."),
 ]
 
 for pasta, lista in [("lojas", L), ("servicos", S)]:

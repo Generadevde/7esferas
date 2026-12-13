@@ -60,7 +60,8 @@ func montar() -> void:
 
 
 func _atualizar() -> void:
-	_info.text = "Seu ouro: %d   ·   Ouro de %s: %d" % [Inventario.ouro(jogador.ficha), npc.ficha.get("nome", ""), Inventario.ouro(npc.ficha)]
+	var reino_l := _reino()
+	_info.text = "Você: %s   ·   %s: %d %s" % [Moedas.resumo(jogador.ficha), npc.ficha.get("nome", ""), Inventario.ouro(npc.ficha), Moedas.nome_ouro(reino_l)]
 	for lista: VBoxContainer in [_esq, _dir, _serv]:
 		for c: Node in lista.get_children():
 			c.queue_free()
@@ -78,16 +79,17 @@ func _atualizar() -> void:
 				var p_agora := Inventario.preco(id, npc.ficha, jid, false, jogador.ficha, onde)
 				if Inventario.quantos(npc.ficha, id) <= 0:
 					_msg.text = "Acabou."
-				elif Inventario.ouro(jogador.ficha) < p_agora:
-					_msg.text = "Ouro não dá (%d)." % p_agora
 				elif Inventario.dar(jogador.ficha, id, 1) > 0:
 					_msg.text = "Não cabe mais nada."
 				else:
-					Inventario.tirar(npc.ficha, id, 1)
-					Inventario.mudar_ouro(jogador.ficha, -p_agora)
-					Inventario.mudar_ouro(npc.ficha, p_agora)
-					Relacoes.mudar_afinidade(npc, jogador, 0.5)
-					_msg.text = "Comprou %s por %d." % [Inventario.item(id).get("nome", id), p_agora]
+					var erro := Moedas.pagar(jogador.ficha, npc.ficha, p_agora, reino_l)
+					if erro != "":
+						Inventario.tirar(jogador.ficha, id, 1)
+						_msg.text = erro
+					else:
+						Inventario.tirar(npc.ficha, id, 1)
+						Relacoes.mudar_afinidade(npc, jogador, 0.5)
+						_msg.text = "Comprou %s por %s." % [Inventario.item(id).get("nome", id), Moedas.texto(p_agora, reino_l)]
 				_atualizar())
 		for e2: Dictionary in _juntar(jogador.ficha):
 			var id2 := str(e2["id"])
@@ -96,13 +98,12 @@ func _atualizar() -> void:
 			var p2 := Inventario.preco(id2, npc.ficha, jid, true, jogador.ficha, onde)
 			_linha(_dir, id2, int(e2["qtd"]), p2, "Vender", func() -> void:
 				if Inventario.ouro(npc.ficha) < p2:
-					_msg.text = "%s não tem ouro para isso." % npc.ficha.get("nome", "")
+					_msg.text = "%s não tem dinheiro para isso." % npc.ficha.get("nome", "")
 				else:
 					Inventario.tirar(jogador.ficha, id2, 1)
 					Inventario.dar(npc.ficha, id2, 1)
-					Inventario.mudar_ouro(jogador.ficha, p2)
-					Inventario.mudar_ouro(npc.ficha, -p2)
-					_msg.text = "Vendeu %s por %d." % [Inventario.item(id2).get("nome", id2), p2]
+					Moedas.receber(jogador.ficha, npc.ficha, p2, reino_l)
+					_msg.text = "Vendeu %s por %s." % [Inventario.item(id2).get("nome", id2), Moedas.texto(p2, reino_l)]
 				_atualizar())
 		if _dir.get_child_count() == 0:
 			_nota(_dir, "Ele não compra nada do que você tem.")
@@ -131,7 +132,7 @@ func _atualizar() -> void:
 		hb.add_child(b)
 		caixa.add_child(hb)
 		if bool(av.get("pode", false)):
-			pr.text = "%d ouro" % Economia.preco_servico(sid, npc.ficha, jid, jogador.ficha, float(av.get("extra", 0.0)), onde)
+			pr.text = Moedas.texto(Economia.preco_servico(sid, npc.ficha, jid, jogador.ficha, float(av.get("extra", 0.0)), onde), reino_l)
 		else:
 			pr.text = "—"
 			b.disabled = true
@@ -156,6 +157,18 @@ func _atualizar() -> void:
 				_opcao[sid2] = str(op.get_item_metadata(i))
 				_atualizar())
 			caixa.add_child(op)
+		elif acao == "trocar_moedas" and bool(av.get("pode", false)):
+			var op3 := OptionButton.new()
+			for par: Array in [["comprar", "Comprar 10 %s com ouro"], ["vender", "Trocar todas as %s por ouro"]]:
+				op3.add_item(str(par[1]) % str(av.get("nome", "moedas")).to_lower())
+				op3.set_item_metadata(op3.item_count - 1, str(par[0]))
+				if str(par[0]) == str(_opcao.get(sid, "comprar")):
+					op3.select(op3.item_count - 1)
+			var sid5 := sid
+			op3.item_selected.connect(func(i: int) -> void:
+				_opcao[sid5] = str(op3.get_item_metadata(i))
+				_atualizar())
+			caixa.add_child(op3)
 		elif acao == "ensinar" and (av.get("opcoes", []) as Array).size() > 1:
 			var op2 := OptionButton.new()
 			for mid: String in av["opcoes"]:
@@ -207,7 +220,7 @@ func _linha(onde: VBoxContainer, id: String, qtd: int, preco: int, verbo: String
 	l.add_theme_color_override("font_color", Color.html(str(d.get("cor", "cccccc"))).lightened(0.4))
 	hb.add_child(l)
 	var pr := Label.new()
-	pr.text = "%d ouro" % preco
+	pr.text = Moedas.texto(preco, _reino())
 	pr.custom_minimum_size = Vector2(80, 0)
 	hb.add_child(pr)
 	var b := Button.new()
@@ -215,3 +228,13 @@ func _linha(onde: VBoxContainer, id: String, qtd: int, preco: int, verbo: String
 	b.pressed.connect(f)
 	hb.add_child(b)
 	onde.add_child(hb)
+
+
+## O reino de quem vende (a moeda e o nome dela vêm dele).
+func _reino() -> String:
+	var r := str(npc.ficha.get("reino", ""))
+	if Sociedade.atual:
+		var aqui := Sociedade.atual.reino_em(npc.global_position)
+		if aqui != "":
+			r = aqui
+	return r

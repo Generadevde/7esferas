@@ -35,6 +35,9 @@ func montar() -> void:
 	_atualizar()
 
 
+var _msg_diplo := ""
+
+
 func _atualizar() -> void:
 	for c: Node in _v.get_children():
 		c.queue_free()
@@ -123,6 +126,44 @@ func _atualizar() -> void:
 			leal.custom_minimum_size = Vector2(110, 0)
 			m.add_child(leal)
 			_v.add_child(m)
+		# diplomacia com as outras facções (quem manda é o líder)
+		if Sociedade.atual and str(fa.get("lider", "")) == str(jogador.ficha.get("id", "")):
+			_v.add_child(HSeparator.new())
+			_v.add_child(Config.titulo("Outras facções", 17))
+			var soc := Sociedade.atual
+			var nenhuma := true
+			for oid: String in soc.faccoes:
+				if oid == str(fa.get("id", "")):
+					continue
+				nenhuma = false
+				var of: Dictionary = soc.faccoes[oid]
+				var est := Diplomacia.faccao_estado(soc, str(fa["id"]), oid)
+				var hd := HBoxContainer.new()
+				var ld := Label.new()
+				ld.text = "%s (%s) — %s" % [of.get("nome", oid), of.get("tipo", ""), {"aliado": "aliada", "inimigo": "inimiga", "neutro": "neutra"}.get(est, est)]
+				ld.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				hd.add_child(ld)
+				for par: Array in [["aliado", "Propor aliança"], ["neutro", "Fazer as pazes"], ["inimigo", "Declarar inimiga"]]:
+					if str(par[0]) == est:
+						continue
+					var bp := Button.new()
+					bp.text = str(par[1])
+					var prop := str(par[0])
+					var o2 := oid
+					bp.pressed.connect(func() -> void:
+						_msg_diplo = Diplomacia.propor_faccao(soc, str(fa["id"]), o2, prop, jogador.ficha)
+						_atualizar())
+					hd.add_child(bp)
+				_v.add_child(hd)
+			if nenhuma:
+				var ln := Label.new()
+				ln.text = "Nenhuma outra facção conhecida."
+				_v.add_child(ln)
+			if _msg_diplo != "":
+				var lm := Label.new()
+				lm.text = _msg_diplo
+				lm.add_theme_color_override("font_color", Color("e2c27a"))
+				_v.add_child(lm)
 	# quadro de procurados
 	_quadro.add_child(Config.titulo("Procurados", 20))
 	var n := 0

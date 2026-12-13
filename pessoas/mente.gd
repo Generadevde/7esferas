@@ -241,6 +241,9 @@ func _pontuar() -> Dictionary:
 				s["defender"] = 80.0
 	if lider != null and is_instance_valid(lider) and lider.viva():
 		s["seguir"] = 95.0
+	# viagem (caravana, soldado voltando da batalha): segue até chegar
+	if pessoa.ficha.has("viagem") and not (lider != null and is_instance_valid(lider)):
+		s["viajar"] = 92.0
 	if s.has(acao):
 		s[acao] = float(s[acao]) + HISTERESE
 	return s
@@ -465,6 +468,17 @@ func _escolher_destino(a: String) -> Dictionary:
 		"seguir":
 			_dur = 99999.0
 			return {"pos": lider.global_position}
+		"viajar":
+			_dur = 99999.0
+			var vp: Array = (pessoa.ficha.get("viagem", {}) as Dictionary).get("para", [0, 0, 0])
+			var fim := Vector3(float(vp[0]), float(vp[1]), float(vp[2]))
+			var passo := fim - pessoa.global_position
+			passo.y = 0
+			# a viagem vai em trechos de até 50 m
+			var alvo_v := fim if passo.length() < 50.0 else pessoa.global_position + passo.normalized() * 50.0
+			if pessoa.mundo:
+				alvo_v.y = pessoa.mundo.altura(alvo_v.x, alvo_v.z)
+			return {"pos": alvo_v}
 		"defender":
 			_dur = 99999.0
 			var fa2 := Faccoes.de(pessoa.ficha)
@@ -669,6 +683,14 @@ func _ao_chegar() -> void:
 			Memoria.contar(par.ficha, pessoa.ficha, _rng)
 	if olhar.length() > 0.1:
 		pessoa.querer_olhar = olhar.normalized()
+	if acao == "viajar":
+		var vg: Dictionary = pessoa.ficha.get("viagem", {})
+		var vp2: Array = vg.get("para", [0, 0, 0])
+		var fim2 := Vector3(float(vp2[0]), pessoa.global_position.y, float(vp2[2]))
+		if fim2.distance_to(pessoa.global_position) < 8.0:
+			pessoa.ficha.erase("viagem")
+			Barramento.emitir("chegou_viagem", {"alvo": _id(), "posicao": pessoa.global_position, "caravana": str(vg.get("caravana", ""))})
+		_dur = 0.0
 	match acao:
 		"dormir":
 			_deitar()

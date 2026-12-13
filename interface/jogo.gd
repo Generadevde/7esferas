@@ -330,6 +330,13 @@ func _ouvir_luta() -> void:
 		if hud and jogador and str(d.get("dono", "")) == str(jogador.ficha.get("id", "-")):
 			var b := MarcasPessoa.achar_pessoa(str(d.get("alvo", "")))
 			hud.avisar("%s rosna: tem alguém hostil por perto." % (str(b.ficha.get("nome", "")) if b else "Seu bicho"), 3.0))
+	Barramento.ouvir("batalha_comecou", func(d: Dictionary) -> void:
+		if hud and Sociedade.atual:
+			var rs := Sociedade.atual.reinos
+			hud.avisar("Os exércitos de %s e %s estão lutando perto daqui!" % [rs.get(str(d.get("a", "")), {}).get("nome", d.get("a", "")), rs.get(str(d.get("b", "")), {}).get("nome", d.get("b", ""))], 4.0))
+	Barramento.ouvir("caravana_perto", func(d: Dictionary) -> void:
+		if hud:
+			hud.avisar("Uma caravana de %s para %s passa por aqui." % [d.get("de", ""), d.get("para", "")], 3.0))
 	Barramento.ouvir("caiu_da_montaria", func(d: Dictionary) -> void:
 		if hud and jogador and str(d.get("alvo", "")) == str(jogador.ficha.get("id", "-")):
 			hud.avisar("Você caiu da montaria!", 2.0))

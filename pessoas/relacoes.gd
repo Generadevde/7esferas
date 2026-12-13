@@ -85,6 +85,13 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 	if str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] and Sociedade.atual \
 			and str(Sociedade.atual.reinos.get(str(a.ficha.get("reino", "")), {}).get("governante", "-")) == id_b:
 		return false
+	# facções inimigas
+	if Diplomacia.faccoes_inimigas(a, b):
+		return true
+	# soldados de reinos em guerra, numa batalha, se enfrentam
+	if str(a.ficha.get("batalha", "")) != "" and str(b.ficha.get("profissao", "")) in ["soldado", "guarda"] and Sociedade.atual \
+			and Sociedade.atual.em_guerra(str(a.ficha.get("reino", "")), str(b.ficha.get("reino", ""))):
+		return true
 	if str(a.ficha.get("profissao", "")) == "guarda":
 		if bool(b.ficha.get("fora_da_lei", false)) and a.global_position.distance_to(b.global_position) < 30.0:
 			return true

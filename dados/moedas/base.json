@@ -1,0 +1,13 @@
+{
+ "lista": [
+  {
+   "id": "ouro",
+   "nome": "Ouro",
+   "descricao": "A moeda de todos os reinos.",
+   "valor": 1,
+   "saldo_proprio": false,
+   "taxa": 0.0,
+   "limite": 0
+  }
+ ]
+}

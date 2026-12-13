@@ -19,6 +19,7 @@ var procurados := {}        # pessoa_id -> {nome, reino, crimes [...], recompens
 var acampamentos: Array = []  # {id, pos, grupo}
 var faccoes := {}           # id -> facção (pessoas/faccoes.gd)
 var guerras: Array = []        # {a, b, desde}
+var tratados: Array = []       # {tipo, a, b, desde, ate} (mundo/diplomacia.gd)
 var regioes_reino := {}        # região conquistada -> reino novo
 var regioes_destruidas := {}   # região -> dia em que foi destruída
 var _desabou := {}             # região -> desabamentos hoje
@@ -43,6 +44,7 @@ func _ready() -> void:
 	acampamentos = (e.get("acampamentos", []) as Array).duplicate(true)
 	faccoes = (e.get("faccoes", {}) as Dictionary).duplicate(true)
 	guerras = (e.get("guerras", []) as Array).duplicate(true)
+	tratados = (e.get("tratados", []) as Array).duplicate(true)
 	regioes_reino = (e.get("regioes_reino", {}) as Dictionary).duplicate(true)
 	regioes_destruidas = (e.get("regioes_destruidas", {}) as Dictionary).duplicate(true)
 	for a: Dictionary in acampamentos:
@@ -54,6 +56,11 @@ func _ready() -> void:
 	# a personalidade muda com o que cada um vive
 	if get_node_or_null("Vivencia") == null:
 		add_child(Vivencia.new())
+	# batalhas de verdade perto do jogador (guerra) e caravanas entre povoados
+	if get_node_or_null("Batalhas") == null:
+		add_child(Batalhas.new(self))
+	if get_node_or_null("Caravanas") == null:
+		add_child(Caravanas.new(self))
 	Barramento.ouvir("construcao_desabou", _ao_desabar)
 	Relogio.dia_mudou.connect(_novo_dia)
 
@@ -75,7 +82,7 @@ func estado() -> Dictionary:
 			if r.has(k):
 				rs[id][k] = r[k]
 	return {"reinos": rs, "procurados": procurados, "acampamentos": acampamentos, "faccoes": faccoes, "dia": _dia,
-		"guerras": guerras, "regioes_reino": regioes_reino, "regioes_destruidas": regioes_destruidas}
+		"guerras": guerras, "tratados": tratados, "regioes_reino": regioes_reino, "regioes_destruidas": regioes_destruidas}
 
 
 # ---------------------------------------------------------------- reinos
@@ -104,6 +111,9 @@ func _novo_dia(_d: int) -> void:
 	conflitos_distantes()
 	cacadas_distantes()
 	_tensoes_e_guerras()
+	var rng_d := RandomNumberGenerator.new()
+	rng_d.randomize()
+	Diplomacia.dia(self, rng_d)
 	_desabou.clear()
 	if mundo and mundo.populacao:
 		var rng := RandomNumberGenerator.new()
@@ -122,6 +132,7 @@ func _novo_dia(_d: int) -> void:
 		Faccoes.dia(faccoes[fid], fichas)
 	_faccoes_dos_npcs(fichas)
 	recrutamento(fichas)
+	Diplomacia.faccoes_dia(self, fichas, rng_d)
 
 
 ## Fichas de todo mundo que existe (registros longe, pessoas perto, jogador).
@@ -870,10 +881,13 @@ func _tensoes_e_guerras() -> void:
 			var a2: String = ids[i]
 			var b2: String = ids[j]
 			var rel := minf(relacao(a2, b2), relacao(b2, a2))
-			if not em_guerra(a2, b2) and rel <= -60.0:
+			if not em_guerra(a2, b2) and rel <= -60.0 and not Diplomacia.tem(self, a2, b2, "paz"):
 				guerras.append({"a": a2, "b": b2, "desde": Relogio.dia()})
 				Cronica.registrar("guerra", "%s e %s entraram em guerra." % [reinos[a2].get("nome", a2), reinos[b2].get("nome", b2)], [], "", "mundo")
 				Barramento.emitir("guerra", {"a": a2, "b": b2})
+				var rng_g := RandomNumberGenerator.new()
+				rng_g.randomize()
+				Diplomacia.guerra_comecou(self, a2, b2, rng_g)
 	for g: Dictionary in guerras.duplicate():
 		var a3 := str(g["a"])
 		var b3 := str(g["b"])

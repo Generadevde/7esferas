@@ -8,7 +8,7 @@ extends Control
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"], ["vivencias", "Vivências"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"], ["vivencias", "Vivências"], ["diplomacia", "Diplomacia"], ["moedas", "Moedas"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -83,7 +83,9 @@ func _montar() -> void:
 				["exercito", "Exército", "numero"], ["populacao", "População", "numero"], ["animo", "Ânimo (0 a 1)", "numero"], ["imposto", "Imposto (0 a 1)", "numero"],
 				["aceita_esferas", "Aceita gente destas outras esferas (vírgula)", "lista"], ["funcoes_proibidas", "Funções proibidas (ids, vírgula)", "lista"],
 				["preco_regional", "Preço regional (1 = normal)", "numero"], ["taxa_comercio", "Taxa de comércio (0 a 1)", "numero"],
-				["oferta_demanda", "Oferta e demanda (preço muda com a falta)", "bool"]])
+				["oferta_demanda", "Oferta e demanda (preço muda com a falta)", "bool"],
+				["nome_moeda", "Como o ouro se chama aqui (vazio = ouro; o mesmo saldo)", "texto"],
+				["moeda", "Moeda própria (id em Moedas; vazio = ouro)", "texto"]])
 		"leis":
 			_montar_leis()
 		"luta":
@@ -92,6 +94,10 @@ func _montar() -> void:
 			_montar_vida()
 		"vivencias":
 			_montar_vivencias()
+		"diplomacia":
+			_montar_diplomacia()
+		"moedas":
+			_montar_moedas()
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -990,6 +996,88 @@ func _montar_vivencias() -> void:
 	v.add_child(nova)
 	_montar_simples("vivencias", [["evento", "Evento", "texto"], ["quem", "Quem muda", "texto"], ["se", "Só se (campo:valor, vírgula)", "lista"],
 		["mudar", "Muda (traço:quanto, vírgula)", "lista"], ["ativo", "Ativa", "bool"]], v)
+
+
+const CAMPOS_DIPLOMACIA := [
+	["Estados (pela relação, de -100 a 100)", ""],
+	["aliado", "Aliado a partir de", -100.0, 100.0, 1.0],
+	["rival", "Rival abaixo de", -100.0, 100.0, 1.0],
+	["hostil", "Hostil abaixo de (a guerra começa em -60)", -100.0, 100.0, 1.0],
+	["Tratados (os reinos decidem sozinhos)", ""],
+	["alianca_chance", "Chance por dia de fazer aliança", 0.0, 1.0, 0.01],
+	["comercio_chance", "Chance por dia de abrir comércio", 0.0, 1.0, 0.01],
+	["embaixada_chance", "Chance por dia de trocar embaixadas", 0.0, 1.0, 0.01],
+	["embaixada_por_dia", "Embaixada sobe a relação por dia", 0.0, 10.0, 0.1],
+	["comercio_por_dia", "Comércio rende por dia (parte da população)", 0.0, 0.05, 0.001],
+	["tributo_parte", "Tributo: parte do tesouro por dia", 0.0, 0.5, 0.005],
+	["tributo_dias", "Tributo dura (dias)", 1.0, 1000.0, 1.0],
+	["paz_dias", "Paz garantida depois da guerra (dias)", 0.0, 1000.0, 1.0],
+	["aliado_entra_chance", "Aliado entra na guerra (chance)", 0.0, 1.0, 0.05],
+	["Batalhas perto do jogador", ""],
+	["batalha_chance_hora", "Chance por hora, em terra de reino em guerra", 0.0, 1.0, 0.01],
+	["batalha_distancia", "Distância do jogador (m)", 20.0, 200.0, 5.0],
+	["batalha_perda_perdedor", "Exército que o perdedor perde (parte)", 0.0, 0.5, 0.005],
+	["Caravanas", ""],
+	["caravana_chance_dia", "Chance por dia de sair uma caravana", 0.0, 1.0, 0.05],
+	["caravana_maximo", "Caravanas na estrada ao mesmo tempo", 0.0, 20.0, 1.0],
+	["caravana_velocidade", "Velocidade (m por minuto do jogo)", 0.1, 20.0, 0.1],
+	["caravana_saque_chance_hora", "Chance por hora de bandidos saquearem (longe)", 0.0, 1.0, 0.01],
+]
+
+
+## Diplomacia: como os reinos estão agora (no jogo aberto) e os números.
+func _montar_diplomacia() -> void:
+	var atuais := Diplomacia.regras()
+	atuais.merge(Batalhas.regras().duplicate(), false)
+	for k: String in Batalhas.PADRAO:
+		atuais["batalha_" + k] = Batalhas.regras()[k]
+	for k2: String in Caravanas.PADRAO:
+		atuais["caravana_" + k2] = Caravanas.regras()[k2]
+	_painel_numeros("diplomacia", "Diplomacia", "Diplomacia, batalhas e caravanas", CAMPOS_DIPLOMACIA, atuais, Callable())
+	var soc := Sociedade.atual
+	if soc == null:
+		return
+	var rol := _secao_box.get_child(_secao_box.get_child_count() - 1) as ScrollContainer
+	var v := rol.get_child(0) as VBoxContainer
+	v.add_child(Config.titulo("Agora, no jogo aberto", 15))
+	var ids: Array = soc.reinos.keys()
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var a: String = ids[i]
+			var b: String = ids[j]
+			var l := Label.new()
+			var ts: Array = soc.tratados.filter(func(t: Dictionary) -> bool: return (t["a"] == a and t["b"] == b) or (t["a"] == b and t["b"] == a)).map(func(t: Dictionary) -> String: return str(Diplomacia.TRATADOS.get(str(t["tipo"]), t["tipo"])))
+			l.text = "%s × %s: %s (%.0f)%s" % [soc.reinos[a].get("nome", a), soc.reinos[b].get("nome", b), Diplomacia.NOMES.get(Diplomacia.estado(soc, a, b), ""),
+				minf(soc.relacao(a, b), soc.relacao(b, a)), (" · " + ", ".join(ts)) if not ts.is_empty() else ""]
+			v.add_child(l)
+
+
+## Moedas: o ouro e as moedas próprias (opcionais) dos reinos.
+func _montar_moedas() -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	v.add_child(Config.titulo("Moedas", 17))
+	var ex := Label.new()
+	ex.text = "O padrão é uma moeda só, o ouro. Uma moeda com saldo próprio vale nos reinos que a escolhem (Reinos → Moeda própria): lá os preços aparecem nela, quem tem paga com ela e quem não tem paga em ouro na hora, com a taxa. Valor = quanto ouro vale uma moeda."
+	ex.autowrap_mode = TextServer.AUTOWRAP_WORD
+	ex.modulate = Color(1, 1, 1, 0.75)
+	v.add_child(ex)
+	var nova := Button.new()
+	nova.text = "+ Nova moeda"
+	nova.pressed.connect(func() -> void:
+		var id := Registro.novo_id("moedas", "moeda")
+		Comandos.executar("Nova moeda", func() -> void:
+			Registro.registrar("moedas", {"id": id, "nome": "Nova moeda", "descricao": "", "valor": 1, "saldo_proprio": true, "taxa": 0.1, "limite": 0}, true), func() -> void:
+			Registro.remover("moedas", id))
+		_montar())
+	v.add_child(nova)
+	_montar_simples("moedas", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["valor", "Vale quanto ouro", "numero"],
+		["saldo_proprio", "Saldo próprio (moeda separada)", "bool"], ["taxa", "Taxa de troca (0 a 1)", "numero"], ["limite", "Limite na carteira (0 = sem)", "numero"]], v)
 
 
 func _montar_vida() -> void:

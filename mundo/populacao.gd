@@ -24,7 +24,7 @@ const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "neces
 	"grupo", "hostis", "acampamento", "casa", "faccao", "reputacao", "nascimento", "marcas", "estados", "sincronia",
 	"estoque_dia", "contratado_ate", "loja", "mestre", "cacador", "preso", "aposentado", "largou_dia", "reino", "reino_antes", "feitos",
 	"atributos_base", "cargo", "trabalho", "dimensao", "espirito_de", "aliado_de", "mutacoes", "maestria", "sede", "temperatura", "efeitos_ativos", "substancias", "imune", "rapido", "arma_untada",
-	"conjuge", "pais", "filhos", "ultimo_filho", "viuvo_de", "discipulos", "mestre_id", "formado_por", "campeao_de", "poupados", "motivo_morte", "herdado"]
+	"viagem", "temporario", "batalha", "caravana", "conjuge", "pais", "filhos", "ultimo_filho", "viuvo_de", "discipulos", "mestre_id", "formado_por", "campeao_de", "poupados", "motivo_morte", "herdado"]
 
 var mundo: Mundo
 var alvo: Node3D
@@ -242,6 +242,16 @@ func criar(id: String, pos: Vector3) -> Pessoa:
 
 
 func _guardar(id: String, p: Pessoa) -> void:
+	# gente de passagem (batalha que acabou, caravana): some de vez
+	if bool(p.ficha.get("temporario", false)) and not p.ficha.has("batalha") and not p.ficha.has("caravana"):
+		registros.erase(id)
+		var m0 := p.get_node_or_null("Mente") as Mente
+		if m0:
+			m0._liberar()
+		mundo.terreno.ancoras.erase(p)
+		vivos.erase(id)
+		p.queue_free()
+		return
 	var casa: Variant = p.ficha.get("casa", {})
 	var trab: Variant = p.ficha.get("trabalho", {})
 	registros[id] = p.estado_salvo()

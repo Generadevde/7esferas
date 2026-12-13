@@ -287,6 +287,8 @@ static func vem_ajudar(q: Pessoa, p: Pessoa, inimigo: Pessoa) -> bool:
 	var fq := str(q.ficha.get("faccao", ""))
 	if fq != "" and fq == str(p.ficha.get("faccao", "")):
 		return true
+	if Diplomacia.faccoes_aliadas(q.ficha, p.ficha):
+		return true
 	var lq := Relacoes.lider(q)
 	if lq != null and (lq == p or lq == Relacoes.lider(p)):
 		return true

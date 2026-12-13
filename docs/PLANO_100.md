@@ -24,7 +24,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Evolução de NPC | 75 → feito | 9 |
 | Personalidades | 80 → feito | 10 |
 | Animais | 75 → feito | 11 |
-| Reinos | 85 | 12 |
+| Reinos | 85 → feito | 12 |
 | Marcas | 85 | 13 |
 | Funções | 85 | 14 |
 | Mapa | 80 | 15 |
@@ -123,10 +123,11 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Montaria que voa controlada por quem monta: pular sobe, esquivar desce; voar cansa a montaria e, sem fôlego, ela desce.
 - [x] Treino do bicho com o dono: especialidade (luta, corrida, carga, guarda), treinar junto (30 min, fôlego dos dois), graus aos 5, 15 e 30 treinos; o de guarda avisa quando alguém hostil chega perto.
 
-### 12. Reinos
-- [ ] Diplomacia (alianças, tratados, tributo, embaixadas) e entre facções.
-- [ ] Caravanas entre cidades; moedas próprias (opcionais).
-- [ ] Guerra com batalha de verdade: quando a guerra entre reinos passa perto do jogador, os exércitos aparecem e lutam (hoje a guerra é só conta). Pedido de 13/12.
+### 12. Reinos — feito em 13/12
+- [x] Diplomacia (mundo/diplomacia.gd): aliado, neutro, rival, hostil, em guerra; tratados de aliança, paz (segura a guerra), tributo (quem perde feio pede a paz e paga), comércio (rende tesouro) e embaixada (aproxima). Os reinos decidem sozinhos; o aliado entra na guerra de quem foi atacado. Facções: aliadas e inimigas (bando × ordem, líderes que se gostam ou se odeiam); membros de facções inimigas brigam e aliados vêm no reforço; o líder (jogador) propõe aliança, paz ou inimizade na tela da facção.
+- [x] Caravanas entre povoados (mundo/caravanas.gd): do mesmo reino ou de reinos com comércio; andam no tempo do mundo; perto do jogador viram mercador, guardas e burro de carga que seguem viagem; chegando rendem para os reinos; bandidos no caminho saqueiam (longe) e atacar o mercador acaba com a caravana.
+- [x] Moedas próprias (opcionais, pessoas/moedas.gd): o ouro pode ter outro nome em cada reino (o mesmo saldo); moeda com saldo próprio vale nos reinos que a escolhem: preço nela, quem tem paga com ela, quem não tem paga em ouro na hora (com a taxa), vendendo recebe nela; serviço "Trocar moedas". Editor de pessoas → Moedas e Reinos.
+- [x] Batalha de verdade perto do jogador (mundo/batalhas.gd): em guerra e nas terras de um dos reinos, de vez em quando os exércitos aparecem a uns 70 m e lutam com corpo (em número proporcional ao exército de cada um); quem cair inteiro perde; o resultado pesa no exército e no ânimo; quem sobra vai embora. Editor → Diplomacia (números e como os reinos estão agora).
 
 ### 13. Marcas
 - [ ] Duas condições numa Marca; acúmulo por tipo de dano; refletir dano exato; gatilho de cura; gatilho de aliado em perigo.
@@ -218,3 +219,8 @@ e povoados de 7, 17 e 32 moradores.
   pernas no voo, sede e beira d'água (mente_bicho.gd), peixe só na água,
   voo montado (bicho.gd + controle do jogador), bichos/treino_bicho.gd e
   a tela do bicho. Testes: teste_animais (6). Fotos: roteiro animais.
+- 13/12 — Reinos: mundo/diplomacia.gd, mundo/batalhas.gd,
+  mundo/caravanas.gd, pessoas/moedas.gd, ação "viajar" na Mente, gente de
+  passagem que some, facções aliadas e inimigas, tela da facção, loja e
+  serviços com moeda do reino, editor (Diplomacia, Moedas). Testes:
+  teste_reinos (6). Fotos: roteiro batalha.
