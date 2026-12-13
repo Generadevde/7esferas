@@ -144,6 +144,40 @@
     }
    ],
    "fonte": "Catálogo 045 (sem abalar estruturas até a etapa 6)"
+  },
+  {
+   "id": "torre_de_reforco",
+   "nome": "Torre de Reforço",
+   "esfera": "materia",
+   "tipo": "funcao",
+   "descricao": "Ergue uma torre de pedra que reforça a força de quem lançou e dos aliados perto. Cada torre a mais soma o reforço; inimigos podem derrubá-las.",
+   "raridade": "incomum",
+   "escala": "area",
+   "aprender": "ensinavel",
+   "inicial": false,
+   "custo": 30,
+   "recarga": 6,
+   "cargas": 1,
+   "pecas": [
+    {
+     "tipo": "torre",
+     "origem": "mira",
+     "visual": "cristal",
+     "cor": "esfera",
+     "cor2": "clara",
+     "atributo": "forca",
+     "bonus": 10,
+     "raio_buff": 8,
+     "max_torres": 5,
+     "vida": 150,
+     "duracao": 60,
+     "altura": 3,
+     "alcance": 10,
+     "quem": "aliados"
+    }
+   ],
+   "fonte": "Pedido do criador (13/12): torre que dá buff, soma por torre, destrutível. Nome provisório.",
+   "nome_provisorio": true
   }
  ]
 }

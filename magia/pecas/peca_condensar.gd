@@ -2,13 +2,15 @@ class_name PecaCondensar
 extends PecaMagia
 ## Condensar: a energia se junta num núcleo que cresce na mão (ou nos olhos,
 ## no peito, no chão, no céu). Segurando a tecla, carrega mais forte até a
-## carga máxima.
+## carga máxima: de forma contínua ou por fases (cada fase acende, faz
+## barulho e deixa a magia maior e mais forte; pedido do criador em 13/12).
 
 var nucleo: NucleoMagia
 var circulo: MeshInstance3D
 var _seguir := ""
 var _t_som := 0.0
 var _carregando := false
+var _t_carga := 0.0
 
 
 func comecar() -> void:
@@ -52,10 +54,19 @@ func processar(dt: float) -> void:
 			alvo_pos += (o["dir"] as Vector3) * nucleo.tamanho * 0.55
 		nucleo.global_position = nucleo.global_position.lerp(alvo_pos, minf(1.0, dt * 18.0))
 	# carga extra segurando a tecla
+	var fases := int(p.get("fases", 0)) if bool(p.get("carregavel", false)) else 0
+	if f >= 1.0 and fases >= 2 and inst.fase == 0:
+		inst.fase = 1
 	if f >= 1.0 and bool(p.get("carregavel", false)) and inst.segurando:
 		_carregando = true
 		var cmax := float(p.get("carga_max", 2.0))
-		inst.carga = minf(cmax, inst.carga + dt * (cmax - 1.0) / (dur * 1.5))
+		if fases >= 2:
+			_t_carga += dt
+			var nova := mini(fases, 1 + int(_t_carga / maxf(0.1, float(p.get("tempo_fase", 0.8)))))
+			if nova > inst.fase:
+				_subir_fase(nova, fases, cmax)
+		else:
+			inst.carga = minf(cmax, inst.carga + dt * (cmax - 1.0) / (dur * 1.5))
 		_t_som -= dt
 		if _t_som <= 0.0:
 			_t_som = 0.8
@@ -75,6 +86,23 @@ func _atualizar_tamanho(alvo_tam: float, f: float) -> void:
 	if circulo and is_instance_valid(circulo):
 		circulo.global_position = _lugar_circulo()
 		circulo.rotate_y(0.01)
+
+
+## Passa para a fase seguinte: carga em degraus, luz, som mais agudo, tremor.
+func _subir_fase(nova: int, fases: int, cmax: float) -> void:
+	inst.fase = nova
+	inst.carga = 1.0 + (cmax - 1.0) * float(nova - 1) / float(fases - 1)
+	var pos: Vector3 = nucleo.global_position if is_instance_valid(nucleo) else inst.dono.global_position + Vector3(0, 1.2, 0)
+	var fr := float(nova - 1) / float(fases - 1)
+	if is_instance_valid(nucleo):
+		nucleo.reforcar(fr)
+	VisualMagia.clarao(pos, inst.cor2(p), 0.8 + 0.5 * nova, 0.14)
+	VisualMagia.anel_chao(inst.no_chao(inst.dono.global_position) + Vector3(0, 0.06, 0), 1.6 + 0.8 * nova, inst.cor(p).lerp(inst.cor2(p), fr), 0.45)
+	inst.som("magia_carga", pos, -2.0 + 1.5 * nova, 0.8 + 0.22 * nova)
+	inst.tremer(pos, 0.12 * nova, 18.0)
+	if circulo and is_instance_valid(circulo):
+		circulo.scale *= 1.15
+	Barramento.emitir("magia_fase", {"origem": InstanciaMagia._id(inst.dono), "magia": inst.def.get("id", ""), "fase": nova, "de": fases})
 
 
 ## Condensa no corpo (mão, olhos, peito): a pessoa fica parada conjurando.

@@ -56,7 +56,7 @@ func comecar() -> void:
 	_miolo.material_override = mm
 	_miolo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	no.add_child(_miolo)
-	var larg := float(p.get("largura", 0.5))
+	var larg := float(p.get("largura", 0.5)) * inst.escala_fase()
 	_inicio = nucleo_do_contexto()
 	if _inicio == null:
 		_inicio = NucleoMagia.criar(preset(), "esfera", c, c2, brilho(), larg * 0.6)
@@ -93,7 +93,7 @@ func processar(dt: float) -> void:
 	if not bool(p.get("seguir_mira", true)):
 		dir = reg["dir"] if t > dt * 1.5 else dir
 	var comp := float(p.get("alcance", 40.0))
-	var larg := float(p.get("largura", 0.5))
+	var larg := float(p.get("largura", 0.5)) * inst.escala_fase()
 	# chão
 	var passo := maxf(0.8, comp / 80.0)
 	var d := passo

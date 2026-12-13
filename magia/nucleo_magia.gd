@@ -53,6 +53,19 @@ static func criar(preset: String, forma_n: String, c: Color, c2: Color, brilho :
 	return n
 
 
+## Uma fase a mais da carga: brilha mais, puxa para a cor da borda e solta mais faíscas.
+func reforcar(fracao: float) -> void:
+	if mat:
+		mat.set_shader_parameter("brilho", float(mat.get_shader_parameter("brilho")) * 1.25)
+		mat.set_shader_parameter("cor", cor.lerp(cor2, clampf(fracao, 0.0, 1.0) * 0.45))
+	if luz:
+		luz.light_energy *= 1.3
+		luz.omni_range *= 1.15
+	if faiscas:
+		faiscas.amount = mini(64, faiscas.amount + 8)
+		faiscas.initial_velocity_max *= 1.2
+
+
 func _aplicar_tamanho() -> void:
 	if malha == null:
 		return

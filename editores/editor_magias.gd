@@ -224,7 +224,7 @@ func _botao_esfera(id: String, nome: String, cor: Color) -> void:
 
 func _pecas_ordenadas() -> Array:
 	var ordem := ["condensar", "lancar", "explodir", "feixe", "onda", "campo", "barreira", "avancar", "orbitais", "corrente", "efeito",
-		"marcar", "esperar", "tempo", "portal", "trocar", "gravidade", "invocar", "anular", "ambiente"]
+		"marcar", "esperar", "tempo", "portal", "trocar", "gravidade", "invocar", "anular", "ambiente", "torre"]
 	var r: Array = []
 	for id: String in ordem:
 		var pd := Magias.peca_def(id)

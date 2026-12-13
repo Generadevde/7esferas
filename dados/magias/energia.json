@@ -425,7 +425,7 @@
    "nome": "Canhão de Aurora",
    "esfera": "energia",
    "tipo": "funcao",
-   "descricao": "Acumula energia em círculos giratórios e libera um feixe.",
+   "descricao": "Acumula energia em círculos giratórios e libera um feixe crescente em três fases.",
    "raridade": "rara",
    "escala": "area",
    "aprender": "ensinavel",
@@ -444,7 +444,9 @@
      "tamanho": 0.6,
      "circulo": true,
      "carregavel": true,
-     "carga_max": 2.2
+     "carga_max": 2.2,
+     "fases": 3,
+     "tempo_fase": 0.8
     },
     {
      "tipo": "feixe",
@@ -461,7 +463,7 @@
      "potencia": 1.8
     }
    ],
-   "fonte": "Catálogo 024 (feixe sem as três fases por enquanto)"
+   "fonte": "Catálogo 024"
   },
   {
    "id": "chuva_de_fagulhas",

@@ -28,6 +28,8 @@ var mundo: Mundo
 var forca_funcional := 10.0
 ## Maestria de quem lançou nesta magia (multiplica dano, cura e força das peças).
 var maestria := 1.0
+## Fase da carga (Condensar com fases): 0 = sem fases; 1, 2, 3… cada uma maior e mais forte.
+var fase := 0
 var _ganhou_acerto := false
 var fluxo := 10.0
 var dominio := 6.0
@@ -337,6 +339,11 @@ func altura_chao(p: Vector3) -> float:
 func raio_efetivo(pedido: float) -> float:
 	var fator := float(Magias.FATOR_ESCALA.get(str(def.get("escala", "area")), 2.5))
 	return minf(pedido, maxf(1.0, dominio * fator))
+
+
+## Quanto as fases da carga aumentam o tamanho (feixe mais largo, projétil e explosão maiores).
+func escala_fase() -> float:
+	return 1.0 + 0.25 * maxf(0.0, float(fase - 1))
 
 
 ## Quanto o fluxo e a carga multiplicam o dano.

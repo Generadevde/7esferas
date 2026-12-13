@@ -4,7 +4,7 @@
    "id": "condensar",
    "nome": "Condensar",
    "icone": "◉",
-   "descricao": "Junta a energia num núcleo que cresce. Pode ser segurada para carregar mais forte.",
+   "descricao": "Junta a energia num núcleo que cresce. Pode ser segurada para carregar mais forte, de forma contínua ou por fases.",
    "params": [
     {
      "id": "quando",
@@ -218,6 +218,25 @@
      "padrao": 2.0,
      "min": 1,
      "max": 4,
+     "passo": 0.1
+    },
+    {
+     "id": "fases",
+     "nome": "Fases da carga (0 = carga contínua)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 6,
+     "passo": 1,
+     "dica": "segurando, a magia passa de fase em fase: cada fase acende, faz barulho e deixa a magia maior e mais forte"
+    },
+    {
+     "id": "tempo_fase",
+     "nome": "Tempo de cada fase (s)",
+     "tipo": "numero",
+     "padrao": 0.8,
+     "min": 0.1,
+     "max": 5,
      "passo": 0.1
     },
     {
@@ -5024,6 +5043,282 @@
      "min": 1,
      "max": 3600,
      "passo": 1
+    }
+   ]
+  },
+  {
+   "id": "torre",
+   "nome": "Torre",
+   "icone": "♜",
+   "descricao": "Ergue uma torre que reforça um atributo de quem lançou e dos aliados perto. Cada torre a mais soma o reforço. Pode ser destruída.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "mira",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "condicao",
+     "nome": "Só se (condição)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe"
+     ],
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+    },
+    {
+     "id": "condicao_valor",
+     "nome": "Valor da condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "condicao_estado",
+     "nome": "Estado da condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento",
+      "medo",
+      "confuso",
+      "controlado",
+      "provocado",
+      "sono",
+      "silencio",
+      "pressa"
+     ]
+    },
+    {
+     "id": "condicao2",
+     "nome": "E/OU outra condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe"
+     ]
+    },
+    {
+     "id": "condicao2_valor",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "combinar",
+     "nome": "Combinar as condições",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
+    },
+    {
+     "id": "negar",
+     "nome": "Inverter (NÃO)",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "atributo",
+     "nome": "Atributo que reforça",
+     "tipo": "escolha",
+     "padrao": "forca",
+     "opcoes": [
+      "forca",
+      "defesa",
+      "fluxo",
+      "forca_funcional",
+      "agilidade",
+      "velocidade",
+      "resistencia",
+      "precisao",
+      "percepcao",
+      "dominio",
+      "vida_max",
+      "energia_max",
+      "regen_vida",
+      "regen_energia",
+      "regen_estamina"
+     ]
+    },
+    {
+     "id": "bonus",
+     "nome": "Reforço por torre (%)",
+     "tipo": "numero",
+     "padrao": 10,
+     "min": 1,
+     "max": 100,
+     "passo": 1,
+     "dica": "cada torre que cobre a pessoa soma isto: 3 torres de 10% = +30%"
+    },
+    {
+     "id": "raio_buff",
+     "nome": "Alcance do reforço (m)",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 1,
+     "max": 80,
+     "passo": 0.5
+    },
+    {
+     "id": "max_torres",
+     "nome": "Máximo de torres por pessoa",
+     "tipo": "numero",
+     "padrao": 5,
+     "min": 1,
+     "max": 20,
+     "passo": 1,
+     "dica": "passou disso, a mais velha cai"
+    },
+    {
+     "id": "vida",
+     "nome": "Resistência",
+     "tipo": "numero",
+     "padrao": 150,
+     "min": 1,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "duracao",
+     "nome": "Duração (s; 0 = até ser destruída)",
+     "tipo": "numero",
+     "padrao": 60,
+     "min": 0,
+     "max": 3600,
+     "passo": 1
+    },
+    {
+     "id": "altura",
+     "nome": "Altura (m)",
+     "tipo": "numero",
+     "padrao": 3,
+     "min": 1,
+     "max": 15,
+     "passo": 0.5
+    },
+    {
+     "id": "alcance",
+     "nome": "Distância máxima de quem lança (m)",
+     "tipo": "numero",
+     "padrao": 10,
+     "min": 0,
+     "max": 100,
+     "passo": 0.5
+    },
+    {
+     "id": "quem",
+     "nome": "Reforça",
+     "tipo": "escolha",
+     "padrao": "aliados",
+     "opcoes": [
+      "aliados",
+      "si"
+     ],
+     "dica": "aliados: quem lançou e os aliados dele; si: só quem lançou"
     }
    ]
   }

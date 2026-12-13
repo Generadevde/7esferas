@@ -8,7 +8,7 @@ extends PecaMagia
 func comecar() -> void:
 	var o := inst.origem(p, ctx)
 	var pos: Vector3 = o["pos"]
-	var raio := inst.raio_efetivo(float(p.get("raio", 4.0)))
+	var raio := inst.raio_efetivo(float(p.get("raio", 4.0))) * inst.escala_fase()
 	var n := nucleo_do_contexto()
 	if n:
 		n.desfazer(0.08)

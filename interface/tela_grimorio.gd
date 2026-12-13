@@ -185,7 +185,7 @@ func _mostrar(id: String) -> void:
 	_nome.text = str(def["nome"])
 	for c: Node in _pecas.get_children():
 		c.queue_free()
-	var tipos := Magias.senha(def)
+	var tipos := Magias.pecas_da_senha(def)
 	for i in tipos.size():
 		var pd := Magias.peca_def(str(tipos[i]))
 		var l := Label.new()
@@ -214,11 +214,19 @@ func _mostrar(id: String) -> void:
 	t += "[color=#c9a54a]Alcance[/color] %d m    [color=#c9a54a]Escala[/color] %s\n" % [int(Magias.alcance(def)), Magias.NOMES_ESCALAS.get(def["escala"], "")]
 	var tc := Magias.tempo_conjurar(def)
 	if tc > 0.0:
-		t += "[color=#c9a54a]Conjurar[/color] %.1f s%s\n" % [tc, " (segure a tecla para carregar mais)" if _carregavel(def) else ""]
+		var nf := _fases(def)
+		t += "[color=#c9a54a]Conjurar[/color] %.1f s%s\n" % [tc, (" (segure a tecla: %d fases, cada uma mais forte)" % nf) if nf >= 2 else (" (segure a tecla para carregar mais)" if _carregavel(def) else "")]
 	if not jogador.conjurador.conhece(id):
 		t += "\n[color=#e08a7a]Você não conhece esta magia.[/color]"
 	_detalhe.text = t
 	_aprender.visible = arena and not jogador.conjurador.conhece(id)
+
+
+func _fases(def: Dictionary) -> int:
+	for p: Dictionary in def["pecas"]:
+		if bool(p.get("carregavel", false)):
+			return int(p.get("fases", 0))
+	return 0
 
 
 func _carregavel(def: Dictionary) -> bool:

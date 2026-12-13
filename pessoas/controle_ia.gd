@@ -7,6 +7,9 @@ extends Node
 
 var pessoa: Pessoa
 var alvo: Pessoa
+## Torre de magia de um inimigo que esta pessoa está derrubando (quando não tem gente para lutar).
+var torre_alvo: TorreMagia
+var _t_torre := 0.0
 var ativo := true
 var _t_busca := 0.0
 var _t_reacao := 0.0
@@ -71,6 +74,8 @@ func _physics_process(delta: float) -> void:
 		var outros := pessoa.get_tree().get_nodes_in_group("pessoas").filter(func(n: Node) -> bool: return n != pessoa and (n as Pessoa).viva())
 		if not outros.is_empty():
 			alvo = outros[_rng.randi() % outros.size()]
+	if (alvo == null or not is_instance_valid(alvo)) and mente_bicho == null and _derrubar_torre(delta):
+		return
 	if alvo == null or not is_instance_valid(alvo):
 		if mente == null and mente_bicho == null:
 			_parado()
@@ -151,6 +156,34 @@ func _physics_process(delta: float) -> void:
 			pessoa.luta.pedir("soco" if str(pessoa.luta.golpe.get("tipo")) == "soco" else "chute")
 
 
+## Sem gente para lutar e com uma torre de inimigo perto: vai lá e derruba.
+func _derrubar_torre(delta: float) -> bool:
+	_t_torre -= delta
+	if _t_torre <= 0.0:
+		_t_torre = 0.6
+		torre_alvo = TorreMagia.inimiga_perto(pessoa, 16.0) if not TorreMagia.todas.is_empty() else null
+	if torre_alvo == null or not is_instance_valid(torre_alvo) or torre_alvo.vida <= 0.0:
+		torre_alvo = null
+		return false
+	var d := torre_alvo.global_position - pessoa.global_position
+	d.y = 0
+	var dist := d.length()
+	var dir := d / maxf(dist, 0.01)
+	pessoa.querer_olhar = dir
+	pessoa.direcao_mira = dir
+	pessoa.mirando = true
+	pessoa.querer_correr = dist > 7.0
+	if dist > pessoa.distancia_luta() + torre_alvo.raio_alvo * 0.6:
+		pessoa.querer_dir = dir
+	else:
+		pessoa.querer_dir = Vector3.ZERO
+		_t_ataque -= delta
+		if _t_ataque <= 0.0 and pessoa.pode_agir() and not pessoa.luta.atacando() and pessoa.atributos.estamina > 10.0:
+			_t_ataque = _rng.randf_range(0.4, 1.0)
+			pessoa.luta.pedir("soco" if _rng.randf() < 0.6 else "chute")
+	return true
+
+
 ## Escolhe uma magia pelo que ela faz (alcance, custo, recarga, dano), sem
 ## código por magia: usa as mesmas regras e o mesmo executor do jogador.
 func _usar_magia(dist: float, vida_rel: float) -> bool:
@@ -164,9 +197,14 @@ func _usar_magia(dist: float, vida_rel: float) -> bool:
 		var def := Magias.normalizar(Registro.obter("magias", id))
 		if pessoa.atributos.energia < float(def["custo"]) * (0.6 + prudencia * 0.6):
 			continue
-		var tipos := Magias.senha(def)
+		var tipos := Magias.pecas_da_senha(def)
 		var v := 0.0
-		if "efeito" in tipos or "barreira" in tipos:
+		if "torre" in tipos:
+			# torre de reforço: no começo da luta, até o máximo dela
+			var pt: Dictionary = def["pecas"][tipos.find("torre")]
+			if dist < 25.0 and TorreMagia.de(pessoa).size() < int(pt.get("max_torres", 5)):
+				v = 32.0 * _rng.randf_range(0.8, 1.2)
+		elif "efeito" in tipos or "barreira" in tipos:
 			if vida_rel < 0.55:
 				v = 40.0 * (1.0 - vida_rel)
 		elif "campo" in tipos and def["pecas"][0].get("alvos", "") == "aliados":
@@ -190,8 +228,16 @@ func _usar_magia(dist: float, vida_rel: float) -> bool:
 	if melhor == "" or _rng.randf() > 0.35 + personalidade("agressividade", 0.5) * 0.4:
 		return false
 	var a := alvo
-	var inst := c.usar(melhor, a.global_position + Vector3(0, 1.0, 0), a, func() -> Vector3:
-		return a.global_position + Vector3(0, 1.0, 0) if is_instance_valid(a) else pessoa.global_position + pessoa.frente() * 5.0)
+	var inst: InstanciaMagia
+	if "torre" in Magias.pecas_da_senha(Registro.obter("magias", melhor)):
+		# a torre fica perto de quem lança, um pouco para o lado do inimigo
+		var lado := a.global_position - pessoa.global_position
+		lado.y = 0
+		var onde := pessoa.global_position + (lado.normalized() if lado.length() > 0.1 else pessoa.frente()) * 2.5
+		inst = c.usar(melhor, onde, null)
+	else:
+		inst = c.usar(melhor, a.global_position + Vector3(0, 1.0, 0), a, func() -> Vector3:
+			return a.global_position + Vector3(0, 1.0, 0) if is_instance_valid(a) else pessoa.global_position + pessoa.frente() * 5.0)
 	if inst == null:
 		return false
 	# solta a carga depois de um tempo (quem é mais agressivo carrega menos)

@@ -14,7 +14,7 @@ func comecar() -> void:
 	var qtd := int(p.get("quantidade", 1))
 	var abertura := deg_to_rad(float(p.get("dispersao", 0.0)))
 	var vel := float(p.get("velocidade", 28.0))
-	var tam := float(p.get("tamanho", 0.4))
+	var tam := float(p.get("tamanho", 0.4)) * inst.escala_fase()
 	var reaproveitar := nucleo_do_contexto()
 	var pe := pessoa()
 	if pe:

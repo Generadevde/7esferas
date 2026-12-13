@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 	if pessoa.estado == "caido":
 		return
 	var ia := pessoa.get_node_or_null("ControleIA") as ControleIA
-	var lutando := ia != null and ia.alvo != null and is_instance_valid(ia.alvo)
+	var lutando := ia != null and ((ia.alvo != null and is_instance_valid(ia.alvo)) or (ia.torre_alvo != null and is_instance_valid(ia.torre_alvo)))
 	if lutando:
 		_sair_da_pose()
 		_t_decidir -= delta
