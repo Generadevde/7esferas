@@ -375,8 +375,7 @@ func _evento(d: Dictionary, ev: String) -> void:
 	match ev:
 		"loot":
 			if d.get("quem") == j and j:
-				var rng := RandomNumberGenerator.new()
-				rng.randomize()
+				var rng := Sorte.rng("bau:%s:%s" % [str(d.get("construcao", "")), str(d.get("peca", ""))])
 				var l := Loot.rolar(str(d.get("tabela", "")), rng, Loot.contexto(j.mundo, j.global_position, {"nivel": int(j.ficha.get("nivel", 1))}))
 				if (l["itens"] as Array).is_empty() and int(l["ouro"]) <= 0:
 					if hud:

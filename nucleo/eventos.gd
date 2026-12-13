@@ -102,6 +102,7 @@ const ACOES := {
 	"dar_ouro": ["Dar ouro (negativo tira)", [["qtd", "Ouro", "numero", 10.0]]],
 	"dar_magia": ["Ensinar magia ao jogador", [["magia", "Magia", "magia", ""]]],
 	"dar_receita": ["Ensinar receita ao jogador", [["receita", "Receita (id)", "texto", ""]]],
+	"achado": ["Deixar um achado no chão", [["tabela", "Tabela de loot", "texto", "regiao"], ["centro", "Onde (vazio = onde aconteceu)", "ponto", []]]],
 	"reputacao": ["Mudar reputação", [["reino", "Reino", "reino", ""], ["valor", "Quanto", "numero", 10.0]]],
 	"clima": ["Mudar o tempo", [["clima", "Tempo", "clima", "chuva"], ["horas", "Por quantas horas (0 = segue normal)", "numero", 0.0]]],
 	"hora": ["Mudar a hora", [["hora", "Hora", "numero", 6.0]]],
@@ -176,6 +177,8 @@ func _ao_abrir(_info: Dictionary) -> void:
 	_dentro = (e.get("dentro", {}) as Dictionary).duplicate(true)
 	invasoes = (e.get("invasoes", {}) as Dictionary).duplicate(true)
 	_ultimo_encontro = (e.get("encontros", {}) as Dictionary).duplicate(true)
+	Sorte.carregar(Projeto.estado)
+	Projeto.coletor("sorte", Sorte.estado)
 	_processados.clear()
 	_ordem_proc.clear()
 	_fila.clear()
@@ -393,7 +396,7 @@ func _verificar() -> void:
 				if _clima_antes != "" and clima != _clima_antes and clima == str(g.get("clima", "")):
 					enfileirar(ev, {"sujeito": _id_jogador()})
 			"aleatorio":
-				if virou_hora and randf() < float(g.get("chance", 0.1)):
+				if virou_hora and Sorte.rng("acaso:%s:%d:%d" % [str(ev.get("id", "")), dia, int(h)]).randf() < float(g.get("chance", 0.1)):
 					enfileirar(ev, {"sujeito": _id_jogador()})
 			"variavel":
 				var ok := condicoes_ok(ev.get("condicoes", {}), {"sujeito": _id_jogador()})
@@ -829,6 +832,13 @@ func _acao(ev: Dictionary, a: Dictionary, ctx: Dictionary) -> void:
 			Cronica.registrar("evento", str(a.get("texto", "")), [str(ctx.get("sujeito", ""))], m.nome_lugar(_onde(a, ctx)) if m else "", "regiao")
 		"variavel":
 			variaveis[str(a.get("nome", ""))] = _nova_var(_var(str(a.get("nome", "")), {}), a)
+		"achado":
+			var m_a := mundo()
+			if m_a:
+				var onde_a := _onde(a, ctx)
+				var rr := Sorte.rng("achado:%d:%d" % [Relogio.dia(), Relogio.hora_int()])
+				var l_a := Loot.rolar(str(a.get("tabela", "regiao")), rr, Loot.contexto(m_a, onde_a))
+				ItemNoChao.criar(onde_a, l_a, m_a, "", "achado")
 		"dar_receita":
 			if j and Craft.aprender(j, str(a.get("receita", "")), "evento"):
 				_avisar("Aprendeu a receita: %s" % Registro.obter("receitas", str(a.get("receita", ""))).get("nome", ""))
@@ -1072,6 +1082,7 @@ func descrever_acao(a: Dictionary) -> String:
 		"dar_ouro": return "%s %d de ouro" % ["dar" if int(a.get("qtd", 0)) >= 0 else "tirar", absi(int(a.get("qtd", 0)))]
 		"dar_magia": return "ensinar %s" % _nome_de("magias", str(a.get("magia", "")))
 		"dar_receita": return "ensinar a receita %s" % _nome_de("receitas", str(a.get("receita", "")))
+		"achado": return "deixar um achado (%s)" % str(a.get("tabela", "regiao"))
 		"reputacao": return "reputação em %s %+d" % [_nome_de("reinos", str(a.get("reino", ""))), int(a.get("valor", 0))]
 		"clima": return "tempo vira %s%s" % [a.get("clima", ""), (" por %d h" % int(a.get("horas", 0))) if float(a.get("horas", 0)) > 0 else ""]
 		"hora": return "hora vira %d h" % int(a.get("hora", 0))
@@ -1389,6 +1400,8 @@ func diretor() -> String:
 	var clima := str(m.clima.tipo) if m.clima else ""
 	var cands: Array = []
 	var soma := 0.0
+	# com a sorte repetível, a mesma hora do mesmo dia dá o mesmo encontro
+	var rs := Sorte.rng("encontro:%d:%d" % [Relogio.dia(), Relogio.hora_int()])
 	for e: Dictionary in Registro.todos("encontros"):
 		if not bool(e.get("ativo", true)) or not Registro.existe("eventos", str(e.get("evento", ""))):
 			continue
@@ -1410,13 +1423,13 @@ func diretor() -> String:
 			continue
 		if int(_encontros_hoje.get(eid, 0)) >= int(e.get("max_por_dia", 1)):
 			continue
-		if randf() > float(e.get("chance", 0.25)):
+		if rs.randf() > float(e.get("chance", 0.25)):
 			continue
 		cands.append(e)
 		soma += maxf(0.01, float(e.get("peso", 1.0)))
 	if cands.is_empty():
 		return ""
-	var sorte := randf() * soma
+	var sorte := rs.randf() * soma
 	var escolhido: Dictionary = cands[0]
 	for e2: Dictionary in cands:
 		sorte -= maxf(0.01, float(e2.get("peso", 1.0)))
@@ -1426,8 +1439,9 @@ func diretor() -> String:
 	var eid2 := str(escolhido["id"])
 	_ultimo_encontro[eid2] = Relogio.minutos
 	_encontros_hoje[eid2] = int(_encontros_hoje.get(eid2, 0)) + 1
-	var ang := randf() * TAU
+	var ang := rs.randf() * TAU
 	var onde_ev := pos + Vector3(cos(ang), 0, sin(ang)) * float(escolhido.get("distancia", 25.0))
 	onde_ev.y = m.altura(onde_ev.x, onde_ev.z)
-	disparar(str(escolhido["evento"]), {"sujeito": _id_jogador(), "posicao": onde_ev, "forcar": true, "encontro": eid2})
+	# cada vez é uma vez (os viajantes de hoje não são os de ontem)
+	disparar(str(escolhido["evento"]), {"sujeito": _id_jogador(), "posicao": onde_ev, "forcar": true, "encontro": eid2, "correlacao": 500000 + Relogio.dia() * 24 + Relogio.hora_int()})
 	return eid2

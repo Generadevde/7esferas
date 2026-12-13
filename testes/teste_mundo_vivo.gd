@@ -203,10 +203,18 @@ func teste_diretor_escolhe_encontro_com_intervalo() -> void:
 		"acoes": [{"tipo": "variavel", "nome": "encontros", "op": "+", "valor": 1}], "depois": {"escopo": "sempre"}})
 	_reg("encontros", {"id": "t_enc", "nome": "Viajante", "ativo": true, "evento": "t_encontro_ev", "onde": {"tipo": "qualquer"}, "hora": [0, 24], "estacao": -1,
 		"clima": "", "peso": 1.0, "chance": 1.0, "intervalo_h": 6.0, "max_por_dia": 3})
+	# os encontros de base ficam de fora neste teste
+	var base: Array = []
+	for e: Dictionary in Registro.todos("encontros"):
+		if str(e["id"]) != "t_enc" and bool(e.get("ativo", true)):
+			e["ativo"] = false
+			base.append(e)
 	r.igual(Eventos.diretor(), "t_enc", "o diretor escolheu o encontro")
 	Eventos.processar_tudo()
 	r.igual(float(Eventos.variaveis.get("encontros", 0)), 1.0, "e o evento rodou")
 	r.igual(Eventos.diretor(), "", "logo depois, o intervalo segura")
 	Relogio.minutos += 7.0 * 60.0
 	r.igual(Eventos.diretor(), "t_enc", "passado o intervalo, pode de novo")
+	for e2: Dictionary in base:
+		e2["ativo"] = true
 	_fim(m)

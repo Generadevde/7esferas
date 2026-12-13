@@ -147,7 +147,7 @@ static func tirar(f: Dictionary, id: String, qtd := 1) -> bool:
 
 
 ## Campos de uma unidade que não empilha (durabilidade, gemas encaixadas).
-const CAMPOS_PECA := ["dur", "encaixes", "qualidade", "encanto"]
+const CAMPOS_PECA := ["dur", "encaixes", "qualidade", "encanto", "bonus"]
 
 
 ## Põe uma entrada {id, qtd, dur?, encaixes?}; devolve quantos não couberam.

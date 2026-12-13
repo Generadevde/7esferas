@@ -38,6 +38,32 @@ func _ready() -> void:
 			OS.shell_open(ProjectSettings.globalize_path(caminho)))
 	esq.add_child(pasta)
 	esq.add_child(HSeparator.new())
+	# sorte do mundo (Aleatoriedade): repetir os sorteios com uma semente
+	esq.add_child(Config.titulo("Sorte do mundo", 18))
+	Sorte.carregar(Projeto.estado)
+	var rep := CheckBox.new()
+	rep.text = "Sorteio repetível (mesma semente, mesmo resultado)"
+	rep.button_pressed = Sorte.repetir
+	var sem := SpinBox.new()
+	sem.min_value = 0
+	sem.max_value = 999999999
+	sem.value = Sorte.semente
+	sem.prefix = "Semente"
+	var gravar := func() -> void:
+		Sorte.repetir = rep.button_pressed
+		Sorte.semente = int(sem.value)
+		Projeto.estado["sorte"] = Sorte.estado()
+		Projeto.salvar_jogo()
+	rep.toggled.connect(func(_v: bool) -> void: gravar.call())
+	sem.value_changed.connect(func(_v: float) -> void: gravar.call())
+	esq.add_child(rep)
+	esq.add_child(sem)
+	var ex2 := Label.new()
+	ex2.text = "Ligado: o que cai de quem morre, o que tem nos baús, os encontros e os acontecimentos de cada hora saem sempre iguais neste mundo."
+	ex2.autowrap_mode = TextServer.AUTOWRAP_WORD
+	ex2.modulate = Color(1, 1, 1, 0.7)
+	esq.add_child(ex2)
+	esq.add_child(HSeparator.new())
 	esq.add_child(Config.titulo("Catálogo dos 200 poderes", 18))
 	var cat := Conferencia.catalogo()
 	var lc := Label.new()

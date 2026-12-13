@@ -1,0 +1,169 @@
+{
+ "lista": [
+  {
+   "id": "acaso_viajantes",
+   "nome": "Viajantes de passagem",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "spawn_pessoas",
+     "quantas": 3,
+     "profissao": "aventureiro",
+     "hostis": false,
+     "centro": []
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "Um grupo de viajantes passa por perto."
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_mercador",
+   "nome": "Mercador ambulante",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "spawn_pessoas",
+     "quantas": 1,
+     "profissao": "comerciante",
+     "hostis": false,
+     "centro": []
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "Um mercador ambulante armou a banca ali perto."
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_tempestade",
+   "nome": "Tempestade",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "clima",
+     "clima": "tempestade",
+     "horas": 3.0
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "O céu fecha: vem tempestade."
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_achado",
+   "nome": "Achado",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "achado",
+     "tabela": "regiao",
+     "centro": []
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "Algo brilha no chão, não muito longe."
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_achado_raro",
+   "nome": "Achado raro",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "achado",
+     "tabela": "bau_raro",
+     "centro": []
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "Uma luz forte brilha perto: algo valioso caiu ali."
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_lobos",
+   "nome": "Lobos à noite",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "spawn_bichos",
+     "especie": "lobo",
+     "quantos": 3,
+     "hostis": true,
+     "centro": []
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  },
+  {
+   "id": "acaso_bandidos",
+   "nome": "Bandidos na estrada",
+   "escopo": "sempre",
+   "acoes": [
+    {
+     "tipo": "spawn_pessoas",
+     "quantas": 3,
+     "profissao": "sem_oficio",
+     "hostis": true,
+     "centro": []
+    },
+    {
+     "tipo": "mensagem",
+     "texto": "Bandidos saem do mato!"
+    }
+   ],
+   "quando": {
+    "gatilho": "manual"
+   },
+   "ativo": true,
+   "quem": {
+    "tipo": "qualquer"
+   }
+  }
+ ]
+}

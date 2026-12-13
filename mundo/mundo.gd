@@ -211,8 +211,7 @@ func _ao_morrer(d: Dictionary) -> void:
 	p.ficha["ouro"] = 0
 	# e o que a tabela de quem ele era sorteia (bandido, soldado, chefe…)
 	if not p.eh_bicho() and not bool(p.ficha.get("invocado", false)):
-		var rng := RandomNumberGenerator.new()
-		rng.randomize()
+		var rng := Sorte.rng("loot:" + str(p.ficha.get("id", "")))
 		var extra := Loot.rolar(Loot.tabela_de(p.ficha), rng, Loot.contexto(self, p.global_position, {"nivel": int(p.ficha.get("nivel", 1)), "reino": str(p.ficha.get("reino", ""))}))
 		c["ouro"] = int(c["ouro"]) + int(extra["ouro"])
 		(c["itens"] as Array).append_array(extra["itens"])

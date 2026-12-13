@@ -172,6 +172,11 @@ static func _dar(e: Dictionary, rng: RandomNumberGenerator, ctx: Dictionary, r: 
 	var entrada := {"id": id, "qtd": qtd}
 	if ctx.has("variar") and ctx["variar"] is Callable:
 		entrada = (ctx["variar"] as Callable).call(entrada, rng)
+	elif not bool(ctx.get("sem_variar", false)) and Inventario.item(id).has("slot"):
+		# equipamento que cai é cada um de um jeito (Aleatoriedade)
+		for k in qtd:
+			(r["itens"] as Array).append(Sorte.variar({"id": id, "qtd": 1}, rng))
+		return
 	(r["itens"] as Array).append(entrada)
 
 

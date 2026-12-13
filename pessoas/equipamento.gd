@@ -74,6 +74,9 @@ static func resumo(f: Dictionary, troca := {}, forca := 10.0) -> Dictionary:
 		var enc := str((est.get(slot, {}) as Dictionary).get("encanto", ""))
 		if enc != "" and Registro.existe("encantos", enc):
 			_somar(r, Registro.obter("encantos", enc))
+		var bon: Dictionary = (est.get(slot, {}) as Dictionary).get("bonus", {})
+		if not bon.is_empty():
+			_somar(r, {"atributos": bon})
 		for es: Variant in d.get("especiais", []):
 			if not (r["especiais"] as Array).has(str(es)):
 				(r["especiais"] as Array).append(str(es))
@@ -593,6 +596,13 @@ static func _uniao(a: Array, b: Array) -> Array:
 ## Texto curto dos números de uma peça (inventário, comércio, editor).
 static func descrever(d: Dictionary, estado := {}) -> Array:
 	var l: Array = []
+	# qualidade de quem fez ou do que caiu, bônus e encanto (Itens, Aleatoriedade)
+	if estado.has("qualidade"):
+		l.append("Qualidade: %s (×%.2f)" % [Craft.nome_qualidade(float(estado["qualidade"])), float(estado["qualidade"])])
+	for k: String in (estado.get("bonus", {}) as Dictionary):
+		l.append("Bônus: +%d %s" % [int(estado["bonus"][k]), Atributos.NOMES.get(k, k)])
+	if str(estado.get("encanto", "")) != "" and Registro.existe("encantos", str(estado["encanto"])):
+		l.append("Encanto: %s" % Registro.obter("encantos", str(estado["encanto"])).get("nome", ""))
 	if str(d.get("material", "")) != "":
 		l.append("Material: %s" % str(d["material"]))
 	var defs: Dictionary = d.get("defesas", {})

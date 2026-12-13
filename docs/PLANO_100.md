@@ -19,7 +19,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Consumíveis | 75 → feito | 4 |
 | Itens | 80 → feito | 5 |
 | Itens no chão | 70 → feito | 6 |
-| Aleatoriedade | 70 | 7 |
+| Aleatoriedade | 70 → feito | 7 |
 | Combate | 85 | 8 |
 | Evolução de NPC | 75 | 9 |
 | Personalidades | 80 | 10 |
@@ -93,10 +93,10 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Limpeza de hora em hora: comum some em um dia, incomum em dois, bolsa de quem morreu em três, raro fica.
 - [x] Bolsas perto (mesmo dono) juntam e as pilhas se somam; nome e raridade visíveis (luz, feixe, nome flutuando); cai com um pulinho até o chão. O save guarda dono, tipo e hora.
 
-### 7. Aleatoriedade
-- [ ] Variação nos itens (qualidade e atributos sorteados por raridade).
-- [ ] Acontecimentos aleatórios do mundo (viajantes, mercador ambulante, tempestades, achados).
-- [ ] Encontros por bioma e hora; sorteio com semente para repetir quando quiser.
+### 7. Aleatoriedade — feito em 13/12
+- [x] Variação nos itens: equipamento que cai sai com qualidade sorteada pela raridade (comum 0,80–1,10 … lendária 1,20–1,45) e, do raro para cima, um bônus num atributo; aparece na descrição e conta nos números.
+- [x] Acontecimentos do mundo (dados/eventos/acasos.json + dados/encontros): viajantes de passagem, mercador ambulante (com loja), tempestade, achado no chão (da região) e achado raro, lobos à noite (floresta, pinheiros, tundra), bandidos na estrada (campos e savana ao entardecer). Antes o diretor de encontros existia mas não tinha nenhum encontro. Ação nova de evento: "Deixar um achado no chão".
+- [x] Encontros por bioma e hora (com chance, peso, intervalo e máximo por dia); cada vez gera gente nova. Sorteio repetível (Sistema → Sorte do mundo): com a semente ligada, o que cai de quem morre, o que tem nos baús, os encontros e os acontecimentos de cada hora saem sempre iguais.
 
 ### 8. Combate
 - [ ] Pedir rendição e render-se; chamar reforço.
@@ -189,3 +189,6 @@ e povoados de 7, 17 e 32 moradores.
 - 13/12 — Itens no chão: item_no_chao.gd (dono, crime, limpeza, juntar,
   queda), Mente "pegar_item", mundo limpa de hora em hora. Testes:
   teste_chao (2).
+- 13/12 — Aleatoriedade: nucleo/sorte.gd (semente, variação), 7
+  acontecimentos e 10 encontros de base, ação "achado". Testes:
+  teste_acaso (4).
