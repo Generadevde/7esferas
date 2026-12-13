@@ -26,6 +26,9 @@ var carga := 1.0
 var segurando := false
 var mundo: Mundo
 var forca_funcional := 10.0
+## Maestria de quem lançou nesta magia (multiplica dano, cura e força das peças).
+var maestria := 1.0
+var _ganhou_acerto := false
 var fluxo := 10.0
 var dominio := 6.0
 var vida_infinita := false
@@ -56,6 +59,7 @@ static func lancar(quem: Node3D, definicao: Dictionary, ponto: Vector3, alvo: No
 		var p := quem as Pessoa
 		inst.mundo = p.mundo
 		inst.forca_funcional = p.atributos.valor("forca_funcional")
+		inst.maestria = Maestria.mult_forca(p.ficha, str(inst.def.get("id", "")))
 		inst.fluxo = p.atributos.valor("fluxo")
 		inst.dominio = p.atributos.valor("dominio")
 	var raiz := VisualMagia.raiz()
@@ -337,11 +341,11 @@ func raio_efetivo(pedido: float) -> float:
 
 ## Quanto o fluxo e a carga multiplicam o dano.
 func mult_dano() -> float:
-	return pow(maxf(fluxo, 0.5) / 10.0, 0.7) * carga
+	return pow(maxf(fluxo, 0.5) / 10.0, 0.7) * carga * maestria
 
 
 func forca(p: Dictionary) -> float:
-	return forca_funcional * float(p.get("potencia", 1.0)) * carga
+	return forca_funcional * float(p.get("potencia", 1.0)) * carga * maestria
 
 
 ## Quem pode ser atingido (dono fora, a não ser que a peça peça).
@@ -405,6 +409,10 @@ func acertar(a: Node3D, dano: float, dir: Vector3, empurrao: float, p: Dictionar
 		if est != "" and pa.estados:
 			pa.estados.por(est, dono)
 	Barramento.emitir("magia_acertou", {"origem": _id(dono), "alvo": _id(a), "magia": def.get("id", ""), "dano": float(r.get("dano", d)), "posicao": ponto})
+	# maestria: o primeiro acerto de cada lançamento conta mais
+	if not _ganhou_acerto and dono is Pessoa and is_instance_valid(dono) and a != dono:
+		_ganhou_acerto = true
+		Maestria.ganhar(dono as Pessoa, str(def.get("id", "")), float(Maestria.regras()["xp_acerto"]))
 	return true
 
 

@@ -465,14 +465,106 @@ func _props_ficha() -> void:
 	_campo_numero("Custo (energia)", "custo", 0, 100000, 1)
 	_campo_numero("Recarga (s)", "recarga", 0, 3600, 0.1)
 	_campo_numero("Cargas", "cargas", 1, 20, 1)
-	var l := _rotulo("Combinação: " + Magias.texto_senha(def))
+	var l := _rotulo("Senha da meditação: " + Magias.texto_senha(def) + ("  (escolhida)" if Magias.senha_propria_valida(def) and def.has("senha") else "  (automática)"))
 	l.add_theme_color_override("font_color", Config.DOURADO)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.tooltip_text = "A ordem das peças, completada com selos (os símbolos das esferas) até 4 a 6 passos; única na esfera."
+	var hs := HBoxContainer.new()
+	var sorteia := Button.new()
+	sorteia.text = "Outra senha"
+	sorteia.tooltip_text = "Sorteia outros selos (as peças ficam)."
+	sorteia.pressed.connect(func() -> void:
+		var usadas := Magias.senhas_usadas(str(def.get("esfera", "")), str(def.get("id", "")))
+		var nova := Magias.senha_automatica(def, usadas, randi() % 1000 + 1)
+		_mudar("Outra senha", func() -> void: def["senha"] = nova)
+		_montar_props())
+	hs.add_child(sorteia)
+	if def.has("senha"):
+		var auto := Button.new()
+		auto.text = "Voltar à automática"
+		auto.pressed.connect(func() -> void:
+			_mudar("Senha automática", func() -> void: def.erase("senha"))
+			_montar_props())
+		hs.add_child(auto)
+	_props.add_child(hs)
 	var r := _rotulo(Magias.resumo(def))
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD
 	var pid := _rotulo("ID: " + str(def.get("id", "")))
 	pid.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
 	_props_global()
+	_props_maestria()
+
+
+# ---------------------------------------------------------------- maestria (vale para todas)
+
+## Os números da maestria: o que cada nível dá e quanto precisa para subir.
+## Vale para todas as magias (Registro "maestria", id "padrao").
+func _props_maestria() -> void:
+	_cabecalho("Maestria (vale para todas as magias)")
+	var m := Maestria.regras()
+	_rotulo("Quanto mais a pessoa usa uma magia, mais forte e mais barata ela fica.").autowrap_mode = TextServer.AUTOWRAP_WORD
+	var pn: Dictionary = m["por_nivel"]
+	for c: Array in [["forca", "Força por nível (%)", 0, 50], ["custo", "Energia por nível (% a menos)", 0, 20], ["recarga", "Recarga por nível (% a menos)", 0, 20]]:
+		var chave: String = c[0]
+		_rotulo(str(c[1]))
+		var s := SpinBox.new()
+		s.min_value = c[2]
+		s.max_value = c[3]
+		s.step = 0.5
+		s.value = absf(float(pn.get(chave, 0.0))) * 100.0
+		s.value_changed.connect(func(v: float) -> void:
+			var d := _maestria_atual()
+			d["por_nivel"][chave] = (v if chave == "forca" else -v) / 100.0
+			_salvar_maestria(d, str(c[1])))
+		_props.add_child(s)
+	for c2: Array in [["xp_uso", "Experiência por lançamento"], ["xp_acerto", "Experiência a mais no primeiro acerto"]]:
+		var ch: String = c2[0]
+		_rotulo(str(c2[1]))
+		var s2 := SpinBox.new()
+		s2.min_value = 0
+		s2.max_value = 50
+		s2.step = 0.5
+		s2.value = float(m.get(ch, 1.0))
+		s2.value_changed.connect(func(v: float) -> void:
+			var d := _maestria_atual()
+			d[ch] = v
+			_salvar_maestria(d, str(c2[1])))
+		_props.add_child(s2)
+	_rotulo("Experiência de cada nível (separe por vírgula):")
+	var niv := LineEdit.new()
+	niv.text = ", ".join((m["niveis"] as Array).map(func(x: Variant) -> String: return str(int(float(x)))))
+	niv.text_submitted.connect(func(t: String) -> void:
+		var lista: Array = []
+		for parte in t.split(",", false):
+			if parte.strip_edges().is_valid_float():
+				lista.append(float(parte.strip_edges()))
+		lista.sort()
+		if lista.is_empty():
+			return
+		var d := _maestria_atual()
+		d["niveis"] = lista
+		_salvar_maestria(d, "Níveis da maestria")
+		_montar_props())
+	_props.add_child(niv)
+	var mx := Maestria.nivel_max()
+	var tf := _rotulo("No nível máximo (%d): força ×%.2f, energia ×%.2f, recarga ×%.2f." % [mx,
+		maxf(0.05, 1.0 + float(pn.get("forca", 0.0)) * mx), maxf(0.05, 1.0 + float(pn.get("custo", 0.0)) * mx), maxf(0.05, 1.0 + float(pn.get("recarga", 0.0)) * mx)])
+	tf.add_theme_color_override("font_color", Config.DOURADO)
+
+
+func _maestria_atual() -> Dictionary:
+	var d := Maestria.regras()
+	d["id"] = "padrao"
+	return d
+
+
+func _salvar_maestria(depois: Dictionary, desc: String) -> void:
+	var antes := Registro.obter("maestria", "padrao").duplicate(true)
+	Comandos.executar(desc, func() -> void: Registro.registrar("maestria", depois.duplicate(true), true), func() -> void:
+		if antes.is_empty():
+			Registro.remover("maestria", "padrao")
+		else:
+			Registro.registrar("maestria", antes, true))
 
 
 # ---------------------------------------------------------------- poder global

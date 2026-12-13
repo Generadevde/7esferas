@@ -1,0 +1,27 @@
+{
+ "lista": [
+  {
+   "id": "padrao",
+   "nome": "Maestria das magias",
+   "niveis": [
+    10,
+    30,
+    60,
+    100,
+    160,
+    240,
+    340,
+    460,
+    600,
+    800
+   ],
+   "por_nivel": {
+    "forca": 0.05,
+    "custo": -0.04,
+    "recarga": -0.03
+   },
+   "xp_uso": 1.0,
+   "xp_acerto": 1.0
+  }
+ ]
+}

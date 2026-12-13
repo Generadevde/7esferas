@@ -35,7 +35,7 @@ static func texto(id: String) -> String:
 		"comeco": return "%s %s %s %s para andar, o mouse para olhar. %s corre, %s pula." % [t.call("frente"), t.call("esquerda"), t.call("tras"), t.call("direita"), t.call("correr"), t.call("pular")]
 		"luta": return "Soco: %s · Chute: %s · Defender e aparar: %s · Esquivar: %s." % [t.call("soco"), t.call("chute"), t.call("defender"), t.call("esquivar")]
 		"magia": return "As magias ficam na barra de baixo: %s %s %s %s %s %s %s. %s abre todas." % [t.call("magia_1"), t.call("magia_2"), t.call("magia_3"), t.call("magia_4"), t.call("magia_q"), t.call("magia_e"), t.call("magia_r"), t.call("grimorio")]
-		"meditar": return "Meditando (%s) você descobre funções da sua esfera. A ordem das peças é a senha." % t.call("meditar")
+		"meditar": return "Meditando (%s) você descobre funções da sua esfera. A senha é a ordem das peças, completada com selos." % t.call("meditar")
 		"item": return "Pegou algo. %s abre o inventário; %s, a sua ficha." % [t.call("inventario"), t.call("personagem")]
 		"pessoa": return "%s perto de alguém para conversar, comerciar ou chamar para seguir você." % t.call("interagir")
 		"diario": return "%s abre o diário: missões, objetivos, a crônica do mundo e vidas passadas." % t.call("diario")

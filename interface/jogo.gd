@@ -114,6 +114,7 @@ func _ready() -> void:
 		_preparar_ambicao()
 	Barramento.ouvir("dano", _numero_dano)
 	Barramento.ouvir("chefe_fase", _aviso_chefe)
+	Barramento.ouvir("maestria_subiu", _aviso_maestria)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
 		Projeto.coletor("marcas_lugar", func() -> Array: return MarcaLugar.estado_todas())
@@ -262,6 +263,12 @@ func _preparar_ambicao() -> void:
 		var gp := jogador.global_position
 		f["posicao"] = [gp.x, gp.y, gp.z]
 		Objetivos.criar_algoz(Sociedade.atual, f)
+
+
+func _aviso_maestria(d: Dictionary) -> void:
+	if hud and bool(d.get("jogador", false)):
+		var def := Registro.obter("magias", str(d.get("magia", "")))
+		hud.avisar("Maestria em %s: nível %d" % [def.get("nome", d.get("magia", "")), int(d.get("nivel", 0))], 3.0)
 
 
 func _aviso_chefe(d: Dictionary) -> void:

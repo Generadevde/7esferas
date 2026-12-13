@@ -105,10 +105,14 @@ func teste_meditacao_descobre_e_da_pista() -> void:
 	await get_tree().process_frame
 	p.atributos.base["percepcao"] = 20.0
 	p.atributos._mudou()
-	var r1 := Meditacao.tentar(p, ["condensar", "lancar", "onda"])
+	var senha := Magias.senha(Magias.normalizar(Registro.obter("magias", "esfera_cinergica")))
+	r.checar(senha.size() >= Magias.SENHA_MIN, "a senha tem pelo menos 4 passos")
+	var r1 := Meditacao.tentar(p, [senha[0], senha[1], "nada_disso", "nada_disso"])
 	r.checar(bool(r1["vibra"]), "duas peças certas no lugar: vibra")
 	r.checar(int(r1["certas"]) >= 2, "com percepção alta mostra quantas")
-	var r2 := Meditacao.tentar(p, ["condensar", "lancar", "explodir"])
+	var curta := Meditacao.tentar(p, senha.slice(0, 3))
+	r.igual(str(curta["descobriu"]), "", "só as peças (sem os selos) não descobre")
+	var r2 := Meditacao.tentar(p, senha)
 	r.igual(str(r2["descobriu"]), "esfera_cinergica", "acertou a combinação")
 	r.checar(p.conjurador.conhece("esfera_cinergica"))
 	p.atributos.base["percepcao"] = 5.0

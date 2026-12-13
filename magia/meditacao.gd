@@ -1,7 +1,8 @@
 class_name Meditacao
 extends RefCounted
-## Meditar: a pessoa tenta uma ordem de peças. Se for a combinação de uma
-## magia da esfera dela que ainda não conhece, descobre a magia. Regra do
+## Meditar: a pessoa tenta uma ordem de peças e selos. Se for a senha de uma
+## magia da esfera dela que ainda não conhece, descobre a magia (a senha é a
+## ordem das peças, completada com selos: ver Magias.senha). Regra do
 ## criador: com 2 peças certas no lugar certo a energia vibra; quem tem mais
 ## percepção também vê quantas estão certas. Cada tentativa custa tempo do
 ## mundo e um pouco de energia, e treina a pessoa. Jogador e NPC iguais.
@@ -9,7 +10,7 @@ extends RefCounted
 const MINUTOS_POR_TENTATIVA := 15.0
 const ENERGIA_POR_TENTATIVA := 5.0
 const PERCEPCAO_PARA_CONTAR := 16.0
-const MAX_PECAS := 6
+const MAX_PECAS := 8   # senha: as peças e os selos (4 a 6 passos; magia longa um pouco mais)
 
 
 ## Magias que esta pessoa pode descobrir meditando (da esfera dela, que ainda não conhece).

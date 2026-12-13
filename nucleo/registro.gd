@@ -62,10 +62,15 @@ func _ler_pasta(raiz: String, origem: String) -> void:
 				push_warning("Registro: arquivo inválido %s" % pasta.path_join(arq))
 
 
+## Sobe a cada mudança (quem guarda contas feitas sobre o Registro sabe quando refazer).
+var versao := 0
+
+
 func _por(tipo: String, def: Dictionary, origem: String) -> void:
 	var id := str(def.get("id", ""))
 	if id == "":
 		return
+	versao += 1
 	if not _defs.has(tipo):
 		_defs[tipo] = {}
 	_defs[tipo][id] = def
@@ -120,6 +125,7 @@ func remover(tipo: String, id: String) -> void:
 		return
 	(_defs[tipo] as Dictionary).erase(id)
 	_origem.erase(tipo + "/" + id)
+	versao += 1
 	if _pasta_projeto != "":
 		var arq := _pasta_projeto.path_join("dados").path_join(tipo).path_join(id + ".json")
 		if FileAccess.file_exists(arq):

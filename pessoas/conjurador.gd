@@ -95,7 +95,9 @@ func recarga(id: String) -> float:
 	var def := Registro.obter("magias", id)
 	if def.is_empty() or not recargas.has(id):
 		return 0.0
-	return clampf(float(recargas[id]) / maxf(0.01, float(def.get("recarga", 1.0))), 0.0, 1.0)
+	# a maestria encurta a recarga: a fração é sobre a recarga que esta pessoa tem
+	var total := float(def.get("recarga", 1.0)) * Maestria.mult_recarga(pessoa.ficha, id)
+	return clampf(float(recargas[id]) / maxf(0.01, total), 0.0, 1.0)
 
 
 ## Por que não dá para usar agora ("" = dá).
@@ -128,14 +130,16 @@ func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable(
 		return null
 	var def := Magias.normalizar(Registro.obter("magias", id))
 	if not livre:
-		pessoa.gastar_energia(float(def["custo"]))
-		recargas[id] = float(def["recarga"])
+		# a maestria deixa a magia mais barata e com menos recarga
+		pessoa.gastar_energia(float(def["custo"]) * Maestria.mult_custo(pessoa.ficha, id))
+		recargas[id] = float(def["recarga"]) * Maestria.mult_recarga(pessoa.ficha, id)
 	Evolucao.treinar(pessoa, "fluxo", 0.4)
 	Evolucao.treinar(pessoa, "energia_max", 0.25)
 	Evolucao.treinar(pessoa, "dominio", 0.15)
 	Evolucao.treinar(pessoa, "forca_funcional", 0.2)
 	if not pessoa.viva() or pessoa.estado == "caido":
 		return null
+	Maestria.ganhar(pessoa, id, float(Maestria.regras()["xp_uso"]))
 	atual = InstanciaMagia.lancar(pessoa, def, mira, alvo)
 	if def.has("cataclismo") and pessoa.mundo and pessoa.mundo.poder_global:
 		pessoa.mundo.poder_global.executar(def, mira if str(def.get("escala", "")) != "pessoal" else pessoa.global_position, Relacoes._id_de(pessoa) if not pessoa.eh_jogador else str(pessoa.ficha.get("id", "")))

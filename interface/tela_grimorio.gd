@@ -201,10 +201,16 @@ func _mostrar(id: String) -> void:
 	var cor := Config.cor_esfera(str(def["esfera"])).lightened(0.2).to_html(false)
 	var t := "[color=#%s]Esfera %s[/color]  ·  %s  ·  %s\n\n" % [cor, esf.get("nome", def["esfera"]), Magias.RARIDADES.get(def["raridade"], ""), Magias.APRENDER.get(def["aprender"], "")]
 	t += str(def["descricao"]) + "\n\n"
-	t += "[color=#c9a54a]Custo[/color] %d de energia    [color=#c9a54a]Recarga[/color] %.1f s\n" % [int(def["custo"]), float(def["recarga"])]
+	var mf := jogador.ficha
+	t += "[color=#c9a54a]Custo[/color] %d de energia    [color=#c9a54a]Recarga[/color] %.1f s\n" % [int(roundf(float(def["custo"]) * Maestria.mult_custo(mf, id))), float(def["recarga"]) * Maestria.mult_recarga(mf, id)]
+	if jogador.conjurador.conhece(id):
+		var nv := Maestria.nivel(mf, id)
+		var pg := Maestria.progresso(mf, id)
+		t += "[color=#c9a54a]Maestria[/color] nível %d de %d%s · força ×%.2f\n" % [nv, Maestria.nivel_max(),
+			("  ·  %d/%d para o próximo" % [int(pg[0]), int(pg[1])]) if float(pg[1]) > 0.0 else "  ·  no máximo", Maestria.mult_forca(mf, id)]
 	var dano := Magias.dano_estimado(def)
 	if dano > 0:
-		t += "[color=#c9a54a]Dano[/color] ~%d (com o seu fluxo: ~%d)\n" % [int(dano), int(dano * pow(maxf(jogador.atributos.valor("fluxo"), 0.5) / 10.0, 0.7))]
+		t += "[color=#c9a54a]Dano[/color] ~%d (com o seu fluxo e a maestria: ~%d)\n" % [int(dano), int(dano * pow(maxf(jogador.atributos.valor("fluxo"), 0.5) / 10.0, 0.7) * Maestria.mult_forca(jogador.ficha, id))]
 	t += "[color=#c9a54a]Alcance[/color] %d m    [color=#c9a54a]Escala[/color] %s\n" % [int(Magias.alcance(def)), Magias.NOMES_ESCALAS.get(def["escala"], "")]
 	var tc := Magias.tempo_conjurar(def)
 	if tc > 0.0:

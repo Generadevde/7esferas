@@ -64,14 +64,126 @@ static func normalizar(def: Dictionary) -> Dictionary:
 
 
 ## A combinação secreta: os tipos das peças, na ordem.
-static func senha(def: Dictionary) -> Array:
+# ---------------------------------------------------------------- senha da meditação
+## Regra do criador: a ordem das peças é a senha. Como são 20 tipos de peça
+## para mais de 200 magias, a senha é completada com selos (os símbolos das 7
+## esferas) até ter de 4 a 6 passos, e cada senha é única dentro da esfera.
+## A senha automática sai do ID da magia (sempre a mesma); o editor pode
+## escolher outra ("senha" na magia), que vale enquanto começar pelas peças.
+const SENHA_MIN := 4
+const SENHA_MAX := 6
+static var _senhas := {}
+static var _versao_senhas := -1
+
+
+static func pecas_da_senha(def: Dictionary) -> Array:
 	return (def.get("pecas", []) as Array).map(func(p: Dictionary) -> String: return str(p.get("tipo", "")))
+
+
+static func selos() -> Array:
+	return Registro.todos("esferas").map(func(e: Dictionary) -> String: return "selo:" + str(e["id"]))
+
+
+static func eh_selo(s: String) -> bool:
+	return s.begins_with("selo:")
+
+
+static func nome_simbolo(s: String) -> String:
+	if eh_selo(s):
+		return "Selo de %s" % Registro.obter("esferas", s.trim_prefix("selo:")).get("nome", s.trim_prefix("selo:"))
+	return str(peca_def(s).get("nome", s))
+
+
+static func icone_simbolo(s: String) -> String:
+	return "◈" if eh_selo(s) else str(peca_def(s).get("icone", ""))
+
+
+## A senha escolhida no editor vale se começar com as peças, na ordem.
+static func senha_propria_valida(def: Dictionary) -> bool:
+	var s: Array = def.get("senha", [])
+	var pc := pecas_da_senha(def)
+	if s.size() < pc.size() or s.size() > SENHA_MAX + 2:
+		return false
+	for i in pc.size():
+		if str(s[i]) != str(pc[i]):
+			return false
+	return true
+
+
+static func senha(def: Dictionary) -> Array:
+	if senha_propria_valida(def) and not (def.get("senha", []) as Array).is_empty():
+		return (def["senha"] as Array).duplicate()
+	if _versao_senhas != Registro.versao:
+		_calcular_senhas()
+	var id := str(def.get("id", ""))
+	if _senhas.has(id) and (_senhas[id] as Array).slice(0, pecas_da_senha(def).size()) == pecas_da_senha(def):
+		return (_senhas[id] as Array).duplicate()
+	return senha_automatica(def, {}, 0)
+
+
+## Uma senha automática: as peças e depois selos sorteados pelo ID (tentativa k).
+static func senha_automatica(def: Dictionary, usadas: Dictionary, k0 := 0) -> Array:
+	var pc := pecas_da_senha(def)
+	var sl := selos()
+	if sl.is_empty():
+		return pc
+	var s: Array = pc
+	for k in range(k0, k0 + 60):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(str(def.get("id", ""))) + k * 7919
+		var alvo := maxi(pc.size() + 1, SENHA_MIN + rng.randi() % (SENHA_MAX - SENHA_MIN + 1))
+		s = pc.duplicate()
+		while s.size() < alvo:
+			s.append(sl[rng.randi() % sl.size()])
+		if not usadas.has(str(s)):
+			return s
+	return s
+
+
+static func _calcular_senhas() -> void:
+	_versao_senhas = Registro.versao
+	_senhas.clear()
+	var usadas := {}     # esfera -> {senha: id}
+	var todas: Array = Registro.todos("magias").duplicate()
+	todas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["id"]) < str(b["id"]))
+	for d: Dictionary in todas:
+		var e := str(d.get("esfera", ""))
+		if not usadas.has(e):
+			usadas[e] = {}
+		if senha_propria_valida(d) and not (d.get("senha", []) as Array).is_empty():
+			usadas[e][str(d["senha"])] = str(d["id"])
+	for d2: Dictionary in todas:
+		if senha_propria_valida(d2) and not (d2.get("senha", []) as Array).is_empty():
+			continue
+		var e2 := str(d2.get("esfera", ""))
+		var s := senha_automatica(d2, usadas[e2])
+		_senhas[str(d2["id"])] = s
+		usadas[e2][str(s)] = str(d2["id"])
+
+
+## As senhas já usadas na esfera (menos a desta magia).
+static func senhas_usadas(esfera: String, exceto_id: String) -> Dictionary:
+	var u := {}
+	for d: Dictionary in Registro.todos("magias"):
+		if str(d.get("esfera", "")) == esfera and str(d["id"]) != exceto_id:
+			u[str(senha(d))] = true
+	return u
+
+
+## Outras magias da mesma esfera com a mesma senha (o editor avisa).
+static func senha_repetida(def: Dictionary) -> Array:
+	var s := str(senha(def))
+	var r: Array = []
+	for d: Dictionary in Registro.todos("magias"):
+		if str(d["id"]) != str(def.get("id", "")) and str(d.get("esfera", "")) == str(def.get("esfera", "")) and str(senha(d)) == s:
+			r.append(str(d.get("nome", d["id"])))
+	return r
 
 
 static func texto_senha(def: Dictionary) -> String:
 	var nomes: Array = []
 	for t: String in senha(def):
-		nomes.append(str(peca_def(t).get("nome", t)))
+		nomes.append(nome_simbolo(t))
 	return " → ".join(nomes)
 
 
@@ -90,6 +202,11 @@ static func validar(def: Dictionary) -> Array:
 			r.append("Peça desconhecida: %s." % p.get("tipo", ""))
 	if not str(def.get("escala", "")) in ESCALAS:
 		r.append("Escala desconhecida.")
+	if not (def.get("senha", []) as Array).is_empty() and not senha_propria_valida(def):
+		r.append("A senha escolhida não começa com as peças (mudaram?): vale a automática.")
+	var rep := senha_repetida(def)
+	if not rep.is_empty():
+		r.append("A senha é igual à de %s (mesma esfera): na meditação só uma seria achada." % ", ".join(rep))
 	return r
 
 

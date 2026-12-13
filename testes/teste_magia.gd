@@ -52,7 +52,9 @@ func _limpar() -> void:
 
 func teste_normalizar_e_senha() -> void:
 	var def := Magias.normalizar(Registro.obter("magias", "esfera_cinergica"))
-	r.igual(Magias.senha(def), ["condensar", "lancar", "explodir"], "a ordem das peças é a combinação")
+	var s := Magias.senha(def)
+	r.igual(s.slice(0, 3), ["condensar", "lancar", "explodir"], "a senha começa pela ordem das peças")
+	r.checar(s.size() >= 4 and Magias.eh_selo(str(s[3])), "e completa com selos")
 	r.checar(Magias.validar(def).is_empty(), "Esfera Cinérgica é válida: %s" % str(Magias.validar(def)))
 	r.checar((def["pecas"][1] as Dictionary).has("velocidade"), "o padrão da peça completa o que falta")
 	r.igual(str(def["pecas"][0]["origem"]), "mao")

@@ -122,7 +122,9 @@ e povoados de 7, 17 e 32 moradores.
 - [ ] Duas condições numa Marca; acúmulo por tipo de dano; refletir dano exato; gatilho de cura; gatilho de aliado em perigo.
 
 ### 14. Funções
-- [ ] Senhas da meditação (achado em 13/12): 223 magias e 20 tipos de peça; 131 senhas de uma peça só e 125 magias repetindo a senha de outra da mesma esfera. Três caminhos levados a ele (A: peças + selos até 4–6 passos, única por esfera; B: senha própria; C: a senha abre um grupo). Esperando a escolha.
+- [x] Senhas da meditação (achado em 13/12; ele escolheu o caminho A): a senha é a ordem das peças completada com selos até 4–6 passos, única dentro da esfera (antes: 131 senhas de uma peça só e 125 repetidas). Os selos são os 7 símbolos das esferas. O editor mostra a senha e sorteia outra ou volta à automática. Teste: 0 repetidas nas 223.
+- [x] Maestria (pedido de 13/12): cada magia tem a sua, por pessoa (jogador e NPC). Sobe 1 por lançamento e mais 1 no primeiro acerto; 10 níveis (10, 30, 60, 100, 160, 240, 340, 460, 600, 800); cada nível dá +5% de força, −4% de energia, −3% de recarga (no 10: +50% / −40% / −30%). Aparece no Grimório, avisa quando sobe, é salva com a pessoa, e os números mudam no editor de magias.
+- [ ] Pedidos de 13/12 para conferir com ele: torre que dá buff (somando por torre, destrutível), magia por fases que fica mais forte. Esperando as respostas.
 - [ ] Peças novas que destravam o catálogo: chão andável, inventário à parte, copiar poder, ângulo por peça, condição de lugar, voo para pessoas, ilusão por observador, replay de ações.
 - [ ] Meta: os 200 aprovados (fora o que depende de conteúdo dele).
 

@@ -33,7 +33,7 @@ func montar() -> void:
 	esq.add_theme_constant_override("separation", 10)
 	h.add_child(esq)
 	var dica := Label.new()
-	dica.text = "Escolha as peças na ordem e tente. Se a ordem for a de uma magia da sua esfera, você descobre a magia."
+	dica.text = "Escolha as peças e os selos na ordem e tente. A senha de uma magia é a ordem das peças dela, completada com selos (de 4 a 6 passos). Acertar a senha de uma magia da sua esfera descobre a magia."
 	dica.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dica.add_theme_color_override("font_color", Color(0.8, 0.77, 0.7))
 	esq.add_child(dica)
@@ -64,6 +64,20 @@ func montar() -> void:
 				Sons.tocar("clique")
 				_mostrar_seq())
 		grade.add_child(b)
+	# os selos (um por esfera)
+	for sl: String in Magias.selos():
+		var bs := Button.new()
+		var eid := sl.trim_prefix("selo:")
+		bs.text = "◈ " + Magias.nome_simbolo(sl)
+		bs.add_theme_color_override("font_color", Config.cor_esfera(eid).lightened(0.25))
+		bs.focus_mode = Control.FOCUS_NONE
+		bs.custom_minimum_size = Vector2(128, 34)
+		bs.pressed.connect(func() -> void:
+			if _seq.size() < Meditacao.MAX_PECAS:
+				_seq.append(sl)
+				Sons.tocar("clique")
+				_mostrar_seq())
+		grade.add_child(bs)
 	var acoes := HBoxContainer.new()
 	acoes.alignment = BoxContainer.ALIGNMENT_CENTER
 	acoes.add_theme_constant_override("separation", 10)
@@ -123,10 +137,11 @@ func _mostrar_seq() -> void:
 		l.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
 		_seq_box.add_child(l)
 	for i in _seq.size():
-		var pd := Magias.peca_def(str(_seq[i]))
+		var simb := str(_seq[i])
 		var l2 := Label.new()
-		l2.text = "%s %s" % [pd.get("icone", ""), pd.get("nome", "")]
-		l2.add_theme_color_override("font_color", Config.cor_esfera(str(jogador.ficha.get("esfera", ""))).lightened(0.3))
+		l2.text = "%s %s" % [Magias.icone_simbolo(simb), Magias.nome_simbolo(simb)]
+		var cor_s := Config.cor_esfera(simb.trim_prefix("selo:")) if Magias.eh_selo(simb) else Config.cor_esfera(str(jogador.ficha.get("esfera", "")))
+		l2.add_theme_color_override("font_color", cor_s.lightened(0.3))
 		_seq_box.add_child(l2)
 		if i < _seq.size() - 1:
 			var s := Label.new()
@@ -140,7 +155,7 @@ func _tentar() -> void:
 	if _seq.is_empty():
 		return
 	var r := Meditacao.tentar(jogador, _seq.duplicate())
-	var texto_seq := " → ".join(_seq.map(func(x: String) -> String: return str(Magias.peca_def(x).get("nome", x))))
+	var texto_seq := " → ".join(_seq.map(func(x: String) -> String: return Magias.nome_simbolo(x)))
 	if str(r["descobriu"]) != "":
 		var d := Registro.obter("magias", str(r["descobriu"]))
 		_resultado.text = "Você descobriu: %s!" % d.get("nome", "")
