@@ -44,11 +44,14 @@ func _ready() -> void:
 		Projeto.abrir(Projeto.ID_PRINCIPAL)
 	Mundo.dimensao = str((Projeto.estado.get("jogador", {}) as Dictionary).get("dimensao", "")) if modo == "jogo" else ""
 	mundo = Mundo.new()
+	mundo.adiar_construcoes = true
 	add_child(mundo)
 	if modo == "arena":
 		mundo.montar(512, 99, {"colinas": 0.0, "montanhas": 0.0, "detalhe": 0.15, "base": 6.0, "costa": 0.95})
 	else:
 		mundo.montar()
+	if modo == "jogo" and Mundo.dimensao == "" and PovoamentoInicial.pendente() and not Fotografo.ativo:
+		await _povoar_mundo_novo()
 	carregando.definir("Lendo o que já foi explorado…", 0.18)
 	await get_tree().process_frame
 	exploracao = Exploracao.new(mundo.dados.tamanho)
@@ -170,6 +173,31 @@ func _exit_tree() -> void:
 	Barramento.parar("chefe_fase", _aviso_chefe)
 	if imagem_mundo:
 		imagem_mundo.esperar()
+
+
+## Mundo novo: ergue os povoados de cada reino uma vez (PovoamentoInicial).
+func _povoar_mundo_novo() -> void:
+	var op: Dictionary = (Projeto.info.get("povoar_op", {}) as Dictionary).duplicate()
+	op["semente"] = int(Projeto.info.get("semente", 7))
+	carregando.definir("Escolhendo onde ficam os reinos…", 0.05)
+	await get_tree().process_frame
+	var plano := PovoamentoInicial.planejar(mundo, op)
+	for i in plano.size():
+		var item: Dictionary = plano[i]
+		carregando.definir("Erguendo %s (%d de %d)…" % [item["nome"], i + 1, plano.size()], 0.05 + 0.11 * float(i) / maxf(1.0, plano.size()))
+		await get_tree().process_frame
+		var res := PovoamentoInicial.construir_um(mundo, item, int(op["semente"]) + i * 101)
+		for cid: String in res["construcoes"]:
+			mundo.guardar_construcao(cid)
+	carregando.definir("Abrindo as estradas entre os povoados…", 0.16)
+	await get_tree().process_frame
+	PovoamentoInicial.estradas(mundo, plano)
+	PovoamentoInicial.territorios(mundo, plano)
+	Projeto.info["povoado"] = true
+	Projeto.info["povoados"] = plano.map(func(p: Dictionary) -> Dictionary:
+		return {"nome": p["nome"], "reino": p["reino"], "tamanho": p["tamanho"], "pos": [(p["centro"] as Vector2).x, (p["centro"] as Vector2).y]})
+	Projeto.salvar_info()
+	mundo.salvar()
 
 
 func _ao_salvar() -> void:

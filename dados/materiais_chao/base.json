@@ -1,9 +1,103 @@
 {
 	"lista": [
-		{"id": "grama", "nome": "Grama", "canal": -1, "cor": "5f8946", "cor2": "6b9150", "rugosidade": 0.95, "velocidade": 1.0, "som_passo": "passo", "pegadas": false},
-		{"id": "terra", "nome": "Terra", "canal": 0, "cor": "8a6a46", "cor2": "a27e55", "rugosidade": 0.95, "velocidade": 1.0, "som_passo": "passo", "pegadas": true},
-		{"id": "pedra", "nome": "Pedra", "canal": 1, "cor": "7c7a76", "cor2": "8d8a84", "rugosidade": 0.85, "velocidade": 1.0, "som_passo": "passo_pedra", "pegadas": false},
-		{"id": "areia", "nome": "Areia", "canal": 2, "cor": "ccb887", "cor2": "d8c693", "rugosidade": 0.95, "velocidade": 0.88, "som_passo": "passo", "pegadas": true},
-		{"id": "neve", "nome": "Neve", "canal": 3, "cor": "edf2fa", "cor2": "f4f7fb", "rugosidade": 0.6, "velocidade": 0.8, "som_passo": "passo", "pegadas": true}
+		{
+			"id": "grama",
+			"nome": "Grama",
+			"canal": -1,
+			"cor": "5f8946",
+			"cor2": "6b9150",
+			"rugosidade": 0.95,
+			"velocidade": 1.0,
+			"som_passo": "passo",
+			"pegadas": false
+		},
+		{
+			"id": "terra",
+			"nome": "Terra",
+			"canal": 0,
+			"cor": "8a6a46",
+			"cor2": "a27e55",
+			"rugosidade": 0.95,
+			"velocidade": 1.0,
+			"som_passo": "passo",
+			"pegadas": true
+		},
+		{
+			"id": "pedra",
+			"nome": "Pedra",
+			"canal": 1,
+			"cor": "7c7a76",
+			"cor2": "8d8a84",
+			"rugosidade": 0.85,
+			"velocidade": 1.0,
+			"som_passo": "passo_pedra",
+			"pegadas": false
+		},
+		{
+			"id": "areia",
+			"nome": "Areia",
+			"canal": 2,
+			"cor": "ccb887",
+			"cor2": "d8c693",
+			"rugosidade": 0.95,
+			"velocidade": 0.88,
+			"som_passo": "passo",
+			"pegadas": true
+		},
+		{
+			"id": "neve",
+			"nome": "Neve",
+			"canal": 3,
+			"cor": "edf2fa",
+			"cor2": "f4f7fb",
+			"rugosidade": 0.6,
+			"velocidade": 0.8,
+			"som_passo": "passo",
+			"pegadas": true
+		},
+		{
+			"id": "lama",
+			"nome": "Lama",
+			"canal": 4,
+			"cor": "3d2e20",
+			"cor2": "473626",
+			"rugosidade": 0.7,
+			"velocidade": 0.75,
+			"som_passo": "passo",
+			"pegadas": true
+		},
+		{
+			"id": "cascalho",
+			"nome": "Cascalho",
+			"canal": 5,
+			"cor": "8f877d",
+			"cor2": "9d958a",
+			"rugosidade": 0.9,
+			"velocidade": 0.95,
+			"som_passo": "passo_pedra",
+			"pegadas": false
+		},
+		{
+			"id": "musgo",
+			"nome": "Musgo",
+			"canal": 6,
+			"cor": "34481f",
+			"cor2": "3d5325",
+			"rugosidade": 0.95,
+			"velocidade": 1.0,
+			"som_passo": "passo",
+			"pegadas": false
+		},
+		{
+			"id": "cinzas",
+			"nome": "Cinzas",
+			"canal": 7,
+			"cor": "55524f",
+			"cor2": "615e5a",
+			"rugosidade": 0.95,
+			"velocidade": 0.92,
+			"som_passo": "passo",
+			"pegadas": true
+		}
 	]
 }

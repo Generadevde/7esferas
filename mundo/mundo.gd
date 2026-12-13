@@ -28,6 +28,19 @@ var alvo: Node3D:
 			natureza.alvo = v
 			capim.alvo = v
 			agua.alvo = v
+		if v and construcoes:
+			_atualizar_construcoes.call_deferred(true)
+
+## Construções por perto (PLANO_100, parte 15): com povoados no mundo todo,
+## só as construções perto de quem joga ficam montadas; as outras ficam nos
+## dados, com o estado guardado, e voltam quando alguém chega perto. Sem
+## alvo (editor sem câmera, testes), todas ficam montadas, como antes.
+const RAIO_CONSTRUCOES := 420.0
+const RAIO_TIRAR := 520.0
+## O jogo liga isto antes de montar: não monta nada até ter alvo.
+var adiar_construcoes := false
+var _cons_tempo := 0.0
+var _cons_fila: Array = []
 
 
 var populacao: Populacao
@@ -96,8 +109,9 @@ func montar(tamanho := -1, semente := -1, ajustes := {}) -> void:
 	add_child(construcoes)
 	if Projeto.estado.has("construcoes"):
 		_estado_construcoes = (Projeto.estado["construcoes"] as Dictionary).duplicate(true)
-	for d: Dictionary in Registro.todos("construcoes"):
-		refazer_construcao(str(d["id"]))
+	if not adiar_construcoes:
+		for d: Dictionary in Registro.todos("construcoes"):
+			refazer_construcao(str(d["id"]))
 	Projeto.coletor("construcoes", estado_construcoes)
 	for ic: Dictionary in Projeto.estado.get(chave("itens_no_chao"), []):
 		var pp: Array = ic.get("pos", [0, 0, 0])
@@ -172,7 +186,7 @@ func aplicar_materiais() -> void:
 		if id == "grama":
 			m.set_shader_parameter("grama1", Color.html(str(d.get("cor", "5f8946"))))
 			m.set_shader_parameter("grama2", Color.html(str(d.get("cor2", "6b9150"))))
-		elif id in ["terra", "pedra", "areia", "neve"]:
+		elif id in ["terra", "pedra", "areia", "neve", "lama", "cascalho", "musgo", "cinzas"]:
 			m.set_shader_parameter(id, Color.html(str(d.get("cor", "888888"))).lerp(Color.html(str(d.get("cor2", d.get("cor", "888888")))), 0.5))
 	_mats = {}
 	for d2: Dictionary in Registro.todos("materiais_chao"):
@@ -241,7 +255,8 @@ func _ao_loot(d: Dictionary) -> void:
 
 
 ## Cria (ou refaz, ou tira) a construção de um id, guardando o estado do jogo.
-func refazer_construcao(id: String) -> void:
+## Longe de quem joga ela fica só nos dados (forcar = monta assim mesmo).
+func refazer_construcao(id: String, forcar := false) -> void:
 	var velha := construcoes.get_node_or_null("C_" + id) as Construcao
 	if velha:
 		_estado_construcoes[id] = velha.estado_salvo()
@@ -250,10 +265,82 @@ func refazer_construcao(id: String) -> void:
 	if not Registro.existe("construcoes", id):
 		_estado_construcoes.erase(id)
 		return
-	if not desta_dimensao(Registro.obter("construcoes", id)):
+	var d := Registro.obter("construcoes", id)
+	if not desta_dimensao(d):
 		return
-	var c := Construcao.criar(Registro.obter("construcoes", id), self, _estado_construcoes.get(id, {}))
+	if not forcar and (adiar_construcoes and alvo == null or not _construcao_perto(d, RAIO_CONSTRUCOES)):
+		return
+	var c := Construcao.criar(d, self, _estado_construcoes.get(id, {}))
 	construcoes.add_child(c)
+
+
+## A construção de um id montada agora (monta se estiver longe).
+func garantir_construcao(id: String) -> Construcao:
+	var c := construcao(id)
+	if c == null:
+		refazer_construcao(id, true)
+		c = construcao(id)
+	return c
+
+
+## Desmonta uma construção e guarda o estado dela (ela volta quando chegar perto).
+func guardar_construcao(id: String) -> void:
+	var c := construcao(id)
+	if c and not c.simulacao:
+		_estado_construcoes[id] = c.estado_salvo()
+		construcoes.remove_child(c)
+		c.queue_free()
+
+
+func _construcao_perto(d: Dictionary, raio: float) -> bool:
+	if alvo == null or not is_instance_valid(alvo) or not alvo.is_inside_tree():
+		return true
+	var p: Array = d.get("pos", [0, 0, 0])
+	var a := alvo.global_position
+	return Vector2(float(p[0]) - a.x, float(p[2]) - a.z).length() < raio
+
+
+## Monta as que chegaram perto e guarda as que ficaram longe. `tudo` = monta
+## na hora todas as de perto (ao entrar no mundo), senão umas por quadro.
+func _atualizar_construcoes(tudo := false) -> void:
+	if alvo == null or not is_instance_valid(alvo) or not alvo.is_inside_tree() or construcoes == null:
+		return
+	var a := alvo.global_position
+	var fila: Array = []
+	for d: Dictionary in Registro.todos("construcoes"):
+		if not desta_dimensao(d):
+			continue
+		var id := str(d["id"])
+		var p: Array = d.get("pos", [0, 0, 0])
+		var dist := Vector2(float(p[0]) - a.x, float(p[2]) - a.z).length()
+		var c := construcoes.get_node_or_null("C_" + id) as Construcao
+		if c:
+			if dist > RAIO_TIRAR and not c.simulacao:
+				_estado_construcoes[id] = c.estado_salvo()
+				construcoes.remove_child(c)
+				c.queue_free()
+		elif dist < RAIO_CONSTRUCOES:
+			fila.append([dist, id])
+	fila.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+	_cons_fila = fila.map(func(x: Array) -> String: return x[1])
+	if tudo:
+		while not _cons_fila.is_empty():
+			refazer_construcao(_cons_fila.pop_front(), true)
+
+
+func _process(delta: float) -> void:
+	if alvo == null or construcoes == null:
+		return
+	_cons_tempo -= delta
+	if _cons_tempo <= 0.0:
+		_cons_tempo = 0.5
+		_atualizar_construcoes()
+	var n := 0
+	while not _cons_fila.is_empty() and n < 2:
+		var id: String = _cons_fila.pop_front()
+		if construcao(id) == null and Registro.existe("construcoes", id):
+			refazer_construcao(id, true)
+			n += 1
 
 
 func construcao(id: String) -> Construcao:

@@ -3,12 +3,13 @@ extends RefCounted
 ## Pincéis do editor de mundo. Cada pincelada mexe nos vértices dentro do raio
 ## (com queda suave na borda) e guarda o quanto mexeu, para desfazer.
 ## Esculpir: elevar, abaixar, suavizar, nivelar, terracear, ruído, erodir.
-## Pintar: grama, terra, pedra, areia, neve.
+## Pintar: grama, terra, pedra, areia, neve, lama, cascalho, musgo, cinzas.
 
 const ESCULPIR := ["elevar", "abaixar", "suavizar", "nivelar", "terracear", "ruido", "erodir"]
-const PINTAR := {"grama": -1, "terra": 0, "pedra": 1, "areia": 2, "neve": 3}
+const PINTAR := {"grama": -1, "terra": 0, "pedra": 1, "areia": 2, "neve": 3, "lama": 4, "cascalho": 5, "musgo": 6, "cinzas": 7}
 const NOMES := {"elevar": "Elevar", "abaixar": "Abaixar", "suavizar": "Suavizar", "nivelar": "Nivelar", "terracear": "Terracear",
-	"ruido": "Ruído", "erodir": "Erodir", "grama": "Grama", "terra": "Terra", "pedra": "Pedra", "areia": "Areia", "neve": "Neve"}
+	"ruido": "Ruído", "erodir": "Erodir", "grama": "Grama", "terra": "Terra", "pedra": "Pedra", "areia": "Areia", "neve": "Neve",
+	"lama": "Lama", "cascalho": "Cascalho", "musgo": "Musgo", "cinzas": "Cinzas"}
 
 static var _ruido: FastNoiseLite
 
@@ -54,7 +55,7 @@ static func aplicar(d: DadosTerreno, tipo: String, centro: Vector3, raio: float,
 				var canal: int = PINTAR[tipo]
 				var v := forca * w * dt * 0.6
 				if canal < 0:
-					for ch in 4:
+					for ch in DadosTerreno.CANAIS + DadosTerreno.CANAIS2:
 						var atual := d.pintura_vertice(vx, vz, d.altura_vertice(vx, vz), 0.0)[ch]
 						var tira := -minf(v, atual)
 						if tira < 0.0:

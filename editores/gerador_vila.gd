@@ -186,7 +186,7 @@ static func gerar(m: Mundo, centro: Vector3, op: Dictionary) -> Dictionary:
 	# moradores
 	var semente := int(op.get("semente", 1))
 	for cid: String in res["construcoes"]:
-		var c := m.construcao(cid)
+		var c := m.garantir_construcao(cid)
 		if c == null:
 			continue
 		semente += 17

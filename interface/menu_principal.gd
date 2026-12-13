@@ -168,6 +168,31 @@ func _novo_mundo() -> void:
 	dica.add_theme_font_size_override("font_size", 12)
 	dica.autowrap_mode = TextServer.AUTOWRAP_WORD
 	v.add_child(dica)
+	# povoados dos reinos (PovoamentoInicial)
+	var povoar := CheckBox.new()
+	povoar.text = "Já nascer com os povoados dos reinos"
+	povoar.button_pressed = true
+	v.add_child(povoar)
+	var hp := HBoxContainer.new()
+	v.add_child(hp)
+	var spins := {}
+	for k: String in ["vilas", "aldeias"]:
+		var lk := Label.new()
+		lk.text = "Vilas por reino" if k == "vilas" else "Aldeias por reino"
+		hp.add_child(lk)
+		var sk := SpinBox.new()
+		sk.min_value = 0
+		sk.max_value = 8
+		sk.value = PovoamentoInicial.PADRAO[k]
+		hp.add_child(sk)
+		spins[k] = sk
+	povoar.toggled.connect(func(on: bool) -> void: hp.visible = on)
+	var dica2 := Label.new()
+	dica2.text = "Cada reino ganha a capital, as vilas e as aldeias, com moradores e estradas. Mundos menores têm capitais menores. A primeira abertura demora um pouco."
+	dica2.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
+	dica2.add_theme_font_size_override("font_size", 12)
+	dica2.autowrap_mode = TextServer.AUTOWRAP_WORD
+	v.add_child(dica2)
 	var h2 := HBoxContainer.new()
 	v.add_child(h2)
 	var cancelar := Button.new()
@@ -182,7 +207,10 @@ func _novo_mundo() -> void:
 		if n == "":
 			n = "Mundo novo"
 		var tamanho: int = Projeto.TAMANHOS[tam.get_item_text(tam.selected)]
-		var id := Projeto.criar(n, tamanho, int(sem.value))
+		var op := {}
+		if povoar.button_pressed:
+			op = {"vilas": int(spins["vilas"].value), "aldeias": int(spins["aldeias"].value)}
+		var id := Projeto.criar(n, tamanho, int(sem.value), "", op)
 		_continuar(id))
 	h2.add_child(criar)
 	nome.grab_focus()

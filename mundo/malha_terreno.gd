@@ -15,12 +15,14 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 	var cs := PackedColorArray()
 	var uv := PackedVector2Array()
 	var uv2 := PackedVector2Array()
+	var cs2 := PackedFloat32Array()   # CUSTOM0: lama, cascalho, musgo, cinzas
 	var idx := PackedInt32Array()
 	vs.resize(n * n)
 	ns.resize(n * n)
 	cs.resize(n * n)
 	uv.resize(n * n)
 	uv2.resize(n * n)
+	cs2.resize(n * n * 4)
 	var x0 := c.x * DadosTerreno.PEDACO
 	var z0 := c.y * DadosTerreno.PEDACO
 	for j in n:
@@ -40,6 +42,8 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 			var mis := dados.mistura_bioma(vx, vz, h)
 			var p := dados.pintura_vertice(vx, vz, h, 1.0 - nrm.y, mis)
 			cs[k] = Color(p[0], p[1], p[2], p[3])
+			for ch2 in 4:
+				cs2[k * 4 + ch2] = p[4 + ch2]
 			var cl := dados.clima_em(vx, vz, h)
 			uv[k] = Vector2(mis[0], mis[1])
 			uv2[k] = Vector2(mis[2], floorf(cl.x * 255.0) + cl.y * 0.999)
@@ -69,6 +73,7 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 		cs.append(cs[k2])
 		uv.append(uv[k2])
 		uv2.append(uv2[k2])
+		cs2.append_array(cs2.slice(k2 * 4, k2 * 4 + 4))
 	var nb := borda.size()
 	for t in nb:
 		var a2: int = borda[t]
@@ -83,5 +88,10 @@ static func arrays(dados: DadosTerreno, c: Vector2i, passo: int) -> Array:
 	arr[Mesh.ARRAY_COLOR] = cs
 	arr[Mesh.ARRAY_TEX_UV] = uv
 	arr[Mesh.ARRAY_TEX_UV2] = uv2
+	arr[Mesh.ARRAY_CUSTOM0] = cs2
 	arr[Mesh.ARRAY_INDEX] = idx
 	return arr
+
+
+## Formato da malha (a camada 2 da pintura vai em CUSTOM0, 4 floats por vértice).
+const FORMATO := Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT

@@ -144,7 +144,7 @@ func _receber() -> void:
 	for r: Dictionary in lista:
 		var c: Vector2i = r["c"]
 		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, r["arrays"])
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, r["arrays"], [], {}, MalhaTerreno.FORMATO)
 		var mi: MeshInstance3D
 		if _pedacos.has(c):
 			mi = _pedacos[c]["mi"]

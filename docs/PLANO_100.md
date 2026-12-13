@@ -146,10 +146,13 @@ e povoados de 7, 17 e 32 moradores.
 - [ ] Ilusão por observador e replay de ações: ainda não (são as peças que faltam para 092, 106, 114, 177, 188, 194).
 - [ ] Meta dos 200 aprovados: hoje 126 aprovados, 66 parciais, 8 bloqueados (eram 112, 77, 11). Os 8 bloqueados dependem de conteúdo dele (fatos, diálogos, cenas) ou de sistemas grandes (membros do corpo, construir prefab por magia). A lista de cada parcial, com o que falta, está em docs/CATALOGO.md.
 
-### 15. Mapa
-- [ ] Navegação (malha) que se atualiza com construções.
-- [ ] Mundo novo já nasce com povoados por reino (cidade, vilas, aldeias com moradores); hoje só aparecem com "Gerar vila" no editor. Quantos por reino: perguntado a ele em 13/12.
-- [ ] Nomes de lugares pelo gerador (das culturas); ponte por linha; mais materiais de chão.
+### 15. Mapa — feito em 13/12
+- [x] Navegação que se atualiza com construções: o caminho por fora desvia das casas, das paredes de magia e da água funda (A* numa grade leve feita na hora, só quando a linha reta está bloqueada); casa nova ou casa que cai muda o caminho na hora; por cima de ponte a água não bloqueia.
+- [x] Mundo novo já nasce com povoados por reino: 1 capital (o nome é o da capital nas culturas dele), 2 vilas e 3 aldeias por reino (número do Claude, dá para mudar na criação do mundo), com moradores da cultura, bichos de fazenda, estradas de cada povoado até a capital e entre capitais vizinhas, e o território de cada reino (região grande dividida ao meio entre vizinhos). Em 4 km são 7 reinos e 42 povoados; em 2 km a capital vira cidade; em 1 km, vila. Roda uma vez, na primeira vez que o mundo abre (com barra de progresso). O mundo principal que já existe não muda.
+- [x] Construções por perto: só as que estão a até 420 m de quem joga ficam montadas; as outras ficam nos dados com o estado guardado (parede quebrada continua quebrada) e voltam quando o jogador chega perto. Sem isso, 42 povoados seriam uns 250 mil nós.
+- [x] Nomes de lugares pelo gerador das culturas: junta sílabas dos nomes de exemplo de cada cultura (Aurel, Lia, Elian, Sora → Sorel, Liara, Aulian…), sem repetir e sem palavras comuns do português.
+- [x] Ponte por linha (editor, ferramenta "Muro e cerca", tipo Ponte): duas pontas; o tabuleiro sobe em arco para passar acima da água e ganha pilares até o fundo a cada 8 m onde fica alta.
+- [x] Mais materiais de chão: lama (mais lenta, deixa pegada), cascalho (som de pedra), musgo e cinzas, numa segunda camada de pintura; aparecem no pincel "Pintar o chão" e o capim não nasce em cima.
 
 ### 16. Editores
 - [ ] Linha do tempo da magia com scrub e som por fase.
@@ -237,3 +240,8 @@ e povoados de 7, 17 e 32 moradores.
   (barreira), voo de pessoa (pessoa.gd), tela do bolsão; 14 funções do
   catálogo passaram a aprovadas (14, 40, 52, 67, 69, 80, 86, 123, 128,
   139, 140, 157, 163, 187). Testes: teste_funcoes (6).
+- 13/12 — Mapa: mundo/navegacao.gd (caminho por fora), streaming das
+  construções em mundo.gd, mundo/povoamento_inicial.gd (povoados por reino,
+  estradas e territórios), mundo/nomes_lugar.gd, ponte por linha
+  (FerramentasConstrucao.def_ponte), segunda camada de pintura do chão
+  (dados_terreno, malha_terreno CUSTOM0, chao.gdshader). Testes: teste_mapa (8).

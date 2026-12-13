@@ -93,6 +93,8 @@ func _calcular(centro: Vector3) -> void:
 				continue
 			var pint := dados.pintura_vertice(int(roundf(x)), int(roundf(z)), h, inc, mis)
 			var bloqueio := maxf(maxf(pint[0] * 1.3, pint[1] * 1.6), maxf(pint[2] * 1.6, pint[3] * 2.0))
+			# lama, cascalho e cinzas não têm capim; musgo tem pouco
+			bloqueio = maxf(bloqueio, maxf(maxf(pint[4] * 1.6, pint[5] * 1.6), maxf(pint[6] * 0.8, pint[7] * 1.8)))
 			if rng.randf() < bloqueio:
 				continue
 			var esc := rng.randf_range(0.18, 0.42) * (1.0 - bloqueio * 0.5)

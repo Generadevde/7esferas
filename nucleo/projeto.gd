@@ -76,7 +76,7 @@ func existe(id: String) -> bool:
 
 
 ## Cria um mundo novo e devolve o id.
-func criar(nome: String, tamanho: int, semente: int, id := "") -> String:
+func criar(nome: String, tamanho: int, semente: int, id := "", povoar := {}) -> String:
 	if id == "":
 		id = Registro.slug(nome)
 		if id == "":
@@ -92,6 +92,10 @@ func criar(nome: String, tamanho: int, semente: int, id := "") -> String:
 	var agora := Time.get_datetime_string_from_system()
 	var i := {"id": id, "nome": nome, "tamanho": tamanho, "semente": semente, "criado_em": agora,
 		"aberto_em": agora, "versao": VERSAO, "nivel_mar": 0.0}
+	# povoados por reino na primeira vez que abrir (PovoamentoInicial)
+	if not povoar.is_empty():
+		i["povoar"] = true
+		i["povoar_op"] = povoar
 	salvar_json_atomico(p.path_join("projeto.json"), i)
 	return id
 

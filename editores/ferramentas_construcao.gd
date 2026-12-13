@@ -8,7 +8,7 @@ extends Node
 const FERRAMENTAS := ["peca", "prefab", "muralha", "apagar_peca", "conectar", "destruir"]
 const NOMES := {"peca": "Peça", "prefab": "Prefab (casa, torre…)", "muralha": "Muro e cerca (linha)", "apagar_peca": "Apagar peça",
 	"conectar": "Ligar mecanismo", "destruir": "Testar destruição"}
-const LINHAS := ["cerca", "cerca_estacas", "muro", "muro_ameia", "barricada"]
+const LINHAS := ["cerca", "cerca_estacas", "muro", "muro_ameia", "barricada", "ponte"]
 
 var ed: EditorMundo
 var modulo := "parede"
@@ -86,7 +86,7 @@ func props(f: String, caixa: VBoxContainer) -> void:
 			cb.button_pressed = portao
 			cb.toggled.connect(func(v: bool) -> void: portao = v)
 			caixa.add_child(cb)
-			ed._dica("Clique os pontos. Botão direito ou Enter termina. Os trechos acompanham o chão.")
+			ed._dica("Clique os pontos. Botão direito ou Enter termina. Os trechos acompanham o chão. Ponte: clique as duas pontas (ela passa por cima da água e ganha pilares onde fica alta).")
 		"apagar_peca":
 			ed._dica("Clique numa peça para tirar. Desfazer (Ctrl+Z) volta.")
 			_lista_construcoes(caixa)
@@ -389,6 +389,11 @@ func ligar(cid: String, de: int, para: int) -> void:
 func criar_linha(pts: Array) -> Dictionary:
 	if pts.size() < 2:
 		return {}
+	if linha_mod == "ponte":
+		var n0 := Registro.todos("construcoes").size() + 1
+		var dp := def_ponte(ed.mundo, pts[0], pts[pts.size() - 1], material, Registro.novo_id("construcoes", "Ponte %d" % n0), "Ponte %d" % n0)
+		_trocar({}, dp, "Ponte")
+		return dp
 	var p0: Vector3 = pts[0]
 	var n := Registro.todos("construcoes").size() + 1
 	var nome := str(Registro.obter("modulos", linha_mod).get("nome", "Muro"))
@@ -425,6 +430,56 @@ func criar_linha(pts: Array) -> Dictionary:
 				var tm := "torre" if linha_mod in ["muro", "muro_ameia"] else ("guarita" if linha_mod == "cerca_estacas" else "pilar")
 				pecas.append({"m": tm, "p": [x - p0.x, ed.mundo.altura(x, z) - 0.2 - p0.y, z - p0.z], "r": ang})
 	_trocar({}, d, "Muro")
+	return d
+
+
+## Ponte por linha (PLANO_100, parte 15): tabuleiro reto de uma ponta à
+## outra (peças "ponte" de 4 m), que sobe em arco quando precisa passar acima
+## da água, e pilares empilhados até o chão (ou o fundo do rio) a cada 8 m
+## onde fica alta. As pontas ficam encostadas no chão (é o apoio delas).
+static func def_ponte(m: Mundo, a: Vector3, b: Vector3, mat: String, id: String, nome: String) -> Dictionary:
+	var v := Vector2(b.x - a.x, b.z - a.z)
+	var comp := v.length()
+	var qtd := maxi(2, int(ceil(comp / 4.0)))
+	var ang := rad_to_deg(atan2(v.x, v.y))
+	var ya := m.altura(a.x, a.z) - 0.25
+	var yb := m.altura(b.x, b.z) - 0.25
+	# arco: o quanto o meio sobe para ficar 0,7 m acima da água
+	var arco := 0.0
+	for k in range(1, 20):
+		var t := k / 20.0
+		var q := Vector2(a.x, a.z) + v * t
+		var falta := m.nivel_agua(q.x, q.y) + 0.7 - lerpf(ya, yb, t)
+		arco = maxf(arco, falta / maxf(sin(PI * t), 0.3))
+	var p0 := Vector3(a.x, m.altura(a.x, a.z), a.z)
+	var d := {"id": id, "nome": nome, "pos": [p0.x, p0.y, p0.z], "r": 0.0, "pecas": [], "conexoes": [], "tipo": "ponte",
+		"linha": [[a.x, a.z], [b.x, b.z]]}
+	var pecas: Array = d["pecas"]
+	var lado := Vector2(v.y, -v.x).normalized()
+	for i in qtd:
+		var t := (i + 0.5) / qtd
+		var q2 := Vector2(a.x, a.z) + v * t
+		var y := lerpf(ya, yb, t) + arco * sin(PI * t)
+		if i == 0:
+			y = minf(y, m.altura(q2.x, q2.y) - 0.22)
+		elif i == qtd - 1:
+			y = minf(y, m.altura(q2.x, q2.y) - 0.22)
+		var pd := {"m": "ponte", "p": [q2.x - p0.x, y - p0.y, q2.y - p0.z], "r": ang}
+		if mat != "":
+			pd["mat"] = mat
+		pecas.append(pd)
+		# pilares (dois, um de cada lado) a cada duas peças, onde está alta
+		var chao := m.altura(q2.x, q2.y)
+		if i % 2 == 1 and i < qtd - 1 and y - chao > 0.6:
+			var n := int(ceil((y - (chao - 0.3)) / 3.0))
+			for s in [-0.8, 0.8]:
+				var pl := q2 + lado * float(s)
+				for k2 in n:
+					var py := y - 3.0 * (k2 + 1)
+					var pp := {"m": "pilar", "p": [pl.x - p0.x, py - p0.y, pl.y - p0.z], "r": ang}
+					if mat != "":
+						pp["mat"] = mat
+					pecas.append(pp)
 	return d
 
 

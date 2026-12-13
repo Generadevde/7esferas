@@ -12,6 +12,10 @@ extends RefCounted
 const PEDACO := 64
 const RES := PEDACO + 1      # vértices por lado no passo de 1 m
 const CANAIS := 4            # terra, pedra, areia, neve
+## Segunda camada de pintura (PLANO_100, parte 15: mais materiais de chão):
+## lama, cascalho, musgo, cinzas — canais 4 a 7 (vão para CUSTOM0 na malha).
+const CANAIS2 := 4
+const NOMES_CANAIS := ["terra", "pedra", "areia", "neve", "lama", "cascalho", "musgo", "cinzas"]
 const GRADE_BIOMA := 4       # metros por célula do mapa de biomas pintados
 const RB := PEDACO / GRADE_BIOMA + 1
 
@@ -47,6 +51,7 @@ var _n_umid := FastNoiseLite.new()
 
 var edicoes := {}   # Vector2i -> PackedFloat32Array (RES*RES) diferenças de altura
 var pintura := {}   # Vector2i -> PackedByteArray (RES*RES*CANAIS) diferenças de pintura (com sinal)
+var pintura2 := {}  # Vector2i -> PackedByteArray (RES*RES*CANAIS2): lama, cascalho, musgo, cinzas
 var _cache := {}    # Vector2i -> PackedFloat32Array alturas de base (RES*RES)
 var _mutex := Mutex.new()
 var _n_colinas := FastNoiseLite.new()
@@ -451,21 +456,30 @@ func pintura_base(x: float, z: float, h: float, inc: float, mistura := PackedFlo
 	return p
 
 
-## Pintura final de um vértice (gerador + o que o criador pintou).
+## Pintura final de um vértice (gerador + o que o criador pintou): 8 valores,
+## os 4 da primeira camada e os 4 da segunda (lama, cascalho, musgo, cinzas).
 func pintura_vertice(vx: int, vz: int, h: float, inc: float, mistura := PackedFloat32Array()) -> PackedFloat32Array:
 	var p := pintura_base(vx, vz, h, inc, mistura)
+	p.resize(CANAIS + CANAIS2)
 	var c := Vector2i(clampi(vx / PEDACO, 0, pedacos - 1), clampi(vz / PEDACO, 0, pedacos - 1))
 	_mutex.lock()
 	var pp: Variant = pintura.get(c)
+	var pp2: Variant = pintura2.get(c)
 	_mutex.unlock()
+	var i := vx - c.x * PEDACO
+	var j := vz - c.y * PEDACO
+	if i < 0 or j < 0 or i >= RES or j >= RES:
+		return p
 	if pp != null:
-		var i := vx - c.x * PEDACO
-		var j := vz - c.y * PEDACO
-		if i >= 0 and j >= 0 and i < RES and j < RES:
-			var arr: PackedByteArray = pp
-			var k := (j * RES + i) * CANAIS
-			for ch in CANAIS:
-				p[ch] = clampf(p[ch] + arr.decode_s8(k + ch) / 127.0, 0.0, 1.0)
+		var arr: PackedByteArray = pp
+		var k := (j * RES + i) * CANAIS
+		for ch in CANAIS:
+			p[ch] = clampf(p[ch] + arr.decode_s8(k + ch) / 127.0, 0.0, 1.0)
+	if pp2 != null:
+		var arr2: PackedByteArray = pp2
+		var k2 := (j * RES + i) * CANAIS2
+		for ch2 in CANAIS2:
+			p[CANAIS + ch2] = clampf(arr2.decode_s8(k2 + ch2) / 127.0, 0.0, 1.0)
 	return p
 
 
@@ -473,13 +487,12 @@ func pintura_vertice(vx: int, vz: int, h: float, inc: float, mistura := PackedFl
 func material_em(x: float, z: float) -> String:
 	var h := altura(x, z)
 	var p := pintura_vertice(int(roundf(x)), int(roundf(z)), h, inclinacao(x, z))
-	var nomes := ["terra", "pedra", "areia", "neve"]
 	var melhor := "grama"
 	var mv := 0.5
-	for ch in CANAIS:
+	for ch in CANAIS + CANAIS2:
 		if p[ch] > mv:
 			mv = p[ch]
-			melhor = nomes[ch]
+			melhor = NOMES_CANAIS[ch]
 	return melhor
 
 
@@ -504,18 +517,21 @@ func somar_altura(vx: int, vz: int, dh: float) -> void:
 
 
 func somar_pintura(vx: int, vz: int, canal: int, valor: float) -> void:
+	var camada := pintura if canal < CANAIS else pintura2
+	var n := CANAIS if canal < CANAIS else CANAIS2
+	var ch := canal if canal < CANAIS else canal - CANAIS
 	for c: Vector2i in _pedacos_do_vertice(vx, vz):
 		var i := vx - c.x * PEDACO
 		var j := vz - c.y * PEDACO
 		_mutex.lock()
-		if not pintura.has(c):
+		if not camada.has(c):
 			var novo := PackedByteArray()
-			novo.resize(RES * RES * CANAIS)
-			pintura[c] = novo
-		var arr: PackedByteArray = pintura[c]
-		var k := (j * RES + i) * CANAIS + canal
+			novo.resize(RES * RES * n)
+			camada[c] = novo
+		var arr: PackedByteArray = camada[c]
+		var k := (j * RES + i) * n + ch
 		arr.encode_s8(k, clampi(arr.decode_s8(k) + int(valor * 127.0), -127, 127))
-		pintura[c] = arr
+		camada[c] = arr
 		sujos[c] = true
 		_mutex.unlock()
 	versao += 1
@@ -577,6 +593,13 @@ func salvar(pasta: String) -> void:
 		buf.append_array(temp)
 		buf.append_array(pb)
 		Projeto.salvar_bytes_atomico(arq, buf.compress(FileAccess.COMPRESSION_GZIP))
+		# segunda camada num arquivo à parte (os saves antigos continuam iguais)
+		var arq2 := pasta.path_join("q_%d_%d.bin" % [c.x, c.y])
+		var p2: Variant = pintura2.get(c)
+		if p2 != null:
+			Projeto.salvar_bytes_atomico(arq2, (p2 as PackedByteArray).compress(FileAccess.COMPRESSION_GZIP))
+		elif FileAccess.file_exists(arq2):
+			DirAccess.remove_absolute(arq2)
 
 
 func carregar(pasta: String) -> void:
@@ -591,6 +614,7 @@ func carregar(pasta: String) -> void:
 	_mutex.lock()
 	edicoes.clear()
 	pintura.clear()
+	pintura2.clear()
 	mapa_bioma.clear()
 	_cache.clear()
 	_mutex.unlock()
@@ -605,6 +629,13 @@ func carregar(pasta: String) -> void:
 	if d == null:
 		return
 	for arq in d.get_files():
+		if arq.begins_with("q_") and arq.ends_with(".bin"):
+			var partes2 := arq.trim_prefix("q_").trim_suffix(".bin").split("_")
+			if partes2.size() == 2:
+				var b2 := FileAccess.get_file_as_bytes(pasta.path_join(arq)).decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP)
+				if b2.size() == RES * RES * CANAIS2:
+					pintura2[Vector2i(int(partes2[0]), int(partes2[1]))] = b2
+			continue
 		if not (arq.begins_with("p_") and arq.ends_with(".bin")):
 			continue
 		var partes := arq.trim_prefix("p_").trim_suffix(".bin").split("_")

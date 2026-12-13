@@ -1,6 +1,7 @@
 shader_type spatial;
 // Chão do estilo B: grama, terra, pedra, areia e neve, misturados pela pintura
-// (COLOR = terra, pedra, areia, neve) e pela inclinação. Textura procedural.
+// (COLOR = terra, pedra, areia, neve) e pela inclinação; segunda camada em
+// CUSTOM0 = lama, cascalho, musgo, cinzas. Textura procedural.
 
 uniform vec3 grama1 : source_color = vec3(0.33, 0.50, 0.25);
 uniform vec3 grama2 : source_color = vec3(0.42, 0.57, 0.30);
@@ -9,6 +10,10 @@ uniform vec3 terra : source_color = vec3(0.541, 0.416, 0.275);
 uniform vec3 pedra : source_color = vec3(0.486, 0.478, 0.463);
 uniform vec3 areia : source_color = vec3(0.80, 0.72, 0.53);
 uniform vec3 neve : source_color = vec3(0.93, 0.95, 0.98);
+uniform vec3 lama : source_color = vec3(0.25, 0.19, 0.13);
+uniform vec3 cascalho : source_color = vec3(0.56, 0.53, 0.49);
+uniform vec3 musgo : source_color = vec3(0.21, 0.29, 0.13);
+uniform vec3 cinzas : source_color = vec3(0.33, 0.32, 0.31);
 uniform float estacao_seca : hint_range(0.0, 1.0) = 0.0;
 uniform float molhado : hint_range(0.0, 1.0) = 0.0;
 uniform float neve_extra : hint_range(0.0, 1.0) = 0.0;
@@ -19,6 +24,7 @@ varying vec3 wp;
 varying vec3 wn;
 varying vec3 grama_bioma;
 varying vec2 clima;
+varying vec4 pint2;
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) {
@@ -32,6 +38,7 @@ void vertex() {
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	grama_bioma = vec3(UV.x, UV.y, UV2.x);
 	clima = vec2(floor(UV2.y) / 255.0, fract(UV2.y));
+	pint2 = CUSTOM0;
 }
 
 void fragment() {
@@ -62,6 +69,15 @@ void fragment() {
 	c = mix(c, a, smoothstep(0.3, 0.6, w_areia));
 	c = mix(c, r, smoothstep(0.35, 0.65, w_pedra));
 	c = mix(c, nv, smoothstep(0.35, 0.6, w_neve));
+	// segunda camada
+	vec3 lm = lama * (0.85 + 0.25 * fbm(wp.xz * 0.9)) * (0.92 + 0.12 * step(0.75, n2(wp.xz * 6.0)) * detalhe);
+	vec3 cs = cascalho * (0.8 + 0.3 * n2(wp.xz * 4.0)) * (0.85 + 0.3 * mix(0.5, n2(wp.xz * 26.0), detalhe));
+	vec3 mg = musgo * (0.85 + 0.3 * fbm(wp.xz * 1.4)) * (0.9 + 0.2 * mix(0.5, n2(wp.xz * 14.0), detalhe));
+	vec3 cz = cinzas * (0.8 + 0.3 * fbm(wp.xz * 0.7)) * (0.9 + 0.25 * step(0.85, n2(wp.xz * 18.0)) * detalhe);
+	c = mix(c, lm, smoothstep(0.3, 0.6, pint2.r + (n - 0.5) * 0.2));
+	c = mix(c, cs, smoothstep(0.3, 0.6, pint2.g + (n - 0.5) * 0.2));
+	c = mix(c, mg, smoothstep(0.3, 0.6, pint2.b + (n - 0.5) * 0.25));
+	c = mix(c, cz, smoothstep(0.3, 0.6, pint2.a + (n - 0.5) * 0.2));
 	c *= 1.0 - molhado * 0.35;
 	if (ver == 1) {
 		c = mix(c * 0.35, mix(vec3(0.1, 0.3, 1.0), vec3(1.0, 0.25, 0.05), clima.x), 0.75);
@@ -75,6 +91,6 @@ void fragment() {
 		c = mix(c, vec3(0.25, 0.15, 0.05), (1.0 - smoothstep(0.0, larg, lin)) * 0.85);
 	}
 	ALBEDO = c;
-	ROUGHNESS = mix(0.95, 0.35, molhado);
+	ROUGHNESS = mix(mix(0.95, 0.6, smoothstep(0.3, 0.6, pint2.r)), 0.35, molhado);
 	SPECULAR = 0.2 + molhado * 0.3;
 }

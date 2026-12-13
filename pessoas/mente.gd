@@ -574,9 +574,13 @@ func _planejar(dest: Vector3) -> Array:
 				rota.append({"pos": q2})
 			rota.append({"pos": p["dentro"], "porta": [aqui, int(p["peca"])]})
 			rota.append({"pos": p["fora"]})
+	var saida: Vector3 = (rota[rota.size() - 1]["pos"] as Vector3) if not rota.is_empty() else pessoa.global_position
 	if la:
 		var p2 := _porta_perto(la, dest)
 		if not p2.is_empty():
+			# por fora: desvia das casas e das paredes no caminho
+			for q4: Vector3 in Navegacao.caminho(pessoa.mundo, saida, p2["fora"]) if pessoa.mundo else []:
+				rota.append({"pos": q4})
 			rota.append({"pos": p2["fora"], "porta": [la, int(p2["peca"])]})
 			rota.append({"pos": p2["dentro"]})
 			var dentro := la.caminho(p2["dentro"], dest)
@@ -584,6 +588,8 @@ func _planejar(dest: Vector3) -> Array:
 				rota.append({"pos": q3})
 			if not dentro.is_empty():
 				return rota
+	for q5: Vector3 in Navegacao.caminho(pessoa.mundo, saida, dest) if pessoa.mundo else []:
+		rota.append({"pos": q5})
 	rota.append({"pos": dest})
 	return rota
 
