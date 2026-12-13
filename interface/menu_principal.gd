@@ -50,7 +50,7 @@ func _ready() -> void:
 	_botao("Configurações", func() -> void: add_child(TelaConfig.new()))
 	_botao("Sair", func() -> void: get_tree().quit())
 	var versao := Label.new()
-	versao.text = "Etapa 3 · Godot " + Engine.get_version_info()["string"]
+	versao.text = "Versão 1.0 (10 etapas) · Godot " + Engine.get_version_info()["string"]
 	versao.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	versao.position = Vector2(16, -30)
 	versao.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))

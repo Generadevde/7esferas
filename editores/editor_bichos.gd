@@ -15,6 +15,7 @@ const CORES := [["corpo", "Corpo"], ["barriga", "Barriga"], ["detalhe", "Detalhe
 
 var atual := ""
 var grupo := "Corpo"
+var _raio_previa := 0.0
 var anim := "andar"
 var _lista: VBoxContainer
 var _dir: VBoxContainer
@@ -130,7 +131,17 @@ func _ao_mudar(tipo: String, _id: String) -> void:
 func _process(delta: float) -> void:
 	_giro += delta * 0.4
 	if _corpo:
-		var r := maxf(_corpo.comprimento, _corpo.altura_total) * 1.8 + 1.0
+		if _raio_previa <= 0.0:
+			# o tamanho de verdade (cauda, pescoço e asas contam)
+			var caixa := AABB()
+			var primeira := true
+			for n: Node in _corpo.find_children("*", "VisualInstance3D", true, false):
+				var vi := n as VisualInstance3D
+				var bx := _corpo.global_transform.affine_inverse() * vi.global_transform * vi.get_aabb()
+				caixa = bx if primeira else caixa.merge(bx)
+				primeira = false
+			_raio_previa = maxf(caixa.size.x, maxf(caixa.size.z, caixa.size.y)) if not primeira else maxf(_corpo.comprimento, _corpo.altura_total)
+		var r := _raio_previa * 1.35 + 1.0
 		_cam.look_at_from_position(Vector3(sin(_giro) * r, _corpo.altura_total * 0.75 + 0.4, cos(_giro) * r), Vector3(0, _corpo.altura_total * 0.45, 0))
 	if _t_previa > 0.0:
 		_t_previa -= delta
@@ -151,6 +162,7 @@ func _previa() -> void:
 		return
 	CorpoBicho._libs.clear()
 	_corpo = CorpoBicho.criar_bicho(d, {"id": "previa", "aparencia": {"cores": d.get("cores", {})}})
+	_raio_previa = 0.0
 	_vp.add_child(_corpo)
 	_corpo.tocar(anim, 0.0, 1.0, true)
 

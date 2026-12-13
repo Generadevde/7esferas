@@ -59,8 +59,35 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   matriz em docs/CATALOGO.md, todos testados na arena; as receitas de
   referência da seção 22 (teste_receitas, com a vila viva); conserto de
   construções (jogador com material, moradores longe, missão do reino).
-  Próximo: revisão 1 (abrangência).
+  Parte B pronta: fauna fantástica (12) e chefes, revisão 1 (matriz e plano
+  conferidos e atualizados), tutorial na hora certa, editor Sistema
+  (conferir o projeto), qualidade baixa/média/alta, desempenho medido,
+  revisão 2 com fotos (menu, configurações, criar pessoa, editores), manual
+  e relatório final. As 10 etapas estão feitas; o que ficou parcial está em
+  docs/RELATORIO_FINAL.md com o caminho para continuar.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 10 — o que existe (parte B: fantásticos, revisões, acabamento)
+
+- 12 fantásticos (grifo, dracono, serpente das brumas, golem de minério,
+  cervo luminoso, corvo ancestral, lobo temporal, peixe dimensional,
+  tartaruga colossal, dragão de tempestade, Colosso do Vazio, Devorador de
+  Eras): não nascem sozinhos; usam magias do catálogo; três são chefes com
+  fases por vida (magia, evento e aviso); imunidades. Editor de bichos →
+  Poderes e chefe.
+- interface/dicas.gd: 15 dicas, uma vez cada, na hora certa; Configurações
+  → Acessibilidade liga, desliga e mostra de novo.
+- nucleo/conferencia.gd + editor Sistema (estava vazio): conferir o projeto
+  inteiro, resumo e catálogo.
+- Qualidade baixa/média/alta; tamanho da interface vale ao abrir o jogo.
+- Desfazer e refazer (Ctrl+Z / Ctrl+Y) em todos os editores; aba
+  Equipamentos do editor de pessoas (estava vazia) com os encaixes.
+- Revisão 2 com fotos: rótulo "Etapa 3" do menu trocado; mensagens de
+  validação em português; câmera da prévia de bichos pelo tamanho real.
+- Bugs consertados nas revisões: magia continuava rodando depois que quem
+  lançou saiu do mundo; invocação tirada do mundo quebrava a peça.
+- docs/DESEMPENHO.md, docs/MANUAL.md, docs/CHANGELOG.md e
+  docs/RELATORIO_FINAL.md.
 
 ## Etapa 10 — o que existe (parte A: catálogo, receitas, conserto)
 

@@ -91,7 +91,7 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Calendário, estações, clima por bioma e por região (chuva, neve, tempestade, neblina, vento), luz por hora
 - [x] Áudio ambiente por bioma/região (sons sintetizados até haver arquivos); música por lugar — falta música por situação (luta, noite)
 - [~] Regiões com nome (à mão), mapa topográfico e mapas de biomas/calor/umidade — falta nomes pelo gerador
-- [~] Mundos de tamanhos diferentes (já existia) — falta dimensões e portais
+- [x] Mundos de tamanhos diferentes; dimensões e portais (etapa 9)
 - [~] Streaming com LOD e instâncias (já existia) — falta relatório de orçamento, vazios e rotas
 
 ## Etapa 6 — Construções e destruição (06, 07, 23)
@@ -103,9 +103,9 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Móveis com funções (dormir, comer, sentar, guardar, trabalhar, fabricar, cozinhar, rezar, treinar, beber) e reservas para NPC
 - [x] Cavernas por peças (entrada, corredor, sala)
 - [x] Obstáculos e armadilhas (tronco, barricada, espinhos, placa de pressão)
-- [ ] Construir jogando (receitas, custos, fases, reparo) — vai junto com itens e craft (etapa 8)
+- [~] Construir jogando (receitas, custos, fases, reparo) — conserto com material feito (etapa 10); construir peça por peça jogando ainda não
 - [x] Destruição por recurso (vida pelo material, resistência por tipo, fogo que espalha, suporte), destroços, crateras (etapa 3), árvores que tombam e queimam, restaurar, salvar sem duplicar loot
-- [ ] Navegação que se atualiza — o jogo ainda não tem navmesh; entra com a IA das pessoas (etapa 7)
+- [~] Navegação que se atualiza — rotas pelas portas das construções, refeitas na hora; sem malha de navegação (navmesh)
 - [x] Objetos funcionais: portas e portões, baús, lanternas, lareira, forja, cama, cadeira; alavanca/placa/sino ligados a portão, armadilha, luz; estado salvo
 
 ## Etapa 7 — Pessoas (18, 19, 20)
@@ -135,11 +135,11 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 ## Etapa 8 — Sociedade e mundo vivo (Regras: Sociedade; 07, 16, 19, 27)
 
-- [~] 7 reinos, facções, cargos, territórios, leis, reputação — território = regiões com reino; falta mudar de dono por conquista
+- [x] 7 reinos, facções, cargos, territórios, leis, reputação; território muda de dono por conquista (etapa 9)
 - [x] Fundar facção (tipos), recrutar (NPC avalia), cargos e nomeações, grupos e exércitos separados dos 3 companheiros (R-03)
 - [~] Tesouro da facção, salário diário em ouro sem cobrança duplicada, atrasos, lealdade e deserção, loot coletivo, tela de organização (R-04) — falta loot coletivo
 - [~] Ordens (seguir, mover, defender, patrulhar, atacar, saquear, conquistar, escoltar, recuar, treinar, voltar), posturas, estados da ordem (R-05) — feitas: livre, seguir, defender, patrulhar, treinar, voltar
-- [~] NPCs fundam facções; diplomacia e território; sucessão e legado (R-06) — NPCs fundam; falta diplomacia e sucessão
+- [~] NPCs fundam facções; diplomacia e território; sucessão e legado (R-06) — fundam, recrutam todo dia, sucessão e legado feitos (etapa 9); falta diplomacia entre facções
 - [x] Simulação leve: tesouro, comida, exército, população, ânimo, relações (editáveis)
 - [~] Profissões, economia real, comércio — lojas pelo ofício, ouro de verdade, preço com fatores; falta produção que abastece as lojas
 - [x] Fora da lei que viram facção
@@ -151,11 +151,11 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [~] Craft: receitas, estações, reparo, desmontagem, culinária, encantamento (I-06) — reparo de construções feito (etapa 10); falta desmontagem
 - [~] Animais e espécies (I-09 a I-12): corpo, atributos, necessidades, locomoção, ecologia, grupos, reprodução, produção animal, domesticação, companheiros, montarias, chefes — falta chefes, escalar e cavar, treino do bicho e catálogo fantástico (etapa 10)
 - [~] Moeda e carteira (I-16), lojas e comerciantes (I-17), economia dos reinos (I-18), serviços (I-19) — uma moeda só (ouro); faltam moedas próprias, caravanas e bancos (opcionais)
-- [~] Catálogos de exemplo: 20 itens, 12 objetos, 12 animais comuns (I-14, I-15) — feitos os 20 itens e os 12 animais; faltam os 12 objetos
+- [x] Catálogos de exemplo: 20 itens, 12 objetos (conferidos em docs/RELATORIO_FINAL.md; 3 parciais), 12 animais comuns e 12 fantásticos (I-14, I-15)
 - [~] Crimes que surgem das decisões (furto, roubo, agressão, assassinato, invasão, saque, destruição, ataque a comerciante, caravana ou autoridade, traição, função proibida); leis, crimes e punições por reino; testemunhas, identificação, contexto; sem testemunha o culpado não fica conhecido; vale igual para o jogador (IA_MUNDO_VIVO 6) — falta invasão, saque, caravana, traição e função proibida
 - [~] Procurados: nome, retrato quando conhecido, esfera, crimes, reino, recompensa em ouro, perigo, última posição conhecida (não a real), facção, situação; níveis de procura; quadros de aviso, diálogos, listas e missões; perdão, cancelamento, punição cumprida; ligado ao renome (IA_MUNDO_VIVO 7) — falta retrato e missões
 - [~] Bandidos tirados da população (sem infinitos): sozinhos, grupos, acampamentos, recrutar, atacar viajantes e caravanas, esconder, fugir, rivalidade, organização criminosa que vira facção e conquista território (IA_MUNDO_VIVO 8) — falta atacar caravanas e conquistar
-- [~] Guardas (patrulhar, proteger, investigar o que sabem, interceptar, pedir rendição, lutar, pedir reforço, recuar) e caçadores de recompensa; captura, derrota ou rendição; pagamento uma vez só (IA_MUNDO_VIVO 9) — falta rendição, reforço e caçador de recompensa
+- [~] Guardas (patrulhar, proteger, interceptar, lutar) e caçadores de recompensa perto e longe; captura ou morte; pagamento uma vez — falta pedir rendição e pedir reforço
 - [x] Simulação em três níveis: perto completa; região simplificada (sem corpo); longe agregada; pessoas importantes com registro leve; materializar sem duplicar pessoas, perder equipamento, restaurar o destruído ou mudar o registrado (IA_MUNDO_VIVO 16)
 - [~] Configurações da IA nos editores que já existem (pessoas, culturas, facções, eventos): personalidades, comportamentos, probabilidades, leis, punições, recompensas, frequências, limites e distâncias (IA_MUNDO_VIVO 17) — feitos: personalidade, profissões, bichos, reinos, leis e crimes, lojas e serviços; faltam as frequências e distâncias da IA
 
@@ -176,8 +176,8 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 
 - [x] Os 200 poderes como presets, matriz de situação por poder (docs/CATALOGO.md: 112 aprovados, 77 parciais, 11 bloqueados; todos rodam na arena)
 - [x] Receitas de referência da seção 22 (testes/teste_receitas.gd, com a vila viva de ponta a ponta)
-- [ ] Revisão 1 (abrangência) e revisão 2 (qualidade) com testes integrados
-- [ ] Desempenho medido, qualidade baixa/média/alta
-- [ ] Acessibilidade (1366×768, flashes, tremor, fonte)
-- [ ] Tutoriais contextuais e manual em português
-- [ ] Relatório final do que funciona e dos limites
+- [x] Revisão 1 (abrangência) e revisão 2 (qualidade) com testes integrados (ver docs/RELATORIO_FINAL.md)
+- [x] Desempenho medido (docs/DESEMPENHO.md), qualidade baixa/média/alta
+- [x] Acessibilidade (1366×768, flashes, tremor, tamanho da interface, dicas)
+- [x] Tutoriais contextuais (dicas na hora certa) e manual em português (docs/MANUAL.md)
+- [x] Relatório final do que funciona e dos limites (docs/RELATORIO_FINAL.md)

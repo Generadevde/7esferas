@@ -1203,10 +1203,12 @@ func _validar_acoes(ev: Dictionary, acoes: Array, erros: Array, avisos: Array) -
 			continue
 		var refs := {"item": "itens", "magia": "magias", "missao": "missoes", "evento": "eventos", "especie": "especies", "prefab": "prefabs", "construcao": "construcoes", "reino": "reinos"}
 		for k: String in refs:
+			var nome_k: String = {"item": "o item", "magia": "a magia", "missao": "a missão", "evento": "o evento", "especie": "a espécie", "prefab": "o prefab",
+				"construcao": "a construção", "reino": "o reino"}.get(k, k)
 			if a.has(k) and str(a[k]) != "" and not Registro.existe(refs[k], str(a[k])):
-				erros.append("%s: não existe %s \"%s\"." % [ACOES[tipo][0], k, a[k]])
+				erros.append("%s: não existe %s \"%s\"." % [ACOES[tipo][0], nome_k, a[k]])
 			elif a.has(k) and str(a[k]) == "" and k in ["item", "missao", "evento", "especie", "prefab", "construcao", "magia"]:
-				erros.append("%s: falta escolher %s." % [ACOES[tipo][0], k])
+				erros.append("%s: falta escolher %s." % [ACOES[tipo][0], nome_k])
 		if tipo in ["disparar", "agendar"] and str(a.get("evento", "")) == str(ev.get("id", "")) and tipo == "disparar":
 			avisos.append("O evento dispara ele mesmo: só para porque há limite de profundidade.")
 		if tipo == "missao" and Registro.existe("missoes", str(a.get("missao", ""))):

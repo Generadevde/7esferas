@@ -38,7 +38,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E2-07 | REGRAS (morte) | Derrota → caído 25 s; bater em caído mata; NPC cruel ou piedoso | pessoas/pessoa.gd, controle_ia.gd | feito | teste: teste_luta; foto: morte |
 | E2-08 | REGRAS (morte) | Jogador morto: criar outra pessoa ou escolher entre 5 do mesmo nível | interface/tela_morte.gd, jogo.gd | feito | foto: morte (04, 05) |
 | E2-09 | REGRAS (morte) | Vida anterior vai para a crônica | nucleo/cronica.gd | feito | teste: teste_cronica_registra_morte; Diário → Vidas passadas |
-| E2-10 | REGRAS (morte) | Itens ficam no lugar da morte | — | parcial (itens na etapa 8) | — |
+| E2-10 | REGRAS (morte) | Itens ficam no lugar da morte | pessoas/loot.gd | feito | teste_quem_morre_deixa_tudo_uma_vez |
 | E2-11 | REGRAS (pessoa) | Criar pessoa: nome, sexo, idade, esfera/reino, aparência, ambição | interface/criar_pessoa.gd | feito | foto: morte (01, 02) |
 | E2-12 | REGRAS (ciclo de vida) | Crianças lutam, mais fracas e menores; crescem com o tempo | pessoas/idade.gd | feito | teste: teste_pessoa; foto: morte (02) |
 | E2-13 | ESPEC 20 | IA de luta com o mesmo corpo (distância, esquiva, aparar, fuga) | pessoas/controle_ia.gd | feito | foto: arena_luta |
@@ -51,7 +51,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E2-20 | Pedido 12/12 (HUD) | Objetivos e missão no canto; diário de missões | interface/hud.gd, tela_diario.gd, nucleo/missoes.gd | feito | teste: teste_missoes_rastreio_e_conclusao; foto: hud (04) |
 | E2-21 | Pedido 12/12 (HUD) | Mapa do mundo só com o explorado | interface/tela_mapa.gd, mundo/exploracao.gd, imagem_mundo.gd | feito | teste: teste_exploracao_revela_e_salva, teste_imagem_do_mundo; foto: mapa |
 | E2-22 | Pedido 12/12 (HUD) | Tirar a tela de carregar da Godot; telas do próprio jogo | assets/splash.png, interface/tela_carregando.gd | feito | foto: hud (01) |
-| E2-23 | Pedido 12/12 (HUD) | Missões do mundo (que aparecem no rastreador) | nucleo/missoes.gd | parcial (as missões chegam com os eventos, etapa 9; hoje mostra a ambição) | teste: teste_missao_mostra_ambicao_sem_missoes |
+| E2-23 | Pedido 12/12 (HUD) | Missões do mundo (que aparecem no rastreador) | nucleo/missoes.gd, nucleo/objetivos.gd | feito | teste_missao_duas_saidas_recompensa_unica_e_falha, teste_missoes_do_reino, foto 54 |
 
 ## Etapa 3 — Magia
 
@@ -64,7 +64,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E3-05 | REGRAS (energia) | Custo de energia; sem energia gasta vida; recarga | pessoas/conjurador.gd | feito | teste: teste_custo_recarga_e_vida |
 | E3-06 | ESPEC 11 | Vital (dano, cura), físico (empurrar, puxar, levantar), estados | pecas/*.gd, magia/estados.gd | feito | testes: teste_explosao_cai_com_a_distancia, teste_estados |
 | E3-07 | REGRAS (atributos mágicos) | Domínio, fluxo, força funcional (choque com a diferença) | instancia_magia.gd, peca_lancar.gd, peca_feixe.gd | feito | teste: teste_choque_de_projeteis_sobra_a_diferenca; foto: magia (choque) |
-| E3-08 | ESPEC 24 | Escala de poder no executor; efeito global | instancia_magia.gd (raio_efetivo, efeito_global) | parcial (cataclismos na etapa 9) | editor (ficha) |
+| E3-08 | ESPEC 24 | Escala de poder no executor; efeito global | instancia_magia.gd, mundo/poder_global.gd | feito | teste_poder_global |
 | E3-09 | ESPEC 23 / REGRAS | Crateras na superfície | instancia_magia.gd (cratera) | feito | teste: teste_cratera_muda_o_chao |
 | E3-10 | ESPEC 13 | Estúdio de efeitos: camadas, materiais, rastros, feixes, impacto, círculos | magia/visual_magia.gd, shaders | feito | foto: magia |
 | E3-11 | ESPEC 14 | Linha do tempo com scrub, som escolhido por fase | — | falta | — |
@@ -85,12 +85,12 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E4-05 | REGRAS (decisões) | Cancelar marca de qualquer distância | interface/tela_grimorio.gd | feito | tela K |
 | E4-06 | REGRAS (meditação) | Tentar ordens; vibra com 2 certas; percepção mostra quantas; descobre | magia/meditacao.gd, tela_meditacao.gd | feito | teste: teste_meditacao_descobre_e_da_pista; foto: etapa4 (09) |
 | E4-07 | ESPEC 11/12 | Tempo local: congelar/desacelerar pessoas e projéteis, acelerar, gravar/restaurar, ataque futuro | pecas/peca_tempo.gd, peca_esperar.gd | feito | teste: teste_tempo_congela_projeteis_e_pessoas; foto: etapa4 (02) |
-| E4-08 | ESPEC 11/12 | Ecos de batalha, desfazer ataque | — | falta | — |
+| E4-08 | ESPEC 11/12 | Ecos de batalha, desfazer ataque | catálogo 177, 178 (peças tempo + invocar) | parcial (sem replay de ações gravadas nem histórico de dano por golpe) | teste_ecos_de_batalha, teste_arena_dos_200 |
 | E4-09 | ESPEC 11 | Espacial: portal, troca, gravidade | pecas/peca_portal.gd, peca_trocar.gd, peca_gravidade.gd | feito | foto: etapa4 (06, 07) |
 | E4-10 | ESPEC 11 / REGRAS | Mente (medo, confusão, controle, provocação, sono, silêncio) contra a vontade | magia/estados.gd, controle_ia.gd, relacoes.gd | feito | teste: teste_mente_vontade_resiste |
 | E4-11 | ESPEC 11 | Invocação (espírito, cópia, guerreiro, ilusão) do lado de quem chamou | pecas/peca_invocar.gd | feito | teste: teste_invocacao_luta_do_lado_de_quem_chamou; foto: etapa4 (03) |
 | E4-12 | ESPEC 11/12 | Sobre poderes: anular, refletir, absorver | peca_anular.gd, peca_lancar.gd, peca_barreira.gd, marcas.gd | feito | testes: teste_anular_desfaz_o_mais_fraco, teste_espelho_devolve_o_projetil |
-| E4-13 | ESPEC 11 | Copiar, roubar, fusão, conversão | — | falta | — |
+| E4-13 | ESPEC 11 | Copiar, roubar, fusão, conversão | catálogo 027 (Fusão de Núcleos), 124 (Fome de Magia), 140 (Ladrão de Assinaturas) | parcial (copiar o poder do outro ainda não existe) | teste_arena_dos_200 |
 | E4-14 | ESPEC 11 | Ambiente: céu, luz, nuvens | pecas/peca_ambiente.gd, mundo/ceu.gd | feito | foto: etapa4 (08) |
 | E4-15 | ESPEC 12 | Condições E/OU/NÃO; limite de execuções | instancia_magia.gd (condicao_ok, LIMITE_PECAS) | feito | teste: teste_condicao_e_nao |
 
@@ -133,7 +133,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E6-09 | ESPEC 23 | Árvores tombam e queimam | destruicao.gd, destroco.gd | feito | teste: teste_arvores_tombam |
 | E6-10 | I-07 | Mecanismos por conexão; portas com estado | construcao.gd (acionar) | feito | teste: teste_porta_e_alavanca |
 | E6-11 | ESPEC 23 | Pincel de destruição, restaurar, simular sem gravar | ferramentas_construcao.gd (destruir) | feito | roteiro: construcoes |
-| E6-12 | ESPEC 07 | Navegação que se atualiza | — | falta (etapa 7) | — |
+| E6-12 | ESPEC 07 | Navegação que se atualiza | pessoas/mente.gd (rota pelas portas, refeita na hora) | parcial (sem malha de navegação; rotas pelas portas das construções) | teste_vai_para_a_cama_pela_porta |
 | E6-13 | ESPEC 07 | Cavernas por peças | dados/modulos (caverna_*) | feito | prefab caverna |
 
 ## Etapa 7 — Pessoas
@@ -164,7 +164,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | -- | ----- | --------- | ------ | ------ | ----- |
 | E8-01 | I-01..05 | Editor de itens com componentes, armas, armaduras, poderes | editores/editor_itens.gd | feito | foto: itens (29) |
 | E8-02 | I-06 | Inventário, equipar, loot, baús, chão | pessoas/inventario.gd, loot.gd, item_no_chao.gd | feito | teste_itens |
-| E8-03 | I-06 | Craft por estação e receitas | pessoas/craft.gd, tela_craft.gd | parcial (sem reparo) | teste_itens |
+| E8-03 | I-06 | Craft por estação e receitas | pessoas/craft.gd, tela_craft.gd | parcial (conserto de construções feito; sem conserto de item e desmontagem) | teste_itens, teste_vila_viva_de_ponta_a_ponta |
 | E8-04 | I-14 | Os 20 itens de exemplo | ferramentas/gerar/itens.py | feito | teste_itens |
 | E8-05 | I-16, I-17 | Ouro e lojas com afinidade | pessoas/loja.gd, tela_comercio.gd | parcial (uma moeda) | foto: itens (28) |
 | E8-06 | Sociedade | 7 reinos simulados, editáveis | dados/reinos, mundo/sociedade.gd | feito | teste_reino_simula_um_dia |
@@ -177,7 +177,7 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E8-13 | I-10 | Comportamento, bando, fuga, caça, território, sono, população e filhotes, produção | bichos/mente_bicho.gd, mundo/fauna.gd | feito | teste_lobo_caca_ovelha_e_come, teste_fauna_por_bioma_e_salva, teste_producao_leite_la_e_ovo |
 | E8-14 | I-11 | Domesticação, ordens, sela, montar | bicho.gd, tela_bicho.gd, pessoa.gd (montar) | parcial (sem treino do bicho) | teste_domesticar_dando_comida, teste_montar_com_sela, foto 32 e 33 |
 | E8-15 | I-09..12 | Editor de bichos com prévia e "Pôr bichos" | editores/editor_bichos.gd, ferramentas_pessoas.gd | feito | foto: editor_bichos (34–36) |
-| E8-16 | I-12 | Criaturas fantásticas e chefes | — | falta (editor já cria; catálogo na etapa 10) | — |
+| E8-16 | I-12, I-15 | Criaturas fantásticas e chefes | dados/especies/bichos.json (12 fantásticos), bicho.gd (fases de chefe), editor_bichos.gd (Poderes e chefe) | feito (corpos simples, feitos pelo mesmo gerador) | teste_fauna_fantastica_e_chefe |
 | E8-17 | ESPEC 07 | Gerar vilas por módulos e regras, lotes e caminhos, ajustar cada prédio | editores/gerador_vila.gd | feito | teste_gerar_vila, foto vila_gerada (37, 38) |
 | E8-18 | IA-16 / ESPEC 19 | Três níveis de simulação; sair e voltar sem duplicar nem perder | mundo/populacao.gd | feito | teste_tres_niveis, teste_sair_e_voltar_sem_duplicar_nem_perder |
 | E8-19 | IA-16 | Conflito longe resolvido por cálculo | sociedade.gd (conflitos_distantes) | feito | teste_ataque_longe_por_calculo |
@@ -218,6 +218,14 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E10-01 | ESPEC catálogo, 22 | Os 200 poderes como presets e matriz de situação | dados/magias/catalogo.json, docs/CATALOGO.md | feito (112 aprovados, 77 parciais, 11 bloqueados) | teste_200_no_catalogo, teste_arena_dos_200 |
 | E10-02 | ESPEC 22 | Receitas de referência (Espadas, Teleporte, Buraco Negro, Ecos, vila viva) | testes/teste_receitas.gd | feito (Ecos parcial) | teste_receitas (5) |
 | E10-03 | ESPEC 06, I-06 | Conserto de construções (jogador, moradores, missão) | construcao.gd, interacao.gd, sociedade.gd, missoes.gd, objetivos.gd | feito | teste_vila_viva_de_ponta_a_ponta |
+| E10-04 | ESPEC 21 (pronto), DIRETRIZ 18 | Tutorial contextual | interface/dicas.gd | feito | teste_dicas_do_tutorial |
+| E10-05 | DIRETRIZ 16 | Conferir o projeto (referências quebradas) e editor Sistema | nucleo/conferencia.gd, editores/editor_sistema.gd | feito | teste_conferencia_do_projeto, foto r2_05 |
+| E10-06 | ESPEC 21, IA-18 | Desempenho medido | testes/teste_zdesempenho.gd, docs/DESEMPENHO.md | feito (processador; a placa de vídeo só no notebook) | teste_custos_da_simulacao, teste_custo_por_npc_com_corpo |
+| E10-07 | PLANO 10 | Qualidade baixa/média/alta | nucleo/config.gd (aplicar_qualidade), tela_config.gd | feito | foto r2_02 |
+| E10-08 | ESPEC 27, PLANO 10 | Acessibilidade (tremor, clarões, tamanho da interface desde a abertura, dicas) | config.gd, tela_config.gd | feito | foto r2_03 |
+| E10-09 | DIRETRIZ 18 | Manual em português, controles e tutorial | docs/MANUAL.md | feito | — |
+| E10-10 | ESPEC 18 | Equipamento no editor de pessoas | editores/editor_pessoas.gd | feito | código |
+| E10-11 | DIRETRIZ (editores) | Desfazer e refazer em todos os editores | editores/editor.gd | feito | código |
 | E9-20 | ESPEC 25 (C07, C09) | Espíritos ancestrais e Marca do Titã | poder_global.gd (_ancestrais, tita), luta.gd | parcial | teste_chamado_das_eras_e_marca_do_tita; a onda de choque do golpe com a marca ainda sem teste rodando |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)
@@ -243,6 +251,6 @@ do plano:
 | IA-13 | 13 | Atividades do dia a dia | 7, 8 | parcial (trabalho, conversa, treino, brincar, descansar, taverna, patrulha) |
 | IA-14 | 14, 15 | Acontecimentos emergentes nos eventos e nas falas | 9 | feito (E9-10) |
 | IA-16 | 16 | Simulação em três níveis sem duplicar nem perder | 8 | feito (E8-18, E8-19) |
-| IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | parcial (E8-15, E8-23; falta a parte de eventos) |
-| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | parcial (inspeção F3; medir desempenho na etapa 10) |
+| IA-17 | 17 | Tudo editável nos editores existentes | 7, 8, 9 | feito (eventos, missões, encontros, ameaça, bichos e chefes, reinos e leis) |
+| IA-18 | 18 | Desempenho e inspeção de decisões | 7, 10 | feito (inspeção F3; docs/DESEMPENHO.md; teste_zdesempenho) |
 | IA-19 | 19 | Os 15 testes | 9, 10 | feito (testes/teste_ia_mundo.gd, 15 de 15) |

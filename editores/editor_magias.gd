@@ -185,10 +185,12 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	var k := e as InputEventKey
 	if k == null or not k.pressed:
 		return
-	if k.ctrl_pressed and k.keycode == KEY_Z:
+	if k.ctrl_pressed and k.keycode == KEY_Z and not k.shift_pressed:
 		Comandos.desfazer()
+		get_viewport().set_input_as_handled()
 	elif k.ctrl_pressed and (k.keycode == KEY_Y or (k.shift_pressed and k.keycode == KEY_Z)):
 		Comandos.refazer()
+		get_viewport().set_input_as_handled()
 	elif k.ctrl_pressed and k.keycode == KEY_S:
 		_salvar()
 	elif k.keycode == KEY_F5:

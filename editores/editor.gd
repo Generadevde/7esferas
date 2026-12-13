@@ -101,6 +101,20 @@ func _abrir(id: String) -> void:
 	_conteudo.add_child(ed)
 
 
+## Desfazer e refazer valem em todos os editores (o de mundo e o de magias
+## também tratam as teclas deles antes, com a mesma ação).
+func _unhandled_key_input(e: InputEvent) -> void:
+	var k := e as InputEventKey
+	if k == null or not k.pressed or k.echo or not k.ctrl_pressed:
+		return
+	if k.keycode == KEY_Z and not k.shift_pressed:
+		Comandos.desfazer()
+		get_viewport().set_input_as_handled()
+	elif k.keycode == KEY_Y or (k.shift_pressed and k.keycode == KEY_Z):
+		Comandos.refazer()
+		get_viewport().set_input_as_handled()
+
+
 func _voltar() -> void:
 	Engine.time_scale = 1.0
 	Comandos.limpar()

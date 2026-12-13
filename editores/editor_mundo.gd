@@ -622,10 +622,13 @@ func _entrada_vista(e: InputEvent) -> void:
 			Comandos.desfazer()
 			if _cons and _cons.ativa(ferramenta):
 				_montar_props()
+			get_viewport().set_input_as_handled()
 		elif k == KEY_Y:
 			Comandos.refazer()
+			get_viewport().set_input_as_handled()
 		elif k == KEY_S:
 			salvar()
+			get_viewport().set_input_as_handled()
 
 
 func _clique() -> void:

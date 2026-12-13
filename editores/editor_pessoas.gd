@@ -229,7 +229,7 @@ func _mostrar_pessoa() -> void:
 	_aba_identidade(abas, f, d)
 	_aba_comportamento(abas, f)
 	_aba_habilidades(abas, f)
-	_aba_equipamentos(abas)
+	_aba_equipamentos(abas, f)
 	_aba_marcas(abas, f)
 	_aba_rotina(abas, f)
 	_aba_renome(abas, f)
@@ -458,14 +458,41 @@ func _aba_habilidades(abas: TabContainer, f: Dictionary) -> void:
 		v.add_child(cb)
 
 
-func _aba_equipamentos(abas: TabContainer) -> void:
+func _aba_equipamentos(abas: TabContainer, f: Dictionary) -> void:
 	var v := _aba(abas, "Equipamentos")
-	_rotulo(v, "Cabeça · Corpo · Mãos · Pernas · Pés · Acessório · Arma")
-	var l := Label.new()
-	l.text = "Os itens chegam com o editor de itens (etapa 8). Aqui vão aparecer os encaixes para vestir e armar a pessoa."
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.add_theme_color_override("font_color", Color(0.6, 0.58, 0.52))
-	v.add_child(l)
+	_rotulo(v, "O que a pessoa veste e carrega (os itens vêm do editor de itens)")
+	var eq: Dictionary = f.get("equip", {})
+	for slot: String in Inventario.SLOTS:
+		var h := HBoxContainer.new()
+		var l := Label.new()
+		l.text = str(Inventario.NOMES_SLOT.get(slot, slot))
+		l.custom_minimum_size = Vector2(120, 0)
+		h.add_child(l)
+		var op := OptionButton.new()
+		op.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		op.add_item("— nada —")
+		op.set_item_metadata(0, "")
+		var sel := 0
+		for it: Dictionary in Registro.todos("itens"):
+			if str(it.get("slot", "")) == slot or (slot == "arma" and str(it.get("tipo", "")) == "arma" and str(it.get("slot", "")) == ""):
+				op.add_item(str(it.get("nome", it["id"])))
+				op.set_item_metadata(op.item_count - 1, str(it["id"]))
+				if str(eq.get(slot, "")) == str(it["id"]):
+					sel = op.item_count - 1
+		op.select(sel)
+		var s2 := slot
+		op.item_selected.connect(func(i: int) -> void:
+			var f2 := f.duplicate(true)
+			var e2: Dictionary = (f2.get("equip", {}) as Dictionary).duplicate()
+			var novo := str(op.get_item_metadata(i))
+			if novo == "":
+				e2.erase(s2)
+			else:
+				e2[s2] = novo
+			f2["equip"] = e2
+			_salvar_ficha(f2, "Equipamento"))
+		h.add_child(op)
+		v.add_child(h)
 
 
 func _aba_marcas(abas: TabContainer, f: Dictionary) -> void:
