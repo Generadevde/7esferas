@@ -25,7 +25,7 @@ static func fundar(lider: Dictionary, nome: String, tipo: String) -> Dictionary:
 	var id := Registro.slug(nome)
 	while fs.has(id):
 		id += "_2"
-	var fa := {"id": id, "nome": nome, "tipo": tipo, "lider": str(lider.get("id", "")), "membros": {str(lider.get("id", "")): "Líder"},
+	var fa := {"id": id, "nome": nome, "tipo": tipo, "lider": str(lider.get("id", "")), "fundador": str(lider.get("id", "")), "membros": {str(lider.get("id", "")): "Líder"},
 		"tesouro": 0, "salario": 5, "lealdade": {}, "atrasos": {}, "dia_pago": Relogio.dia(), "ordem": "livre", "fundada": Relogio.dia()}
 	fs[id] = fa
 	lider["faccao"] = id

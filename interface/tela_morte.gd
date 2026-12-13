@@ -54,6 +54,10 @@ func _inicio() -> void:
 		linhas.append("")
 		for f: String in feitos.slice(maxi(0, feitos.size() - 5)):
 			linhas.append("· " + f)
+	var leg: Array = vida.get("legado", [])
+	if not leg.is_empty():
+		linhas.append("")
+		linhas.append("O que fica: " + ", ".join(leg.slice(0, 5)) + ".")
 	linhas.append("")
 	linhas.append("A história fica na crônica do mundo. A próxima pessoa pode ler.")
 	var l := Label.new()

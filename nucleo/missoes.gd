@@ -34,6 +34,8 @@ const TIPOS_OBJETIVO := {"alcancar": "Chegar a um lugar", "coletar": "Juntar ite
 	"sobreviver": "Sobreviver", "investigar": "Investigar um lugar", "condicao": "Cumprir condições"}
 
 var _t := 0.0
+var ameaca := {}               # ameaça grande em andamento: {id, capitulo}
+var ameaca_vencidas: Array = []
 
 
 func _ready() -> void:
@@ -47,18 +49,22 @@ func _ao_abrir(_info: Dictionary) -> void:
 	lista = (d.get("lista", []) as Array).duplicate(true)
 	rastreada_id = str(d.get("rastreada", ""))
 	_seq = int(d.get("seq", lista.size()))
+	ameaca = (d.get("ameaca", {}) as Dictionary).duplicate(true)
+	ameaca_vencidas = (d.get("ameaca_vencidas", []) as Array).duplicate()
 	Projeto.coletor("missoes", estado)
 	mudou.emit()
 
 
 func estado() -> Dictionary:
-	return {"lista": lista.duplicate(true), "rastreada": rastreada_id, "seq": _seq}
+	return {"lista": lista.duplicate(true), "rastreada": rastreada_id, "seq": _seq, "ameaca": ameaca.duplicate(true), "ameaca_vencidas": ameaca_vencidas.duplicate()}
 
 
 func limpar() -> void:
 	lista.clear()
 	rastreada_id = ""
 	_seq = 0
+	ameaca = {}
+	ameaca_vencidas.clear()
 	mudou.emit()
 
 
@@ -139,6 +145,11 @@ func rastreada() -> Dictionary:
 	if not m.is_empty() and m.get("estado") == "ativa":
 		return m
 	if jogador and is_instance_valid(jogador):
+		# a ambição com os passos (Objetivos); sem o jogo aberto, só o nome
+		if Objetivos.atual:
+			var om := Objetivos.atual.como_missao()
+			if not om.is_empty():
+				return om
 		var amb := str(jogador.ficha.get("ambicao", ""))
 		if amb != "":
 			return {"id": "", "titulo": "Ambição", "descricao": amb, "objetivos": []}
@@ -284,11 +295,17 @@ func _checar_fim(m: Dictionary) -> void:
 		_fechar(m, false, "")
 
 
+## O modelo da missão: o do registro ou o que veio junto (missões geradas).
+func _def(m: Dictionary) -> Dictionary:
+	var d := Registro.obter("missoes", str(m.get("modelo", "")))
+	return d if not d.is_empty() else (m.get("dados", {}) as Dictionary)
+
+
 func _fechar(m: Dictionary, falhou: bool, ramo: String) -> void:
 	if m.get("estado") != "ativa":
 		return
 	m["ramo"] = ramo
-	var d := Registro.obter("missoes", str(m.get("modelo", "")))
+	var d := _def(m)
 	if not falhou and not bool(m.get("recompensa_paga", false)):
 		m["recompensa_paga"] = true
 		var rec: Dictionary = d.get("recompensa", {})
@@ -382,6 +399,10 @@ func _alvo_bate(o: Dictionary, alvo_id: String) -> bool:
 	var p := MarcasPessoa.achar_pessoa(alvo_id)
 	if p == null:
 		return false
+	if a.begins_with("grupo:"):
+		return str(p.ficha.get("grupo", "")) == a.trim_prefix("grupo:")
+	if a.begins_with("reino:"):
+		return str(p.ficha.get("reino", "")) == a.trim_prefix("reino:") and str(p.ficha.get("profissao", "")) in ["soldado", "guarda"]
 	return str(p.ficha.get("especie", "")) == a or str(p.ficha.get("profissao", "")) == a or (a == "fora_da_lei" and bool(p.ficha.get("fora_da_lei", false)))
 
 
@@ -394,7 +415,7 @@ func _process(delta: float) -> void:
 	for m: Dictionary in ativas():
 		if not m.has("modelo"):
 			continue
-		var d := Registro.obter("missoes", str(m["modelo"]))
+		var d := _def(m)
 		var prazo := float((d.get("falha", {}) as Dictionary).get("prazo_dias", 0))
 		if prazo > 0.0 and Relogio.minutos - float(m.get("inicio", Relogio.minutos)) > prazo * Relogio.mpd():
 			_fechar(m, true, "")

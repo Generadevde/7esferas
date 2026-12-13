@@ -49,7 +49,7 @@ func _ready() -> void:
 	var topo := HBoxContainer.new()
 	v.add_child(topo)
 	var g := ButtonGroup.new()
-	for s: Array in [["eventos", "Eventos"], ["missoes", "Missões"], ["encontros", "Encontros"], ["log", "Log e variáveis"]]:
+	for s: Array in [["eventos", "Eventos"], ["missoes", "Missões"], ["encontros", "Encontros"], ["ameacas", "Ameaça grande"], ["log", "Log e variáveis"]]:
 		var b := Button.new()
 		b.text = s[1]
 		b.toggle_mode = true
@@ -82,7 +82,7 @@ func _ao_mudar(tipo: String, id: String) -> void:
 
 
 func _tipo() -> String:
-	return secao if secao in ["eventos", "missoes", "encontros"] else "eventos"
+	return secao if secao in ["eventos", "missoes", "encontros", "ameacas"] else "eventos"
 
 
 func _carregar() -> void:
@@ -97,7 +97,7 @@ func _gravar(rever := false) -> void:
 	var antes := Registro.obter(tipo, atual).duplicate(true)
 	var depois := _ed.duplicate(true)
 	_gravando = true
-	Comandos.executar("Editar " + ("evento" if tipo == "eventos" else "missão"), func() -> void: Registro.registrar(tipo, depois, true),
+	Comandos.executar("Editar " + {"eventos": "evento", "missoes": "missão", "encontros": "encontro", "ameacas": "ameaça"}.get(tipo, tipo), func() -> void: Registro.registrar(tipo, depois, true),
 		func() -> void:
 			if antes.is_empty():
 				Registro.remover(tipo, str(depois["id"]))
@@ -184,6 +184,9 @@ func _novo() -> void:
 	if tipo == "eventos":
 		d = {"id": Registro.novo_id("eventos", "evento"), "nome": "Novo evento", "ativo": true, "quando": {"gatilho": "entrar_area"}, "onde": {"tipo": "qualquer"},
 			"quem": {"tipo": "jogador"}, "condicoes": {"op": "E", "itens": []}, "acoes": [{"tipo": "mensagem", "texto": ""}], "depois": {"escopo": "uma_vez"}, "prioridade": 0, "chance": 1.0}
+	elif tipo == "ameacas":
+		d = {"id": Registro.novo_id("ameacas", "ameaca"), "nome": "Nova ameaça", "ativa": false,
+			"capitulos": [{"titulo": "Capítulo 1", "texto": "", "missao": "", "evento": ""}]}
 	elif tipo == "encontros":
 		d = {"id": Registro.novo_id("encontros", "encontro"), "nome": "Novo encontro", "ativo": true, "evento": "", "onde": {"tipo": "qualquer"}, "hora": [0, 24],
 			"estacao": -1, "clima": "", "peso": 1.0, "chance": 0.25, "intervalo_h": 24.0, "max_por_dia": 1, "distancia": 25.0}
@@ -513,7 +516,7 @@ func _montar_dir() -> void:
 		c.queue_free()
 	if _ed.is_empty():
 		var l := Label.new()
-		l.text = "Crie um evento ou uma missão com \"+ Novo\"."
+		l.text = "Ainda não há nada aqui. Crie com \"+ Novo\"."
 		_dir.add_child(l)
 		return
 	if secao == "missoes":
@@ -521,6 +524,9 @@ func _montar_dir() -> void:
 		return
 	if secao == "encontros":
 		_montar_encontro()
+		return
+	if secao == "ameacas":
+		_montar_ameaca()
 		return
 	var ev := _ed
 	_resumo = RichTextLabel.new()
@@ -840,6 +846,65 @@ func _exportar() -> void:
 ## Tabela de encontros do diretor: a cada hora do mundo, perto do jogador,
 ## um encontro que vale (lugar, hora, estação, tempo, intervalo e limite) pode
 ## disparar o evento dele, a uns tantos metros do jogador.
+## A ameaça grande: capítulos em ordem. Cada um pode dar uma missão e disparar
+## um evento; o próximo começa quando a missão do anterior termina.
+func _montar_ameaca() -> void:
+	var a := _ed
+	var l := Label.new()
+	l.text = "A história da ameaça é sua: escreva os capítulos, escolha a missão de cada um (aba Missões) e o evento que acontece quando ele começa. Ligue para ela começar no jogo."
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.modulate = Color(1, 1, 1, 0.7)
+	_dir.add_child(l)
+	_param(_dir, a, ["nome", "Nome", "texto", ""])
+	_param(_dir, a, ["ativa", "Ligada (começa no jogo)", "bool", false])
+	if not a.get("capitulos") is Array:
+		a["capitulos"] = []
+	var caps: Array = a["capitulos"]
+	for i in caps.size():
+		var c: Dictionary = caps[i]
+		var v := _caixa(_dir, 1)
+		var topo := HBoxContainer.new()
+		v.add_child(topo)
+		_rot(topo, "Capítulo %d" % (i + 1)).add_theme_color_override("font_color", Color("e2c27a"))
+		var idx := i
+		_botao(topo, "▲", func() -> void:
+			if idx > 0:
+				var tmp: Variant = caps[idx - 1]
+				caps[idx - 1] = caps[idx]
+				caps[idx] = tmp
+				_gravar(true))
+		_botao(topo, "▼", func() -> void:
+			if idx < caps.size() - 1:
+				var tmp2: Variant = caps[idx + 1]
+				caps[idx + 1] = caps[idx]
+				caps[idx] = tmp2
+				_gravar(true))
+		_botao(topo, "✕", func() -> void:
+			caps.remove_at(idx)
+			_gravar(true))
+		_param(v, c, ["titulo", "Título", "texto", ""])
+		var tx := TextEdit.new()
+		tx.text = str(c.get("texto", ""))
+		tx.placeholder_text = "O que o jogador lê no diário neste capítulo"
+		tx.custom_minimum_size = Vector2(0, 70)
+		tx.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		tx.focus_exited.connect(func() -> void:
+			if tx.text != str(c.get("texto", "")):
+				c["texto"] = tx.text
+				_gravar())
+		v.add_child(tx)
+		_param(v, c, ["missao", "Missão do capítulo (vazio = passa direto)", "missao", ""])
+		_param(v, c, ["evento", "Evento quando começa (vazio = nenhum)", "evento", ""])
+	_botao(_dir, "+ Capítulo", func() -> void:
+		caps.append({"titulo": "Capítulo %d" % (caps.size() + 1), "texto": "", "missao": "", "evento": ""})
+		_gravar(true))
+	var estado := Missoes.ameaca
+	var info := Label.new()
+	info.text = ("No jogo agora: capítulo %d." % (int(estado.get("capitulo", 0)) + 1)) if str(estado.get("id", "")) == str(a.get("id", "")) else ("Já foi vencida." if (Missoes.ameaca_vencidas as Array).has(str(a.get("id", ""))) else "Ainda não começou.")
+	info.modulate = Color(1, 1, 1, 0.6)
+	_dir.add_child(info)
+
+
 func _montar_encontro() -> void:
 	var e := _ed
 	var l := Label.new()

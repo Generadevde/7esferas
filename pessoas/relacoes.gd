@@ -73,6 +73,10 @@ static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 		var prc := Sociedade.atual.procurado(b)
 		if not prc.is_empty() and int(prc.get("recompensa", 0)) >= 20 and Sociedade.vale_cacar(a.ficha, b.ficha):
 			return true
+	# guarda e soldado não vão atrás de quem governa o reino deles
+	if str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] and Sociedade.atual \
+			and str(Sociedade.atual.reinos.get(str(a.ficha.get("reino", "")), {}).get("governante", "-")) == id_b:
+		return false
 	if str(a.ficha.get("profissao", "")) == "guarda":
 		if bool(b.ficha.get("fora_da_lei", false)) and a.global_position.distance_to(b.global_position) < 30.0:
 			return true

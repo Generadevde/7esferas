@@ -165,7 +165,7 @@ salva só o que mudou, nada de conteúdo inventado sem perguntar ao criador
 - [x] Tipos, gatilhos, escopo, prioridade, condições e ações; fila estável, idempotência
 - [x] Diretor de acontecimentos, eventos emergentes, zonas
 - [x] Missões (objetivos, etapas, falha, recompensas, diário), cenas, ondas e invasões
-- [ ] Objetivos do jogo: ameaça grande, ambição pessoal, legado, mestres das esferas, unir/dominar, missões dos reinos
+- [x] Objetivos do jogo: ameaça grande (sistema de capítulos; a história é do criador), ambição pessoal, legado, mestres das esferas, unir/dominar, missões dos reinos
 - [x] Escala de poder (pessoal → dimensional), operações em lote, simulação hierárquica, cataclismos C01–C14 (receitas com módulos genéricos; valores editáveis)
 - [x] Dimensões e portais completos (terreno e saves por dimensão, portais de ida e volta, ações de evento)
 - [x] Ferramentas de teste e log

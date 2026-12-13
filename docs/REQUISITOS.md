@@ -209,6 +209,12 @@ Provas: `teste:` = teste automático (testes/), `foto:` = roteiro de fotos
 | E9-17 | ESPEC 25 | Cataclismos C01–C14 como receitas | dados/magias/cataclismos.json | feito | teste_os_14_cataclismos_existem, fotos 47 e 48 |
 | E9-18 | ESPEC 25 (C03, C10, C13, C14) | Ruptura, Inquebrável, relógio parado, retorno | poder_global.gd | feito | teste_ruptura_abre_fissuras_e_derruba_sem_repetir, teste_lei_do_inquebravel_protege_e_acaba, teste_silencio_do_relogio_para_o_mundo_e_volta, teste_retorno_da_era_perdida |
 | E9-19 | ESPEC 24, 25 (C12) | Dimensões e portais | poder_global.gd (mover_para_dimensao), mundo.gd, jogo.gd (viajar_dimensao) | feito | teste_arquipelago_leva_para_outra_dimensao, fotos 49 e 50 |
+| E9-21 | R Objetivos | Ambição pessoal com passos (as 5 dele) | nucleo/objetivos.gd, hud.gd, tela_diario.gd | feito | teste_ambicao_trono_coroa_e_guardas_obedecem, teste_ambicao_ordem_lendarias_e_mais_forte, teste_vinganca_tem_alvo_no_mundo, fotos 52 e 54 |
+| E9-22 | R Objetivos | Os mestres das esferas (campeão por reino) e duelo | objetivos.gd, tela_conversa.gd, controle_ia.gd | feito | teste_campeao_por_reino_e_duelo |
+| E9-23 | R Objetivos | Unir ou dominar os reinos | objetivos.gd (reinos) | feito | teste_unir_ou_dominar |
+| E9-24 | R Objetivos | Missões dos reinos | objetivos.gd (missoes_do_reino), missoes.gd (_def) | feito | teste_missoes_do_reino, foto 53 |
+| E9-25 | R Objetivos | Ameaça grande em capítulos (história do criador) | objetivos.gd, editor_eventos.gd (Ameaça grande) | feito (sem conteúdo) | teste_ameaca_em_capitulos |
+| E9-26 | R Objetivos | Legado depois da morte | objetivos.gd (legado), jogo.gd, tela_morte.gd | feito | teste_legado_depois_da_morte |
 | E9-20 | ESPEC 25 (C07, C09) | Espíritos ancestrais e Marca do Titã | poder_global.gd (_ancestrais, tita), luta.gd | parcial | teste_chamado_das_eras_e_marca_do_tita; a onda de choque do golpe com a marca ainda sem teste rodando |
 
 ## IA do mundo vivo (docs/IA_MUNDO_VIVO.md, recebido em 12/12)

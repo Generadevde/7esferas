@@ -302,6 +302,7 @@ func _confirmar() -> void:
 	ficha["nome"] = n
 	ficha["nascimento"] = Idade.nascimento_para(_idade.value)
 	ficha["ambicao"] = AMBICOES[_ambicao.selected]
+	ficha["ambicao_id"] = Objetivos.AMBICOES.keys()[_ambicao.selected]
 	ficha["nivel"] = 1
 	ficha["xp"] = 0.0
 	ficha.erase("atributos")

@@ -68,8 +68,9 @@ func estado() -> Dictionary:
 	for id: String in reinos:
 		var r: Dictionary = reinos[id]
 		rs[id] = {}
-		for k: String in ["tesouro", "comida", "exercito", "populacao", "animo", "relacoes"]:
-			rs[id][k] = r[k]
+		for k: String in ["tesouro", "comida", "exercito", "populacao", "animo", "relacoes", "governante", "campeao", "campeoes"]:
+			if r.has(k):
+				rs[id][k] = r[k]
 	return {"reinos": rs, "procurados": procurados, "acampamentos": acampamentos, "faccoes": faccoes, "dia": _dia,
 		"guerras": guerras, "regioes_reino": regioes_reino, "regioes_destruidas": regioes_destruidas}
 
@@ -289,6 +290,9 @@ func crime(autor: Pessoa, tipo: String, onde: Vector3, vitima: Pessoa = null) ->
 		return {}
 	var reino := reino_em(onde)
 	if reino == "" or not reinos.has(reino) or not bool((reinos[reino].get("leis", {}) as Dictionary).get(tipo, true)):
+		return {}
+	# quem governa o reino está acima das leis dele
+	if str(reinos[reino].get("governante", "-")) == str(autor.ficha.get("id", "")):
 		return {}
 	var chave := "%s|%s|%s" % [autor.get_instance_id(), tipo, vitima.get_instance_id() if vitima else 0]
 	var agora := Time.get_ticks_msec()

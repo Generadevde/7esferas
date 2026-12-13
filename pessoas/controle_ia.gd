@@ -220,7 +220,8 @@ func _atacar(dist: float) -> void:
 func _decidir_derrotado(dist: float, dir: Vector3) -> void:
 	var id := str(alvo.ficha.get("id", ""))
 	if not _decidiu_sobre.has(id):
-		var cruel := _rng.randf() < personalidade("crueldade", 0.3)
+		# em duelo ninguém acaba com o outro
+		var cruel := _rng.randf() < personalidade("crueldade", 0.3) and str(pessoa.ficha.get("duelo_com", "")) != id
 		_decidiu_sobre[id] = cruel
 		Barramento.emitir("decidiu_derrotado", {"origem": pessoa.ficha.get("id", ""), "alvo": id, "cruel": cruel, "posicao": pessoa.global_position})
 	if _decidiu_sobre[id]:

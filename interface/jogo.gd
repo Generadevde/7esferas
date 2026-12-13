@@ -23,6 +23,8 @@ var imagem_mundo: ImagemMundo
 var tela_aberta: TelaJogo
 
 
+var objetivos: Objetivos
+
 func _ready() -> void:
 	modo = modo_inicial
 	modo_inicial = "jogo"
@@ -102,6 +104,11 @@ func _ready() -> void:
 		mundo.fauna.mundo = mundo
 		mundo.fauna.alvo = jogador
 		mundo.add_child(mundo.fauna)
+		objetivos = Objetivos.new()
+		objetivos.jogador = jogador
+		objetivos.mundo = mundo
+		add_child(objetivos)
+		_preparar_ambicao()
 	Barramento.ouvir("dano", _numero_dano)
 	if modo == "jogo":
 		Projeto.coletor("jogador", func() -> Dictionary: return jogador.estado_salvo())
@@ -189,7 +196,9 @@ func criar_npc(f: Dictionary, pos: Vector3) -> Pessoa:
 func _jogador_morreu(p: Pessoa) -> void:
 	if p != jogador:
 		return
+	var leg: Array = Objetivos.ao_morrer_jogador(p.ficha, Sociedade.atual) if Sociedade.atual else []
 	var vida := Cronica.guardar_vida(p.ficha, "morte")
+	vida["legado"] = leg
 	controle.ativo = false
 	await get_tree().create_timer(2.2).timeout
 	var t := TelaMorte.new()
@@ -230,10 +239,24 @@ func _nova_vida(f: Dictionary, perto: bool, antigo: Pessoa) -> void:
 	if mundo.fauna:
 		mundo.fauna.alvo = jogador
 	hud.pessoa = jogador
+	if objetivos:
+		objetivos.jogador = jogador
+		_preparar_ambicao()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Cronica.registrar("nova_vida", "%s começa a sua história." % f.get("nome", ""), [str(f["id"])], mundo.nome_lugar(pos))
 	if modo == "jogo":
 		Projeto.salvar_jogo()
+
+
+## Ambição de vingança: quem fez o mal passa a existir no mundo.
+func _preparar_ambicao() -> void:
+	if jogador == null or Sociedade.atual == null:
+		return
+	var f: Dictionary = jogador.ficha
+	if Objetivos.id_ambicao(f) == "vinganca" and str(f.get("vinganca_alvo", "")) == "":
+		var gp := jogador.global_position
+		f["posicao"] = [gp.x, gp.y, gp.z]
+		Objetivos.criar_algoz(Sociedade.atual, f)
 
 
 func _numero_dano(d: Dictionary) -> void:

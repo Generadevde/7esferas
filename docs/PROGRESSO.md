@@ -51,8 +51,26 @@ o próximo passo. O Claude lê isto primeiro depois de perder o contexto.
   com o que faltava para eles valerem de verdade (caçador de recompensa,
   bandidos soltos que se juntam, largar o ofício, amizade longe, facção que
   recruta todo dia, morte de figura importante, vitórias longe dando título,
-  save de quem nasceu de evento). Próximo: objetivos do jogo (parte E).
+  save de quem nasceu de evento). Parte E pronta: objetivos do jogo
+  (nucleo/objetivos.gd). A etapa 9 está completa. Próximo: etapa 10.
 - Matriz de requisitos: docs/REQUISITOS.md.
+
+## Etapa 9 — o que existe (parte E: objetivos do jogo)
+
+- nucleo/objetivos.gd (o jogo cria um nó Objetivos): as cinco ambições com
+  passos e andamento (mais forte, lendárias, ordem, trono, vingança),
+  coroação, algoz da vingança no mundo, campeão de cada reino (mestre da
+  esfera, nível 18, mora na capital, outro aparece quando morre), duelo pela
+  conversa (ninguém mata no duelo), unir ou dominar (aliado ou governado),
+  missões dos reinos geradas pelo estado do reino (comida, bando, procurado,
+  guerra, terra sem dono) com a recompensa junto, ameaça grande em capítulos
+  (editor de eventos → Ameaça grande; começa quando ligada), legado na morte.
+- Diário: aba Objetivos. HUD: sem missão seguida, mostra os passos da
+  ambição. Conversa: "Trabalho para o reino…" (guarda e soldado) e
+  "Desafiar para um duelo" (campeão), dentro dos menus que já existiam.
+- Quem governa um reino está acima das leis dele; guarda e soldado do reino
+  não atacam o governante. Facção guarda quem fundou.
+- Testes: teste_objetivos (8). Fotos 52 diário, 53 trabalho do reino, 54 HUD.
 
 ## Etapa 9 — o que existe (parte D: os 15 testes da IA)
 

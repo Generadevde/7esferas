@@ -104,7 +104,20 @@ func _menu(nivel: String) -> void:
 				itens.append(["Pagar a multa (%d de ouro)" % int(Sociedade.atual.procurado(jogador).get("multa", 0)), func() -> void:
 					_dizer(_linha(["perigo", "social"]), Sociedade.atual.pagar_multa(jogador))
 					_menu("raiz")])
+			if (guarda or str(npc.ficha.get("profissao", "")) == "soldado") and not procurado and Sociedade.atual and Sociedade.atual.reinos.has(str(npc.ficha.get("reino", ""))):
+				itens.append(["Trabalho para o reino…", func() -> void: _menu("reino")])
 			itens.append(["Voltar", func() -> void: _menu("raiz")])
+		"reino":
+			var ms := Objetivos.missoes_do_reino(Sociedade.atual, str(npc.ficha.get("reino", "")), str(npc.ficha.get("id", "")))
+			if ms.is_empty():
+				_dizer(_linha(["oficio", "social"]), "Agora o reino não precisa de nada.")
+			for m: Dictionary in ms:
+				itens.append(["Aceitar: %s" % m["titulo"], func() -> void:
+					var mid := Missoes.adicionar(m)
+					Missoes.rastrear(mid)
+					_dizer(_linha(["oficio"]), "%s — %s" % [m["titulo"], m["descricao"]])
+					_menu("raiz")])
+			itens.append(["Voltar", func() -> void: _menu("negocios")])
 		"juntos":
 			if companheiro:
 				itens.append(["Pode ir, obrigado", func() -> void:
@@ -121,6 +134,11 @@ func _menu(nivel: String) -> void:
 					_menu("raiz")])
 			else:
 				itens.append(["Sincronizar as energias", _sincronizar])
+			if str(npc.ficha.get("cargo", "")) == "campeao" and str(npc.ficha.get("duelo_com", "")) == "":
+				itens.append(["Desafiar para um duelo", func() -> void:
+					var t := Objetivos.desafiar(jogador, npc)
+					_dizer(_linha(["perigo", "social"]), t)
+					fechar()])
 			if not minha.is_empty() and str(npc.ficha.get("faccao", "")) != str(minha.get("id", "")):
 				itens.append(["Entrar em %s" % minha.get("nome", ""), func() -> void:
 					var erro := Faccoes.recrutar(npc.ficha, minha, jogador.ficha)
