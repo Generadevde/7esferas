@@ -8,7 +8,7 @@ extends Control
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -88,6 +88,8 @@ func _montar() -> void:
 			_montar_leis()
 		"luta":
 			_montar_luta()
+		"vida":
+			_montar_vida()
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -923,6 +925,52 @@ const CAMPOS_LUTA := [
 
 
 func _montar_luta() -> void:
+	_painel_numeros("combate", "Regras da luta", "Regras da luta (valem para o jogador e para todos os NPCs)", CAMPOS_LUTA, Rendicao.regras(), Rendicao.esquecer_cache)
+
+
+## Vida e gerações: casais, filhos, velhice, mestres e discípulos, desafios.
+const CAMPOS_VIDA := [
+	["Casais e filhos", ""],
+	["idade_casar", "Idade para formar casal", 12.0, 60.0, 1.0],
+	["casal_afinidade", "Afinidade dos dois para virar casal", 0.0, 100.0, 1.0],
+	["casal_chance_dia", "Chance por dia de virar casal", 0.0, 1.0, 0.005],
+	["idade_fertil.0", "Pode ter filho a partir de (anos)", 10.0, 60.0, 1.0],
+	["idade_fertil.1", "Até (anos)", 10.0, 70.0, 1.0],
+	["filho_chance_dia", "Chance por dia de um casal ter filho", 0.0, 0.05, 0.0002],
+	["filho_intervalo_dias", "Mínimo de dias entre dois filhos", 0.0, 2000.0, 10.0],
+	["max_filhos", "Máximo de filhos por casal", 0.0, 15.0, 1.0],
+	["Velhice", ""],
+	["velhice_inicio", "Começa a correr risco aos (anos)", 30.0, 150.0, 1.0],
+	["velhice_risco", "Risco por ano nessa idade (0 a 1)", 0.0, 1.0, 0.005],
+	["velhice_passo", "A cada tantos anos o risco quase triplica", 1.0, 40.0, 0.5],
+	["velhice_max", "Ninguém passa de (anos)", 40.0, 300.0, 1.0],
+	["Mestres e discípulos", ""],
+	["mestre_discipulos", "Discípulos por mestre", 0.0, 20.0, 1.0],
+	["discipulo_idade.0", "Discípulo a partir de (anos)", 5.0, 60.0, 1.0],
+	["discipulo_idade.1", "Até (anos)", 5.0, 90.0, 1.0],
+	["discipulo_chance_dia", "Chance por dia de o mestre aceitar alguém", 0.0, 1.0, 0.01],
+	["discipulo_perto", "Até onde o mestre ensina (m)", 10.0, 3000.0, 10.0],
+	["aprender_chance_dia", "Chance por dia de aprender uma função (× percepção/10)", 0.0, 1.0, 0.005],
+	["formar_parte", "Se forma sabendo esta parte das funções do mestre", 0.1, 1.0, 0.05],
+	["desconto_discipulo", "Preço da aula para o discípulo (vezes)", 0.0, 1.0, 0.05],
+	["Desafios por posição", ""],
+	["desafio_chance_dia", "Chance por dia de um candidato desafiar", 0.0, 1.0, 0.005],
+	["desafio_forca", "Precisa ter esta parte da força de quem está no lugar", 0.1, 2.0, 0.05],
+	["desafio_ambicao", "Ambição mínima para desafiar", 0.0, 1.0, 0.05],
+	["desafio_orgulho", "Orgulho mínimo para desafiar", 0.0, 1.0, 0.05],
+]
+
+
+func _montar_vida() -> void:
+	var atuais := Geracoes.regras()
+	atuais.merge(Discipulos.regras(), false)
+	atuais.merge(Desafio.regras(), false)
+	_painel_numeros("vida", "Vida e gerações", "Vida e gerações (casais, filhos, velhice, mestres, desafios)", CAMPOS_VIDA, atuais, Callable())
+
+
+## Um painel de números de uma definição "padrao" (com desfazer). A chave
+## "lista.0" mexe no item 0 de uma lista.
+func _painel_numeros(categoria: String, nome: String, titulo: String, campos: Array, atuais: Dictionary, depois_de_mudar: Callable) -> void:
 	var rol := ScrollContainer.new()
 	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -930,9 +978,8 @@ func _montar_luta() -> void:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rol.add_child(v)
-	v.add_child(Config.titulo("Regras da luta (valem para o jogador e para todos os NPCs)", 17))
-	var regras := Rendicao.regras()
-	for c: Array in CAMPOS_LUTA:
+	v.add_child(Config.titulo(titulo, 17))
+	for c: Array in campos:
 		if str(c[1]) == "":
 			v.add_child(Config.titulo(str(c[0]), 15))
 			continue
@@ -946,23 +993,32 @@ func _montar_luta() -> void:
 		sp.min_value = float(c[2])
 		sp.max_value = float(c[3])
 		sp.step = float(c[4])
-		sp.value = float(regras.get(str(c[0]), 0.0))
-		var chave := str(c[0])
+		var chave := str(c[0]).get_slice(".", 0)
+		var idx := int(str(c[0]).get_slice(".", 1)) if str(c[0]).contains(".") else -1
+		var atual: Variant = atuais.get(chave, 0.0)
+		sp.value = float((atual as Array)[idx]) if idx >= 0 and atual is Array else float(atual)
 		var desc := str(c[1])
 		sp.value_changed.connect(func(val: float) -> void:
-			var antes := Registro.obter("combate", "padrao").duplicate(true)
-			var depois := Rendicao.regras().duplicate(true)
+			var antes := Registro.obter(categoria, "padrao").duplicate(true)
+			var depois := antes.duplicate(true) if not antes.is_empty() else atuais.duplicate(true)
 			depois["id"] = "padrao"
-			depois["nome"] = "Regras da luta"
-			depois[chave] = val
+			depois["nome"] = nome
+			if idx >= 0:
+				var lista: Array = (depois.get(chave, atuais.get(chave, [0.0, 0.0])) as Array).duplicate()
+				lista[idx] = val
+				depois[chave] = lista
+			else:
+				depois[chave] = val
 			Comandos.executar(desc, func() -> void:
-				Registro.registrar("combate", depois.duplicate(true), true)
-				Rendicao.esquecer_cache(), func() -> void:
+				Registro.registrar(categoria, depois.duplicate(true), true)
+				if depois_de_mudar.is_valid():
+					depois_de_mudar.call(), func() -> void:
 				if antes.is_empty():
-					Registro.remover("combate", "padrao")
+					Registro.remover(categoria, "padrao")
 				else:
-					Registro.registrar("combate", antes, true)
-				Rendicao.esquecer_cache()))
+					Registro.registrar(categoria, antes, true)
+				if depois_de_mudar.is_valid():
+					depois_de_mudar.call()))
 		h.add_child(sp)
 		v.add_child(h)
 

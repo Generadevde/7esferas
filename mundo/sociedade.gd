@@ -106,6 +106,11 @@ func _novo_dia(_d: int) -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
 		VidaMundo.dia(self, mundo.populacao.registros, rng)
+		# gerações (casais, filhos, velhice), mestres e discípulos, desafios
+		Geracoes.dia(self, mundo.populacao.registros, rng)
+		var fichas_d := fichas_todas()
+		Discipulos.dia(fichas_d, mundo.populacao.vivos, rng)
+		Desafio.dia(self, fichas_d, mundo.populacao.vivos, rng)
 	if is_inside_tree():
 		Economia.fim_dos_contratos(get_tree())
 	var fichas := fichas_todas()
@@ -515,6 +520,16 @@ func _recompensar(alvo_id: String, quem_id: String, como: String) -> void:
 
 func _ao_morrer(d: Dictionary) -> void:
 	_recompensar(str(d.get("alvo", "")), str(d.get("origem", "")), "morte")
+	# herança de quem está nos registros (gente, não bicho nem invocado)
+	if not bool(d.get("bicho", false)) and mundo and mundo.populacao:
+		var aid := str(d.get("alvo", ""))
+		var fm: Dictionary = mundo.populacao.registros.get(aid, {})
+		var corpo := MarcasPessoa.achar_pessoa(aid)
+		if corpo and not corpo.eh_jogador:
+			fm = corpo.ficha
+		if not fm.is_empty() and not bool(fm.get("invocado", false)) and aid != "jogador" and not bool(fm.get("herdado", false)):
+			fm["herdado"] = true
+			Geracoes.heranca(self, fm, corpo != null)
 	if not bool(d.get("bicho", false)):
 		figura_morreu(str(d.get("alvo", "")), str(d.get("origem", "")))
 	if not bool(d.get("bicho", false)) and mundo and mundo.populacao and str(d.get("origem", "")) != "":
@@ -530,6 +545,7 @@ func _ao_morrer(d: Dictionary) -> void:
 
 func _ao_derrota(d: Dictionary) -> void:
 	_recompensar(str(d.get("alvo", "")), str(d.get("origem", d.get("por", ""))), "derrota")
+	Desafio.ao_derrota(self, d)
 
 
 ## Um golpe em quem não era inimigo: agressão (ou ataque a guarda/comerciante).

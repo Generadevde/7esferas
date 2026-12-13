@@ -43,7 +43,7 @@ const GATILHOS := {
 	"coletar": ["Pegar um item", "item_ganho", [["item", "Item (vazio = qualquer)", "item", ""]]],
 	"fabricar": ["Fabricar", "fabricou", [["item", "Item (vazio = qualquer)", "item", ""]]],
 	"destruir": ["Construção desabar", "construcao_desabou", []],
-	"morte": ["Alguém morrer", "morte", []],
+	"morte": ["Alguém morrer", "morte", [["motivo", "Motivo (vazio = qualquer; velhice)", "texto", ""]]],
 	"derrota": ["Alguém ser derrotado", "derrota", []],
 	"dano": ["Receber dano", "dano", []],
 	"atacar": ["Atacar", "golpe_comecou", []],
@@ -52,6 +52,12 @@ const GATILHOS := {
 	"rendicao_aceita": ["Rendição aceita", "rendicao_aceita", []],
 	"reforco": ["Pedir reforço", "pediu_reforco", []],
 	"cair_montaria": ["Cair da montaria", "caiu_da_montaria", []],
+	"nascer_pessoa": ["Nascer uma pessoa", "nasceu_pessoa", []],
+	"casar": ["Duas pessoas se casarem", "casou", []],
+	"discipulo": ["Virar discípulo de um mestre", "discipulo", []],
+	"formar": ["Discípulo se formar", "formou", []],
+	"desafio": ["Desafio por posição", "desafio", []],
+	"heranca": ["Herança repartida", "heranca", []],
 	"aprender_magia": ["Aprender uma magia", "magia_aprendida", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"usar_magia": ["Lançar uma magia", "magia_lancada", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"conversar": ["Conversar", "conversa", []],
@@ -292,7 +298,7 @@ func _ao_barramento(d: Dictionary) -> void:
 
 func _sujeito(gat: String, d: Dictionary) -> String:
 	match gat:
-		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante", "aparar", "render", "rendicao_aceita", "cair_montaria":
+		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante", "aparar", "render", "rendicao_aceita", "cair_montaria", "nascer_pessoa", "discipulo", "formar", "heranca":
 			return str(d.get("alvo", d.get("origem", "")))
 		"recompensa":
 			return str(d.get("quem", ""))
@@ -313,6 +319,8 @@ func _filtro_gatilho(gat: String, g: Dictionary, d: Dictionary) -> bool:
 			return str(g.get("missao", "")) == "" or str(g.get("missao", "")) == str(d.get("modelo", d.get("id", "")))
 		"aparar":
 			return float(g.get("perfeito", 0.0)) < 1.0 or bool(d.get("perfeito", false))
+		"morte":
+			return str(g.get("motivo", "")) == "" or str(g.get("motivo", "")) == str(d.get("motivo", ""))
 	return true
 
 

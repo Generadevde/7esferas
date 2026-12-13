@@ -23,7 +23,8 @@ const CHAVES_SALVAS := ["atributos", "posicao", "giro", "estado", "fome", "neces
 	"nivel", "xp", "treino", "renome", "titulos", "companheiro_de", "profissao", "profissao_antes", "equip", "equip_estado", "aparencia_equip", "esconder", "inventario", "ouro", "fora_da_lei",
 	"grupo", "hostis", "acampamento", "casa", "faccao", "reputacao", "nascimento", "marcas", "estados", "sincronia",
 	"estoque_dia", "contratado_ate", "loja", "mestre", "cacador", "preso", "aposentado", "largou_dia", "reino", "reino_antes", "feitos",
-	"atributos_base", "cargo", "trabalho", "dimensao", "espirito_de", "aliado_de", "mutacoes", "maestria", "sede", "temperatura", "efeitos_ativos", "substancias", "imune", "rapido", "arma_untada"]
+	"atributos_base", "cargo", "trabalho", "dimensao", "espirito_de", "aliado_de", "mutacoes", "maestria", "sede", "temperatura", "efeitos_ativos", "substancias", "imune", "rapido", "arma_untada",
+	"conjuge", "pais", "filhos", "ultimo_filho", "viuvo_de", "discipulos", "mestre_id", "formado_por", "campeao_de", "poupados", "motivo_morte", "herdado"]
 
 var mundo: Mundo
 var alvo: Node3D

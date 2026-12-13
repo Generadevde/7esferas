@@ -21,7 +21,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Itens no chão | 70 → feito | 6 |
 | Aleatoriedade | 70 → feito | 7 |
 | Combate | 85 → feito | 8 |
-| Evolução de NPC | 75 | 9 |
+| Evolução de NPC | 75 → feito | 9 |
 | Personalidades | 80 | 10 |
 | Animais | 75 | 11 |
 | Reinos | 85 | 12 |
@@ -105,9 +105,11 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Gatilhos de evento novos: aparar (só perfeito, se quiser), alguém se render, rendição aceita, pedir reforço, cair da montaria.
 - [x] Editor de pessoas → Regras da luta: todos esses números.
 
-### 9. Evolução de NPC
-- [ ] Aprender com mestre (discípulos), desafiar por posição.
-- [ ] Nascer (casais, filhos) e morrer de velhice, herança.
+### 9. Evolução de NPC — feito em 13/12
+- [x] Mestre e discípulos: o mestre da esfera aceita jovens ambiciosos e curiosos da mesma esfera (até 3); perto dele o discípulo treina mais e aprende as funções que o mestre sabe; sabendo 60%, se forma. O jogador pede na conversa ("Pedir para ser discípulo") e o mestre ensina as funções da esfera pela metade do preço.
+- [x] Desafiar por posição: líder de facção e campeão do reino. Quem é ambicioso, orgulhoso e quase tão forte desafia: longe, por cálculo; perto, duelo de verdade (ninguém morre) e quem cair perde. O jogador pode desafiar o líder da facção dele na conversa.
+- [x] Casais (afinidade alta dos dois; as casas geradas já vêm com casal e filhos), filhos que nascem (esfera de um dos pais, jeito misturado dos dois, mesma casa e reino), velhice (risco que cresce com a idade) e herança (cônjuge, senão os filhos, senão os pais e a família, senão o reino; perto, a bolsa do corpo passa a ser do herdeiro).
+- [x] Gatilhos novos: nascer uma pessoa, casar, virar discípulo, se formar, desafio, herança, e "morte" com o motivo (velhice). Editor de pessoas → Vida e gerações.
 
 ### 10. Personalidades
 - [ ] Traição (de companheiro, membro de facção, aliado).
@@ -201,3 +203,7 @@ e povoados de 7, 17 e 32 moradores.
   (pernas_montado.gd), aparo perfeito e contra-ataque, 5 gatilhos,
   dados/combate e Regras da luta no editor. Testes: teste_combate (10).
   Fotos: roteiro combate.
+- 13/12 — Evolução de NPC: mundo/geracoes.gd (casais, filhos, velhice,
+  herança), pessoas/discipulos.gd, pessoas/desafio.gd, casal e filhos nas
+  casas geradas, opções na conversa, mestre ensina com desconto, 7
+  gatilhos, Vida e gerações no editor. Testes: teste_geracoes (5).

@@ -60,6 +60,9 @@ static func servicos_de(f: Dictionary) -> Array:
 	for s: Dictionary in Registro.todos("servicos"):
 		if (s.get("prestadores", []) as Array).has(prof) and not ids.has(str(s["id"])):
 			ids.append(str(s["id"]))
+	# mestre de esfera ensina as funções dela
+	if bool(f.get("mestre", false)) and not ids.has("aprender_magia"):
+		ids.append("aprender_magia")
 	return ids.filter(func(id: String) -> bool: return Registro.existe("servicos", id))
 
 
@@ -67,6 +70,9 @@ static func preco_servico(sid: String, prestador: Dictionary, cliente_id: String
 	var s := Registro.obter("servicos", sid)
 	var f := fatores("", prestador, cliente_id, cliente, onde)
 	var v := (float(s.get("preco", 10)) + extra) * float(f["regional"]) * float(f["reputacao"])
+	# o mestre ensina o próprio discípulo mais barato
+	if str(s.get("acao", "")) == "ensinar" and Discipulos.mestre_de(cliente) != "" and Discipulos.mestre_de(cliente) == str(prestador.get("id", "-")):
+		v *= float(Discipulos.regras()["desconto_discipulo"])
 	return maxi(1, int(roundf(v)))
 
 

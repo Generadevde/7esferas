@@ -1054,7 +1054,7 @@ func morrer(de: Node = null) -> void:
 	collision_layer = 0
 	remove_from_group("alvos")
 	Barramento.emitir("morte", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": global_position,
-		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1), "bicho": eh_bicho()})
+		"nome": ficha.get("nome", ""), "nivel": ficha.get("nivel", 1), "bicho": eh_bicho(), "motivo": str(ficha.get("motivo_morte", ""))})
 	if marcas:
 		marcas.limpar_tudo()
 	if estados:

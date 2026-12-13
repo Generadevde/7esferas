@@ -1,0 +1,36 @@
+{
+ "lista": [
+  {
+   "id": "padrao",
+   "nome": "Vida e gerações",
+   "idade_casar": 18.0,
+   "casal_afinidade": 70.0,
+   "casal_chance_dia": 0.01,
+   "idade_fertil": [
+    18.0,
+    45.0
+   ],
+   "filho_chance_dia": 0.0012,
+   "filho_intervalo_dias": 300,
+   "max_filhos": 4,
+   "velhice_inicio": 65.0,
+   "velhice_risco": 0.02,
+   "velhice_passo": 8.0,
+   "velhice_max": 110.0,
+   "mestre_discipulos": 3,
+   "discipulo_idade": [
+    12.0,
+    30.0
+   ],
+   "discipulo_chance_dia": 0.05,
+   "discipulo_perto": 300.0,
+   "aprender_chance_dia": 0.03,
+   "formar_parte": 0.6,
+   "desconto_discipulo": 0.5,
+   "desafio_chance_dia": 0.02,
+   "desafio_forca": 0.8,
+   "desafio_ambicao": 0.7,
+   "desafio_orgulho": 0.5
+  }
+ ]
+}

@@ -139,6 +139,19 @@ func _menu(nivel: String) -> void:
 					var t := Objetivos.desafiar(jogador, npc)
 					_dizer(_linha(["perigo", "social"]), t)
 					fechar()])
+			# mestre da sua esfera: pedir para ser discípulo
+			if bool(npc.ficha.get("mestre", false)) and str(npc.ficha.get("esfera", "")) == str(jogador.ficha.get("esfera", "")) and Discipulos.mestre_de(jogador.ficha) == "":
+				itens.append(["Pedir para ser discípulo", func() -> void:
+					var aceita := Relacoes.afinidade(npc, jogador) >= 10.0 or float(jogador.ficha.get("renome", 0.0)) >= 50.0
+					var erro := Discipulos.tomar(npc.ficha, jogador.ficha) if aceita else "Ainda não confia em você."
+					_dizer(_linha(["magia", "relacoes"]), erro if erro != "" else "%s aceitou você como discípulo. Ele ensina as funções da esfera pela metade do preço." % npc.ficha.get("nome", ""))
+					_menu("raiz")])
+			# líder da sua facção (e você não é o líder): desafiar pela liderança
+			if not minha.is_empty() and str(minha.get("lider", "")) == str(npc.ficha.get("id", "-")) and str(npc.ficha.get("duelo_com", "")) == "":
+				itens.append(["Desafiar pela liderança", func() -> void:
+					var t := Desafio.comecar(jogador, npc, "lider:" + str(minha.get("id", "")))
+					_dizer(_linha(["perigo", "social"]), t)
+					fechar()])
 			if not minha.is_empty() and str(npc.ficha.get("faccao", "")) != str(minha.get("id", "")):
 				itens.append(["Entrar em %s" % minha.get("nome", ""), func() -> void:
 					var erro := Faccoes.recrutar(npc.ficha, minha, jogador.ficha)

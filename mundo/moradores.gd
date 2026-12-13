@@ -70,6 +70,7 @@ static func gerar_para(c: Construcao, cultura_id: String, semente: int) -> Array
 		var d := {"id": id, "ficha": f, "casa": {"c": str(c.def["id"]), "i": int(cama["peca"])}, "pos": [pos.x, pos.y, pos.z]}
 		if prof == oficio and not trabalho.is_empty():
 			d["trabalho"] = trabalho
+		d["cama_tipo"] = tipo
 		r.append(d)
 		familia.append(id)
 	# a mesma casa é uma família
@@ -78,6 +79,26 @@ static func gerar_para(c: Construcao, cultura_id: String, semente: int) -> Array
 			if outro != str(d2["id"]):
 				Relacoes.ligar(d2["ficha"], outro, "familia")
 				Relacoes.mudar_afinidade_f(d2["ficha"], outro, 45.0)
+	# os dois da cama de casal são casal; quem dorme no beliche é filho deles
+	var casal: Array = r.filter(func(x: Dictionary) -> bool: return str(x["cama_tipo"]) == "cama_casal")
+	if casal.size() >= 2:
+		var a: Dictionary = casal[0]["ficha"]
+		var b: Dictionary = casal[1]["ficha"]
+		a["id"] = str(casal[0]["id"])
+		b["id"] = str(casal[1]["id"])
+		a["conjuge"] = b["id"]
+		b["conjuge"] = a["id"]
+		Relacoes.mudar_afinidade_f(a, str(b["id"]), 30.0)
+		Relacoes.mudar_afinidade_f(b, str(a["id"]), 30.0)
+		for d3: Dictionary in r:
+			if str(d3["cama_tipo"]) == "beliche":
+				d3["ficha"]["pais"] = [str(casal[0]["id"]), str(casal[1]["id"])]
+				for pf: Dictionary in [a, b]:
+					var fs: Array = pf.get("filhos", [])
+					fs.append(str(d3["id"]))
+					pf["filhos"] = fs
+	for d4: Dictionary in r:
+		d4.erase("cama_tipo")
 	return r
 
 
