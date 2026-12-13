@@ -12,10 +12,13 @@ extends RefCounted
 ## Opções: tamanho ("aldeia" | "vila" | "cidade"), cultura, nome, semente,
 ## bichos (bool), defesa (bool).
 
+## Moradores de cada tamanho (REGRAS: uns 50 por vila, 500 por capital): as
+## casas têm famílias (casal, filhos no beliche, às vezes um avô), uns 3,7 por casa.
 const TAMANHOS := {
-	"aldeia": {"nome": "Aldeia", "ruas": 3, "comprimento": 32.0, "casas": 7},
-	"vila": {"nome": "Vila", "ruas": 4, "comprimento": 46.0, "casas": 14},
-	"cidade": {"nome": "Cidade", "ruas": 6, "comprimento": 64.0, "casas": 26},
+	"aldeia": {"nome": "Aldeia", "ruas": 3, "comprimento": 34.0, "casas": 6, "aneis": []},
+	"vila": {"nome": "Vila", "ruas": 4, "comprimento": 50.0, "casas": 14, "aneis": []},
+	"cidade": {"nome": "Cidade", "ruas": 6, "comprimento": 85.0, "casas": 40, "aneis": [0.55]},
+	"capital": {"nome": "Capital", "ruas": 10, "comprimento": 150.0, "casas": 135, "aneis": [0.36, 0.62, 0.88]},
 }
 ## Raio ocupado por prefab (pelas medidas das peças) e a zona dele.
 const LOTES := {
@@ -67,6 +70,42 @@ static func gerar(m: Mundo, centro: Vector3, op: Dictionary) -> Dictionary:
 		var eid := Registro.novo_id("estradas", "rua")
 		Registro.registrar("estradas", {"id": eid, "nome": "Rua", "largura": LARGURA_RUA, "pontos": pts.map(func(q: Vector3) -> Array: return [q.x, q.z])}, true)
 		(res["estradas"] as Array).append(eid)
+	# ruas em anel ligando as ruas que saem da praça (cidade e capital)
+	var radiais: Array = ruas.duplicate()
+	radiais.sort_custom(func(a: Array, b: Array) -> bool:
+		var va: Vector3 = (a[a.size() - 1] as Vector3) - centro
+		var vb: Vector3 = (b[b.size() - 1] as Vector3) - centro
+		return atan2(va.z, va.x) < atan2(vb.z, vb.x))
+	for fr: Variant in tam.get("aneis", []):
+		if radiais.size() < 3:
+			break
+		var anel_pts: Array = []
+		for rr: Array in radiais:
+			anel_pts.append(_ponto_na_rua(rr, float(fr))[0])
+		for ia in anel_pts.size():
+			var a0: Vector3 = anel_pts[ia]
+			var b0: Vector3 = anel_pts[(ia + 1) % anel_pts.size()]
+			# no meio do arco, um ponto puxado para fora (a rua faz a curva)
+			var meio := (a0 + b0) * 0.5
+			var fora := Vector3(meio.x - centro.x, 0, meio.z - centro.z)
+			var r_alvo := ((a0 - centro).length() + (b0 - centro).length()) * 0.5
+			var pm := centro + fora.normalized() * r_alvo if fora.length() > 0.01 else meio
+			var seg: Array = [a0]
+			var ok_seg := true
+			for q: Vector3 in [pm, b0]:
+				if not d.dentro(q.x, q.z) or m.nivel_agua(q.x, q.z) > d.altura(q.x, q.z) - 0.3:
+					ok_seg = false
+					break
+				seg.append(Vector3(q.x, d.altura(q.x, q.z), q.z))
+			if not ok_seg or a0.distance_to(b0) > 140.0:
+				continue
+			ruas.append(seg)
+			for k4 in seg.size() - 1:
+				for c4: Vector2i in PincelTerreno.estrada(d, seg[k4], seg[k4 + 1], LARGURA_RUA, reg):
+					_juntar(mexidos, c4)
+			var eid2 := Registro.novo_id("estradas", "rua")
+			Registro.registrar("estradas", {"id": eid2, "nome": "Rua", "largura": LARGURA_RUA, "pontos": seg.map(func(q2: Vector3) -> Array: return [q2.x, q2.z])}, true)
+			(res["estradas"] as Array).append(eid2)
 	# lotes ao longo das ruas
 	var lotes: Array = []      # [pos, raio, giro, prefab]
 	var quer := _programa(int(tam["casas"]), bool(op.get("defesa", true)), str(op.get("tamanho", "vila")), rng)
@@ -75,14 +114,14 @@ static func gerar(m: Mundo, centro: Vector3, op: Dictionary) -> Dictionary:
 		var raio: float = info[0]
 		var zona: String = info[1]
 		var achou := false
-		for tentativa in 40:
+		for tentativa in (40 if ruas.size() < 8 else 90):
 			if ruas.is_empty():
 				break
 			var rua: Array = ruas[rng.randi() % ruas.size()]
 			var t := 0.0
 			match zona:
 				"centro": t = rng.randf_range(0.12, 0.38)
-				"moradia": t = rng.randf_range(0.25, 0.85)
+				"moradia": t = rng.randf_range(0.25, 0.85) if ruas.size() < 8 else rng.randf_range(0.1, 0.95)
 				"borda": t = rng.randf_range(0.75, 1.0)
 				"defesa": t = 1.0
 			var pr := _ponto_na_rua(rua, t)
@@ -212,17 +251,22 @@ static func _programa(casas: int, defesa: bool, tamanho: String, rng: RandomNumb
 	var r: Array = ["taverna", "oficina"]
 	if tamanho != "aldeia":
 		r.append("templo")
-	var celeiros := 1 if tamanho == "aldeia" else (2 if tamanho == "vila" else 3)
+	var celeiros := {"aldeia": 1, "vila": 2, "cidade": 3, "capital": 6}.get(tamanho, 2) as int
+	var grande := 0.25 if tamanho == "vila" else (0.35 if tamanho in ["cidade", "capital"] else 0.0)
 	for i in casas:
 		var s := rng.randf()
-		r.append("casa_grande" if s < 0.25 and tamanho != "aldeia" else ("cabana" if s < 0.5 else "casa"))
+		r.append("casa_grande" if s < grande else ("cabana" if s < grande + 0.2 else "casa"))
 	for j in celeiros:
 		r.append("celeiro")
-	if tamanho == "cidade":
+	# cidade e capital: mais lugares de trabalho, de comer e de rezar
+	var extras := {"cidade": 2, "capital": 7}.get(tamanho, 0) as int
+	for e in extras:
 		r.append("oficina")
 		r.append("taverna")
+		if e % 2 == 0:
+			r.append("templo")
 	if defesa:
-		for k in (2 if tamanho == "aldeia" else 3):
+		for k in {"aldeia": 2, "vila": 3, "cidade": 4, "capital": 8}.get(tamanho, 3) as int:
 			r.append("torre_madeira" if k % 2 == 0 else "guarita")
 	return r
 

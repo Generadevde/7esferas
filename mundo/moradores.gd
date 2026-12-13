@@ -1,8 +1,9 @@
 class_name Moradores
 extends RefCounted
-## Gera moradores para uma construção: uma pessoa por cama, profissão pelo
-## que a casa tem (forja → ferreiro, altar → sacerdote…) ou pelo que existe
-## perto; casais e filhos quando há camas para isso. Tudo vai para o
+## Gera moradores para uma construção: cada cama dorme quantos ela cabe (cama
+## de casal: o casal; beliche: dois filhos; cama de solteiro: um adulto, às
+## vezes um avô ou um filho já crescido); profissão pelo que a casa tem
+## (forja → ferreiro, altar → sacerdote…) ou pelo que existe perto. Tudo vai para o
 ## Registro "habitantes" (o editor de pessoas edita cada um depois).
 
 const OFICIO_DA_FUNCAO := {"fabricar": "ferreiro", "trabalhar": "artesao", "cozinhar": "taverneiro", "rezar": "sacerdote",
@@ -31,15 +32,35 @@ static func gerar_para(c: Construcao, cultura_id: String, semente: int) -> Array
 			break
 	var r: Array = []
 	var familia: Array = []
-	for k in camas.size():
-		var cama: Dictionary = camas[k]
-		var adulto := k < 2 or camas.size() <= 2
-		var idade := rng.randf_range(22.0, 58.0) if adulto else rng.randf_range(5.0, 15.0)
-		if adulto and k == 0 and rng.randf() < 0.15:
+	# um lugar por pessoa: casal primeiro, depois os adultos, os filhos por último
+	var lugares: Array = []
+	for cm: Dictionary in camas:
+		var mid := str(c.peca(int(cm["peca"])).modulo.get("id", "cama")) if c.peca(int(cm["peca"])) else "cama"
+		var ordem := 0 if mid == "cama_casal" else (2 if mid == "beliche" else 1)
+		for vez in maxi(1, int(cm.get("capacidade", 1))):
+			lugares.append([ordem, cm, mid])
+	lugares.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
+	var so_um := lugares.size() == 1
+	var tem_casal := lugares.any(func(x: Array) -> bool: return str(x[2]) == "cama_casal")
+	var sexo_casal := "Male" if rng.randf() < 0.5 else "Female"
+	for k in lugares.size():
+		var cama: Dictionary = lugares[k][1]
+		var tipo: String = lugares[k][2]
+		var adulto := tipo != "beliche" or so_um
+		var idade := rng.randf_range(22.0, 58.0)
+		if tipo == "beliche":
+			idade = rng.randf_range(5.0, 15.0) if rng.randf() < 0.8 else rng.randf_range(16.0, 21.0)
+			adulto = idade >= 16.0
+		elif tipo == "cama" and tem_casal:
+			# o terceiro adulto da casa: avô, avó, ou um filho crescido
+			idade = rng.randf_range(62.0, 80.0) if rng.randf() < 0.5 else rng.randf_range(17.0, 26.0)
+		elif k == 0 and rng.randf() < 0.12:
 			idade = rng.randf_range(62.0, 78.0)
 		var oficios := ["lavrador", "lavrador", "comerciante", "artesao", "ferreiro", "taverneiro", "guarda", "soldado", "sacerdote", "aventureiro", "sem_oficio"]
 		var prof: String = oficio if (adulto and k == 0 and oficio != "") else (str(oficios[rng.randi() % oficios.size()]) if adulto else "sem_oficio")
-		var sexo := "Male" if (k % 2 == 0) == (rng.randf() < 0.5) else "Female"
+		var sexo := "Male" if rng.randf() < 0.5 else "Female"
+		if tipo == "cama_casal":
+			sexo = sexo_casal if k % 2 == 0 else ("Female" if sexo_casal == "Male" else "Male")
 		var f := GeradorPessoas.gerar(rng.randi(), {"esfera": esfera, "idade": idade, "profissao": prof, "sexo": sexo})
 		f.erase("idade")
 		var id := Registro.novo_id("habitantes", str(f["nome"]))

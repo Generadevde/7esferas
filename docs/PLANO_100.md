@@ -42,7 +42,7 @@ das regras dele (REGRAS, "Gente e desempenho"): teto de 64 pessoas com corpo
 e povoados de 7, 17 e 32 moradores.
 - [x] Orçamento por peso de processamento (mundo/orcamento.gd): cada pessoa ou bicho tem um peso; o jogo mede os quadros por segundo e põe corpos enquanto o PC aguenta; tira os mais longe quando pesa. Sem teto fixo. Feito em 13/12.
 - [x] Quem está longe pensa e anima espaçado e anda sem física; vizinhança por grade (mundo/vizinhanca.gd) em vez de olhar todo mundo.
-- [ ] Povoados do tamanho das regras: vila com uns 50 e capital com uns 500 moradores.
+- [x] Povoados do tamanho das regras: aldeia ~20, vila ~50, cidade ~150, capital ~500 moradores (famílias: cama de casal, beliche; ruas em anel na cidade e na capital). Cada casa é desenhada numa malha só e as peças paradas não processam.
 - [ ] Mundo novo nasce com povoados por reino (quantos: perguntado a ele).
 
 ## O que falta em cada parte (lista de trabalho)
@@ -122,6 +122,7 @@ e povoados de 7, 17 e 32 moradores.
 - [ ] Duas condições numa Marca; acúmulo por tipo de dano; refletir dano exato; gatilho de cura; gatilho de aliado em perigo.
 
 ### 14. Funções
+- [ ] Senhas da meditação (achado em 13/12): 223 magias e 20 tipos de peça; 131 senhas de uma peça só e 125 magias repetindo a senha de outra da mesma esfera. Três caminhos levados a ele (A: peças + selos até 4–6 passos, única por esfera; B: senha própria; C: a senha abre um grupo). Esperando a escolha.
 - [ ] Peças novas que destravam o catálogo: chão andável, inventário à parte, copiar poder, ângulo por peça, condição de lugar, voo para pessoas, ilusão por observador, replay de ações.
 - [ ] Meta: os 200 aprovados (fora o que depende de conteúdo dele).
 
@@ -152,6 +153,13 @@ e povoados de 7, 17 e 32 moradores.
   4 conjuntos, 8 gemas/runas; editor de itens com Proteção, Encaixe,
   Conjuntos e Lugares do corpo; inventário com comparação. Testes:
   teste_armaduras (12). Fotos: roteiro armaduras.
+- 13/12 — Povoados maiores: aldeia, vila (~50), cidade (~150) e capital
+  (~500, ruas em anel); famílias (cama de casal, beliche); cada casa numa
+  malha só; peças paradas sem processar; caminho por dentro de casa (grade
+  por andar, desvia dos móveis, sobe a escada); casa de dois andares com vão
+  de escada (antes ninguém subia) e mesa fora da porta da casa (antes ninguém
+  chegava na cama). Testes: teste_povoamento (capital), teste_pessoas_vida
+  (cama em cabana, casa e casa de dois andares).
 - 13/12 — Gente por peso, sem teto: mundo/orcamento.gd, mundo/vizinhanca.gd,
   níveis de detalhe em Pessoa, Corpo, Mente, ControleIA e MenteBicho;
   população e fauna no mesmo orçamento; F3 mostra o orçamento; Configurações

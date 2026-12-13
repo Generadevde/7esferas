@@ -53,8 +53,13 @@ func teste_gerar_vila() -> void:
 	r.checar(not sobrepoe, "nenhum prédio em cima do outro")
 	var camas := 0
 	for id3: String in cs:
-		camas += m.construcao(id3).pontos("dormir").size()
-	r.igual((res["habitantes"] as Array).size(), camas, "um morador por cama")
+		for pt: Dictionary in m.construcao(id3).pontos("dormir"):
+			camas += int(pt.get("capacidade", 1))
+	r.igual((res["habitantes"] as Array).size(), camas, "cada cama dorme quantos cabe (casal, beliche)")
+	r.checar(camas >= 38 and camas <= 70, "vila com uns 50 moradores (%d)" % camas)
+	var criancas := (res["habitantes"] as Array).filter(func(id4: String) -> bool:
+		return Idade.anos((Registro.obter("habitantes", id4)["ficha"] as Dictionary)) < 16.0).size()
+	r.checar(criancas >= 5, "famílias com filhos (%d crianças)" % criancas)
 	var reg := Registro.obter("regioes", str(res["regiao"]))
 	r.igual(str(reg.get("reino", "")), "FER", "a região é do reino da cultura")
 	r.checar(str(reg.get("nome", "")).contains("sem nome"), "sem nome inventado")
@@ -63,6 +68,22 @@ func teste_gerar_vila() -> void:
 	GeradorVila.apagar(m, res)
 	r.checar(not Registro.existe("construcoes", cs[0]) and Registro.todos("habitantes").filter(func(x: Dictionary) -> bool: return (res["habitantes"] as Array).has(str(x["id"]))).is_empty(), "apagar tira tudo")
 	r.perto(m.altura(128, 128), h0, 0.05, "e o chão volta")
+	m.free()
+
+
+func teste_capital_com_uns_500() -> void:
+	var m := Mundo.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.montar(512, 9, {"colinas": 0.0, "montanhas": 0.0, "detalhe": 0.0, "base": 6.0, "costa": 0.97})
+	var t0 := Time.get_ticks_msec()
+	var res := GeradorVila.gerar(m, Vector3(256, 0, 256), {"tamanho": "capital", "cultura": "SOL", "semente": 12, "bichos": false, "defesa": true})
+	var n := (res["habitantes"] as Array).size()
+	r.checar(n >= 400 and n <= 650, "capital com uns 500 moradores (%d, %d prédios, %d ruas, %.1f s)" % [n, (res["construcoes"] as Array).size(), (res["estradas"] as Array).size(), (Time.get_ticks_msec() - t0) / 1000.0])
+	r.checar((res["estradas"] as Array).size() > 10, "ruas que saem da praça e ruas em anel")
+	# cada casa vira uma malha só (uma chamada de desenho por casa)
+	var c0 := m.construcao(str(res["construcoes"][3]))
+	r.checar(c0._juntada != null and c0._na_juntada.size() > 10, "a casa é desenhada numa malha só (%d peças juntas)" % c0._na_juntada.size())
+	GeradorVila.apagar(m, res)
 	m.free()
 
 

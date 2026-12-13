@@ -115,11 +115,25 @@ func receber_dano(qtd: float, tipo := "impacto", de: Node = null) -> float:
 	return feito
 
 
+## Só processa a cada quadro quando há o que fazer (fogo, porta mexendo,
+## armadilha ligada): uma cidade tem milhares de peças paradas.
+func atualizar_processo() -> void:
+	var f := funcao()
+	var porta_mexe := f == "porta" and absf(_ang - (deg_to_rad(95.0) if aberta else 0.0)) > 0.001
+	set_process(queimando > 0.0 or porta_mexe or (f == "armadilha" and ligada))
+
+
+## A peça está como saiu da fábrica (vai na malha juntada da construção)?
+func estatica() -> bool:
+	return funcao() != "porta" and queimando <= 0.0 and vida >= vida_max * 0.6 and _fogo == null
+
+
 func pegar_fogo(seg: float) -> void:
 	var md := Registro.obter("materiais_construcao", material_id) if Registro.existe("materiais_construcao", material_id) else {}
 	if not bool(md.get("inflamavel", false)) or vida <= 0.0:
 		return
 	queimando = maxf(queimando, seg)
+	set_process(true)
 	if _fogo == null:
 		var caixa := malha.mesh.get_aabb()
 		_fogo = VisualMagia.particulas(int(clampf(caixa.size.length() * 8.0, 10.0, 50.0)), 1.1, 0.7, Color(1.0, 0.6, 0.2, 0.9), Color(0.35, 0.12, 0.05, 0.0))
@@ -147,6 +161,8 @@ func _visual() -> void:
 		malha.material_override = FormaPeca.mat_danificado
 	else:
 		malha.material_override = FormaPeca.mat_normal
+	if construcao:
+		construcao.peca_mudou(indice)
 
 
 func _process(delta: float) -> void:
@@ -173,6 +189,10 @@ func _process(delta: float) -> void:
 			for c: Node3D in _area.get_overlapping_bodies():
 				if c is Pessoa and (c as Pessoa).estado != "morto":
 					(c as Pessoa).receber_golpe({"dano": float(modulo.get("dano", 10.0)), "de": null, "dir": Vector3.UP, "empurrao": 1.0, "tipo": "armadilha"})
+	if queimando <= 0.0 and not (funcao() == "armadilha" and ligada):
+		var alvo2 := deg_to_rad(95.0) if aberta else 0.0
+		if funcao() != "porta" or absf(_ang - alvo2) <= 0.001:
+			set_process(false)
 
 
 ## O que aparece no aviso de interação (vazio = não interage).

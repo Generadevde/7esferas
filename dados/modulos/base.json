@@ -1377,6 +1377,210 @@
    "capacidade": 1
   },
   {
+   "id": "cama_casal",
+   "nome": "Cama de casal",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      0.35,
+      2.0
+     ],
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.5,
+      0.12,
+      1.9
+     ],
+     "pos": [
+      0,
+      0.48,
+      0
+     ],
+     "mat": "tecido"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      0.12,
+      0.35
+     ],
+     "pos": [
+      -0.38,
+      0.58,
+      -0.75
+     ],
+     "mat": "tecido_claro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.6,
+      0.12,
+      0.35
+     ],
+     "pos": [
+      0.38,
+      0.58,
+      -0.75
+     ],
+     "mat": "tecido_claro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      1.6,
+      0.8,
+      0.08
+     ],
+     "pos": [
+      0,
+      0.4,
+      -0.98
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 60,
+   "funcao": "dormir",
+   "capacidade": 2
+  },
+  {
+   "id": "beliche",
+   "nome": "Beliche",
+   "categoria": "movel",
+   "partes": [
+    {
+     "forma": "caixa",
+     "tam": [
+      0.9,
+      0.3,
+      1.8
+     ],
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.8,
+      0.1,
+      1.7
+     ],
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "mat": "tecido"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.9,
+      0.08,
+      1.8
+     ],
+     "pos": [
+      0,
+      1.25,
+      0
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.8,
+      0.1,
+      1.7
+     ],
+     "pos": [
+      0,
+      1.34,
+      0
+     ],
+     "mat": "tecido_claro"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.07,
+      1.6,
+      0.07
+     ],
+     "pos": [
+      -0.42,
+      0.8,
+      -0.86
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.07,
+      1.6,
+      0.07
+     ],
+     "pos": [
+      -0.42,
+      0.8,
+      0.86
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.07,
+      1.6,
+      0.07
+     ],
+     "pos": [
+      0.42,
+      0.8,
+      -0.86
+     ],
+     "mat": "base"
+    },
+    {
+     "forma": "caixa",
+     "tam": [
+      0.07,
+      1.6,
+      0.07
+     ],
+     "pos": [
+      0.42,
+      0.8,
+      0.86
+     ],
+     "mat": "base"
+    }
+   ],
+   "material": "madeira",
+   "vida": 55,
+   "funcao": "dormir",
+   "capacidade": 2
+  },
+  {
    "id": "mesa",
    "nome": "Mesa",
    "categoria": "movel",

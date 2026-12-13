@@ -17,6 +17,16 @@ var estado := {}               # vida, destruidas, abertas, saqueadas, ligadas
 var _viz: Array = []           # vizinhos de cada peça (índices)
 var _no_chao := {}             # índice -> true
 var simulacao := false         # editor: testar destruição sem gravar
+## Malha juntada: as peças paradas e inteiras viram uma malha só (uma chamada
+## de desenho por casa); porta, peça danificada ou pegando fogo aparece sozinha.
+var _juntada: MeshInstance3D
+var _na_juntada := {}
+var _sujo := false
+## Grade de andar por dentro (caminho entre móveis e pela escada), feita na hora
+## da primeira pergunta e refeita quando a construção muda.
+var _nav := {}
+const NAV_CELULA := 0.25
+const NAV_RAIO := 0.3
 
 
 ## Definição de construção a partir de um prefab (com a paleta: troca de materiais).
@@ -93,7 +103,293 @@ func montar() -> void:
 			if pc.luz:
 				pc.luz.visible = pc.ligada
 		pecas.append(pc)
+		pc.atualizar_processo()
 	_calcular_vizinhos()
+	_juntar()
+	_nav = {}
+
+
+func _juntar() -> void:
+	_sujo = false
+	if is_instance_valid(_juntada):
+		_juntada.queue_free()
+	_juntada = null
+	_na_juntada.clear()
+	var st := SurfaceTool.new()
+	var n := 0
+	for pc0: Variant in pecas:
+		if pc0 == null or not is_instance_valid(pc0):
+			continue
+		var pc := pc0 as PecaConstrucao
+		if pc.malha == null:
+			continue
+		if pc.estatica():
+			st.append_from(pc.malha.mesh, 0, pc.transform)
+			pc.malha.visible = false
+			_na_juntada[pc.indice] = true
+			n += 1
+		else:
+			pc.malha.visible = true
+	if n == 0:
+		return
+	FormaPeca.materiais()
+	_juntada = MeshInstance3D.new()
+	_juntada.name = "Juntada"
+	_juntada.mesh = st.commit()
+	_juntada.material_override = FormaPeca.mat_normal
+	_juntada.visibility_range_end = 450.0
+	_juntada.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	add_child(_juntada)
+
+
+## Uma peça mudou de jeito (porta, dano, fogo, conserto): refaz a malha
+## juntada no próximo quadro (uma vez só, mesmo que mudem várias).
+func peca_mudou(i: int) -> void:
+	var pc := peca(i)
+	var esta := _na_juntada.has(i)
+	var deve := pc != null and pc.estatica()
+	if esta != deve or (pc == null and esta):
+		_sujo = true
+		set_process(true)
+
+
+func _process(_dt: float) -> void:
+	if _sujo:
+		_juntar()
+		_nav = {}
+	set_process(false)
+
+
+# ---------------------------------------------------------------- caminho por dentro
+
+const SEM_OBSTACULO := ["fundacao", "piso", "telhado", "telhado_plano", "empena", "empena_reta", "porta", "escada", "tapete"]
+
+
+func _montar_nav() -> void:
+	_nav = {"andares": [], "escadas": []}
+	var tiles := {}       # topo arredondado -> [AABB]
+	var obst: Array = []  # AABB
+	for pc0: Variant in pecas:
+		if pc0 == null or not is_instance_valid(pc0):
+			continue
+		var pc := pc0 as PecaConstrucao
+		if pc.malha == null:
+			continue
+		var mid := str(pc.modulo.get("id", ""))
+		var cx := pc.base * pc.malha.mesh.get_aabb()
+		if mid in ["fundacao", "piso"]:
+			var topo := snappedf(cx.end.y, 0.1)
+			if not tiles.has(topo):
+				tiles[topo] = []
+			(tiles[topo] as Array).append(cx)
+			continue
+		if mid == "escada":
+			var fwd := pc.base.basis.z.normalized()
+			var o := pc.base.origin
+			_nav["escadas"].append({"base": snappedf(o.y, 0.1), "entra": o - fwd * 1.35, "sai": o + fwd * 1.35 + Vector3(0, 3.0, 0), "caixa": cx})
+			obst.append(cx)
+			continue
+		if mid in SEM_OBSTACULO or mid.begins_with("telhado"):
+			continue
+		obst.append(cx)
+	var topos := tiles.keys()
+	topos.sort()
+	for topo2: float in topos:
+		var lst: Array = tiles[topo2]
+		var mn := Vector2(INF, INF)
+		var mx := Vector2(-INF, -INF)
+		for a: AABB in lst:
+			mn = mn.min(Vector2(a.position.x, a.position.z))
+			mx = mx.max(Vector2(a.end.x, a.end.z))
+		var w := int(ceil((mx.x - mn.x) / NAV_CELULA))
+		var h := int(ceil((mx.y - mn.y) / NAV_CELULA))
+		var livre := PackedByteArray()
+		livre.resize(w * h)
+		for cz in h:
+			for cxx in w:
+				var pc2 := Vector2(mn.x + (cxx + 0.5) * NAV_CELULA, mn.y + (cz + 0.5) * NAV_CELULA)
+				var ok := false
+				for a2: AABB in lst:
+					if pc2.x >= a2.position.x and pc2.x <= a2.end.x and pc2.y >= a2.position.z and pc2.y <= a2.end.z:
+						ok = true
+						break
+				if ok:
+					for b: AABB in obst:
+						if b.end.y < topo2 + 0.15 or b.position.y > topo2 + 1.6:
+							continue
+						if pc2.x > b.position.x - NAV_RAIO and pc2.x < b.end.x + NAV_RAIO and pc2.y > b.position.z - NAV_RAIO and pc2.y < b.end.z + NAV_RAIO:
+							ok = false
+							break
+				livre[cz * w + cxx] = 1 if ok else 0
+		_nav["andares"].append({"topo": topo2, "min": mn, "w": w, "h": h, "livre": livre})
+
+
+func _andar_de(y: float) -> int:
+	var andares: Array = _nav["andares"]
+	var melhor := -1
+	for i in andares.size():
+		if float(andares[i]["topo"]) <= y + 0.6:
+			melhor = i
+	return maxi(melhor, 0) if not andares.is_empty() else -1
+
+
+func _celula(a: int, p: Vector3, perto_livre := true) -> Vector2i:
+	var an: Dictionary = _nav["andares"][a]
+	var mn: Vector2 = an["min"]
+	var w := int(an["w"])
+	var h := int(an["h"])
+	var c := Vector2i(clampi(int((p.x - mn.x) / NAV_CELULA), 0, w - 1), clampi(int((p.z - mn.y) / NAV_CELULA), 0, h - 1))
+	var livre: PackedByteArray = an["livre"]
+	if not perto_livre or livre[c.y * w + c.x] == 1:
+		return c
+	# a célula livre mais perto (até 1,25 m)
+	for r in range(1, 6):
+		var melhor := Vector2i(-1, -1)
+		var md := INF
+		for dz in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var q := c + Vector2i(dx, dz)
+				if q.x < 0 or q.y < 0 or q.x >= w or q.y >= h or livre[q.y * w + q.x] == 0:
+					continue
+				var d := Vector2(dx, dz).length()
+				if d < md:
+					md = d
+					melhor = q
+		if melhor.x >= 0:
+			return melhor
+	return c
+
+
+func _centro(a: int, c: Vector2i) -> Vector3:
+	var an: Dictionary = _nav["andares"][a]
+	var mn: Vector2 = an["min"]
+	return Vector3(mn.x + (c.x + 0.5) * NAV_CELULA, float(an["topo"]), mn.y + (c.y + 0.5) * NAV_CELULA)
+
+
+func _livre(a: int, c: Vector2i) -> bool:
+	var an: Dictionary = _nav["andares"][a]
+	return c.x >= 0 and c.y >= 0 and c.x < int(an["w"]) and c.y < int(an["h"]) and (an["livre"] as PackedByteArray)[c.y * int(an["w"]) + c.x] == 1
+
+
+## Caminho por dentro da construção, de um ponto a outro (globais): desvia dos
+## móveis e usa a escada para mudar de andar. [] se não achar.
+func caminho(de: Vector3, para: Vector3) -> Array:
+	if _nav.is_empty():
+		_montar_nav()
+	if (_nav["andares"] as Array).is_empty():
+		return [para]
+	var inv := global_transform.affine_inverse()
+	var a0 := inv * de
+	var b0 := inv * para
+	var la := _andar_de(a0.y)
+	var lb := _andar_de(b0.y)
+	var ca := _celula(la, a0)
+	var cb := _celula(lb, b0)
+	# ligações da escada entre andares
+	var ligs := {}   # Vector3i -> [Vector3i]
+	for e: Dictionary in _nav["escadas"]:
+		var ab := -1
+		var ac := -1
+		for i in (_nav["andares"] as Array).size():
+			var tp := float(_nav["andares"][i]["topo"])
+			if absf(tp - float(e["base"])) < 0.35:
+				ab = i
+			if absf(tp - (float(e["base"]) + 3.0)) < 0.45:
+				ac = i
+		if ab < 0 or ac < 0:
+			continue
+		var ce := _celula(ab, e["entra"])
+		var cs := _celula(ac, e["sai"])
+		var ke := Vector3i(ab, ce.x, ce.y)
+		var ks := Vector3i(ac, cs.x, cs.y)
+		if not ligs.has(ke):
+			ligs[ke] = []
+		if not ligs.has(ks):
+			ligs[ks] = []
+		(ligs[ke] as Array).append(ks)
+		(ligs[ks] as Array).append(ke)
+	# A*
+	var ini := Vector3i(la, ca.x, ca.y)
+	var fim := Vector3i(lb, cb.x, cb.y)
+	var aberto := {ini: true}
+	var veio := {}
+	var g := {ini: 0.0}
+	var f := {ini: _h(ini, fim)}
+	var passos := 0
+	var achou := false
+	while not aberto.is_empty() and passos < 6000:
+		passos += 1
+		var atual: Vector3i = aberto.keys()[0]
+		for k: Vector3i in aberto:
+			if float(f.get(k, INF)) < float(f.get(atual, INF)):
+				atual = k
+		if atual == fim:
+			achou = true
+			break
+		aberto.erase(atual)
+		var viz: Array = []
+		for dz in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				if dx == 0 and dz == 0:
+					continue
+				var q := Vector2i(atual.y + dx, atual.z + dz)
+				if not _livre(atual.x, q):
+					continue
+				if dx != 0 and dz != 0 and (not _livre(atual.x, Vector2i(atual.y + dx, atual.z)) or not _livre(atual.x, Vector2i(atual.y, atual.z + dz))):
+					continue
+				viz.append([Vector3i(atual.x, q.x, q.y), 1.414 if dx != 0 and dz != 0 else 1.0])
+		for l: Vector3i in ligs.get(atual, []):
+			viz.append([l, 6.0])
+		for vz: Array in viz:
+			var n: Vector3i = vz[0]
+			var custo := float(g[atual]) + float(vz[1])
+			if custo < float(g.get(n, INF)):
+				g[n] = custo
+				veio[n] = atual
+				f[n] = custo + _h(n, fim)
+				aberto[n] = true
+	if not achou:
+		return []
+	var celulas: Array = [fim]
+	while celulas[0] != ini:
+		celulas.push_front(veio[celulas[0]])
+	# só os pontos de virar (e os dois lados da escada)
+	var pts: Array = []
+	for i2 in celulas.size():
+		var c3: Vector3i = celulas[i2]
+		var troca := i2 + 1 < celulas.size() and (celulas[i2 + 1] as Vector3i).x != c3.x
+		var veio_de_troca := i2 > 0 and (celulas[i2 - 1] as Vector3i).x != c3.x
+		if i2 == 0 or i2 == celulas.size() - 1 or troca or veio_de_troca or not _reto(celulas, i2):
+			pts.append(global_transform * _centro(c3.x, Vector2i(c3.y, c3.z)))
+	pts[pts.size() - 1] = para
+	return pts
+
+
+## Dá para ficar de pé aqui (no andar dessa altura, fora dos móveis)?
+func andavel(p: Vector3) -> bool:
+	if _nav.is_empty():
+		_montar_nav()
+	if (_nav["andares"] as Array).is_empty():
+		return true
+	var l := global_transform.affine_inverse() * p
+	var a := _andar_de(l.y)
+	if absf(float(_nav["andares"][a]["topo"]) - l.y) > 0.6:
+		return false
+	return _livre(a, _celula(a, l, false))
+
+
+func _h(a: Vector3i, b: Vector3i) -> float:
+	return Vector2(a.y - b.y, a.z - b.z).length() + absf(a.x - b.x) * 8.0
+
+
+## A célula i está numa linha reta com a de antes e a de depois?
+func _reto(cs: Array, i: int) -> bool:
+	if i == 0 or i >= cs.size() - 1:
+		return false
+	var a: Vector3i = cs[i - 1]
+	var b: Vector3i = cs[i]
+	var c: Vector3i = cs[i + 1]
+	return Vector2i(b.y - a.y, b.z - a.z) == Vector2i(c.y - b.y, c.z - b.z)
 
 
 ## Duas peças se apoiam quando as caixas se tocam. No chão: peças "de chão"
@@ -172,6 +468,7 @@ func destruir(i: int, cair := true) -> void:
 	if cair and is_inside_tree():
 		Destroco.de_peca(pc, mundo, Vector3.ZERO)
 	pc.queue_free()
+	peca_mudou(i)
 	Barramento.emitir("peca_destruida", {"construcao": def.get("id", ""), "peca": i, "modulo": pc.modulo.get("id", ""), "posicao": pc.global_position})
 	_derrubar_soltas()
 	mudou.emit()
@@ -190,6 +487,8 @@ func _derrubar_soltas() -> void:
 				Destroco.de_peca(pj, mundo, Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)))
 			pj.queue_free()
 			caiu = true
+			_sujo = true
+			set_process(true)
 	if caiu:
 		Barramento.emitir("construcao_desabou", {"construcao": def.get("id", ""), "nome": def.get("nome", ""), "posicao": global_transform * area_interna().get_center() if area_interna().size != Vector3.ZERO else global_position,
 			"local": mundo.nome_lugar(global_position) if mundo else ""})
@@ -285,6 +584,7 @@ func _alternar_porta(i: int) -> void:
 	if pc == null:
 		return
 	pc.aberta = not pc.aberta
+	pc.atualizar_processo()
 	if pc.aberta:
 		estado["abertas"][str(i)] = true
 	else:
@@ -297,6 +597,7 @@ func _ligar(i: int, v: bool) -> void:
 	if pc == null:
 		return
 	pc.ligada = v
+	pc.atualizar_processo()
 	estado["ligadas"][str(i)] = v
 	if pc.luz:
 		pc.luz.visible = v
@@ -404,7 +705,7 @@ func ponto_uso(i: int) -> Dictionary:
 				[t.origin + frente * (caixa.end.z + 0.45), -frente]]
 			var tem_dentro := area_interna().size != Vector3.ZERO
 			for o: Array in opcoes:
-				if not tem_dentro or dentro(o[0], 0.55):
+				if (not tem_dentro or dentro(o[0], 0.55)) and andavel(o[0]):
 					return {"pos": o[0], "olhar": o[1], "cama": t}
 			return {"pos": opcoes[2][0], "olhar": opcoes[2][1], "cama": t}
 	var pos := t.origin + frente * (caixa.end.z + 0.55)

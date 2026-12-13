@@ -70,6 +70,9 @@ var _esc := 1.0
 ## a cada quadro (perto, em luta, o jogador); 1 = corpo e mente a cada 2
 ## quadros; 2 = longe: anda sem física (segue o chão), anima e pensa espaçado.
 var detalhe := 0
+## Altura do ponto para onde a mente está levando (escada, andar de cima): longe
+## do jogador, quem precisa subir ou descer usa o motor de física.
+var alvo_altura := NAN
 var _lod_acc := 0.0
 var _lod_k := 0
 
@@ -309,19 +312,24 @@ const DEGRAU := 0.7
 func _subir_degrau() -> void:
 	if not is_on_wall() or querer_dir.length() < 0.2 or not (is_on_floor() or no_chao_antes):
 		return
-	var dir := Vector3(querer_dir.x, 0, querer_dir.z).normalized() * 0.35
 	var t := global_transform
-	if test_move(t, Vector3.UP * DEGRAU):
-		return
-	var em_cima := t.translated(Vector3.UP * DEGRAU)
-	if test_move(em_cima, dir):
-		return
-	var adiante := em_cima.translated(dir)
-	var col := KinematicCollision3D.new()
-	if test_move(adiante, Vector3.DOWN * (DEGRAU + 0.05), col) and col.get_normal().y > 0.7:
-		var subir := DEGRAU - col.get_travel().length() + 0.02
-		if subir > 0.05:
-			global_position += Vector3.UP * subir + dir * 0.5
+	# degrau alto (fundação, calçada) ou de escada (37 cm, com o teto perto)
+	for alto: float in [DEGRAU, 0.42]:
+		if test_move(t, Vector3.UP * alto):
+			continue
+		var em_cima := t.translated(Vector3.UP * alto)
+		# degrau largo: passo de 35 cm; escada íngreme (degraus de 25 cm): passo curto
+		for passo: float in [0.35, 0.16]:
+			var dir := Vector3(querer_dir.x, 0, querer_dir.z).normalized() * passo
+			if test_move(em_cima, dir):
+				continue
+			var adiante := em_cima.translated(dir)
+			var col := KinematicCollision3D.new()
+			if test_move(adiante, Vector3.DOWN * (alto + 0.05), col) and col.get_normal().y > 0.7:
+				var subir := alto - col.get_travel().length() + 0.02
+				if subir > 0.05:
+					global_position += Vector3.UP * subir + dir * 0.5
+					return
 
 
 ## Se por algum motivo a pessoa ficou dentro do chão, volta para cima dele.
@@ -469,6 +477,9 @@ func _mover_normal(dt: float) -> void:
 ## Longe do jogador: anda pelo chão sem o motor de física (barato). Num piso
 ## (casa, ponte) fica na altura em que está; no chão aberto segue o terreno.
 func _mover_simples(dt: float) -> void:
+	if not is_nan(alvo_altura) and absf(alvo_altura - global_position.y) > 0.35:
+		_mover_normal(dt)
+		return
 	var dir := Vector3(querer_dir.x, 0, querer_dir.z)
 	var vel := 0.0
 	if dir.length() > 0.1:

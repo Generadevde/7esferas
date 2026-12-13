@@ -63,6 +63,13 @@ mod("guarita", "Guarita", "defesa", [caixa([0.3, 3, 0.3], [x, 1.5, z]) for x in 
 mod("barricada", "Barricada", "defesa", [caixa([2.2, 0.25, 0.25], [0, 0.4, 0], r=[0, 0, 12]), caixa([2.2, 0.25, 0.25], [0, 0.9, 0], r=[0, 0, -10]), caixa([0.25, 1.3, 0.25], [-0.9, 0.65, 0.2]), caixa([0.25, 1.3, 0.25], [0.9, 0.65, -0.2])], "madeira", 90, chao=True)
 # móveis e funções
 mod("cama", "Cama", "movel", [caixa([1.0, 0.35, 2.0], [0, 0.25, 0]), caixa([0.9, 0.12, 1.9], [0, 0.48, 0], "tecido"), caixa([0.7, 0.12, 0.35], [0, 0.58, -0.75], "tecido_claro"), caixa([1.0, 0.7, 0.08], [0, 0.35, -0.98])], "madeira", 50, funcao="dormir", capacidade=1)
+# camas de família (REGRAS: uns 50 por vila, 500 por capital): casal e beliche dormem dois
+mod("cama_casal", "Cama de casal", "movel", [caixa([1.6, 0.35, 2.0], [0, 0.25, 0]), caixa([1.5, 0.12, 1.9], [0, 0.48, 0], "tecido"),
+    caixa([0.6, 0.12, 0.35], [-0.38, 0.58, -0.75], "tecido_claro"), caixa([0.6, 0.12, 0.35], [0.38, 0.58, -0.75], "tecido_claro"),
+    caixa([1.6, 0.8, 0.08], [0, 0.4, -0.98])], "madeira", 60, funcao="dormir", capacidade=2)
+mod("beliche", "Beliche", "movel", [caixa([0.9, 0.3, 1.8], [0, 0.2, 0]), caixa([0.8, 0.1, 1.7], [0, 0.4, 0], "tecido"),
+    caixa([0.9, 0.08, 1.8], [0, 1.25, 0]), caixa([0.8, 0.1, 1.7], [0, 1.34, 0], "tecido_claro")]
+    + [caixa([0.07, 1.6, 0.07], [x, 0.8, z]) for x in (-0.42, 0.42) for z in (-0.86, 0.86)], "madeira", 55, funcao="dormir", capacidade=2)
 mod("mesa", "Mesa", "movel", [caixa([1.6, 0.08, 0.9], [0, 0.78, 0])] + [caixa([0.08, 0.74, 0.08], [x, 0.37, z]) for x in (-0.72, 0.72) for z in (-0.38, 0.38)], "madeira", 40, funcao="comer", capacidade=4)
 mod("cadeira", "Cadeira", "movel", [caixa([0.5, 0.06, 0.5], [0, 0.45, 0]), caixa([0.5, 0.55, 0.06], [0, 0.72, -0.22])] + [caixa([0.05, 0.45, 0.05], [x, 0.22, z]) for x in (-0.2, 0.2) for z in (-0.2, 0.2)], "madeira", 20, funcao="sentar", capacidade=1)
 mod("bau", "Baú", "movel", [caixa([0.9, 0.5, 0.55], [0, 0.25, 0]), caixa([0.92, 0.12, 0.57], [0, 0.56, 0]), caixa([0.12, 0.14, 0.04], [0, 0.45, 0.29], "ferro")], "madeira", 60, funcao="armazenar", capacidade=1, loot="bau_comum")
@@ -112,8 +119,9 @@ def p(m, x, y, z, r=0, mat=None):
     if mat: d["mat"] = mat
     return d
 
-def casa(L, C, andares=1, telhado_mat="palha", parede_mat="madeira", base_mat="pedra", porta_lado="s", janelas=True):
-    """Casa retangular de L x C módulos (2 m cada)."""
+def casa(L, C, andares=1, telhado_mat="palha", parede_mat="madeira", base_mat="pedra", porta_lado="s", janelas=True, vaos=()):
+    """Casa retangular de L x C módulos (2 m cada). vaos: pedaços de piso que
+    ficam abertos nos andares de cima (o vão da escada)."""
     ps = []
     w = L * 2.0
     d = C * 2.0
@@ -127,7 +135,8 @@ def casa(L, C, andares=1, telhado_mat="palha", parede_mat="madeira", base_mat="p
         if a > 0:
             for i in range(L):
                 for j in range(C):
-                    ps.append(p("piso", x0 + 2 * i, y - 0.2, z0 + 2 * j))
+                    if (i, j) not in vaos:
+                        ps.append(p("piso", x0 + 2 * i, y - 0.2, z0 + 2 * j))
         for i in range(L):
             meio = i == L // 2
             # sul (z+) e norte (z-)
@@ -182,8 +191,11 @@ PALETAS = {
     "Madeira escura": {"madeira": "madeira_escura", "palha": "madeira_escura"},
 }
 pref("cabana", "Cabana", "casa", mobiliar(casa(1, 2, janelas=False), [("cama", 0, 0.6, -1.0, 0), ("bau", -0.6, 0.6, 1.3, 90)]), paletas=PALETAS)
-pref("casa", "Casa", "casa", mobiliar(casa(2, 2), [("cama", -1.2, 0.6, -0.8, 0), ("mesa", 0.8, 0.6, 0.2, 0), ("cadeira", 0.8, 0.6, 1.0, 180), ("bau", -1.3, 0.6, 1.2, 90), ("lareira", 1.2, 0.6, -1.55, 0)]), paletas=PALETAS)
-pref("casa_grande", "Casa de dois andares", "casa", mobiliar(casa(3, 2, andares=2, telhado_mat="tijolo", parede_mat="madeira"), [("mesa", 0, 0.6, 0, 0), ("cadeira", -1, 0.6, 0.7, 180), ("cadeira", 1, 0.6, 0.7, 180), ("lareira", -2.2, 0.6, -1.55, 0), ("escada", 2.2, 0.6, -0.6, 0), ("cama", -1.5, 3.6, -0.8, 0), ("cama", 1.0, 3.6, -0.8, 0)]), paletas=PALETAS)
+pref("casa", "Casa", "casa", mobiliar(casa(2, 2), [("cama_casal", -1.05, 0.6, -0.9, 0), ("beliche", -1.4, 0.6, 0.95, 0), ("mesa", 1.45, 0.6, -0.35, 90), ("cadeira", 0.75, 0.6, -0.35, 90), ("bau", 0.25, 0.6, -1.55, 0), ("lareira", 1.2, 0.6, -1.55, 0)]), paletas=PALETAS)
+# a escada sobe ao longo da parede do fundo pelo vão aberto no piso e chega no piso do lado
+pref("casa_grande", "Casa de dois andares", "casa", mobiliar(casa(3, 2, andares=2, telhado_mat="tijolo", parede_mat="madeira", vaos=((0, 0), (1, 0))),
+    [("mesa", 1.6, 0.6, 0.85, 0), ("cadeira", 1.2, 0.6, 1.5, 180), ("cadeira", 2.0, 0.6, 1.5, 180), ("lareira", -2.2, 0.6, -1.55, 0), ("escada", 0, 0.6, -1.2, 90),
+     ("cama_casal", -1.85, 3.6, 1.0, 90), ("beliche", 0.3, 3.6, 1.35, 90), ("cama", 2.2, 3.6, -0.85, 0)]), paletas=PALETAS)
 pref("taverna", "Taverna", "comercio", mobiliar(casa(4, 3, telhado_mat="madeira_escura", parede_mat="madeira"), [("mesa", -2, 0.6, 0, 0), ("mesa", 1.5, 0.6, 0.5, 0), ("cadeira", -2, 0.6, 0.8, 180), ("cadeira", -2, 0.6, -0.8, 0), ("cadeira", 1.5, 0.6, 1.3, 180), ("barril", 3.2, 0.6, -2.2, 0), ("barril", 2.4, 0.6, -2.2, 0), ("lareira", -3.2, 0.6, -2.55, 0), ("estante", 0.5, 0.6, -2.6, 0)]), paletas=PALETAS)
 pref("celeiro", "Celeiro", "trabalho", mobiliar(casa(3, 3, janelas=False, parede_mat="madeira_escura"), [("caixote", -2, 0.6, -1.5, 0), ("caixote", -2, 1.4, -1.5, 15), ("barril", 2, 0.6, -2, 0), ("bebedouro", 1.5, 0.6, 1.5, 0)]), paletas=PALETAS)
 pref("oficina", "Oficina do ferreiro", "trabalho", mobiliar(casa(2, 2, telhado_mat="tijolo"), [("forja", -0.8, 0.6, -1.2, 0), ("bancada", 1.0, 0.6, 0.6, 90), ("barril", -1.4, 0.6, 1.2, 0)]), paletas=PALETAS)

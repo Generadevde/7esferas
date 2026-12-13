@@ -507,17 +507,31 @@ func _planejar(dest: Vector3) -> Array:
 	var rota: Array = []
 	var aqui := _construcao_em(pessoa.global_position)
 	var la := _construcao_em(dest)
-	if aqui != la:
-		if aqui:
-			var p := _porta_perto(aqui, pessoa.global_position)
-			if not p.is_empty():
-				rota.append({"pos": p["dentro"], "porta": [aqui, int(p["peca"])]})
-				rota.append({"pos": p["fora"]})
-		if la:
-			var p2 := _porta_perto(la, dest)
-			if not p2.is_empty():
-				rota.append({"pos": p2["fora"], "porta": [la, int(p2["peca"])]})
-				rota.append({"pos": p2["dentro"]})
+	if aqui != null and aqui == la:
+		# dentro da mesma casa: entre os móveis e pela escada
+		for q: Vector3 in aqui.caminho(pessoa.global_position, dest):
+			rota.append({"pos": q})
+		if rota.is_empty():
+			rota.append({"pos": dest})
+		return rota
+	if aqui:
+		var p := _porta_perto(aqui, pessoa.global_position)
+		if not p.is_empty():
+			var ate_porta := aqui.caminho(pessoa.global_position, p["dentro"])
+			for q2: Vector3 in ate_porta.slice(0, maxi(0, ate_porta.size() - 1)):
+				rota.append({"pos": q2})
+			rota.append({"pos": p["dentro"], "porta": [aqui, int(p["peca"])]})
+			rota.append({"pos": p["fora"]})
+	if la:
+		var p2 := _porta_perto(la, dest)
+		if not p2.is_empty():
+			rota.append({"pos": p2["fora"], "porta": [la, int(p2["peca"])]})
+			rota.append({"pos": p2["dentro"]})
+			var dentro := la.caminho(p2["dentro"], dest)
+			for q3: Vector3 in dentro.slice(1):
+				rota.append({"pos": q3})
+			if not dentro.is_empty():
+				return rota
 	rota.append({"pos": dest})
 	return rota
 
@@ -557,6 +571,7 @@ func _executar(delta: float) -> void:
 func _andar(delta: float) -> void:
 	var wp: Dictionary = _rota[0]
 	var alvo: Vector3 = wp["pos"]
+	pessoa.alvo_altura = alvo.y
 	var dif := alvo - pessoa.global_position
 	dif.y = 0
 	var perto := 0.6 if _rota.size() > 1 else (1.4 if acao == "conversar" else 0.55)
@@ -566,7 +581,7 @@ func _andar(delta: float) -> void:
 		var i: int = wp["porta"][1]
 		if is_instance_valid(c) and c.peca(i) and not c.peca(i).aberta and dif.length() < 2.2:
 			c.interagir(i, pessoa)
-	if dif.length() < perto:
+	if dif.length() < perto and absf(alvo.y - pessoa.global_position.y) < 1.4:
 		_rota.pop_front()
 		_t_preso = 0.0
 		if _rota.is_empty():

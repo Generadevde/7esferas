@@ -59,7 +59,11 @@ func teste_moradores_por_cama() -> void:
 	Registro.registrar("construcoes", d, false)
 	var c := m.construcao("t_mor")
 	var lista := Moradores.gerar_para(c, "SOL", 7)
-	r.igual(lista.size(), c.pontos("dormir").size(), "uma pessoa por cama")
+	var lugares := 0
+	for pt: Dictionary in c.pontos("dormir"):
+		lugares += int(pt.get("capacidade", 1))
+	r.igual(lista.size(), lugares, "cada cama dorme quantos cabe")
+	r.checar(lista.any(func(x: Dictionary) -> bool: return Idade.anos(x["ficha"]) < 16.0), "a casa grande tem filhos")
 	var a: Dictionary = lista[0]["ficha"]
 	r.checar(str((a.get("relacoes", {}) as Dictionary).get(str(lista[1]["id"]), {}).get("tipo", "")) == "familia", "quem mora junto é família")
 	r.igual(str(a["esfera"]), "energia", "a cultura dá a esfera")
@@ -105,10 +109,15 @@ func teste_lutar_ou_fugir() -> void:
 
 
 func teste_vai_para_a_cama_pela_porta() -> void:
+	for pref: String in ["cabana", "casa", "casa_grande"]:
+		await _cama_pela_porta(pref)
+
+
+func _cama_pela_porta(pref: String) -> void:
 	var m := _mundo()
 	var antes := Relogio.minutos
 	var escala := Relogio.escala
-	var d := Construcao.de_prefab(Registro.obter("prefabs", "cabana"), "t_cab", Vector3(128, 6, 128), 0.0)
+	var d := Construcao.de_prefab(Registro.obter("prefabs", pref), "t_cab", Vector3(128, 6, 128), 0.0)
 	Registro.registrar("construcoes", d, false)
 	var c := m.construcao("t_cab")
 	var cama := int(c.pontos("dormir")[0]["peca"])
@@ -125,10 +134,14 @@ func teste_vai_para_a_cama_pela_porta() -> void:
 	mt._decidir()
 	r.igual(mt.acao, "dormir", "decidiu dormir")
 	r.checar(mt._rota.size() >= 2, "a rota passa pela porta (%d pontos)" % mt._rota.size())
-	await _esperar(14.0)
-	r.checar(c.dentro(p.global_position), "entrou na casa")
-	r.checar(c.peca(int(porta["peca"])).aberta, "abriu a porta")
-	r.checar(mt._chegou, "chegou na cama")
+	# toda cama da casa tem caminho desde a porta (andar de cima pela escada)
+	for pt: Dictionary in c.pontos("dormir"):
+		var pu := c.ponto_uso(int(pt["peca"]))
+		r.checar(not c.caminho(c.portas()[0]["dentro"], pu["pos"]).is_empty(), "%s: dá para chegar na cama %d" % [pref, int(pt["peca"])])
+	await _esperar(16.0)
+	r.checar(c.dentro(p.global_position), "%s: entrou na casa" % pref)
+	r.checar(c.peca(int(porta["peca"])).aberta, "%s: abriu a porta" % pref)
+	r.checar(mt._chegou, "%s: chegou na cama" % pref)
 	Relogio.minutos = antes
 	Relogio.escala = escala
 	Registro.remover("construcoes", "t_cab")
