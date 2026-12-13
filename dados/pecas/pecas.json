@@ -94,9 +94,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -147,7 +151,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -289,6 +297,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -347,9 +374,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -400,7 +431,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -647,9 +682,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -700,7 +739,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -848,6 +891,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -906,9 +968,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -959,7 +1025,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -1116,6 +1186,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -1174,9 +1263,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -1227,7 +1320,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -1427,9 +1524,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -1480,7 +1581,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -1642,6 +1747,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -1700,9 +1824,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -1753,7 +1881,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -1838,6 +1970,16 @@
      "min": 0,
      "max": 100,
      "passo": 1
+    },
+    {
+     "id": "angulo_reflexo",
+     "nome": "Devolve para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "com 'reflete': o projétil volta girado (0 = volta em quem lançou)"
     }
    ]
   },
@@ -1875,6 +2017,25 @@
       "si"
      ],
      "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
     },
     {
      "id": "visual",
@@ -1935,9 +2096,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -1988,7 +2153,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -2091,6 +2260,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -2149,9 +2337,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -2202,7 +2394,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -2344,6 +2540,25 @@
      "dica": "anterior: continua de onde a peça de antes parou"
     },
     {
+     "id": "angulo",
+     "nome": "Ângulo para o lado (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -180,
+     "max": 180,
+     "passo": 1,
+     "dica": "gira a direção desta peça: vários feixes em leque, o prisma que abre"
+    },
+    {
+     "id": "angulo_v",
+     "nome": "Ângulo para cima (graus)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": -90,
+     "max": 90,
+     "passo": 1
+    },
+    {
      "id": "visual",
      "nome": "Aparência",
      "tipo": "escolha",
@@ -2402,9 +2617,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -2455,7 +2674,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -2641,9 +2864,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -2694,7 +2921,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -2940,9 +3171,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -2993,7 +3228,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -3198,20 +3437,66 @@
      "padrao": "vida_baixa",
      "opcoes": [
       "vida_baixa",
+      "vida_alta",
+      "energia_baixa",
       "noite",
       "dia",
       "em_combate",
-      "parado"
-     ]
+      "parado",
+      "aliados_perto",
+      "sozinho",
+      "na_agua",
+      "chovendo"
+     ],
+     "dica": "vida_baixa/alta, energia_baixa: X% · aliados_perto/sozinho: X metros"
     },
     {
      "id": "quando_valor",
-     "nome": "Valor (condicional, %)",
+     "nome": "Valor (condicional: % ou metros)",
      "tipo": "numero",
      "padrao": 35,
      "min": 0,
-     "max": 100,
+     "max": 1000,
      "passo": 1
+    },
+    {
+     "id": "quando_vale2",
+     "nome": "E/OU outra condição (condicional)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "vida_alta",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "parado",
+      "aliados_perto",
+      "sozinho",
+      "na_agua",
+      "chovendo"
+     ]
+    },
+    {
+     "id": "quando_valor2",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 35,
+     "min": 0,
+     "max": 1000,
+     "passo": 1
+    },
+    {
+     "id": "quando_juntar",
+     "nome": "Juntar as duas",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
     },
     {
      "id": "gatilho",
@@ -3223,8 +3508,12 @@
       "ao_causar_dano",
       "ao_esquivar",
       "ao_derrotar",
-      "ao_morrer"
-     ]
+      "ao_morrer",
+      "ao_ser_curado",
+      "ao_curar",
+      "aliado_em_perigo"
+     ],
+     "dica": "aliado_em_perigo: alguém do seu lado, no raio da aura, abaixo da vida escolhida (a magia vai nele)"
     },
     {
      "id": "magia_gatilho",
@@ -3251,6 +3540,55 @@
      "passo": 0.5
     },
     {
+     "id": "tipo_dano",
+     "nome": "Só com este tipo de dano (gatilho de dano)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "corte",
+      "impacto",
+      "perfura",
+      "fogo",
+      "gelo",
+      "raio",
+      "energia",
+      "materia",
+      "vida",
+      "ancestralidade",
+      "peculiaridade",
+      "espaco",
+      "tempo"
+     ],
+     "dica": "vazio = qualquer; a acumulativa só ganha carga com esse dano"
+    },
+    {
+     "id": "refletir",
+     "nome": "Devolve parte do dano recebido (0 a 1)",
+     "tipo": "numero",
+     "padrao": 0,
+     "min": 0,
+     "max": 5,
+     "passo": 0.05,
+     "dica": "exato: 0,5 devolve metade do que entrou em quem bateu"
+    },
+    {
+     "id": "perigo_valor",
+     "nome": "Aliado em perigo abaixo de (% da vida)",
+     "tipo": "numero",
+     "padrao": 35,
+     "min": 1,
+     "max": 100,
+     "passo": 1
+    },
+    {
+     "id": "ir_ate",
+     "nome": "Vai até quem disparou o gatilho",
+     "tipo": "bool",
+     "padrao": false,
+     "dica": "aliado em perigo: aparece do lado dele"
+    },
+    {
      "id": "especial",
      "nome": "Efeito especial",
      "tipo": "escolha",
@@ -3259,8 +3597,10 @@
       "",
       "renascer",
       "refletir_projeteis",
-      "absorver_energia"
-     ]
+      "absorver_energia",
+      "voar"
+     ],
+     "dica": "voar: no ar, pular de novo começa a voar (pular sobe, esquivar desce)"
     },
     {
      "id": "cargas_max",
@@ -3442,9 +3782,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -3495,7 +3839,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -3643,9 +3991,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -3696,7 +4048,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -3871,9 +4227,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -3924,7 +4284,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -4081,9 +4445,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -4134,7 +4502,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -4267,9 +4639,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -4320,7 +4696,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -4490,9 +4870,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -4543,7 +4927,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -4726,9 +5114,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -4779,7 +5171,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -4927,9 +5323,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -4980,7 +5380,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -5140,9 +5544,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -5193,7 +5601,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -5416,9 +5828,13 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ],
-     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo"
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
     },
     {
      "id": "condicao_valor",
@@ -5469,7 +5885,11 @@
       "alvo_com_estado",
       "chance",
       "alvo_perto",
-      "alvo_longe"
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
      ]
     },
     {
@@ -5577,6 +5997,617 @@
      "padrao": 40,
      "min": 0,
      "max": 3600,
+     "passo": 1
+    }
+   ]
+  },
+  {
+   "id": "copiar",
+   "nome": "Copiar poder",
+   "icone": "⧉",
+   "descricao": "Pega a última função que o alvo usou (ou uma que ele sabe) e você pode usar por um tempo.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "condicao",
+     "nome": "Só se (condição)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ],
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
+    },
+    {
+     "id": "condicao_valor",
+     "nome": "Valor da condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "condicao_estado",
+     "nome": "Estado da condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento",
+      "medo",
+      "confuso",
+      "controlado",
+      "provocado",
+      "sono",
+      "silencio",
+      "pressa"
+     ]
+    },
+    {
+     "id": "condicao2",
+     "nome": "E/OU outra condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ]
+    },
+    {
+     "id": "condicao2_valor",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "combinar",
+     "nome": "Combinar as condições",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
+    },
+    {
+     "id": "negar",
+     "nome": "Inverter (NÃO)",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "duracao",
+     "nome": "Por quanto tempo (s)",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 1,
+     "max": 3600,
+     "passo": 1
+    }
+   ]
+  },
+  {
+   "id": "bolsao",
+   "nome": "Bolsão",
+   "icone": "⊡",
+   "descricao": "Abre um inventário à parte (um bolso de espaço): o que fica lá não pesa, não cai e não é roubado.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "condicao",
+     "nome": "Só se (condição)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ],
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
+    },
+    {
+     "id": "condicao_valor",
+     "nome": "Valor da condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "condicao_estado",
+     "nome": "Estado da condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento",
+      "medo",
+      "confuso",
+      "controlado",
+      "provocado",
+      "sono",
+      "silencio",
+      "pressa"
+     ]
+    },
+    {
+     "id": "condicao2",
+     "nome": "E/OU outra condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ]
+    },
+    {
+     "id": "condicao2_valor",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "combinar",
+     "nome": "Combinar as condições",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
+    },
+    {
+     "id": "negar",
+     "nome": "Inverter (NÃO)",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "espacos",
+     "nome": "Espaços",
+     "tipo": "numero",
+     "padrao": 8,
+     "min": 1,
+     "max": 200,
+     "passo": 1,
+     "inteiro": true
+    }
+   ]
+  },
+  {
+   "id": "chao",
+   "nome": "Chão andável",
+   "icone": "▤",
+   "descricao": "Cria uma ponte (de você até a mira) ou uma escada (até a altura da mira) por onde se anda. Some depois.",
+   "params": [
+    {
+     "id": "quando",
+     "nome": "Começa",
+     "tipo": "escolha",
+     "padrao": "depois",
+     "opcoes": [
+      "depois",
+      "junto",
+      "ao_acertar"
+     ],
+     "dica": "depois: quando a peça anterior termina; junto: ao mesmo tempo que ela; ao_acertar: só se a anterior acertou alguém"
+    },
+    {
+     "id": "origem",
+     "nome": "Sai de",
+     "tipo": "escolha",
+     "padrao": "anterior",
+     "opcoes": [
+      "anterior",
+      "mao",
+      "olhos",
+      "peito",
+      "chao",
+      "ceu",
+      "mira",
+      "si"
+     ],
+     "dica": "anterior: continua de onde a peça de antes parou"
+    },
+    {
+     "id": "visual",
+     "nome": "Aparência",
+     "tipo": "escolha",
+     "padrao": "plasma",
+     "opcoes": [
+      "plasma",
+      "fogo",
+      "gelo",
+      "lava",
+      "cristal",
+      "sombra",
+      "vazio",
+      "cosmica",
+      "espiritual",
+      "temporal",
+      "metal",
+      "eletricidade",
+      "natureza",
+      "agua"
+     ]
+    },
+    {
+     "id": "cor",
+     "nome": "Cor",
+     "tipo": "cor",
+     "padrao": "esfera",
+     "dica": "esfera = a cor da esfera da magia"
+    },
+    {
+     "id": "cor2",
+     "nome": "Cor da borda",
+     "tipo": "cor",
+     "padrao": "clara"
+    },
+    {
+     "id": "brilho",
+     "nome": "Brilho",
+     "tipo": "numero",
+     "padrao": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "passo": 0.1
+    },
+    {
+     "id": "condicao",
+     "nome": "Só se (condição)",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ],
+     "dica": "vida_baixa/energia_baixa: abaixo de X% · chance: X% · alvo_perto/longe: X metros · alvo_com_estado: precisa do estado escolhido abaixo · alvo_vida_baixa: alvo abaixo de X% · alvo_no_lugar: alvo a até X m de onde mirou · lugar_agua · lugar_alto: mira acima de X m"
+    },
+    {
+     "id": "condicao_valor",
+     "nome": "Valor da condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "condicao_estado",
+     "nome": "Estado da condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "queimadura",
+      "veneno",
+      "gelo",
+      "atordoar",
+      "fraqueza",
+      "fortalecer",
+      "regenerar",
+      "lentidao",
+      "sangramento",
+      "medo",
+      "confuso",
+      "controlado",
+      "provocado",
+      "sono",
+      "silencio",
+      "pressa"
+     ]
+    },
+    {
+     "id": "condicao2",
+     "nome": "E/OU outra condição",
+     "tipo": "escolha",
+     "padrao": "",
+     "opcoes": [
+      "",
+      "vida_baixa",
+      "energia_baixa",
+      "noite",
+      "dia",
+      "em_combate",
+      "alvo_com_estado",
+      "chance",
+      "alvo_perto",
+      "alvo_longe",
+      "alvo_vida_baixa",
+      "alvo_no_lugar",
+      "lugar_agua",
+      "lugar_alto"
+     ]
+    },
+    {
+     "id": "condicao2_valor",
+     "nome": "Valor da 2ª condição",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 0,
+     "max": 100000,
+     "passo": 1
+    },
+    {
+     "id": "combinar",
+     "nome": "Combinar as condições",
+     "tipo": "escolha",
+     "padrao": "e",
+     "opcoes": [
+      "e",
+      "ou"
+     ]
+    },
+    {
+     "id": "negar",
+     "nome": "Inverter (NÃO)",
+     "tipo": "bool",
+     "padrao": false
+    },
+    {
+     "id": "forma",
+     "nome": "Forma",
+     "tipo": "escolha",
+     "padrao": "ponte",
+     "opcoes": [
+      "ponte",
+      "escada"
+     ]
+    },
+    {
+     "id": "alcance",
+     "nome": "Alcance (m)",
+     "tipo": "numero",
+     "padrao": 20,
+     "min": 2,
+     "max": 200,
+     "passo": 1
+    },
+    {
+     "id": "largura",
+     "nome": "Largura (m)",
+     "tipo": "numero",
+     "padrao": 1.8,
+     "min": 0.5,
+     "max": 20,
+     "passo": 0.1
+    },
+    {
+     "id": "duracao",
+     "nome": "Dura (s)",
+     "tipo": "numero",
+     "padrao": 30,
+     "min": 1,
+     "max": 86400,
      "passo": 1
     }
    ]

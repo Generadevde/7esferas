@@ -21,6 +21,7 @@ static var barreiras: Array = []
 var dono: Node3D
 var def: Dictionary
 var mira := Vector3.ZERO
+var mira_inicial := Vector3.ZERO     # onde a magia foi mirada (condição de lugar)
 var alvo_mira: Node3D
 var carga := 1.0
 var segurando := false
@@ -55,6 +56,7 @@ static func lancar(quem: Node3D, definicao: Dictionary, ponto: Vector3, alvo: No
 	inst._tinha_dono = quem != null
 	inst.def = Magias.normalizar(definicao)
 	inst.mira = ponto
+	inst.mira_inicial = ponto
 	inst.alvo_mira = alvo
 	inst.name = "Magia_" + str(inst.def.get("id", ""))
 	if quem is Pessoa:
@@ -269,6 +271,16 @@ func _condicao(tipo: String, valor: float, estado: String, ctx: Dictionary) -> b
 			return alvo != null and is_instance_valid(alvo) and alvo.global_position.distance_to(dono.global_position) <= valor
 		"alvo_longe":
 			return alvo != null and is_instance_valid(alvo) and alvo.global_position.distance_to(dono.global_position) > valor
+		"alvo_vida_baixa":
+			# limiar de vida do alvo (golpe final)
+			return alvo is Pessoa and (alvo as Pessoa).atributos.vida / maxf(1.0, (alvo as Pessoa).atributos.valor("vida_max")) * 100.0 < valor
+		"alvo_no_lugar":
+			# condição de lugar: o alvo ainda está a até X m de onde a magia começou
+			return alvo != null and is_instance_valid(alvo) and alvo.global_position.distance_to(mira_inicial) <= valor
+		"lugar_agua":
+			return mundo != null and mundo.nivel_agua(mira.x, mira.z) - mundo.altura(mira.x, mira.z) > 0.2
+		"lugar_alto":
+			return mundo != null and mundo.altura(mira.x, mira.z) >= valor
 	return true
 
 
@@ -320,6 +332,15 @@ func origem(p: Dictionary, ctx: Dictionary) -> Dictionary:
 	var dir := direcao_para(pos, alvo_dir)
 	if o == "chao":
 		dir = Vector3(dir.x, 0, dir.z).normalized() if Vector3(dir.x, 0, dir.z).length() > 0.01 else -dono.global_transform.basis.z
+	# ângulo por peça: gira para o lado e para cima (leque de feixes, prisma)
+	var ang := float(p.get("angulo", 0.0))
+	if absf(ang) > 0.01:
+		dir = dir.rotated(Vector3.UP, deg_to_rad(ang))
+	var ang_v := float(p.get("angulo_v", 0.0))
+	if absf(ang_v) > 0.01:
+		var eixo := dir.cross(Vector3.UP)
+		if eixo.length() > 0.01:
+			dir = dir.rotated(eixo.normalized(), deg_to_rad(ang_v))
 	return {"pos": pos, "dir": dir}
 
 
@@ -450,6 +471,8 @@ func curar(a: Node3D, valor: float) -> void:
 		var antes := pa.atributos.vida
 		pa.atributos.vida = minf(pa.atributos.valor("vida_max"), pa.atributos.vida + valor * mult_dano())
 		cura_total += pa.atributos.vida - antes
+		if pa.atributos.vida > antes:
+			Barramento.emitir("cura", {"alvo": str(pa.ficha.get("id", "")), "origem": str(dono.ficha.get("id", "")) if dono is Pessoa else "", "valor": pa.atributos.vida - antes, "magia": str(def.get("id", ""))})
 
 
 func tremer(pos: Vector3, forca_t: float, alcance := 30.0) -> void:

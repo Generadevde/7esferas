@@ -325,6 +325,8 @@ func _physics_process(delta: float) -> void:
 			_mover_montado(dt)
 		"rendido":
 			_mover_rendido(dt)
+		"voando":
+			_mover_voando(dt)
 		_:
 			if detalhe >= 2 and estado == "normal":
 				_mover_simples(dt)
@@ -439,6 +441,10 @@ func _mover_normal(dt: float) -> void:
 	if correndo and no_chao:
 		gastar_estamina(CUSTO_CORRER * dt)
 		Evolucao.treinar(self, "estamina_max", 0.4 * dt)
+	# no ar, com a Marca de voo: pular de novo começa a voar
+	if pode_mover and _pedido_pulo and not no_chao and pode_voar():
+		comecar_voo()
+		return
 	# pulo e esquiva
 	if pode_mover and _pedido_pulo and no_chao and atributos.estamina > CUSTO_PULO and not defendendo:
 		velocity.y = PULO
@@ -1088,6 +1094,55 @@ func comecar_meditacao() -> void:
 
 func parar_meditacao() -> void:
 	if estado == "meditando":
+		_mudar("normal")
+
+
+## Voo de pessoa (Marca com o especial "voar"): sobe segurando pular, desce
+## segurando esquivar, anda pelo ar como no chão (um pouco mais rápido).
+var altura_voo_p := 0.0
+
+
+func pode_voar() -> bool:
+	return marcas != null and not marcas.especial("voar").is_empty()
+
+
+func comecar_voo() -> void:
+	if not pode_voar() or estado in ["morto", "caido", "rendido", "montado"]:
+		return
+	var chao := mundo.altura(global_position.x, global_position.z) if mundo else global_position.y
+	altura_voo_p = maxf(1.5, global_position.y - chao)
+	_mudar("voando")
+	Barramento.emitir("voou", {"alvo": ficha.get("id", ""), "posicao": global_position})
+
+
+func parar_voo() -> void:
+	if estado == "voando":
+		_mudar("ar")
+
+
+func _mover_voando(dt: float) -> void:
+	if not pode_voar():
+		parar_voo()
+		return
+	var chao := mundo.altura(global_position.x, global_position.z) if mundo else 0.0
+	if mundo:
+		chao = maxf(chao, mundo.nivel_agua(global_position.x, global_position.z))
+	if querer_subir:
+		altura_voo_p = minf(altura_voo_p + 6.0 * dt, 80.0)
+	elif querer_descer:
+		altura_voo_p = maxf(0.0, altura_voo_p - 8.0 * dt)
+	velocity.y = clampf((chao + altura_voo_p - global_position.y) * 2.0, -8.0, 6.0)
+	if altura_voo_p <= 0.05:
+		velocity.y = -4.0
+	var alvo := querer_dir * VEL_CORRER * velocidade_mult() * (1.25 if querer_correr else 0.8)
+	var vh := Vector3(velocity.x, 0, velocity.z).move_toward(alvo, 9.0 * dt)
+	velocity.x = vh.x
+	velocity.z = vh.z
+	move_and_slide()
+	if vh.length() > 0.3:
+		_virar_para(vh, dt, 6.0)
+	corpo.tocar("no_ar", 0.25)
+	if altura_voo_p <= 0.05 and (is_on_floor() or global_position.y - chao < 0.2):
 		_mudar("normal")
 
 

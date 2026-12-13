@@ -68,10 +68,9 @@ m(7, "Flechas Autônomas", [orbitais(quantidade=5, forma="lanca", raio_orbita=1.
   custo=24, recarga=12, sit="parcial", nota="perseguem o inimigo mais perto; a marcação manual de alvos ainda não existe")
 m(11, "Lâmina Fotônica", [marcar(alvo="si", comportamento="reativa", gatilho="ao_causar_dano", magia_gatilho="pulso_arcano", chance=100, recarga_interna=1.2,
   atributo1="forca", op1="multiplicar", valor1=1.15, duracao=30, dreno=2, simbolo="mao", visual="plasma")], tipo="marca", custo=22, recarga=20)
-m(14, "Prisma Divisor", [condensar(forma="cristal", tamanho=0.6, duracao=0.7, origem="mao"), feixe(origem="anterior", alcance=30, largura=0.35, duracao=1.0, dano=14, seguir_mira=False),
+m(14, "Prisma Divisor", [condensar(forma="cristal", tamanho=0.6, duracao=0.7, origem="mao"), feixe(origem="anterior", alcance=30, largura=0.35, duracao=1.0, dano=14, seguir_mira=False, angulo=-18),
   feixe(quando="junto", origem="anterior", alcance=30, largura=0.35, duracao=1.0, dano=14, seguir_mira=False),
-  feixe(quando="junto", origem="anterior", alcance=30, largura=0.35, duracao=1.0, dano=14, seguir_mira=False)], custo=28, recarga=9,
-  sit="parcial", nota="os três feixes saem do prisma na direção da mira; abrir em leque precisa de um ângulo por feixe")
+  feixe(quando="junto", origem="anterior", alcance=30, largura=0.35, duracao=1.0, dano=14, seguir_mira=False, angulo=18)], custo=28, recarga=9)
 m(16, "Farol Vivo", [orbitais(quantidade=1, forma="esfera", raio_orbita=1.0, duracao=60, alcance_busca=10, dano=0, velocidade=10, intervalo=2.0, visual="plasma", brilho=2.4)],
   custo=12, recarga=30, sit="parcial", nota="a luz acompanha; revelar ocultos depende de um sistema de furtividade que ainda não existe")
 m(17, "Corte de Sombra", [lancar(visual="sombra", velocidade=40, dano=16, tamanho=0.6, estado="fraqueza"),
@@ -116,8 +115,7 @@ m(38, "Punhos de Magma", [marcar(alvo="si", comportamento="reativa", gatilho="ao
   duracao=30, dreno=3, simbolo="mao", visual="lava")], tipo="marca", custo=24, recarga=25)
 m(39, "Tempestade de Areia", [campo(raio=8, duracao=10, intervalo=1.0, dano=3, estado="lentidao", visual="natureza", cor="C9A46A", cupula=False), ambiente(tinta=0.3, escurecer=0.2, nuvens=0.5, duracao=10)],
   custo=24, recarga=18, sit="parcial", nota="desgaste e lentidão; visibilidade da IA ainda não muda")
-m(40, "Ponte de Cristal", [barreira(origem="mira", forma="parede", raio=4, duracao=25, vida=300, segue=False, visual="cristal")], custo=22, recarga=20,
-  sit="bloqueado", nota="precisa de peça que crie chão andável entre duas superfícies; por ora é um painel de cristal")
+m(40, "Ponte de Cristal", [P("chao", origem="mira", forma="ponte", alcance=24, largura=2.0, duracao=25, visual="cristal")], custo=22, recarga=20)
 m(41, "Serpente de Água", [lancar(visual="agua", movimento="rasteiro", velocidade=22, dano=14, quantidade=1), lancar(quando="ao_acertar", origem="anterior", visual="agua", movimento="espiral", quantidade=2, dispersao=40, dano=8, velocidade=20, alcance=20)],
   custo=18, recarga=5)
 m(42, "Maré Congelante", [onda(raio=14, velocidade=12, dano=8, empurrao=8, altura=0.8, estado="gelo", visual="gelo")], custo=26, recarga=12)
@@ -134,8 +132,7 @@ m(50, "Avalanche", [lancar(origem="ceu", visual="gelo", movimento="arco", quanti
   custo=34, recarga=16, sit="parcial", nota="cai na área mirada; seguir a encosta ainda não acontece")
 m(51, "Lótus de Fogo", [condensar(origem="si", forma="anel", tamanho=1.8, duracao=0.6, circulo=True, visual="fogo"), onda(raio=7, velocidade=12, dano=12, empurrao=6, visual="fogo", estado="queimadura"),
   onda(raio=10, velocidade=12, dano=10, empurrao=6, visual="fogo"), onda(raio=13, velocidade=12, dano=8, empurrao=6, visual="fogo")], custo=30, recarga=12, rar="rara")
-m(52, "Escada de Pedra", [barreira(origem="mira", forma="parede", raio=2, duracao=30, vida=300, segue=False, visual="metal", cor="8A7A66")], custo=18, recarga=20,
-  sit="bloqueado", nota="precisa de peça que crie degraus andáveis com caminho para a IA")
+m(52, "Escada de Pedra", [P("chao", origem="mira", forma="escada", alcance=12, largura=1.6, duracao=30, visual="metal", cor="8A7A66")], custo=18, recarga=20)
 m(53, "Névoa de Vapor", [ambiente(tinta=0.3, escurecer=0.05, nuvens=0.8, duracao=15), campo(raio=7, duracao=10, intervalo=1, dano=0, estado="confuso", visual="agua", cupula=False)],
   custo=18, recarga=16, sit="parcial", nota="esconde e confunde; converter água de verdade ainda não acontece")
 m(54, "Martelo Vulcânico", [condensar(forma="cubo", tamanho=0.9, duracao=0.8, visual="lava"), avancar(modo="investida", distancia=5, dano=20, empurrao=6),
@@ -159,12 +156,12 @@ m(63, "Drenagem Vital", [feixe(alcance=14, largura=0.25, duracao=2.5, dano=8, em
 m(66, "Mutação Predatória", [marcar(alvo="si", comportamento="transformadora", atributo1="forca", op1="multiplicar", valor1=1.6, atributo2="velocidade", op2="multiplicar", valor2=1.3,
   atributo3="defesa", op3="multiplicar", valor3=0.8, escala_corpo=1.25, duracao=25, dreno=5, simbolo="aura", visual="natureza")], tipo="marca", rar="rara", custo=30, recarga=40,
   sit="parcial", nota="o corpo cresce e muda os atributos; trocar o modelo por um bicho depende do corpo de bicho para pessoas")
-m(67, "Pele de Espinhos", [marcar(alvo="si", comportamento="reativa", gatilho="ao_receber_dano", magia_gatilho="pulso_arcano", chance=60, recarga_interna=1.0, duracao=30, dreno=2, simbolo="peito", visual="natureza")],
-  tipo="marca", custo=20, recarga=25, sit="parcial", nota="responde com um pulso; devolver a fração exata do dano precisa de efeito de reflexo")
+m(67, "Pele de Espinhos", [marcar(alvo="si", comportamento="reativa", gatilho="ao_receber_dano", refletir=0.3, magia_gatilho="", chance=100, recarga_interna=0.2, duracao=30, dreno=2, simbolo="peito", visual="natureza")],
+  tipo="marca", custo=20, recarga=25)
 m(68, "Semente Curativa", [condensar(origem="si", forma="cristal", tamanho=0.3, duracao=0.5, visual="natureza"), campo(origem="anterior", raio=3, duracao=15, intervalo=1.0, dano=0, cura=6, alvos="aliados", visual="natureza", cupula=False)],
   custo=20, recarga=14)
-m(69, "Asas Orgânicas", [marcar(alvo="si", comportamento="passiva", atributo1="velocidade", op1="multiplicar", valor1=1.4, atributo2="agilidade", op2="multiplicar", valor2=1.3, duracao=30, dreno=6, simbolo="aura", visual="natureza")],
-  tipo="marca", custo=30, recarga=40, rar="rara", sit="parcial", nota="voo para pessoas ainda não existe (os bichos voam); por ora dá velocidade e agilidade")
+m(69, "Asas Orgânicas", [marcar(alvo="si", comportamento="passiva", especial="voar", atributo1="velocidade", op1="multiplicar", valor1=1.2, atributo2="agilidade", op2="multiplicar", valor2=1.2, duracao=40, dreno=8, simbolo="aura", visual="natureza")],
+  tipo="marca", custo=30, recarga=40, rar="rara")
 m(70, "Regeneração de Membros", [efeito(alvo="si", cura=60, estado="regenerar", duracao=10)], custo=26, recarga=30,
   sit="bloqueado", nota="o corpo ainda não tem membros separados para restaurar; cura e regeneração no lugar")
 m(71, "Aura de Fertilidade", [campo(origem="si", raio=10, duracao=30, intervalo=2, dano=0, cura=1, alvos="aliados", visual="natureza", cupula=False)], custo=16, recarga=30,
@@ -183,8 +180,11 @@ m(77, "Enxame Simbiótico", [invocar(quantidade=4, forma="espirito", forca_relat
   sit="parcial", nota="os organismos lutam; interceptar o dano pede peça de guarda-costas")
 m(79, "Forma Microscópica", [marcar(alvo="si", comportamento="transformadora", escala_corpo=0.45, atributo1="agilidade", op1="multiplicar", valor1=1.5, atributo2="forca", op2="multiplicar", valor2=0.5, duracao=20, dreno=3, simbolo="nenhum", visual="natureza")],
   tipo="marca", custo=22, recarga=30, rar="rara")
-m(80, "Adaptação Elemental", [marcar(alvo="si", comportamento="acumulativa", gatilho="ao_receber_dano", atributo1="defesa", op1="somar", valor1=2.0, cargas_max=8, perde_carga=6, duracao=60, dreno=2, simbolo="peito", visual="natureza")],
-  tipo="marca", custo=20, recarga=30, sit="parcial", nota="acumula defesa a cada golpe; separar por tipo de dano ainda não acontece")
+m(80, "Adaptação Elemental", [marcar(alvo="si", comportamento="acumulativa", gatilho="ao_receber_dano", tipo_dano="fogo", atributo1="defesa", op1="somar", valor1=2.0, cargas_max=8, perde_carga=6, duracao=60, dreno=1, simbolo="peito", visual="fogo"),
+  marcar(quando="junto", alvo="si", comportamento="acumulativa", gatilho="ao_receber_dano", tipo_dano="gelo", atributo1="defesa", op1="somar", valor1=2.0, cargas_max=8, perde_carga=6, duracao=60, dreno=1, simbolo="nenhum", visual="gelo"),
+  marcar(quando="junto", alvo="si", comportamento="acumulativa", gatilho="ao_receber_dano", tipo_dano="corte", atributo1="defesa", op1="somar", valor1=2.0, cargas_max=8, perde_carga=6, duracao=60, dreno=1, simbolo="nenhum", visual="metal"),
+  marcar(quando="junto", alvo="si", comportamento="acumulativa", gatilho="ao_receber_dano", tipo_dano="impacto", atributo1="defesa", op1="somar", valor1=2.0, cargas_max=8, perde_carga=6, duracao=60, dreno=1, simbolo="nenhum", visual="natureza")],
+  tipo="marca", custo=24, recarga=30)
 m(81, "Pulso de Purificação", [onda(raio=10, velocidade=20, dano=0, empurrao=0, visual="natureza"), efeito(quando="junto", alvo="aliados_perto", raio=10, limpar=True, cura=10, duracao=1)], custo=18, recarga=12)
 m(82, "Coração Reserva", [marcar(alvo="si", comportamento="reativa", especial="renascer", gatilho="ao_morrer", chance=100, cargas_max=1, duracao=0, dreno=4, simbolo="peito", visual="natureza")],
   tipo="marca", rar="rara", custo=40, recarga=120)
@@ -194,8 +194,8 @@ m(84, "Sacrifício Verde", [campo(origem="si", raio=6, duracao=4, intervalo=0.5,
   sit="parcial", nota="consumir uma planta marcada do mundo ainda não acontece; cura em volta")
 m(85, "Parasita Arcano", [lancar(visual="sombra", cor="6A4A9A", velocidade=34, dano=2), efeito(quando="ao_acertar", alvo="alvo_mira", atributo="regen_energia", op="multiplicar", valor=0.3, duracao=15),
   efeito(quando="junto", alvo="si", atributo="regen_energia", op="multiplicar", valor=1.6, duracao=15)], custo=18, recarga=14)
-m(86, "Morte Silenciosa", [lancar(visual="sombra", velocidade=50, dano=20, condicao="alvo_perto", condicao_valor=20), explodir(quando="ao_acertar", raio=1.2, dano=120, empurrao=0, levantar=False, visual="sombra")],
-  rar="rara", custo=36, recarga=30, sit="parcial", nota="o golpe final forte; o limiar de vida do alvo ainda não é condição de peça")
+m(86, "Morte Silenciosa", [lancar(visual="sombra", velocidade=50, dano=20, condicao="alvo_perto", condicao_valor=20), explodir(quando="ao_acertar", condicao="alvo_vida_baixa", condicao_valor=30, raio=1.2, dano=120, empurrao=0, levantar=False, visual="sombra")],
+  rar="rara", custo=36, recarga=30)
 m(87, "Renascimento Floral", [marcar(alvo="si", comportamento="reativa", especial="renascer", gatilho="ao_morrer", chance=100, cargas_max=1, duracao=0, dreno=3, simbolo="aura", visual="natureza")],
   tipo="marca", rar="lendaria", custo=50, recarga=300, sit="parcial", nota="renasce na hora; a flor com atraso ainda não aparece")
 m(88, "Evolução Quimérica", [marcar(alvo="si", comportamento="transformadora", atributo1="forca", op1="multiplicar", valor1=1.4, atributo2="defesa", op2="multiplicar", valor2=1.5, atributo3="velocidade", op3="multiplicar", valor3=1.2,
@@ -252,8 +252,9 @@ m(119, "Punho do Eco", [marcar(alvo="si", comportamento="reativa", gatilho="ao_c
 m(121, "Olho do Duelista", [lancar(origem="olhos", velocidade=60, dano=0, estado="fraqueza"), efeito(quando="junto", alvo="si", atributo="precisao", op="multiplicar", valor=1.5, duracao=20)], custo=16, recarga=20)
 m(122, "Juramento do Colosso", [marcar(alvo="si", comportamento="condicional", quando_vale="parado", atributo1="defesa", op1="multiplicar", valor1=2.5, atributo2="resistencia", op2="multiplicar", valor2=1.5, duracao=0, dreno=2, simbolo="pes")],
   tipo="marca", custo=24, recarga=20)
-m(123, "Marca da Lua Partida", [marcar(alvo="si", comportamento="condicional", quando_vale="noite", atributo1="forca", op1="multiplicar", valor1=1.5, atributo2="agilidade", op2="multiplicar", valor2=1.4, duracao=0, dreno=2, simbolo="aura")],
-  tipo="marca", rar="rara", custo=26, recarga=30, sit="parcial", nota="de noite um conjunto; o segundo conjunto de dia pede duas condições por marca")
+m(123, "Marca da Lua Partida", [marcar(alvo="si", comportamento="condicional", quando_vale="noite", atributo1="forca", op1="multiplicar", valor1=1.5, atributo2="agilidade", op2="multiplicar", valor2=1.4, duracao=0, dreno=1, simbolo="aura"),
+  marcar(quando="junto", alvo="si", comportamento="condicional", quando_vale="dia", atributo1="defesa", op1="multiplicar", valor1=1.4, atributo2="percepcao", op2="multiplicar", valor2=1.3, duracao=0, dreno=1, simbolo="nenhum")],
+  tipo="marca", rar="rara", custo=26, recarga=30)
 m(124, "Fome de Magia", [marcar(alvo="si", comportamento="reativa", especial="absorver_energia", gatilho="ao_receber_dano", atributo1="forca", op1="multiplicar", valor1=1.3, duracao=30, dreno=3, simbolo="peito")],
   tipo="marca", rar="rara", custo=28, recarga=30)
 m(125, "Passo do Fantasma", [marcar(alvo="si", comportamento="reativa", gatilho="ao_esquivar", magia_gatilho="copia_ilusoria", chance=100, recarga_interna=3, duracao=40, dreno=2, simbolo="pes", visual="espiritual")],
@@ -262,8 +263,9 @@ m(126, "Coração de Relógio", [marcar(alvo="si", comportamento="acumulativa", 
   tipo="marca", rar="rara", custo=30, recarga=40)
 m(127, "Marca do Abismo", [marcar(alvo="si", comportamento="reativa", gatilho="ao_derrotar", magia_gatilho="pressao_gravitacional", chance=100, recarga_interna=2, duracao=60, dreno=2, simbolo="mao", visual="vazio")],
   tipo="marca", custo=24, recarga=30)
-m(128, "Braço de Cristal Vivo", [marcar(alvo="si", comportamento="transformadora", atributo1="forca", op1="multiplicar", valor1=1.5, atributo2="defesa", op2="multiplicar", valor2=1.3, escala_corpo=1.05, duracao=40, dreno=4, simbolo="mao", visual="cristal")],
-  tipo="marca", rar="rara", custo=30, recarga=40, sit="parcial", nota="crescer com cura ainda não é gatilho de marca")
+m(128, "Braço de Cristal Vivo", [marcar(alvo="si", comportamento="transformadora", atributo1="forca", op1="multiplicar", valor1=1.5, atributo2="defesa", op2="multiplicar", valor2=1.3, escala_corpo=1.05, duracao=40, dreno=4, simbolo="mao", visual="cristal"),
+  marcar(quando="junto", alvo="si", comportamento="acumulativa", gatilho="ao_ser_curado", atributo1="forca", op1="multiplicar", valor1=1.08, cargas_max=5, perde_carga=0, recarga_interna=1.0, duracao=40, dreno=0, simbolo="nenhum", visual="cristal")],
+  tipo="marca", rar="rara", custo=30, recarga=40)
 m(129, "Rei das Correntes", [marcar(alvo="si", comportamento="reativa", gatilho="ao_causar_dano", magia_gatilho="correntes_de_ferro", chance=50, recarga_interna=2, duracao=30, dreno=3, simbolo="mao", visual="metal")],
   tipo="marca", custo=24, recarga=25)
 m(130, "Sangue Solar", [efeito(alvo="si", atributo="vida_max", op="multiplicar", valor=0.8, duracao=15), feixe(alcance=40, largura=0.6, duracao=1.5, dano=55, visual="plasma", cor="FFB040")],
@@ -284,10 +286,11 @@ m(137, "Coroa dos Sete Selos", [marcar(alvo="si", comportamento="acumulativa", g
   tipo="marca", rar="lendaria", custo=50, recarga=60, sit="parcial", nota="sete cargas que somam; efeitos diferentes por ordem de ativação pedem uma tabela de selos")
 m(138, "Dívida de Dor", [marcar(alvo="si", comportamento="transformadora", atributo1="defesa", op1="multiplicar", valor1=3.0, duracao=12, dreno=4, simbolo="peito"), efeito(quando="depois", alvo="si", atributo="defesa", op="multiplicar", valor=0.6, duracao=8)],
   tipo="marca", rar="rara", custo=26, recarga=40, sit="parcial", nota="aguenta agora e fica fraco depois; o saldo exato do dano adiado ainda não é guardado")
-m(139, "Voto do Guardião", [marcar(alvo="aliados_perto", raio_aliados=10, comportamento="passiva", atributo1="defesa", op1="multiplicar", valor1=1.3, duracao=60, dreno=2, simbolo="aura"), avancar(modo="teleporte", distancia=10)],
-  tipo="marca", custo=28, recarga=40, sit="parcial", nota="protege o aliado; teleportar sozinho quando ele estiver em perigo pede gatilho do aliado")
-m(140, "Ladrão de Assinaturas", [lancar(visual="cosmica", velocidade=40, dano=0), anular(quando="ao_acertar", origem="anterior", raio=2, potencia=1.0, tira_marcas=True)], rar="rara", custo=34, recarga=45,
-  sit="parcial", nota="tira as marcas do alvo; copiar o poder dele pede uma peça de cópia")
+m(139, "Voto do Guardião", [marcar(alvo="aliados_perto", raio_aliados=10, comportamento="passiva", atributo1="defesa", op1="multiplicar", valor1=1.3, duracao=60, dreno=2, simbolo="aura"),
+  marcar(quando="junto", alvo="si", comportamento="reativa", gatilho="aliado_em_perigo", perigo_valor=30, aura_raio=25, ir_ate=True, recarga_interna=8, duracao=60, dreno=1, simbolo="nenhum")],
+  tipo="marca", custo=28, recarga=40)
+m(140, "Ladrão de Assinaturas", [lancar(visual="cosmica", velocidade=40, dano=0), anular(quando="ao_acertar", origem="anterior", raio=2, potencia=1.0, tira_marcas=True),
+  P("copiar", quando="ao_acertar", duracao=40)], rar="rara", custo=34, recarga=45)
 m(141, "Marca da Caçada Infinita", [marcar(alvo="si", comportamento="acumulativa", gatilho="ao_derrotar", atributo1="velocidade", op1="somar", valor1=1.0, atributo2="forca", op2="somar", valor2=1.0, cargas_max=5, perde_carga=30, duracao=0, dreno=2, simbolo="mao")],
   tipo="marca", custo=22, recarga=30)
 m(142, "Armadura de Sombras Vivas", [barreira(forma="cupula", raio=1.4, duracao=20, vida=160, segue=True, absorve=40, visual="sombra"), efeito(quando="junto", alvo="si", atributo="defesa", op="multiplicar", valor=1.4, duracao=20)],
@@ -308,16 +311,14 @@ m(154, "Mão Distante", [lancar(visual="cosmica", velocidade=60, dano=0, empurra
 m(155, "Encurtar Caminho", [portal(duracao=20, raio=1.4, distancia_frente=4)], custo=24, recarga=30)
 m(156, "Gravidade Lateral", [campo(raio=6, duracao=6, intervalo=0.2, dano=0, puxar=-14, visual="vazio", cupula=False)], custo=20, recarga=14,
   sit="parcial", nota="empurra para fora do centro; uma direção fixa pede vetor na peça")
-m(157, "Bolsão Dimensional", [condensar(origem="mao", forma="anel", tamanho=0.6, duracao=1.0, visual="cosmica")], custo=10, recarga=10,
-  sit="bloqueado", nota="guardar itens num inventário à parte pede peça de inventário")
+m(157, "Bolsão Dimensional", [condensar(origem="mao", forma="anel", tamanho=0.6, duracao=1.0, visual="cosmica"), P("bolsao", espacos=12)], custo=10, recarga=10)
 m(158, "Devolver ao Ponto", [esperar(segundos=8, runas=True, raio_runas=1.2, origem="si"), tempo(origem="si", quem="si", raio=1, fator=1.0, duracao=0.5, gravar=True)], custo=24, recarga=40,
   sit="parcial", nota="usa o retrato da peça Tempo (volta posição); a coordenada guardada para usar depois pede carga na marca")
 m(159, "Ruptura do Horizonte", [portal(origem="mira", duracao=8, raio=1.5, distancia_frente=6, leva_projeteis=True), portal(quando="junto", origem="si", duracao=8, raio=1.5, distancia_frente=3, leva_projeteis=True)],
   rar="rara", custo=30, recarga=25)
 m(162, "Sala Impossível", [campo(origem="mira", raio=4, duracao=10, intervalo=0.5, dano=0, puxar=12, visual="vazio", cupula=True), tempo(quando="junto", origem="mira", raio=4, fator=0.5, duracao=10, quem="inimigos")],
   rar="lendaria", custo=60, recarga=120, sit="parcial", nota="prende o alvo numa cúpula; a arena em outra dimensão é ação de evento")
-m(163, "Prisma de Direções", [barreira(origem="mira", forma="parede", raio=3, duracao=10, vida=200, segue=False, reflete=True, visual="cristal")], custo=24, recarga=16,
-  sit="parcial", nota="devolve os projéteis; mandar para outra direção pede ângulo na barreira")
+m(163, "Prisma de Direções", [barreira(origem="mira", forma="parede", raio=3, duracao=10, vida=200, segue=False, reflete=True, angulo_reflexo=90, visual="cristal")], custo=24, recarga=16)
 m(164, "Fenda de Extração", [lancar(visual="vazio", velocidade=70, dano=4, empurrao=-24, alcance=50)], custo=18, recarga=8)
 m(165, "Âncora Espacial", [anular(origem="mira", raio=8, potencia=2.0), campo(quando="junto", origem="mira", raio=8, duracao=12, intervalo=1, dano=0, estado="lentidao", visual="vazio", cupula=False)],
   custo=26, recarga=25, sit="parcial", nota="anula e prende; bloquear teleporte dos outros pede uma regra de área")
@@ -356,8 +357,8 @@ m(185, "Atrasar Ferimento", [marcar(alvo="si", comportamento="transformadora", a
   sit="parcial", nota="aguenta agora e não regenera depois; o saldo exato do dano adiado ainda não é guardado")
 m(186, "Escudo de Instantes", [marcar(alvo="si", comportamento="reativa", gatilho="ao_receber_dano", magia_gatilho="retorno_de_dez_segundos", chance=100, recarga_interna=8, cargas_max=2, duracao=40, dreno=2, simbolo="peito", visual="temporal")],
   tipo="marca", rar="rara", custo=30, recarga=40)
-m(187, "Futuro Condicional", [esperar(origem="mira", segundos=3, runas=True, raio_runas=1.4), explodir(origem="anterior", raio=3, dano=45, empurrao=8, visual="temporal")],
-  custo=24, recarga=10, sit="parcial", nota="dispara no prazo; conferir se o alvo ainda está lá pede condição de lugar na peça")
+m(187, "Futuro Condicional", [esperar(origem="mira", segundos=3, runas=True, raio_runas=1.4), explodir(origem="anterior", condicao="alvo_no_lugar", condicao_valor=3, raio=3, dano=45, empurrao=8, visual="temporal")],
+  custo=24, recarga=10)
 m(188, "Passado Fantasma", [invocar(quantidade=1, forma="ilusao", duracao=8, distancia=0.5, visual="temporal")], custo=14, recarga=14,
   sit="parcial", nota="deixa um eco no lugar; refazer o caminho gravado pede replay de movimento")
 m(189, "Rejuvenescimento", [efeito(alvo="si", limpar=True, cura=30, estado="regenerar", duracao=10)], custo=20, recarga=20)

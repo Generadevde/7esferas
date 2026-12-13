@@ -134,7 +134,8 @@
 					"duracao": 1.0,
 					"dano": 14,
 					"largura": 0.35,
-					"seguir_mira": false
+					"seguir_mira": false,
+					"angulo": -18
 				},
 				{
 					"tipo": "feixe",
@@ -154,13 +155,14 @@
 					"dano": 14,
 					"quando": "junto",
 					"largura": 0.35,
-					"seguir_mira": false
+					"seguir_mira": false,
+					"angulo": 18
 				}
 			],
 			"catalogo": {
 				"numero": 14,
-				"situacao": "parcial",
-				"nota": "os três feixes saem do prisma na direção da mira; abrir em leque precisa de um ângulo por feixe"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 014 (peças do Claude, editáveis)"
 		},
@@ -984,13 +986,12 @@
 			"cargas": 1,
 			"pecas": [
 				{
-					"tipo": "barreira",
+					"tipo": "chao",
 					"origem": "mira",
-					"forma": "parede",
-					"raio": 4,
+					"forma": "ponte",
+					"alcance": 24,
+					"largura": 2.0,
 					"duracao": 25,
-					"vida": 300,
-					"segue": false,
 					"visual": "cristal",
 					"cor": "A0E8FF",
 					"cor2": "FFFFFF"
@@ -998,8 +999,8 @@
 			],
 			"catalogo": {
 				"numero": 40,
-				"situacao": "bloqueado",
-				"nota": "precisa de peça que crie chão andável entre duas superfícies; por ora é um painel de cristal"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 040 (peças do Claude, editáveis)"
 		},
@@ -1443,13 +1444,12 @@
 			"cargas": 1,
 			"pecas": [
 				{
-					"tipo": "barreira",
+					"tipo": "chao",
 					"origem": "mira",
-					"forma": "parede",
-					"raio": 2,
+					"forma": "escada",
+					"alcance": 12,
+					"largura": 1.6,
 					"duracao": 30,
-					"vida": 300,
-					"segue": false,
 					"visual": "metal",
 					"cor": "8A7A66",
 					"cor2": "E6EBF0"
@@ -1457,8 +1457,8 @@
 			],
 			"catalogo": {
 				"numero": 52,
-				"situacao": "bloqueado",
-				"nota": "precisa de peça que crie degraus andáveis com caminho para a IA"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 052 (peças do Claude, editáveis)"
 		},
@@ -1917,9 +1917,10 @@
 					"alvo": "si",
 					"comportamento": "reativa",
 					"gatilho": "ao_receber_dano",
-					"magia_gatilho": "pulso_arcano",
-					"chance": 60,
-					"recarga_interna": 1.0,
+					"refletir": 0.3,
+					"magia_gatilho": "",
+					"chance": 100,
+					"recarga_interna": 0.2,
 					"duracao": 30,
 					"dreno": 2,
 					"simbolo": "peito",
@@ -1930,8 +1931,8 @@
 			],
 			"catalogo": {
 				"numero": 67,
-				"situacao": "parcial",
-				"nota": "responde com um pulso; devolver a fração exata do dano precisa de efeito de reflexo"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 067 (peças do Claude, editáveis)"
 		},
@@ -2000,14 +2001,15 @@
 					"origem": "si",
 					"alvo": "si",
 					"comportamento": "passiva",
+					"especial": "voar",
 					"atributo1": "velocidade",
 					"op1": "multiplicar",
-					"valor1": 1.4,
+					"valor1": 1.2,
 					"atributo2": "agilidade",
 					"op2": "multiplicar",
-					"valor2": 1.3,
-					"duracao": 30,
-					"dreno": 6,
+					"valor2": 1.2,
+					"duracao": 40,
+					"dreno": 8,
 					"simbolo": "aura",
 					"visual": "natureza",
 					"cor": "5CC46A",
@@ -2016,8 +2018,8 @@
 			],
 			"catalogo": {
 				"numero": 69,
-				"situacao": "parcial",
-				"nota": "voo para pessoas ainda não existe (os bichos voam); por ora dá velocidade e agilidade"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 069 (peças do Claude, editáveis)"
 		},
@@ -2372,7 +2374,7 @@
 			"escala": "area",
 			"aprender": "ensinavel",
 			"inicial": false,
-			"custo": 20,
+			"custo": 24,
 			"recarga": 30,
 			"cargas": 1,
 			"pecas": [
@@ -2382,14 +2384,75 @@
 					"alvo": "si",
 					"comportamento": "acumulativa",
 					"gatilho": "ao_receber_dano",
+					"tipo_dano": "fogo",
 					"atributo1": "defesa",
 					"op1": "somar",
 					"valor1": 2.0,
 					"cargas_max": 8,
 					"perde_carga": 6,
 					"duracao": 60,
-					"dreno": 2,
+					"dreno": 1,
 					"simbolo": "peito",
+					"visual": "fogo",
+					"cor": "FF6A2A",
+					"cor2": "FFD27A"
+				},
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"tipo_dano": "gelo",
+					"atributo1": "defesa",
+					"op1": "somar",
+					"valor1": 2.0,
+					"cargas_max": 8,
+					"perde_carga": 6,
+					"duracao": 60,
+					"dreno": 1,
+					"simbolo": "nenhum",
+					"visual": "gelo",
+					"cor": "8FD8FF",
+					"cor2": "EFFBFF"
+				},
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"tipo_dano": "corte",
+					"atributo1": "defesa",
+					"op1": "somar",
+					"valor1": 2.0,
+					"cargas_max": 8,
+					"perde_carga": 6,
+					"duracao": 60,
+					"dreno": 1,
+					"simbolo": "nenhum",
+					"visual": "metal",
+					"cor": "9AA3AD",
+					"cor2": "E6EBF0"
+				},
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_receber_dano",
+					"tipo_dano": "impacto",
+					"atributo1": "defesa",
+					"op1": "somar",
+					"valor1": 2.0,
+					"cargas_max": 8,
+					"perde_carga": 6,
+					"duracao": 60,
+					"dreno": 1,
+					"simbolo": "nenhum",
 					"visual": "natureza",
 					"cor": "5CC46A",
 					"cor2": "D8FFB0"
@@ -2397,8 +2460,8 @@
 			],
 			"catalogo": {
 				"numero": 80,
-				"situacao": "parcial",
-				"nota": "acumula defesa a cada golpe; separar por tipo de dano ainda não acontece"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 080 (peças do Claude, editáveis)"
 		},
@@ -2652,6 +2715,8 @@
 					"raio": 1.2,
 					"dano": 120,
 					"quando": "ao_acertar",
+					"condicao": "alvo_vida_baixa",
+					"condicao_valor": 30,
 					"empurrao": 0,
 					"levantar": false,
 					"visual": "sombra",
@@ -2661,8 +2726,8 @@
 			],
 			"catalogo": {
 				"numero": 86,
-				"situacao": "parcial",
-				"nota": "o golpe final forte; o limiar de vida do alvo ainda não é condição de peça"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 086 (peças do Claude, editáveis)"
 		},
@@ -3773,14 +3838,31 @@
 					"op2": "multiplicar",
 					"valor2": 1.4,
 					"duracao": 0,
-					"dreno": 2,
+					"dreno": 1,
 					"simbolo": "aura"
+				},
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "condicional",
+					"quando_vale": "dia",
+					"atributo1": "defesa",
+					"op1": "multiplicar",
+					"valor1": 1.4,
+					"atributo2": "percepcao",
+					"op2": "multiplicar",
+					"valor2": 1.3,
+					"duracao": 0,
+					"dreno": 1,
+					"simbolo": "nenhum"
 				}
 			],
 			"catalogo": {
 				"numero": 123,
-				"situacao": "parcial",
-				"nota": "de noite um conjunto; o segundo conjunto de dia pede duas condições por marca"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 123 (peças do Claude, editáveis)"
 		},
@@ -3966,12 +4048,32 @@
 					"visual": "cristal",
 					"cor": "A0E8FF",
 					"cor2": "FFFFFF"
+				},
+				{
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "acumulativa",
+					"gatilho": "ao_ser_curado",
+					"atributo1": "forca",
+					"op1": "multiplicar",
+					"valor1": 1.08,
+					"cargas_max": 5,
+					"perde_carga": 0,
+					"recarga_interna": 1.0,
+					"duracao": 40,
+					"dreno": 0,
+					"simbolo": "nenhum",
+					"visual": "cristal",
+					"cor": "A0E8FF",
+					"cor2": "FFFFFF"
 				}
 			],
 			"catalogo": {
 				"numero": 128,
-				"situacao": "parcial",
-				"nota": "crescer com cura ainda não é gatilho de marca"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 128 (peças do Claude, editáveis)"
 		},
@@ -4390,15 +4492,25 @@
 					"simbolo": "aura"
 				},
 				{
-					"tipo": "avancar",
-					"modo": "teleporte",
-					"distancia": 10
+					"tipo": "marcar",
+					"origem": "si",
+					"quando": "junto",
+					"alvo": "si",
+					"comportamento": "reativa",
+					"gatilho": "aliado_em_perigo",
+					"perigo_valor": 30,
+					"aura_raio": 25,
+					"ir_ate": true,
+					"recarga_interna": 8,
+					"duracao": 60,
+					"dreno": 1,
+					"simbolo": "nenhum"
 				}
 			],
 			"catalogo": {
 				"numero": 139,
-				"situacao": "parcial",
-				"nota": "protege o aliado; teleportar sozinho quando ele estiver em perigo pede gatilho do aliado"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 139 (peças do Claude, editáveis)"
 		},
@@ -4432,12 +4544,17 @@
 					"raio": 2,
 					"potencia": 1.0,
 					"tira_marcas": true
+				},
+				{
+					"tipo": "copiar",
+					"quando": "ao_acertar",
+					"duracao": 40
 				}
 			],
 			"catalogo": {
 				"numero": 140,
-				"situacao": "parcial",
-				"nota": "tira as marcas do alvo; copiar o poder dele pede uma peça de cópia"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 140 (peças do Claude, editáveis)"
 		},
@@ -4851,12 +4968,16 @@
 					"visual": "cosmica",
 					"cor": "6A5ACD",
 					"cor2": "E0D8FF"
+				},
+				{
+					"tipo": "bolsao",
+					"espacos": 12
 				}
 			],
 			"catalogo": {
 				"numero": 157,
-				"situacao": "bloqueado",
-				"nota": "guardar itens num inventário à parte pede peça de inventário"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 157 (peças do Claude, editáveis)"
 		},
@@ -5004,6 +5125,7 @@
 					"vida": 200,
 					"segue": false,
 					"reflete": true,
+					"angulo_reflexo": 90,
 					"visual": "cristal",
 					"cor": "A0E8FF",
 					"cor2": "FFFFFF"
@@ -5011,8 +5133,8 @@
 			],
 			"catalogo": {
 				"numero": 163,
-				"situacao": "parcial",
-				"nota": "devolve os projéteis; mandar para outra direção pede ângulo na barreira"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 163 (peças do Claude, editáveis)"
 		},
@@ -5769,6 +5891,8 @@
 					"raio": 3,
 					"dano": 45,
 					"origem": "anterior",
+					"condicao": "alvo_no_lugar",
+					"condicao_valor": 3,
 					"empurrao": 8,
 					"visual": "temporal",
 					"cor": "D8C27A",
@@ -5777,8 +5901,8 @@
 			],
 			"catalogo": {
 				"numero": 187,
-				"situacao": "parcial",
-				"nota": "dispara no prazo; conferir se o alvo ainda está lá pede condição de lugar na peça"
+				"situacao": "aprovado",
+				"nota": ""
 			},
 			"fonte": "Catálogo 187 (peças do Claude, editáveis)"
 		},

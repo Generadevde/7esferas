@@ -7,7 +7,7 @@ Situação: **aprovado** = as peças fazem o que a descrição pede e o teste de
 **parcial** = funciona e foi testado, mas uma parte da descrição precisa de uma peça ou sistema que ainda não existe (está na nota);
 **bloqueado** = a parte principal depende de algo que não existe (ou de conteúdo do criador); existe um preset simples no lugar.
 
-Total: 112 aprovados, 77 parciais, 11 bloqueados.
+Total: 126 aprovados, 66 parciais, 8 bloqueados.
 
 Cena de teste: arena vazia, quem lança diante de dois bonecos a 8 m (um com o mesmo corpo de NPC). Resultado esperado: a magia
 termina sem erro e faz o efeito da peça principal (dano, cura, marca, barreira, invocação, tempo ou deslocamento). Medição: o teste
@@ -28,7 +28,7 @@ registra dano total, cura total e duração.
 | 011 | lamina_fotonica | Lâmina Fotônica | energia | marca | marcar | aprovado |  |
 | 012 | escudo_de_absorcao | Escudo de Absorção | energia | funcao | barreira | aprovado | já existia (etapas 3 e 4) |
 | 013 | descarga_de_sobrecarga | Descarga de Sobrecarga | energia | funcao | condensar, explodir | aprovado | já existia (etapas 3 e 4) |
-| 014 | prisma_divisor | Prisma Divisor | energia | funcao | condensar, feixe, feixe, feixe | parcial | os três feixes saem do prisma na direção da mira; abrir em leque precisa de um ângulo por feixe |
+| 014 | prisma_divisor | Prisma Divisor | energia | funcao | condensar, feixe, feixe, feixe | aprovado |  |
 | 015 | aneis_de_repulsao | Anéis de Repulsão | energia | funcao | onda, onda, onda | aprovado | já existia (etapas 3 e 4) |
 | 016 | farol_vivo | Farol Vivo | energia | funcao | orbitais | parcial | a luz acompanha; revelar ocultos depende de um sistema de furtividade que ainda não existe |
 | 017 | corte_de_sombra | Corte de Sombra | energia | funcao | lancar, explodir | aprovado |  |
@@ -54,7 +54,7 @@ registra dano total, cura total e duração.
 | 037 | armadura_de_granito | Armadura de Granito | materia | marca | marcar | aprovado |  |
 | 038 | punhos_de_magma | Punhos de Magma | materia | marca | marcar | aprovado |  |
 | 039 | tempestade_de_areia | Tempestade de Areia | materia | funcao | campo, ambiente | parcial | desgaste e lentidão; visibilidade da IA ainda não muda |
-| 040 | ponte_de_cristal | Ponte de Cristal | materia | funcao | barreira | bloqueado | precisa de peça que crie chão andável entre duas superfícies; por ora é um painel de cristal |
+| 040 | ponte_de_cristal | Ponte de Cristal | materia | funcao | chao | aprovado |  |
 | 041 | serpente_de_agua | Serpente de Água | materia | funcao | lancar, lancar | aprovado |  |
 | 042 | mare_congelante | Maré Congelante | materia | funcao | onda | aprovado |  |
 | 043 | espadas_de_gelo | Espadas de Gelo | materia | funcao | orbitais | aprovado |  |
@@ -66,7 +66,7 @@ registra dano total, cura total e duração.
 | 049 | prisao_de_vidro | Prisão de Vidro | materia | funcao | barreira | aprovado |  |
 | 050 | avalanche | Avalanche | materia | funcao | lancar, explodir | parcial | cai na área mirada; seguir a encosta ainda não acontece |
 | 051 | lotus_de_fogo | Lótus de Fogo | materia | funcao | condensar, onda, onda, onda | aprovado |  |
-| 052 | escada_de_pedra | Escada de Pedra | materia | funcao | barreira | bloqueado | precisa de peça que crie degraus andáveis com caminho para a IA |
+| 052 | escada_de_pedra | Escada de Pedra | materia | funcao | chao | aprovado |  |
 | 053 | nevoa_de_vapor | Névoa de Vapor | materia | funcao | ambiente, campo | parcial | esconde e confunde; converter água de verdade ainda não acontece |
 | 054 | martelo_vulcanico | Martelo Vulcânico | materia | funcao | condensar, avancar, explodir | aprovado |  |
 | 055 | cupula_de_agua | Cúpula de Água | materia | funcao | campo | aprovado |  |
@@ -81,9 +81,9 @@ registra dano total, cura total e duração.
 | 064 | veneno_progressivo | Veneno Progressivo | vida | funcao | lancar | aprovado | já existia (etapas 3 e 4) |
 | 065 | antidoto_universal | Antídoto Universal | vida | funcao | efeito | aprovado | já existia (etapas 3 e 4) |
 | 066 | mutacao_predatoria | Mutação Predatória | vida | marca | marcar | parcial | o corpo cresce e muda os atributos; trocar o modelo por um bicho depende do corpo de bicho para pessoas |
-| 067 | pele_de_espinhos | Pele de Espinhos | vida | marca | marcar | parcial | responde com um pulso; devolver a fração exata do dano precisa de efeito de reflexo |
+| 067 | pele_de_espinhos | Pele de Espinhos | vida | marca | marcar | aprovado |  |
 | 068 | semente_curativa | Semente Curativa | vida | funcao | condensar, campo | aprovado |  |
-| 069 | asas_organicas | Asas Orgânicas | vida | marca | marcar | parcial | voo para pessoas ainda não existe (os bichos voam); por ora dá velocidade e agilidade |
+| 069 | asas_organicas | Asas Orgânicas | vida | marca | marcar | aprovado |  |
 | 070 | regeneracao_de_membros | Regeneração de Membros | vida | funcao | efeito | bloqueado | o corpo ainda não tem membros separados para restaurar; cura e regeneração no lugar |
 | 071 | aura_de_fertilidade | Aura de Fertilidade | vida | funcao | campo | parcial | acelerar plantas é operação do poder global (crescimento); aqui é a aura |
 | 072 | esporos_sonolentos | Esporos Sonolentos | vida | funcao | lancar, campo | aprovado |  |
@@ -94,13 +94,13 @@ registra dano total, cura total e duração.
 | 077 | enxame_simbiotico | Enxame Simbiótico | vida | funcao | invocar | parcial | os organismos lutam; interceptar o dano pede peça de guarda-costas |
 | 078 | raizes_famintas | Raízes Famintas | vida | funcao | campo | aprovado | já existia (etapas 3 e 4) |
 | 079 | forma_microscopica | Forma Microscópica | vida | marca | marcar | aprovado |  |
-| 080 | adaptacao_elemental | Adaptação Elemental | vida | marca | marcar | parcial | acumula defesa a cada golpe; separar por tipo de dano ainda não acontece |
+| 080 | adaptacao_elemental | Adaptação Elemental | vida | marca | marcar, marcar, marcar, marcar | aprovado |  |
 | 081 | pulso_de_purificacao | Pulso de Purificação | vida | funcao | onda, efeito | aprovado |  |
 | 082 | coracao_reserva | Coração Reserva | vida | marca | marcar | aprovado |  |
 | 083 | febre_mutagenica | Febre Mutagênica | vida | funcao | lancar, efeito, efeito | aprovado |  |
 | 084 | sacrificio_verde | Sacrifício Verde | vida | funcao | campo | parcial | consumir uma planta marcada do mundo ainda não acontece; cura em volta |
 | 085 | parasita_arcano | Parasita Arcano | vida | funcao | lancar, efeito, efeito | aprovado |  |
-| 086 | morte_silenciosa | Morte Silenciosa | vida | funcao | lancar, explodir | parcial | o golpe final forte; o limiar de vida do alvo ainda não é condição de peça |
+| 086 | morte_silenciosa | Morte Silenciosa | vida | funcao | lancar, explodir | aprovado |  |
 | 087 | renascimento_floral | Renascimento Floral | vida | marca | marcar | parcial | renasce na hora; a flor com atraso ainda não aparece |
 | 088 | evolucao_quimerica | Evolução Quimérica | vida | marca | marcar | parcial | garras, carapaça e asas entram como atributos; escolher as partes pede tela própria |
 | 089 | erguer_esqueleto | Erguer Esqueleto | ancestralidade | funcao | invocar | parcial | levanta um guerreiro no ponto; usar o cadáver de verdade ainda não acontece |
@@ -137,12 +137,12 @@ registra dano total, cura total e duração.
 | 120 | pele_de_espelho | Pele de Espelho | peculiaridade | marca | marcar | aprovado | já existia (etapas 3 e 4) |
 | 121 | olho_do_duelista | Olho do Duelista | peculiaridade | funcao | lancar, efeito | aprovado |  |
 | 122 | juramento_do_colosso | Juramento do Colosso | peculiaridade | marca | marcar | aprovado |  |
-| 123 | marca_da_lua_partida | Marca da Lua Partida | peculiaridade | marca | marcar | parcial | de noite um conjunto; o segundo conjunto de dia pede duas condições por marca |
+| 123 | marca_da_lua_partida | Marca da Lua Partida | peculiaridade | marca | marcar, marcar | aprovado |  |
 | 124 | fome_de_magia | Fome de Magia | peculiaridade | marca | marcar | aprovado |  |
 | 125 | passo_do_fantasma | Passo do Fantasma | peculiaridade | marca | marcar | aprovado |  |
 | 126 | coracao_de_relogio | Coração de Relógio | peculiaridade | marca | marcar | aprovado |  |
 | 127 | marca_do_abismo | Marca do Abismo | peculiaridade | marca | marcar | aprovado |  |
-| 128 | braco_de_cristal_vivo | Braço de Cristal Vivo | peculiaridade | marca | marcar | parcial | crescer com cura ainda não é gatilho de marca |
+| 128 | braco_de_cristal_vivo | Braço de Cristal Vivo | peculiaridade | marca | marcar, marcar | aprovado |  |
 | 129 | rei_das_correntes | Rei das Correntes | peculiaridade | marca | marcar | aprovado |  |
 | 130 | sangue_solar | Sangue Solar | peculiaridade | funcao | efeito, feixe | parcial | paga com vida máxima por um tempo; a cura interromper a carga ainda não acontece |
 | 131 | olho_da_troca | Olho da Troca | peculiaridade | funcao | trocar | parcial | troca você com o alvo; trocar dois alvos entre si pede marcar dois |
@@ -153,8 +153,8 @@ registra dano total, cura total e duração.
 | 136 | marca_do_gigante | Marca do Gigante | peculiaridade | marca | marcar | aprovado |  |
 | 137 | coroa_dos_sete_selos | Coroa dos Sete Selos | peculiaridade | marca | marcar | parcial | sete cargas que somam; efeitos diferentes por ordem de ativação pedem uma tabela de selos |
 | 138 | divida_de_dor | Dívida de Dor | peculiaridade | marca | marcar, efeito | parcial | aguenta agora e fica fraco depois; o saldo exato do dano adiado ainda não é guardado |
-| 139 | voto_do_guardiao | Voto do Guardião | peculiaridade | marca | marcar, avancar | parcial | protege o aliado; teleportar sozinho quando ele estiver em perigo pede gatilho do aliado |
-| 140 | ladrao_de_assinaturas | Ladrão de Assinaturas | peculiaridade | funcao | lancar, anular | parcial | tira as marcas do alvo; copiar o poder dele pede uma peça de cópia |
+| 139 | voto_do_guardiao | Voto do Guardião | peculiaridade | marca | marcar, marcar | aprovado |  |
+| 140 | ladrao_de_assinaturas | Ladrão de Assinaturas | peculiaridade | funcao | lancar, anular, copiar | aprovado |  |
 | 141 | marca_da_cacada_infinita | Marca da Caçada Infinita | peculiaridade | marca | marcar | aprovado |  |
 | 142 | armadura_de_sombras_vivas | Armadura de Sombras Vivas | peculiaridade | funcao | barreira, efeito | aprovado |  |
 | 143 | danca_das_armas | Dança das Armas | peculiaridade | funcao | orbitais, orbitais | aprovado |  |
@@ -171,13 +171,13 @@ registra dano total, cura total e duração.
 | 154 | mao_distante | Mão Distante | espaco | funcao | lancar | parcial | puxa o que acerta; usar objetos (portas, alavancas) de longe pede ligação com interagir |
 | 155 | encurtar_caminho | Encurtar Caminho | espaco | funcao | portal | aprovado |  |
 | 156 | gravidade_lateral | Gravidade Lateral | espaco | funcao | campo | parcial | empurra para fora do centro; uma direção fixa pede vetor na peça |
-| 157 | bolsao_dimensional | Bolsão Dimensional | espaco | funcao | condensar | bloqueado | guardar itens num inventário à parte pede peça de inventário |
+| 157 | bolsao_dimensional | Bolsão Dimensional | espaco | funcao | condensar, bolsao | aprovado |  |
 | 158 | devolver_ao_ponto | Devolver ao Ponto | espaco | funcao | esperar, tempo | parcial | usa o retrato da peça Tempo (volta posição); a coordenada guardada para usar depois pede carga na marca |
 | 159 | ruptura_do_horizonte | Ruptura do Horizonte | espaco | funcao | portal, portal | aprovado |  |
 | 160 | pressao_gravitacional | Pressão Gravitacional | espaco | funcao | gravidade | aprovado | já existia (etapas 3 e 4) |
 | 161 | repulsor_de_massa | Repulsor de Massa | espaco | funcao | campo | aprovado | já existia (etapas 3 e 4) |
 | 162 | sala_impossivel | Sala Impossível | espaco | funcao | campo, tempo | parcial | prende o alvo numa cúpula; a arena em outra dimensão é ação de evento |
-| 163 | prisma_de_direcoes | Prisma de Direções | espaco | funcao | barreira | parcial | devolve os projéteis; mandar para outra direção pede ângulo na barreira |
+| 163 | prisma_de_direcoes | Prisma de Direções | espaco | funcao | barreira | aprovado |  |
 | 164 | fenda_de_extracao | Fenda de Extração | espaco | funcao | lancar | aprovado |  |
 | 165 | ancora_espacial | Âncora Espacial | espaco | funcao | anular, campo | parcial | anula e prende; bloquear teleporte dos outros pede uma regra de área |
 | 166 | chuva_de_portais | Chuva de Portais | espaco | funcao | lancar, explodir | aprovado |  |
@@ -201,7 +201,7 @@ registra dano total, cura total e duração.
 | 184 | relogio_quebrado | Relógio Quebrado | tempo | funcao | tempo, tempo, tempo | aprovado |  |
 | 185 | atrasar_ferimento | Atrasar Ferimento | tempo | marca | marcar, efeito | parcial | aguenta agora e não regenera depois; o saldo exato do dano adiado ainda não é guardado |
 | 186 | escudo_de_instantes | Escudo de Instantes | tempo | marca | marcar | aprovado |  |
-| 187 | futuro_condicional | Futuro Condicional | tempo | funcao | esperar, explodir | parcial | dispara no prazo; conferir se o alvo ainda está lá pede condição de lugar na peça |
+| 187 | futuro_condicional | Futuro Condicional | tempo | funcao | esperar, explodir | aprovado |  |
 | 188 | passado_fantasma | Passado Fantasma | tempo | funcao | invocar | parcial | deixa um eco no lugar; refazer o caminho gravado pede replay de movimento |
 | 189 | rejuvenescimento | Rejuvenescimento | tempo | funcao | efeito | aprovado |  |
 | 190 | adiantamento_da_colheita | Adiantamento da Colheita | tempo | funcao | campo | bloqueado | avançar plantas e produção pede peça ligada ao crescimento (existe no poder global) |

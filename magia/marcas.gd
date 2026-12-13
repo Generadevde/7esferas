@@ -32,11 +32,11 @@ func _ready() -> void:
 	for m: Dictionary in lista:
 		_seq = maxi(_seq, int(str(m.get("uid", "mk0")).trim_prefix("mk")))
 		_aplicar(m)
-	pessoa.levou_golpe.connect(_ao_levar_golpe)
 	Barramento.ouvir("morte", _ao_morte)
 	Barramento.ouvir("dano", _ao_dano)
 	Barramento.ouvir("esquivou", _ao_esquivar)
 	Barramento.ouvir("derrota", _ao_derrota)
+	Barramento.ouvir("cura", _ao_cura)
 
 
 func _exit_tree() -> void:
@@ -44,6 +44,7 @@ func _exit_tree() -> void:
 	Barramento.parar("dano", _ao_dano)
 	Barramento.parar("esquivou", _ao_esquivar)
 	Barramento.parar("derrota", _ao_derrota)
+	Barramento.parar("cura", _ao_cura)
 
 
 static func novo_uid() -> String:
@@ -303,7 +304,7 @@ func _tique(m: Dictionary, dt: float) -> void:
 	var comp := str(p.get("comportamento", "passiva"))
 	match comp:
 		"condicional":
-			if _condicao_marca(p):
+			if _condicoes(p):
 				_por_mods(m, 1.0)
 			else:
 				pessoa.atributos.tirar_mod("marca_" + str(m["uid"]))
@@ -320,13 +321,31 @@ func _tique(m: Dictionary, dt: float) -> void:
 				pessoa.atributos.tirar_mod("marca_" + str(m["uid"]))
 		"aura":
 			_tique_aura(m)
+	# aliado em perigo (reativa): alguém do lado dele, perto, com pouca vida
+	if comp in ["reativa", "acumulativa"] and str(p.get("gatilho", "")) == "aliado_em_perigo" and float(m.get("t_gatilho", 0.0)) <= 0.0:
+		var ap := aliado_em_perigo(float(p.get("aura_raio", 12.0)), float(p.get("perigo_valor", 35.0)))
+		if ap:
+			_gatilho("aliado_em_perigo", ap, {}, m)
 
 
-func _condicao_marca(p: Dictionary) -> bool:
-	var v := float(p.get("quando_valor", 35.0))
-	match str(p.get("quando_vale", "vida_baixa")):
+## A condição da Marca condicional: uma ou duas, juntas por "e" ou "ou".
+func _condicoes(p: Dictionary) -> bool:
+	var c1 := _condicao_marca(str(p.get("quando_vale", "vida_baixa")), float(p.get("quando_valor", 35.0)))
+	var segunda := str(p.get("quando_vale2", ""))
+	if segunda == "":
+		return c1
+	var c2 := _condicao_marca(segunda, float(p.get("quando_valor2", 35.0)))
+	return (c1 or c2) if str(p.get("quando_juntar", "e")) == "ou" else (c1 and c2)
+
+
+func _condicao_marca(qual: String, v: float) -> bool:
+	match qual:
 		"vida_baixa":
 			return pessoa.atributos.vida / maxf(1.0, pessoa.atributos.valor("vida_max")) * 100.0 < v
+		"vida_alta":
+			return pessoa.atributos.vida / maxf(1.0, pessoa.atributos.valor("vida_max")) * 100.0 >= v
+		"energia_baixa":
+			return pessoa.atributos.energia / maxf(1.0, pessoa.atributos.valor("energia_max")) * 100.0 < v
 		"noite":
 			return Relogio.claridade() < 0.3
 		"dia":
@@ -335,7 +354,39 @@ func _condicao_marca(p: Dictionary) -> bool:
 			return pessoa.em_combate > 0.0
 		"parado":
 			return Vector2(pessoa.velocity.x, pessoa.velocity.z).length() < 0.3
+		"aliados_perto":
+			return _aliados_perto(maxf(v, 1.0)) > 0
+		"sozinho":
+			return _aliados_perto(maxf(v, 1.0)) == 0
+		"na_agua":
+			return pessoa.estado == "nadando"
+		"chovendo":
+			return pessoa.mundo != null and pessoa.mundo.clima != null and str(pessoa.mundo.clima.tipo) in ["chuva", "tempestade", "neve"]
 	return false
+
+
+func _aliados_perto(raio: float) -> int:
+	var n := 0
+	for nd: Node in Vizinhanca.perto(pessoa, pessoa.global_position, raio):
+		var o := nd as Pessoa
+		if o and o != pessoa and o.viva() and not Relacoes.hostil(pessoa, o) and not Relacoes.hostil(o, pessoa) and not o.eh_bicho():
+			n += 1
+	return n
+
+
+## Um aliado (não a própria pessoa) perto, abaixo de `vida_pct` da vida.
+func aliado_em_perigo(raio: float, vida_pct: float) -> Pessoa:
+	var pior: Pessoa = null
+	var menor := vida_pct
+	for nd: Node in Vizinhanca.perto(pessoa, pessoa.global_position, raio):
+		var o := nd as Pessoa
+		if o == null or o == pessoa or not o.de_pe() or Relacoes.hostil(pessoa, o) or Relacoes.hostil(o, pessoa):
+			continue
+		var pct := o.atributos.vida / maxf(1.0, o.atributos.valor("vida_max")) * 100.0
+		if pct < menor:
+			menor = pct
+			pior = o
+	return pior
 
 
 func _tique_aura(m: Dictionary) -> void:
@@ -364,19 +415,42 @@ func _tique_aura(m: Dictionary) -> void:
 
 # ---------------------------------------------------------------- gatilhos
 
-func _gatilho(nome: String, outro: Node3D) -> void:
+## `info`: do golpe (valor, tipo_dano). `so`: só esta marca (aliado em perigo).
+func _gatilho(nome: String, outro: Node3D, info := {}, so: Dictionary = {}) -> void:
 	for m: Dictionary in lista.duplicate():
+		if not so.is_empty() and m != so:
+			continue
 		var p: Dictionary = m["p"]
 		var comp := str(p.get("comportamento", ""))
 		if not comp in ["reativa", "acumulativa"] or str(p.get("gatilho", "")) != nome:
 			continue
+		# acumula só com um tipo de dano (fogo, corte, esfera…), se escolhido
+		var filtro := str(p.get("tipo_dano", ""))
+		if filtro != "" and nome in ["ao_receber_dano", "ao_causar_dano"] and str(info.get("tipo_dano", info.get("tipo", ""))) != filtro:
+			continue
 		if float(m.get("t_gatilho", 0.0)) > 0.0 or randf() * 100.0 >= float(p.get("chance", 100.0)):
 			continue
 		m["t_gatilho"] = float(p.get("recarga_interna", 3.0))
+		# devolve parte do dano recebido, exata, em quem bateu
+		var refl := float(p.get("refletir", 0.0))
+		if refl > 0.0 and nome == "ao_receber_dano" and outro is Pessoa and is_instance_valid(outro) and outro != pessoa:
+			var volta := float(info.get("valor", 0.0)) * refl
+			if volta > 0.0:
+				(outro as Pessoa).receber_dano(volta, pessoa, "reflexo")
+				VFX.faiscas((outro as Pessoa).global_position + Vector3(0, 1.1, 0), Vector3.UP, Config.cor_esfera(str(m.get("esfera", ""))), 10, 0.8)
+				Barramento.emitir("marca_refletiu", {"alvo": str((outro as Pessoa).ficha.get("id", "")), "origem": str(pessoa.ficha.get("id", "")), "valor": volta})
 		if comp == "acumulativa":
 			m["cargas"] = mini(int(m["cargas"]) + 1, int(p.get("cargas_max", 5)))
 			m["t_perde"] = float(p.get("perde_carga", 6.0))
 			_por_mods(m, float(m["cargas"]))
+		# vai até quem disparou (o aliado em perigo, quem bateu): aparece do lado
+		if bool(p.get("ir_ate", false)) and outro and is_instance_valid(outro) and outro != pessoa:
+			var lado := (pessoa.global_position - outro.global_position)
+			lado.y = 0
+			var destino := outro.global_position + (lado.normalized() if lado.length() > 0.1 else Vector3.RIGHT) * 1.3
+			VFX.faiscas(pessoa.global_position + Vector3(0, 1.0, 0), Vector3.UP, Config.cor_esfera(str(m.get("esfera", ""))), 14, 1.0)
+			pessoa.global_position = destino
+			VFX.faiscas(destino + Vector3(0, 1.0, 0), Vector3.UP, Config.cor_esfera(str(m.get("esfera", ""))), 14, 1.0)
 		var id_magia := str(p.get("magia_gatilho", ""))
 		if id_magia != "" and not Registro.obter("magias", id_magia).is_empty():
 			var mira := outro.global_position + Vector3(0, 1.0, 0) if outro and is_instance_valid(outro) else pessoa.global_position + pessoa.frente() * 5.0
@@ -384,13 +458,25 @@ func _gatilho(nome: String, outro: Node3D) -> void:
 		Barramento.emitir("marca_disparou", {"alvo": str(pessoa.ficha.get("id", "")), "marca": m["magia"], "gatilho": nome})
 
 
-func _ao_levar_golpe(_p: Pessoa, _dano: float, de: Node) -> void:
-	_gatilho("ao_receber_dano", de as Node3D)
-
-
+## Dano (golpe, magia, estado): quem recebeu e quem causou disparam as marcas.
+## O reflexo não dispara reflexo de volta.
 func _ao_dano(d: Dictionary) -> void:
-	if str(d.get("origem", "")) == str(pessoa.ficha.get("id", "")) and str(d.get("alvo", "")) != str(pessoa.ficha.get("id", "")):
-		_gatilho("ao_causar_dano", MarcasPessoa.achar_pessoa(str(d.get("alvo", ""))))
+	var eu := str(pessoa.ficha.get("id", ""))
+	if str(d.get("tipo", "")) == "reflexo":
+		return
+	if str(d.get("alvo", "")) == eu and float(d.get("valor", 0.0)) > 0.0:
+		_gatilho("ao_receber_dano", MarcasPessoa.achar_pessoa(str(d.get("origem", ""))), d)
+	elif str(d.get("origem", "")) == eu and str(d.get("alvo", "")) != eu:
+		_gatilho("ao_causar_dano", MarcasPessoa.achar_pessoa(str(d.get("alvo", ""))), d)
+
+
+## Cura: quem foi curado ("ao_ser_curado") e quem curou ("ao_curar").
+func _ao_cura(d: Dictionary) -> void:
+	var eu := str(pessoa.ficha.get("id", ""))
+	if str(d.get("alvo", "")) == eu:
+		_gatilho("ao_ser_curado", MarcasPessoa.achar_pessoa(str(d.get("origem", ""))), d)
+	if str(d.get("origem", "")) == eu and str(d.get("alvo", "")) != eu:
+		_gatilho("ao_curar", MarcasPessoa.achar_pessoa(str(d.get("alvo", ""))), d)
 
 
 func _ao_esquivar(d: Dictionary) -> void:

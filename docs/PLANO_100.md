@@ -25,7 +25,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Personalidades | 80 → feito | 10 |
 | Animais | 75 → feito | 11 |
 | Reinos | 85 → feito | 12 |
-| Marcas | 85 | 13 |
+| Marcas | 85 → feito | 13 |
 | Funções | 85 | 14 |
 | Mapa | 80 | 15 |
 | Editores | 85 | 16 |
@@ -129,8 +129,12 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Moedas próprias (opcionais, pessoas/moedas.gd): o ouro pode ter outro nome em cada reino (o mesmo saldo); moeda com saldo próprio vale nos reinos que a escolhem: preço nela, quem tem paga com ela, quem não tem paga em ouro na hora (com a taxa), vendendo recebe nela; serviço "Trocar moedas". Editor de pessoas → Moedas e Reinos.
 - [x] Batalha de verdade perto do jogador (mundo/batalhas.gd): em guerra e nas terras de um dos reinos, de vez em quando os exércitos aparecem a uns 70 m e lutam com corpo (em número proporcional ao exército de cada um); quem cair inteiro perde; o resultado pesa no exército e no ânimo; quem sobra vai embora. Editor → Diplomacia (números e como os reinos estão agora).
 
-### 13. Marcas
-- [ ] Duas condições numa Marca; acúmulo por tipo de dano; refletir dano exato; gatilho de cura; gatilho de aliado em perigo.
+### 13. Marcas — feito em 13/12
+- [x] Duas condições numa Marca (condicional): a segunda condição e "e"/"ou"; condições novas: vida alta, energia baixa, aliados perto, sozinho, na água, chovendo.
+- [x] Acúmulo por tipo de dano: a reativa e a acumulativa podem disparar só com um tipo (corte, fogo, uma esfera…).
+- [x] Refletir o dano exato: "devolve parte do dano recebido" (0,5 = metade) em quem bateu; o reflexo não volta.
+- [x] Gatilho de cura: "ao ser curado" e "ao curar" (toda cura de magia avisa).
+- [x] Gatilho de aliado em perigo: alguém do lado dele, no raio, abaixo da vida escolhida; a magia do gatilho vai nele.
 
 ### 14. Funções
 - [x] Senhas da meditação (achado em 13/12; ele escolheu o caminho A): a senha é a ordem das peças completada com selos até 4–6 passos, única dentro da esfera (antes: 131 senhas de uma peça só e 125 repetidas). Os selos são os 7 símbolos das esferas. O editor mostra a senha e sorteia outra ou volta à automática. Teste: 0 repetidas nas 223.
@@ -138,8 +142,9 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Peça nova **Torre** (pedido de 13/12): torre no chão que reforça um atributo de quem lançou e dos aliados perto; cada torre soma o reforço (3 × 10% = +30%); máximo por pessoa (a mais velha cai); pode ser destruída por golpes, magias e explosões (o dono e os aliados não a derrubam). NPC usa a torre na luta e vai derrubar torre de inimigo. Magia nova "Torre de Reforço" (Matéria; nome provisório, esperando o dele).
 - [x] **Carga por fases** (pedido de 13/12, "segurando"): o Condensar tem "Fases da carga" e "Tempo de cada fase"; segurando, cada fase acende, faz barulho, treme e deixa a magia maior (feixe mais largo, projétil e explosão maiores) e mais forte. O Canhão de Aurora ficou com as três fases do catálogo dele (024).
 - [x] **Armadura gigante projetada** (pedido de 13/12, "armadura enorme, tipo um projetado, um megazorde"; respostas dele: nasce em fases segurando, energia da cor da esfera, copia os golpes, segura o dano, gasta energia sem parar, anda junto). Peça nova **Colosso**: esqueleto → tronco e braços → corpo inteiro com pernas, chifres e espada; o soco vira golpe do gigante (alcance 4,5 m, acerta todos na frente, ×3); o dano cai nele primeiro e o que passa vai para quem está dentro; gasta energia e a energia não volta enquanto está de pé; anda junto 30% mais lento, com passos pesados; a câmera se afasta; lançar de novo desfaz. NPC usa na luta. Magia "Armadura Gigante" (Energia; nome provisório).
-- [ ] Peças novas que destravam o catálogo: chão andável, inventário à parte, copiar poder, ângulo por peça, condição de lugar, voo para pessoas, ilusão por observador, replay de ações.
-- [ ] Meta: os 200 aprovados (fora o que depende de conteúdo dele).
+- [x] Peças e regras novas (13/12): Chão andável (ponte e escada com colisão), Bolsão (inventário à parte, com tela), Copiar poder (a última função do alvo, por um tempo), ângulo por peça (lado e cima: leque de feixes), prisma que devolve para o lado, condições de lugar (alvo no lugar, água, altura) e de vida do alvo, voo de pessoa (Marca com "voar": pular sobe, esquivar desce), e nas Marcas: duas condições, tipo de dano, reflexo exato, cura, aliado em perigo e "ir até" o aliado.
+- [ ] Ilusão por observador e replay de ações: ainda não (são as peças que faltam para 092, 106, 114, 177, 188, 194).
+- [ ] Meta dos 200 aprovados: hoje 126 aprovados, 66 parciais, 8 bloqueados (eram 112, 77, 11). Os 8 bloqueados dependem de conteúdo dele (fatos, diálogos, cenas) ou de sistemas grandes (membros do corpo, construir prefab por magia). A lista de cada parcial, com o que falta, está em docs/CATALOGO.md.
 
 ### 15. Mapa
 - [ ] Navegação (malha) que se atualiza com construções.
@@ -224,3 +229,11 @@ e povoados de 7, 17 e 32 moradores.
   passagem que some, facções aliadas e inimigas, tela da facção, loja e
   serviços com moeda do reino, editor (Diplomacia, Moedas). Testes:
   teste_reinos (6). Fotos: roteiro batalha.
+- 13/12 — Marcas: magia/marcas.gd (duas condições, filtro de tipo de
+  dano, reflexo exato, cura, aliado em perigo), aviso de cura em
+  instancia_magia.gd, campos novos da peça Marcar. Testes: teste_marcas2 (5).
+- 13/12 — Funções: peças copiar, bolsao e chao (magia/pecas), ângulo por
+  peça e condições novas (instancia_magia.gd), devolução com ângulo
+  (barreira), voo de pessoa (pessoa.gd), tela do bolsão; 14 funções do
+  catálogo passaram a aprovadas (14, 40, 52, 67, 69, 80, 86, 123, 128,
+  139, 140, 157, 163, 187). Testes: teste_funcoes (6).

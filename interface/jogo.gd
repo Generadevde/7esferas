@@ -337,6 +337,15 @@ func _ouvir_luta() -> void:
 	Barramento.ouvir("caravana_perto", func(d: Dictionary) -> void:
 		if hud:
 			hud.avisar("Uma caravana de %s para %s passa por aqui." % [d.get("de", ""), d.get("para", "")], 3.0))
+	Barramento.ouvir("bolsao_aberto", func(d: Dictionary) -> void:
+		if bool(d.get("jogador", false)) and pronto and not (tela_aberta and is_instance_valid(tela_aberta) and not tela_aberta.is_queued_for_deletion()):
+			var tb := TelaBolsao.new()
+			tb.jogador = jogador
+			tela_aberta = tb
+			interface.add_child.call_deferred(tb))
+	Barramento.ouvir("copiou_poder", func(d: Dictionary) -> void:
+		if hud and bool(d.get("jogador", false)):
+			hud.avisar("Copiou %s por um tempo." % Registro.obter("magias", str(d.get("magia", ""))).get("nome", d.get("magia", "")), 3.0))
 	Barramento.ouvir("caiu_da_montaria", func(d: Dictionary) -> void:
 		if hud and jogador and str(d.get("alvo", "")) == str(jogador.ficha.get("id", "-")):
 			hud.avisar("Você caiu da montaria!", 2.0))

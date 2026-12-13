@@ -162,7 +162,7 @@ func _mover(pr: Dictionary, dt: float) -> void:
 				var dono_b := (b["inst"] as InstanciaMagia).dono as Pessoa
 				dono_b.atributos.energia = minf(dono_b.atributos.valor("energia_max"), dono_b.atributos.energia + dano_b * float(b["absorve"]) / 100.0)
 			if bool(b.get("reflete", false)):
-				_refletir(pr, antes, (b["inst"] as InstanciaMagia).dono)
+				_refletir(pr, antes, (b["inst"] as InstanciaMagia).dono, float(b.get("angulo_reflexo", 0.0)))
 				return
 			PecaBarreira.levar(b, dano_b, novo)
 			_impacto(pr, novo, null, false)
@@ -218,14 +218,17 @@ func _mover(pr: Dictionary, dt: float) -> void:
 
 ## Uma barreira-espelho ou a Marca do Espelho devolve o projétil: ele volta e
 ## passa a não acertar quem refletiu (mas acerta quem lançou).
-func _refletir(pr: Dictionary, onde: Vector3, quem: Node3D) -> void:
+## Devolve o projétil (com ângulo, manda para outro lado: prisma de direções).
+func _refletir(pr: Dictionary, onde: Vector3, quem: Node3D, angulo := 0.0) -> void:
 	pr["vel"] = -(pr["vel"] as Vector3)
+	if absf(angulo) > 0.01:
+		pr["vel"] = (pr["vel"] as Vector3).rotated(Vector3.UP, deg_to_rad(angulo))
 	pr["pos"] = onde
 	pr["base"] = onde
 	pr["refletido_por"] = quem
 	pr["atingidos"] = {quem.get_instance_id(): true}
 	pr["dist"] = 0.0
-	pr["alvo"] = inst.dono
+	pr["alvo"] = inst.dono if absf(angulo) < 0.01 else null
 	VisualMagia.clarao(onde, Color(0.85, 0.95, 1.0), 0.8, 0.12)
 	inst.som("aparar", onde, 0.0, 1.2)
 	Barramento.emitir("refletiu", {"origem": InstanciaMagia._id(quem), "posicao": onde})

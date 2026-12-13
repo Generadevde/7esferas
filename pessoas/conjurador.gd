@@ -23,6 +23,10 @@ func _ready() -> void:
 	var f := pessoa.ficha
 	if not f.has("magias"):
 		f["magias"] = iniciais(str(f.get("esfera", "")))
+	# poder copiado (peça Copiar) não passa de um jogo salvo para o outro
+	for mid: String in (f.get("copias", {}) as Dictionary).keys():
+		esquecer(mid)
+	f.erase("copias")
 	if not f.has("barra"):
 		var barra: Array = []
 		for id: String in f["magias"]:
@@ -145,6 +149,7 @@ func usar(id: String, mira: Vector3, alvo: Node3D = null, mira_viva := Callable(
 	if not pessoa.viva() or pessoa.estado == "caido":
 		return null
 	Maestria.ganhar(pessoa, id, float(Maestria.regras()["xp_uso"]))
+	pessoa.ficha["ultima_magia"] = id
 	atual = InstanciaMagia.lancar(pessoa, def, mira, alvo)
 	if def.has("cataclismo") and pessoa.mundo and pessoa.mundo.poder_global:
 		pessoa.mundo.poder_global.executar(def, mira if str(def.get("escala", "")) != "pessoal" else pessoa.global_position, Relacoes._id_de(pessoa) if not pessoa.eh_jogador else str(pessoa.ficha.get("id", "")))
