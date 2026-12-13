@@ -12,6 +12,7 @@ Conteúdo dele; o Claude só anotou.
 
 ## Mais armas
 - Aumentar a quantidade de armas.
+- **Chicote (versão 2.0, pedido de 13/12):** hoje fica duro como um bastão; a ponta tem que cair e balançar (corda com física).
 
 ## Comestíveis
 - Ele vai passar uma lista de comestíveis novos.

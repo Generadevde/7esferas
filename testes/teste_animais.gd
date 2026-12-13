@@ -183,3 +183,44 @@ func teste_treino_com_o_dono() -> void:
 	await get_tree().physics_frame
 	r.checar(TreinoBicho.vigiar(c, j) == inim, "cão de guarda vê o inimigo chegando")
 	m.free()
+
+
+func teste_nivel_da_regiao_sobe_com_os_dias() -> void:
+	var m := Mundo.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(m)
+	m.montar(256, 5, {"colinas": 0.0, "montanhas": 0.0, "detalhe": 0.0, "base": 6.0, "costa": 1.2})
+	var antes := Relogio.minutos
+	Relogio.minutos = 0.0
+	r.igual(NivelRegiao.nivel(m, Vector3(100, 6, 100)), 1, "no começo do mundo, nível 1")
+	Relogio.minutos = 1440.0 * 2.0 + 10.0
+	r.igual(NivelRegiao.nivel(m, Vector3(100, 6, 100)), 2, "2 dias depois, nível 2")
+	Relogio.minutos = 1440.0 * 9.0
+	r.igual(NivelRegiao.nivel(m, Vector3(100, 6, 100)), 5, "9 dias: nível 5")
+	Registro.registrar("regioes", {"id": "t_reg_nivel", "nome": "Mata Funda", "area": [[80, 80], [120, 80], [120, 120], [80, 120]], "nivel_extra": 3}, false)
+	r.igual(NivelRegiao.nivel(m, Vector3(100, 6, 100)), 8, "a região pode somar níveis")
+	# o bicho entra no nível da região e fica mais forte
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var f := Bicho.nova_ficha("lobo", rng)
+	var b := Bicho.new(f)
+	b.mundo = m
+	m.entidades.add_child(b)
+	b.global_position = Vector3(100, m.altura(100, 100) + 0.1, 100)
+	await (Engine.get_main_loop() as SceneTree).process_frame
+	await (Engine.get_main_loop() as SceneTree).process_frame
+	r.igual(int(b.ficha["nivel"]), 8, "o lobo nasce no nível da região")
+	var vida_esp := float(Registro.obter("especies", "lobo")["atributos"]["vida_max"])
+	r.perto(b.atributos.valor("vida_max"), vida_esp * (1.0 + 0.12 * 7), 0.5, "com mais vida (+12% por nível)")
+	r.checar(Evolucao.xp_derrota_niveis(1, 8) > Evolucao.xp_derrota_niveis(1, 1) * 5, "e dá mais experiência a quem derrota")
+	# o dia passa: sobe junto (nunca desce)
+	Relogio.minutos = 1440.0 * 11.0
+	b._dia_novo(12)
+	r.igual(int(b.ficha["nivel"]), 9, "um dia novo com a região mais alta: o lobo sobe")
+	Registro.remover("regioes", "t_reg_nivel")
+	Relogio.minutos = 0.0
+	b._dia_novo(1)
+	r.igual(int(b.ficha["nivel"]), 9, "não desce")
+	Relogio.minutos = antes
+	b.queue_free()
+	await (Engine.get_main_loop() as SceneTree).process_frame
+	m.free()

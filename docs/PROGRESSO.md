@@ -11,8 +11,11 @@ viraram atalhos de arma (magias em 1 a 7), 29 músicas CC0 por momento
 (docs/MUSICAS.md), revisão das armas (garras, arco e besta corrigidos),
 construir jogando (tecla N), docs/BALANCO.md com a primeira hora simulada.
 
+**Depois da revisão (13/12):** níveis dos bichos por região (+1 a cada 2
+dias), menu inicial completo com Atualizar (git) e Créditos.
+
 **Esperando decisão dele:** o perigo do começo (alcateia de 3 lobos no nível
-1 derruba quem só bate; ver BALANCO.md), o chicote duro (corda com física) e
+1 derruba quem só bate; ver BALANCO.md), e
 as parciais do catálogo de funções (docs/CATALOGO.md).
 
 **Próxima versão (pedidos dele):** docs/PROXIMA_VERSAO.md — tipos de mundo,

@@ -8,7 +8,7 @@ extends Control
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"], ["vivencias", "Vivências"], ["diplomacia", "Diplomacia"], ["moedas", "Moedas"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["niveis", "Níveis dos bichos"], ["vida", "Vida e gerações"], ["vivencias", "Vivências"], ["diplomacia", "Diplomacia"], ["moedas", "Moedas"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -90,6 +90,8 @@ func _montar() -> void:
 			_montar_leis()
 		"luta":
 			_montar_luta()
+		"niveis":
+			_painel_numeros("niveis", "Níveis dos bichos", "Níveis dos bichos (cada região sobe com os dias; no editor de mundo, cada região pode somar níveis)", CAMPOS_NIVEIS, NivelRegiao.regras(), func() -> void: pass)
 		"vida":
 			_montar_vida()
 		"vivencias":
@@ -929,6 +931,21 @@ const CAMPOS_LUTA := [
 	["montado_carga_max", "Máximo da carga (vezes)", 1.0, 4.0, 0.05],
 	["montado_divide", "Parte do golpe que a montaria leva (0 a 1)", 0.0, 1.0, 0.05],
 	["montado_queda", "Empurrão que derruba da montaria", 1.0, 30.0, 0.5],
+]
+
+
+const CAMPOS_NIVEIS := [
+	["Como sobe", ""],
+	["dias_por_nivel", "Dias do mundo para a região subir 1 nível", 1.0, 60.0, 1.0],
+	["nivel_max", "Nível mais alto", 1.0, 200.0, 1.0],
+	["domesticos", "Bichos mansos e de dono também sobem (0 = não, 1 = sim)", 0.0, 1.0, 1.0],
+	["Quanto cada nível soma (sobre a espécie)", ""],
+	["vida_max", "Vida (0,12 = +12% por nível)", 0.0, 1.0, 0.01],
+	["forca", "Força", 0.0, 1.0, 0.01],
+	["resistencia", "Resistência", 0.0, 1.0, 0.01],
+	["defesa", "Defesa", 0.0, 1.0, 0.01],
+	["agilidade", "Agilidade", 0.0, 1.0, 0.01],
+	["percepcao", "Percepção", 0.0, 1.0, 0.01],
 ]
 
 

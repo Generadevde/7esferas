@@ -295,3 +295,9 @@ as parciais do catálogo uma a uma (cada uma diz o que falta).
 - 13/12 — Funções (volta): magia/repeticao.gd + rastro na Pessoa (replay de
   ações), ilusão por observador (peca_invocar + Relacoes.ve). Catálogo: 131
   aprovados. Testes: teste_funcoes (+2).
+- 13/12 (depois da revisão) — Pedidos dele: níveis dos bichos por região
+  (mundo/nivel_regiao.gd, dados/niveis; +1 a cada 2 dias), menu inicial
+  completo (Continuar com resumo, Novo jogo, Carregar, Opções, Atualizar,
+  Créditos), botão Atualizar (nucleo/atualizador.gd, git), chicote anotado
+  para a versão 2.0. BALANCO.md refeito com os lobos subindo de nível.
+  Testes: teste_animais (+1), teste_menu (2), teste_balanco ajustado.

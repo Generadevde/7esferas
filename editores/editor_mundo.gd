@@ -425,6 +425,18 @@ func _lista_regioes() -> void:
 			d3["intocavel"] = v
 			Registro.registrar("regioes", d3, true))
 		h.add_child(toc)
+		# nível dos bichos da região: soma ao nível que sobe com os dias
+		var nx := SpinBox.new()
+		nx.min_value = -20
+		nx.max_value = 60
+		nx.value = int(r.get("nivel_extra", 0))
+		nx.prefix = "Nível +"
+		nx.tooltip_text = "Níveis a mais (ou a menos) dos bichos daqui, somados ao nível que sobe com os dias"
+		nx.value_changed.connect(func(v: float) -> void:
+			var d8 := def.duplicate(true)
+			d8["nivel_extra"] = int(v)
+			Registro.registrar("regioes", d8, true))
+		h.add_child(nx)
 		var x := Button.new()
 		x.text = "✕"
 		x.pressed.connect(func() -> void:

@@ -1,0 +1,18 @@
+{
+	"lista": [
+		{
+			"id": "padrao",
+			"nome": "Níveis dos bichos",
+			"fonte": "Pedido de 13/12: cada região começa no nível 1 e sobe 1 a cada 2 dias do mundo. Quanto cada nível soma: números do Claude (editáveis no editor de pessoas).",
+			"dias_por_nivel": 2,
+			"nivel_max": 60,
+			"vida_max": 0.12,
+			"forca": 0.06,
+			"resistencia": 0.06,
+			"defesa": 0.06,
+			"agilidade": 0.03,
+			"percepcao": 0.03,
+			"domesticos": 0
+		}
+	]
+}

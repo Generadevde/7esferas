@@ -111,12 +111,15 @@ static func tabela_precos() -> Array:
 
 
 ## Um bicho (vida, defesa, mordida) para a simulação.
-static func bicho(esp: String) -> Dictionary:
+static func bicho(esp: String, nivel := 1) -> Dictionary:
 	var e := Registro.obter("especies", esp)
 	var at: Dictionary = e.get("atributos", {})
 	var g := _golpe("mordida")
-	var forca := float(at.get("forca", 10.0))
-	return {"nome": str(e.get("nome", esp)), "vida": float(at.get("vida_max", 100.0)), "defesa": float(at.get("defesa", 5.0)) + float(at.get("resistencia", 10.0)) * 0.5,
+	var rg := NivelRegiao.regras()
+	var mult := func(k: String) -> float: return 1.0 + float(rg.get(k, 0.0)) * (nivel - 1)
+	var forca := float(at.get("forca", 10.0)) * float(mult.call("forca"))
+	return {"nome": str(e.get("nome", esp)), "nivel": nivel, "vida": float(at.get("vida_max", 100.0)) * float(mult.call("vida_max")),
+		"defesa": float(at.get("defesa", 5.0)) * float(mult.call("defesa")) + float(at.get("resistencia", 10.0)) * float(mult.call("resistencia")) * 0.5,
 		"golpe": float(g.get("dano", 8)) * (0.55 + forca / 22.0), "intervalo": float(g.get("duracao", 0.5)) + 0.9}
 
 
@@ -221,6 +224,7 @@ static func primeira_hora(oficio: String, ambicao := "mais_forte", grupo := 3, e
 	var pior_vida := vida
 	var linha: Array = []
 	var lutas := 0
+	var mortes_em: Array = []
 	for minuto in range(1, 61):
 		# 1 minuto real = 1 hora do mundo
 		fome = maxf(0.0, fome - 100.0 / hf)
@@ -256,18 +260,22 @@ static func primeira_hora(oficio: String, ambicao := "mais_forte", grupo := 3, e
 				idas_rio += 1
 		if minuto % 20 == 10:
 			lutas += 1
+			# os lobos têm o nível da região naquela hora (sobe com os dias)
+			lobo = bicho("lobo", NivelRegiao.nivel(null, Vector3.ZERO, minuto * 60.0))
+			golpe_j = dano_arma(arma, 10.0, float(lobo["defesa"])) if not arma.is_empty() else {"golpe": 7.0 * (0.55 + 10.0 / 22.0) * (1.0 - float(lobo["defesa"]) / (float(lobo["defesa"]) + 60.0)), "duracao": 0.5}
 			var res := luta_alcateia(vida, energia, defesa, golpe_j, magia, grupo, lobo)
 			vida = float(res["vida"])
 			energia = float(res["energia"])
 			pior_vida = minf(pior_vida, vida)
 			for k5 in int(res["mortos"]):
-				xp += Evolucao.xp_derrota_niveis(nivel, 1)
+				xp += Evolucao.xp_derrota_niveis(nivel, int(lobo["nivel"]))
 				while xp >= Evolucao.xp_para(nivel):
 					xp -= Evolucao.xp_para(nivel)
 					nivel += 1
 					vida_max += float(Evolucao.POR_NIVEL["vida_max"])
 			if vida <= 0.0:
 				mortes += 1
+				mortes_em.append(lutas)
 				vida = vida_max
 		energia = minf(100.0, energia + float(Atributos.PADRAO["regen_energia"]) * 60.0)
 		if minuto % 10 == 0:
@@ -277,9 +285,15 @@ static func primeira_hora(oficio: String, ambicao := "mais_forte", grupo := 3, e
 		var c4: Dictionary = Registro.obter("itens", id4).get("consumivel", {})
 		if c4.has("fome"):
 			sobra += int(inv[id4])
-	return {"oficio": oficio, "ambicao": ambicao, "arma": str(arma.get("nome", "punhos")), "magia": str(magia.get("nome", "")), "lutas": lutas, "mortes": mortes,
+	return {"oficio": oficio, "ambicao": ambicao, "arma": str(arma.get("nome", "punhos")), "magia": str(magia.get("nome", "")), "lutas": lutas, "mortes": mortes, "mortes_em": mortes_em,
 		"pior_vida": pior_vida, "nivel": nivel, "refeicoes": refeicoes, "goles": goles, "idas_rio": idas_rio, "comida_sobrando": sobra,
 		"ouro": int(pl["ouro"]), "fome_final": fome, "sede_final": sede, "linha": linha, "golpe": float(golpe_j["golpe"])}
+
+
+static func _mortes_txt(h: Dictionary) -> String:
+	if int(h["mortes"]) == 0:
+		return "0"
+	return "%d (luta %s)" % [int(h["mortes"]), ", ".join((h["mortes_em"] as Array).map(func(x: int) -> String: return str(x)))]
 
 
 ## O texto de docs/BALANCO.md (ferramentas/balanco.gd grava).
@@ -293,23 +307,23 @@ static func gerar_doc() -> String:
 	L.append("")
 	L.append("## Primeira hora simulada (por ofício)")
 	L.append("")
-	L.append("Jogador novo (nível 1, atributos de base), o kit do começo, uma alcateia de 3 lobos a cada 20 minutos (os lobos mordem juntos; o jogador acerta 70% dos golpes, cada lobo acerta 45% das mordidas), come com a fome em 40%, bebe com a sede em 40% (do cantil ou num rio). Não conta magia, esquiva, defesa nem fugir: é o pior caso de quem só bate.")
+	L.append("Jogador novo (nível 1, atributos de base), o kit do começo, uma alcateia de 3 lobos a cada 20 minutos (minutos 10, 30 e 50; os lobos têm o nível da região na hora: 1, 1 e 2, porque a região sobe 1 nível a cada 2 dias do mundo e a hora jogando é 2,5 dias). Os lobos mordem juntos; o jogador acerta 70% dos golpes, cada lobo acerta 45% das mordidas; come com a fome em 40%, bebe com a sede em 40% (do cantil ou num rio). Não conta magia, esquiva, defesa nem fugir: é o pior caso de quem só bate.")
 	L.append("")
-	L.append("| Ofício | Arma | Dano/golpe no lobo | Menor vida | Mortes (3 lutas) | Nível ao fim | Refeições | Goles | Idas ao rio | Comida sobrando | Ouro |")
+	L.append("| Ofício | Arma | Dano/golpe no lobo | Menor vida | Mortes (em quais lutas) | Nível ao fim | Refeições | Goles | Idas ao rio | Comida sobrando | Ouro |")
 	L.append("|---|---|---|---|---|---|---|---|---|---|---|")
 	for of: String in (Comeco.regras()["oficios"] as Dictionary):
 		var h := primeira_hora(of)
-		L.append("| %s | %s | %.1f | %d | %d | %d | %d | %d | %d | %d | %d |" % [str(Registro.obter("profissoes", of).get("nome", of)), h["arma"], float(h["golpe"]), int(h["pior_vida"]), int(h["mortes"]), int(h["nivel"]), int(h["refeicoes"]), int(h["goles"]), int(h["idas_rio"]), int(h["comida_sobrando"]), int(h["ouro"])])
+		L.append("| %s | %s | %.1f | %d | %s | %d | %d | %d | %d | %d | %d |" % [str(Registro.obter("profissoes", of).get("nome", of)), h["arma"], float(h["golpe"]), int(maxf(0.0, float(h["pior_vida"]))), _mortes_txt(h), int(h["nivel"]), int(h["refeicoes"]), int(h["goles"]), int(h["idas_rio"]), int(h["comida_sobrando"]), int(h["ouro"])])
 	L.append("")
 	L.append("### Com a magia que nasce sabendo (sem ofício, de punhos)")
 	L.append("")
 	L.append("A mesma hora, usando a melhor magia de dano que a esfera dá ao nascer enquanto tem energia (as de área pegam todos os lobos).")
 	L.append("")
-	L.append("| Esfera | Magia | Menor vida | Mortes (3 lutas) | Nível ao fim |")
+	L.append("| Esfera | Magia | Menor vida | Mortes (em quais lutas) | Nível ao fim |")
 	L.append("|---|---|---|---|---|")
 	for es: Dictionary in Registro.todos("esferas"):
 		var h2 := primeira_hora("sem_oficio", "mais_forte", 3, str(es["id"]))
-		L.append("| %s | %s | %d | %d | %d |" % [str(es.get("nome", es["id"])), h2["magia"] if str(h2["magia"]) != "" else "(nenhuma de dano)", int(h2["pior_vida"]), int(h2["mortes"]), int(h2["nivel"])])
+		L.append("| %s | %s | %d | %s | %d |" % [str(es.get("nome", es["id"])), h2["magia"] if str(h2["magia"]) != "" else "(nenhuma de dano)", int(maxf(0.0, float(h2["pior_vida"]))), _mortes_txt(h2), int(h2["nivel"])])
 	L.append("")
 	L.append("## Armas (golpe leve, força 10, sem crítico, alvo sem defesa)")
 	L.append("")

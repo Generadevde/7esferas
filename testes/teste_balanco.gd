@@ -26,12 +26,14 @@ func teste_primeira_hora_simulada() -> void:
 		r.checar(float(h["sede_final"]) > 0.0 and float(h["fome_final"]) > 0.0, "%s termina a hora sem passar fome nem sede" % of)
 		r.checar(int(h["goles"]) + int(h["idas_rio"]) >= 1, "%s precisa beber na primeira hora (a sede esvazia em 60 min)" % of)
 	r.checar(todos_vivos, "um lobo sozinho a cada 20 minutos não mata nenhum começo")
+	# as duas primeiras alcateias são de nível 1 (a região ainda não subiu)
 	var vivos_com_magia := 0
 	for esf: String in ["energia", "materia", "tempo"]:
 		var h2 := Balanco.primeira_hora("sem_oficio", "mais_forte", 3, esf)
-		if int(h2["mortes"]) == 0:
+		if not (h2["mortes_em"] as Array).has(1) and not (h2["mortes_em"] as Array).has(2):
 			vivos_com_magia += 1
-	r.igual(vivos_com_magia, 3, "Energia, Matéria e Tempo aguentam uma alcateia com a magia de nascença")
+	r.igual(vivos_com_magia, 3, "Energia, Matéria e Tempo aguentam as alcateias de nível 1 com a magia de nascença")
 	var guarda := Balanco.primeira_hora("guarda", "mais_forte", 3)
-	r.igual(int(guarda["mortes"]), 0, "o guarda (espada e armadura de ferro… e escudo) aguenta a alcateia")
+	r.checar(not (guarda["mortes_em"] as Array).has(1) and not (guarda["mortes_em"] as Array).has(2), "o guarda aguenta as alcateias de nível 1")
 	r.checar(int(guarda["nivel"]) >= 2, "e chega ao nível 2 na primeira hora")
+	r.igual(NivelRegiao.nivel(null, Vector3.ZERO, 50.0 * 60.0), 2, "no minuto 50 (dia 3 do mundo) a região já está no nível 2")

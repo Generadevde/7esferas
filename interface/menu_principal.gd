@@ -1,5 +1,8 @@
 extends Control
-## Menu principal: continuar, mundos (novo, abrir, apagar), editores, configurações.
+## Menu inicial: Continuar (o último jogo, com a pessoa e o dia), Novo jogo
+## (mundo novo: nome, tamanho, semente e povoados; a pessoa é criada ao
+## entrar), Carregar (os mundos salvos, com quem joga e o dia), Opções,
+## Editores, Arena de testes, Atualizar (pelo GitHub), Créditos e Sair.
 
 var _lista_mundos: ItemList
 var _janela: Control
@@ -19,41 +22,55 @@ func _ready() -> void:
 	_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fundo)
 	var titulo := Config.titulo("7 Esferas", 64, Color("efe2bf"))
-	titulo.position = Vector2(90, 120)
+	titulo.position = Vector2(90, 70)
 	titulo.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	titulo.add_theme_constant_override("outline_size", 8)
 	add_child(titulo)
 	var sub := Label.new()
 	sub.text = "Magia, luta e sete reinos"
-	sub.position = Vector2(96, 200)
+	sub.position = Vector2(96, 150)
 	sub.add_theme_color_override("font_color", Config.DOURADO)
 	sub.add_theme_font_size_override("font_size", 17)
 	add_child(sub)
 	_botoes = VBoxContainer.new()
-	_botoes.position = Vector2(90, 270)
+	_botoes.position = Vector2(90, 205)
 	_botoes.custom_minimum_size = Vector2(300, 0)
-	_botoes.add_theme_constant_override("separation", 10)
+	_botoes.add_theme_constant_override("separation", 6)
 	add_child(_botoes)
 	var lista := Projeto.listar()
 	var ultimo: Dictionary = lista[0] if not lista.is_empty() else {}
 	for p: Dictionary in lista:
 		if str(p.get("aberto_em", "")) > str(ultimo.get("aberto_em", "")):
 			ultimo = p
-	_botao("Continuar — " + str(ultimo.get("nome", "")), _continuar.bind(str(ultimo.get("id", Projeto.ID_PRINCIPAL))))
-	_botao("Novo mundo", _novo_mundo)
-	_botao("Abrir mundo", _abrir_mundo)
-	_botao("Arena de testes", func() -> void:
-		Jogo.modo_inicial = "arena"
-		get_tree().change_scene_to_file("res://interface/jogo.tscn"))
+	var res := resumo_save(str(ultimo.get("id", "")))
+	if not ultimo.is_empty():
+		var bc := _botao("Continuar", _continuar.bind(str(ultimo.get("id", Projeto.ID_PRINCIPAL))))
+		bc.tooltip_text = str(res.get("texto", ""))
+		var info := Label.new()
+		info.text = "%s%s" % [str(ultimo.get("nome", "")), ("  ·  " + str(res["texto"])) if str(res.get("texto", "")) != "" else ""]
+		info.add_theme_color_override("font_color", Color(0.62, 0.6, 0.54))
+		info.add_theme_font_size_override("font_size", 13)
+		_botoes.add_child(info)
+	_botao("Novo jogo", _novo_mundo)
+	_botao("Carregar", _abrir_mundo)
+	_botao("Opções", func() -> void: add_child(TelaConfig.new()))
 	_botao("Editores", func() -> void:
 		TelaEditores.voltar_para_jogo = false
 		get_tree().change_scene_to_file("res://editores/editor.tscn"))
-	_botao("Configurações", func() -> void: add_child(TelaConfig.new()))
+	_botao("Arena de testes", func() -> void:
+		Jogo.modo_inicial = "arena"
+		get_tree().change_scene_to_file("res://interface/jogo.tscn"))
+	_botao("Atualizar", _atualizar)
+	_botao("Créditos", _creditos)
 	_botao("Sair", func() -> void: get_tree().quit())
 	var versao := Label.new()
-	versao.text = "Versão 1.0 (10 etapas) · Godot " + Engine.get_version_info()["string"]
-	versao.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	versao.position = Vector2(16, -30)
+	var va := Atualizador.versao_atual()
+	versao.text = ("Versão %s (%s) · " % [va["curta"], va["data"]] if not va.is_empty() else "Versão 1.0 · ") + "Godot " + Engine.get_version_info()["string"]
+	versao.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	versao.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	versao.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	versao.offset_right = -16
+	versao.offset_bottom = -10
 	versao.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
 	versao.add_theme_font_size_override("font_size", 12)
 	add_child(versao)
@@ -66,7 +83,7 @@ func _botao(texto: String, acao: Callable) -> Button:
 	var b := Button.new()
 	b.text = texto
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(320, 44)
+	b.custom_minimum_size = Vector2(320, 40)
 	b.add_theme_font_size_override("font_size", 17)
 	b.pressed.connect(func() -> void:
 		Sons.tocar("clique")
@@ -108,6 +125,117 @@ func _desenhar_fundo() -> void:
 	_fundo.draw_circle(centro, 9, Config.DOURADO.lightened(0.2))
 
 
+## O que o save de um mundo diz: a pessoa, o nível e o dia.
+static func resumo_save(id: String) -> Dictionary:
+	if id == "":
+		return {}
+	var e: Variant = Projeto.ler_json(Projeto.PASTA.path_join(id).path_join("save/estado.json"), {})
+	if not e is Dictionary or (e as Dictionary).is_empty():
+		return {"texto": "ainda sem jogo salvo"}
+	var j: Dictionary = (e as Dictionary).get("jogador", {})
+	var rel: Dictionary = (e as Dictionary).get("relogio", {})
+	var dia := int(float(rel.get("minutos", 0.0)) / 1440.0) + 1
+	if j.is_empty() or str(j.get("estado", "")) == "morto":
+		return {"texto": "dia %d · sem pessoa viva (cria outra ao entrar)" % dia, "dia": dia}
+	return {"texto": "%s, nível %d · dia %d" % [str(j.get("nome", "?")), int(j.get("nivel", 1)), dia], "dia": dia, "nome": str(j.get("nome", ""))}
+
+
+# ---------------------------------------------------------------- atualizar
+
+var _thread: Thread
+
+
+func _atualizar() -> void:
+	var v := _janela_base("Atualizar o jogo", 560)
+	var va := Atualizador.versao_atual()
+	var info := Label.new()
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD
+	info.text = ("Rodando a versão %s, de %s:\n%s" % [va["curta"], va["data"], va["mensagem"]]) if not va.is_empty() else "Esta cópia do jogo não veio do git, então não dá para atualizar por aqui."
+	v.add_child(info)
+	var estado := RichTextLabel.new()
+	estado.bbcode_enabled = true
+	estado.fit_content = true
+	estado.custom_minimum_size = Vector2(0, 60)
+	estado.text = "Procurando versão nova no GitHub…" if not va.is_empty() else ""
+	v.add_child(estado)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	var voltar := Button.new()
+	voltar.text = "Voltar"
+	voltar.pressed.connect(_fechar_janela)
+	h.add_child(voltar)
+	var baixar := Button.new()
+	baixar.text = "Baixar e reiniciar"
+	baixar.disabled = true
+	baixar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(baixar)
+	if va.is_empty():
+		return
+	_rodar_fora(Atualizador.procurar, func(r: Dictionary) -> void:
+		if not is_instance_valid(estado):
+			return
+		if not bool(r.get("ok", false)):
+			estado.text = "[color=#e08a7a]%s[/color]" % str(r.get("erro", ""))
+		elif int(r["novas"]) == 0:
+			estado.text = "[color=#9ee07a]Já está na versão mais nova.[/color]"
+		else:
+			estado.text = "[color=#f0dfb0]%d %s:[/color]\n%s" % [int(r["novas"]), "novidade" if int(r["novas"]) == 1 else "novidades", "\n".join(r["lista"])]
+			baixar.disabled = false)
+	baixar.pressed.connect(func() -> void:
+		baixar.disabled = true
+		estado.text = "Baixando…"
+		_rodar_fora(Atualizador.baixar, func(r2: Dictionary) -> void:
+			if not is_instance_valid(estado):
+				return
+			if bool(r2.get("ok", false)):
+				estado.text = "[color=#9ee07a]Atualizado. Reiniciando…[/color]"
+				await get_tree().create_timer(1.0).timeout
+				Atualizador.reiniciar(get_tree())
+			else:
+				estado.text = "[color=#e08a7a]%s[/color]" % str(r2.get("erro", ""))))
+
+
+## Roda uma função demorada (git) fora do jogo, sem travar a tela.
+func _rodar_fora(f: Callable, depois: Callable) -> void:
+	if _thread and _thread.is_started():
+		_thread.wait_to_finish()
+	_thread = Thread.new()
+	_thread.start(func() -> void:
+		var r: Dictionary = f.call()
+		depois.call_deferred(r))
+
+
+func _exit_tree() -> void:
+	if _thread and _thread.is_started():
+		_thread.wait_to_finish()
+
+
+# ---------------------------------------------------------------- créditos
+
+func _creditos() -> void:
+	var v := _janela_base("Créditos", 620)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.custom_minimum_size = Vector2(0, 420)
+	var linhas: Array = ["[b]7 Esferas[/b]", "Criação, regras, poderes e mundo: João", "Programação: Claude (Anthropic)",
+		"Modelos de pessoas e trajes: Quaternius (CC0)", "Motor: Godot Engine", "", "[b]Músicas[/b] (todas CC0, do OpenGameArt)"]
+	var md := FileAccess.get_file_as_string("res://docs/MUSICAS.md")
+	for l: String in md.split("\n"):
+		if l.begins_with("## "):
+			linhas.append("")
+			linhas.append("[color=#e8c880]%s[/color]" % l.trim_prefix("## ").get_slice(" (", 0))
+		elif l.begins_with("- **"):
+			var titulo := l.trim_prefix("- **").get_slice("**", 0)
+			var autor := l.get_slice(" — ", 1)
+			linhas.append("%s — %s" % [titulo, autor])
+	t.text = "\n".join(linhas)
+	v.add_child(t)
+	var ok := Button.new()
+	ok.text = "Voltar"
+	ok.pressed.connect(_fechar_janela)
+	v.add_child(ok)
+
+
 func _continuar(id: String) -> void:
 	if Projeto.abrir(id):
 		get_tree().change_scene_to_file("res://interface/jogo.tscn")
@@ -140,7 +268,7 @@ func _janela_base(titulo: String, largura := 460) -> VBoxContainer:
 
 
 func _novo_mundo() -> void:
-	var v := _janela_base("Novo mundo")
+	var v := _janela_base("Novo jogo")
 	var nome := LineEdit.new()
 	nome.placeholder_text = "Nome do mundo"
 	v.add_child(nome)
@@ -218,14 +346,15 @@ func _novo_mundo() -> void:
 
 
 func _abrir_mundo() -> void:
-	var v := _janela_base("Abrir mundo", 560)
+	var v := _janela_base("Carregar", 620)
 	_lista_mundos = ItemList.new()
 	_lista_mundos.custom_minimum_size = Vector2(0, 280)
 	v.add_child(_lista_mundos)
 	var mundos := Projeto.listar()
 	for m: Dictionary in mundos:
 		var km := float(m.get("tamanho", 0)) / 1000.0
-		_lista_mundos.add_item("%s   ·   %.0f km   ·   semente %d" % [m.get("nome", "?"), km, int(m.get("semente", 0))])
+		var rs := resumo_save(str(m["id"]))
+		_lista_mundos.add_item("%s   ·   %.0f km   ·   %s" % [m.get("nome", "?"), km, str(rs.get("texto", ""))])
 		_lista_mundos.set_item_metadata(_lista_mundos.item_count - 1, m["id"])
 	if _lista_mundos.item_count > 0:
 		_lista_mundos.select(0)

@@ -79,6 +79,19 @@ func _ready() -> void:
 		ficha["nome"] = str(especie.get("nome", "Bicho"))
 	if ficha.has("chefe"):
 		levou_golpe.connect(_fase_de_chefe)
+	# nível da região (sobe com os dias): ao aparecer e a cada dia novo
+	NivelRegiao.atualizar.call_deferred(self)
+	Relogio.dia_mudou.connect(_dia_novo)
+
+
+func _dia_novo(_d: int) -> void:
+	if is_inside_tree():
+		NivelRegiao.atualizar(self)
+
+
+func _exit_tree() -> void:
+	if Relogio.dia_mudou.is_connected(_dia_novo):
+		Relogio.dia_mudou.disconnect(_dia_novo)
 
 
 ## Chefe: ao passar de cada limite de vida, uma fase nova (magia, evento,

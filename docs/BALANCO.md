@@ -6,34 +6,34 @@ Gerado por `ferramentas/balanco.gd` a partir dos dados e das mesmas fórmulas do
 
 ## Primeira hora simulada (por ofício)
 
-Jogador novo (nível 1, atributos de base), o kit do começo, uma alcateia de 3 lobos a cada 20 minutos (os lobos mordem juntos; o jogador acerta 70% dos golpes, cada lobo acerta 45% das mordidas), come com a fome em 40%, bebe com a sede em 40% (do cantil ou num rio). Não conta magia, esquiva, defesa nem fugir: é o pior caso de quem só bate.
+Jogador novo (nível 1, atributos de base), o kit do começo, uma alcateia de 3 lobos a cada 20 minutos (minutos 10, 30 e 50; os lobos têm o nível da região na hora: 1, 1 e 2, porque a região sobe 1 nível a cada 2 dias do mundo e a hora jogando é 2,5 dias). Os lobos mordem juntos; o jogador acerta 70% dos golpes, cada lobo acerta 45% das mordidas; come com a fome em 40%, bebe com a sede em 40% (do cantil ou num rio). Não conta magia, esquiva, defesa nem fugir: é o pior caso de quem só bate.
 
-| Ofício | Arma | Dano/golpe no lobo | Menor vida | Mortes (3 lutas) | Nível ao fim | Refeições | Goles | Idas ao rio | Comida sobrando | Ouro |
+| Ofício | Arma | Dano/golpe no lobo | Menor vida | Mortes (em quais lutas) | Nível ao fim | Refeições | Goles | Idas ao rio | Comida sobrando | Ouro |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Sem ofício | punhos | 6.2 | 0 | 3 | 1 | 0 | 1 | 1 | 1 | 5 |
-| Lavrador | Foice | 10.6 | 0 | 3 | 1 | 0 | 2 | 0 | 6 | 10 |
-| Ferreiro | Martelo de guerra | 18.3 | 0 | 3 | 1 | 0 | 0 | 1 | 2 | 25 |
-| Artesão | Machado | 10.7 | 0 | 3 | 1 | 0 | 0 | 1 | 2 | 20 |
-| Taverneiro | punhos | 6.2 | 0 | 3 | 1 | 0 | 2 | 0 | 5 | 30 |
-| Comerciante | punhos | 6.2 | 0 | 3 | 1 | 0 | 0 | 1 | 2 | 80 |
-| Guarda | Espada de ferro | 12.4 | 13 | 0 | 2 | 0 | 0 | 1 | 2 | 20 |
-| Soldado | Lança de ferro | 10.6 | 0 | 3 | 1 | 0 | 0 | 1 | 2 | 15 |
-| Sacerdote | punhos | 6.2 | 0 | 3 | 1 | 0 | 0 | 1 | 0 | 15 |
-| Aventureiro | Arco de caça | 10.6 | 20 | 0 | 2 | 0 | 0 | 1 | 2 | 10 |
+| Sem ofício | punhos | 6.2 | 0 | 3 (luta 1, 2, 3) | 1 | 0 | 1 | 1 | 1 | 5 |
+| Lavrador | Foice | 10.6 | 0 | 3 (luta 1, 2, 3) | 2 | 0 | 2 | 0 | 6 | 10 |
+| Ferreiro | Martelo de guerra | 18.2 | 0 | 3 (luta 1, 2, 3) | 2 | 0 | 0 | 1 | 2 | 25 |
+| Artesão | Machado | 10.6 | 0 | 3 (luta 1, 2, 3) | 2 | 0 | 0 | 1 | 2 | 20 |
+| Taverneiro | punhos | 6.2 | 0 | 3 (luta 1, 2, 3) | 1 | 0 | 2 | 0 | 5 | 30 |
+| Comerciante | punhos | 6.2 | 0 | 3 (luta 1, 2, 3) | 1 | 0 | 0 | 1 | 2 | 80 |
+| Guarda | Espada de ferro | 12.3 | 0 | 1 (luta 3) | 2 | 0 | 0 | 1 | 2 | 20 |
+| Soldado | Lança de ferro | 10.6 | 0 | 3 (luta 1, 2, 3) | 2 | 0 | 0 | 1 | 2 | 15 |
+| Sacerdote | punhos | 6.2 | 0 | 3 (luta 1, 2, 3) | 1 | 0 | 0 | 1 | 0 | 15 |
+| Aventureiro | Arco de caça | 10.6 | 11 | 0 | 2 | 0 | 0 | 1 | 2 | 10 |
 
 ### Com a magia que nasce sabendo (sem ofício, de punhos)
 
 A mesma hora, usando a melhor magia de dano que a esfera dá ao nascer enquanto tem energia (as de área pegam todos os lobos).
 
-| Esfera | Magia | Menor vida | Mortes (3 lutas) | Nível ao fim |
+| Esfera | Magia | Menor vida | Mortes (em quais lutas) | Nível ao fim |
 |---|---|---|---|---|
-| Energia | Lança Solar | 6 | 0 | 2 |
-| Matéria | Bola de Fogo | 13 | 0 | 2 |
-| Vida | Veneno Progressivo | 0 | 3 | 1 |
-| Ancestralidade | Sussurro do Medo | 0 | 3 | 1 |
-| Peculiaridade | (nenhuma de dano) | 0 | 3 | 1 |
-| Espaço | (nenhuma de dano) | 0 | 3 | 1 |
-| Tempo | Relâmpago Atrasado | 35 | 0 | 2 |
+| Energia | Lança Solar | 0 | 1 (luta 3) | 2 |
+| Matéria | Bola de Fogo | 4 | 0 | 2 |
+| Vida | Veneno Progressivo | 0 | 3 (luta 1, 2, 3) | 1 |
+| Ancestralidade | Sussurro do Medo | 0 | 3 (luta 1, 2, 3) | 1 |
+| Peculiaridade | (nenhuma de dano) | 0 | 3 (luta 1, 2, 3) | 1 |
+| Espaço | (nenhuma de dano) | 0 | 3 (luta 1, 2, 3) | 1 |
+| Tempo | Relâmpago Atrasado | 11 | 0 | 2 |
 
 ## Armas (golpe leve, força 10, sem crítico, alvo sem defesa)
 
