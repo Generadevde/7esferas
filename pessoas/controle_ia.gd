@@ -136,6 +136,9 @@ func _physics_process(delta: float) -> void:
 	if _t_reforco <= 0.0:
 		_t_reforco = 2.0
 		_talvez_reforco(vida_rel)
+		# companheiro cruel e sem lealdade vê quem segue quase caindo
+		if Traicao.oportunidade(pessoa, _rng):
+			return
 	pessoa.querer_correr = dist > 7.0
 	# magia: enquanto conjura, fica virado para o alvo e espera
 	if pessoa.conjurador.conjurando():

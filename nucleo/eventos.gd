@@ -58,6 +58,9 @@ const GATILHOS := {
 	"formar": ["Discípulo se formar", "formou", []],
 	"desafio": ["Desafio por posição", "desafio", []],
 	"heranca": ["Herança repartida", "heranca", []],
+	"traicao": ["Alguém trair", "traiu", []],
+	"abandono": ["Companheiro ir embora", "abandonou", []],
+	"jeito_mudou": ["O jeito de alguém mudar", "jeito_mudou", []],
 	"aprender_magia": ["Aprender uma magia", "magia_aprendida", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"usar_magia": ["Lançar uma magia", "magia_lancada", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"conversar": ["Conversar", "conversa", []],
@@ -298,7 +301,7 @@ func _ao_barramento(d: Dictionary) -> void:
 
 func _sujeito(gat: String, d: Dictionary) -> String:
 	match gat:
-		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante", "aparar", "render", "rendicao_aceita", "cair_montaria", "nascer_pessoa", "discipulo", "formar", "heranca":
+		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante", "aparar", "render", "rendicao_aceita", "cair_montaria", "nascer_pessoa", "discipulo", "formar", "heranca", "jeito_mudou":
 			return str(d.get("alvo", d.get("origem", "")))
 		"recompensa":
 			return str(d.get("quem", ""))

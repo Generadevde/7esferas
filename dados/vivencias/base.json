@@ -1,0 +1,291 @@
+{
+ "lista": [
+  {
+   "id": "venceu_luta",
+   "nome": "Venceu uma luta",
+   "evento": "derrota",
+   "quem": "origem",
+   "se": [],
+   "mudar": [
+    "coragem:0.01",
+    "orgulho:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "perdeu_luta",
+   "nome": "Perdeu uma luta",
+   "evento": "derrota",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "orgulho:-0.01",
+    "prudencia:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "se_rendeu",
+   "nome": "Se rendeu",
+   "evento": "rendeu",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "orgulho:-0.03",
+    "coragem:-0.02",
+    "prudencia:0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "poupou_derrotado",
+   "nome": "Poupou quem caiu",
+   "evento": "decidiu_derrotado",
+   "quem": "origem",
+   "se": [
+    "cruel:false"
+   ],
+   "mudar": [
+    "compaixao:0.02",
+    "crueldade:-0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "acabou_com_derrotado",
+   "nome": "Acabou com quem caiu",
+   "evento": "decidiu_derrotado",
+   "quem": "origem",
+   "se": [
+    "cruel:true"
+   ],
+   "mudar": [
+    "crueldade:0.02",
+    "compaixao:-0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "poupou_rendido",
+   "nome": "Aceitou uma rendição",
+   "evento": "decidiu_rendido",
+   "quem": "origem",
+   "se": [
+    "cruel:false"
+   ],
+   "mudar": [
+    "compaixao:0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "bateu_em_rendido",
+   "nome": "Bateu em quem se rendeu",
+   "evento": "decidiu_rendido",
+   "quem": "origem",
+   "se": [
+    "cruel:true"
+   ],
+   "mudar": [
+    "crueldade:0.03",
+    "honestidade:-0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "matou",
+   "nome": "Matou alguém",
+   "evento": "morte",
+   "quem": "origem",
+   "se": [
+    "origem:*"
+   ],
+   "mudar": [
+    "crueldade:0.01",
+    "compaixao:-0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "luto",
+   "nome": "Perdeu alguém da família",
+   "evento": "morte",
+   "quem": "familia_do_alvo",
+   "se": [],
+   "mudar": [
+    "sociabilidade:-0.02",
+    "agressividade:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "perdeu_amigo",
+   "nome": "Perdeu um amigo",
+   "evento": "morte",
+   "quem": "amigos_do_alvo",
+   "se": [],
+   "mudar": [
+    "prudencia:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "foi_traido",
+   "nome": "Foi traído",
+   "evento": "traiu",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "lealdade:-0.02",
+    "prudencia:0.04",
+    "sociabilidade:-0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "traiu",
+   "nome": "Traiu alguém",
+   "evento": "traiu",
+   "quem": "origem",
+   "se": [],
+   "mudar": [
+    "lealdade:-0.05",
+    "honestidade:-0.03"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "casou_a",
+   "nome": "Casou",
+   "evento": "casou",
+   "quem": "origem",
+   "se": [],
+   "mudar": [
+    "sociabilidade:0.02",
+    "lealdade:0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "casou_b",
+   "nome": "Casou (o outro)",
+   "evento": "casou",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "sociabilidade:0.02",
+    "lealdade:0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "teve_filho",
+   "nome": "Teve um filho",
+   "evento": "nasceu_pessoa",
+   "quem": "pais",
+   "se": [],
+   "mudar": [
+    "compaixao:0.02",
+    "prudencia:0.02"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "aprendeu_com_mestre",
+   "nome": "Aprendeu com o mestre",
+   "evento": "aprendeu_com_mestre",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "curiosidade:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "descobriu_funcao",
+   "nome": "Descobriu uma função",
+   "evento": "descobriu_magia",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "curiosidade:0.02",
+    "orgulho:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "se_formou",
+   "nome": "Se formou com o mestre",
+   "evento": "formou",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "orgulho:0.02",
+    "lealdade:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "venceu_desafio",
+   "nome": "Venceu um desafio",
+   "evento": "desafio",
+   "quem": "origem",
+   "se": [
+    "venceu:true"
+   ],
+   "mudar": [
+    "ambicao:0.02",
+    "orgulho:0.03"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "perdeu_desafio",
+   "nome": "Perdeu um desafio",
+   "evento": "desafio",
+   "quem": "origem",
+   "se": [
+    "venceu:false"
+   ],
+   "mudar": [
+    "orgulho:-0.03",
+    "ambicao:-0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "recebeu_recompensa",
+   "nome": "Recebeu uma recompensa",
+   "evento": "recompensa_paga",
+   "quem": "quem",
+   "se": [],
+   "mudar": [
+    "ganancia:0.01",
+    "coragem:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "fez_amizade_a",
+   "nome": "Fez um amigo",
+   "evento": "amizade",
+   "quem": "origem",
+   "se": [],
+   "mudar": [
+    "sociabilidade:0.01"
+   ],
+   "ativo": true
+  },
+  {
+   "id": "fez_amizade_b",
+   "nome": "Fez um amigo (o outro)",
+   "evento": "amizade",
+   "quem": "alvo",
+   "se": [],
+   "mudar": [
+    "sociabilidade:0.01"
+   ],
+   "ativo": true
+  }
+ ]
+}

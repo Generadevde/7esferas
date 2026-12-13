@@ -164,7 +164,6 @@ static func resolver(soc: Sociedade, quem: Dictionary, alvo: Dictionary, posicao
 		Relacoes.mudar_afinidade_f(alvo, iq, -25.0)
 	else:
 		Renome.ganhar(alvo, 30.0, "desafio")
-		GeradorPessoas.marcar_traco(quem, "orgulho", -0.05)
 		Relacoes.mudar_afinidade_f(quem, ia, -10.0)
 	var texto := "%s desafiou %s por %s e %s." % [quem.get("nome", ""), alvo.get("nome", ""), nome_pos, "venceu" if venceu else "perdeu"]
 	Cronica.registrar("desafio", texto, [iq, ia], "", "regiao")

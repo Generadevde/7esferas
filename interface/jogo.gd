@@ -314,6 +314,13 @@ func _ouvir_luta() -> void:
 	Barramento.ouvir("aparo_perfeito", func(d: Dictionary) -> void:
 		if hud and bool(d.get("jogador", false)):
 			hud.avisar("Aparo perfeito!", 1.2))
+	Barramento.ouvir("traiu", func(d: Dictionary) -> void:
+		if hud and str(d.get("alvo", "")) == "jogador":
+			var o := int(d.get("ouro", 0))
+			hud.avisar("%s traiu você%s!" % [nome.call(str(d.get("origem", ""))), (" e levou %d de ouro" % o) if o > 0 else ""], 4.0))
+	Barramento.ouvir("abandonou", func(d: Dictionary) -> void:
+		if hud and str(d.get("alvo", "")) == "jogador":
+			hud.avisar("%s perdeu a confiança em você e foi embora." % nome.call(str(d.get("origem", ""))), 3.5))
 	Barramento.ouvir("caiu_da_montaria", func(d: Dictionary) -> void:
 		if hud and jogador and str(d.get("alvo", "")) == str(jogador.ficha.get("id", "-")):
 			hud.avisar("Você caiu da montaria!", 2.0))

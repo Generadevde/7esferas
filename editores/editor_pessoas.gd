@@ -8,7 +8,7 @@ extends Control
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"], ["vida", "Vida e gerações"], ["vivencias", "Vivências"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -90,6 +90,8 @@ func _montar() -> void:
 			_montar_luta()
 		"vida":
 			_montar_vida()
+		"vivencias":
+			_montar_vivencias()
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -959,6 +961,35 @@ const CAMPOS_VIDA := [
 	["desafio_ambicao", "Ambição mínima para desafiar", 0.0, 1.0, 0.05],
 	["desafio_orgulho", "Orgulho mínimo para desafiar", 0.0, 1.0, 0.05],
 ]
+
+
+## O que a vida faz com o jeito das pessoas: cada vivência diz o evento, quem
+## muda e quanto. Um traço não anda mais que 0,06 por dia.
+func _montar_vivencias() -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	v.add_child(Config.titulo("Vivências: o jeito das pessoas muda com o que elas vivem", 17))
+	var ex := Label.new()
+	ex.text = "Quando o evento acontece, quem muda e quanto (traço:quanto, ex.: coragem:0.02). \"Só se\" usa campo:valor do evento (ex.: cruel:true; * = tem). Quem: origem, alvo, familia_do_alvo, amigos_do_alvo, pais, ou outro campo do evento. O jogador não muda sozinho."
+	ex.autowrap_mode = TextServer.AUTOWRAP_WORD
+	ex.modulate = Color(1, 1, 1, 0.75)
+	v.add_child(ex)
+	var nova := Button.new()
+	nova.text = "+ Nova vivência"
+	nova.pressed.connect(func() -> void:
+		var id := Registro.novo_id("vivencias", "vivencia")
+		Comandos.executar("Nova vivência", func() -> void:
+			Registro.registrar("vivencias", {"id": id, "nome": "Nova vivência", "evento": "derrota", "quem": "alvo", "se": [], "mudar": [], "ativo": true}, true), func() -> void:
+			Registro.remover("vivencias", id))
+		_montar())
+	v.add_child(nova)
+	_montar_simples("vivencias", [["evento", "Evento", "texto"], ["quem", "Quem muda", "texto"], ["se", "Só se (campo:valor, vírgula)", "lista"],
+		["mudar", "Muda (traço:quanto, vírgula)", "lista"], ["ativo", "Ativa", "bool"]], v)
 
 
 func _montar_vida() -> void:

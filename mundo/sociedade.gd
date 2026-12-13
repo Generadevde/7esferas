@@ -51,6 +51,9 @@ func _ready() -> void:
 	Projeto.coletor("sociedade", estado)
 	Barramento.ouvir("morte", _ao_morrer)
 	Barramento.ouvir("derrota", _ao_derrota)
+	# a personalidade muda com o que cada um vive
+	if get_node_or_null("Vivencia") == null:
+		add_child(Vivencia.new())
 	Barramento.ouvir("construcao_desabou", _ao_desabar)
 	Relogio.dia_mudou.connect(_novo_dia)
 
@@ -111,6 +114,7 @@ func _novo_dia(_d: int) -> void:
 		var fichas_d := fichas_todas()
 		Discipulos.dia(fichas_d, mundo.populacao.vivos, rng)
 		Desafio.dia(self, fichas_d, mundo.populacao.vivos, rng)
+		Traicao.dia(self, fichas_d, mundo.populacao.vivos, rng)
 	if is_inside_tree():
 		Economia.fim_dos_contratos(get_tree())
 	var fichas := fichas_todas()

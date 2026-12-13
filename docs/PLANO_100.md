@@ -22,7 +22,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Aleatoriedade | 70 → feito | 7 |
 | Combate | 85 → feito | 8 |
 | Evolução de NPC | 75 → feito | 9 |
-| Personalidades | 80 | 10 |
+| Personalidades | 80 → feito | 10 |
 | Animais | 75 | 11 |
 | Reinos | 85 | 12 |
 | Marcas | 85 | 13 |
@@ -111,9 +111,10 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Casais (afinidade alta dos dois; as casas geradas já vêm com casal e filhos), filhos que nascem (esfera de um dos pais, jeito misturado dos dois, mesma casa e reino), velhice (risco que cresce com a idade) e herança (cônjuge, senão os filhos, senão os pais e a família, senão o reino; perto, a bolsa do corpo passa a ser do herdeiro).
 - [x] Gatilhos novos: nascer uma pessoa, casar, virar discípulo, se formar, desafio, herança, e "morte" com o motivo (velhice). Editor de pessoas → Vida e gerações.
 
-### 10. Personalidades
-- [ ] Traição (de companheiro, membro de facção, aliado).
-- [ ] A personalidade muda com o que a pessoa vive.
+### 10. Personalidades — feito em 13/12
+- [x] Traição: companheiro (do jogador ou de NPC) e membro de facção com pouca lealdade, pouca honestidade e muita ganância trai: leva ouro (o membro, do tesouro), larga quem seguia e, se é cruel e o líder está quase caindo na luta, ataca. Quem perde a confiança (afinidade abaixo de −15) só vai embora. O risco sai da personalidade e da afinidade, nunca de sorteio puro.
+- [x] A personalidade muda com o que a pessoa vive: 23 vivências (vencer, perder, se render, poupar, ser cruel, matar, luto, ser traído, trair, casar, ter filho, aprender, descobrir, se formar, desafios, recompensa, amizade), no máximo 0,06 por traço por dia; o jogador não muda sozinho. Editor de pessoas → Vivências (criar, mudar, desligar).
+- [x] Gatilhos novos: alguém trair, companheiro ir embora, o jeito de alguém mudar.
 
 ### 11. Animais
 - [ ] Corpos sem pernas (serpente, peixe) e asas certas no voo.
@@ -207,3 +208,7 @@ e povoados de 7, 17 e 32 moradores.
   herança), pessoas/discipulos.gd, pessoas/desafio.gd, casal e filhos nas
   casas geradas, opções na conversa, mestre ensina com desconto, 7
   gatilhos, Vida e gerações no editor. Testes: teste_geracoes (5).
+- 13/12 — Personalidades: pessoas/vivencia.gd (vivências por evento, com
+  limite por dia), pessoas/traicao.gd (companheiro, facção, na luta,
+  abandono), dados/vivencias (23), avisos na tela, 3 gatilhos, editor de
+  Vivências. Testes: teste_personalidade (4).
