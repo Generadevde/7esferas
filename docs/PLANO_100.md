@@ -20,7 +20,7 @@ contra a nota: o sistema tem de estar pronto para ele escrever.
 | Itens | 80 → feito | 5 |
 | Itens no chão | 70 → feito | 6 |
 | Aleatoriedade | 70 → feito | 7 |
-| Combate | 85 | 8 |
+| Combate | 85 → feito | 8 |
 | Evolução de NPC | 75 | 9 |
 | Personalidades | 80 | 10 |
 | Animais | 75 | 11 |
@@ -98,9 +98,12 @@ e povoados de 7, 17 e 32 moradores.
 - [x] Acontecimentos do mundo (dados/eventos/acasos.json + dados/encontros): viajantes de passagem, mercador ambulante (com loja), tempestade, achado no chão (da região) e achado raro, lobos à noite (floresta, pinheiros, tundra), bandidos na estrada (campos e savana ao entardecer). Antes o diretor de encontros existia mas não tinha nenhum encontro. Ação nova de evento: "Deixar um achado no chão".
 - [x] Encontros por bioma e hora (com chance, peso, intervalo e máximo por dia); cada vez gera gente nova. Sorteio repetível (Sistema → Sorte do mundo): com a semente ligada, o que cai de quem morre, o que tem nos baús, os encontros e os acontecimentos de cada hora saem sempre iguais.
 
-### 8. Combate
-- [ ] Pedir rendição e render-se; chamar reforço.
-- [ ] Golpes por família de arma; luta montada; bloqueio perfeito com evento.
+### 8. Combate — feito em 13/12
+- [x] Pedir rendição e render-se (jogador e NPC): Y tocado pede, Y segurado rende; o NPC muito ferido decide entre lutar, fugir e se render (coragem, orgulho, força dos dois, quantos de cada lado); guarda, soldado e caçador pedem rendição antes de lutar com procurado ou fora da lei. Depois: quem faz justiça prende (recompensa) ou cobra a multa do jogador (sem ouro, levam o que ele tem); bandido leva metade do ouro; os outros poupam; o cruel continua batendo e a rendição acaba. O jogador decide com F: deixar ir, exigir o ouro (roubo se foi ele quem começou) ou levar à justiça.
+- [x] Chamar reforço: quem aperta (ferido ou mais fraco; guarda sempre) chama; vêm os do mesmo bando, facção, líder, família, amigos e o guarda que defende quem é da lei, até 35 m.
+- [x] Golpes por família de arma (feito nas Armas); luta montada (bate e mira de cima, alcance e carga pela velocidade, a montaria leva parte do golpe, empurrão forte derruba, as pernas ficam no assento); aparo perfeito (janela de 0,08 s: quem bateu fica aberto 1,5 s, o fôlego volta) e contra-ataque (×1,5 em quem está de guarda aberta).
+- [x] Gatilhos de evento novos: aparar (só perfeito, se quiser), alguém se render, rendição aceita, pedir reforço, cair da montaria.
+- [x] Editor de pessoas → Regras da luta: todos esses números.
 
 ### 9. Evolução de NPC
 - [ ] Aprender com mestre (discípulos), desafiar por posição.
@@ -192,3 +195,9 @@ e povoados de 7, 17 e 32 moradores.
 - 13/12 — Aleatoriedade: nucleo/sorte.gd (semente, variação), 7
   acontecimentos e 10 encontros de base, ação "achado". Testes:
   teste_acaso (4).
+- 13/12 — Combate: pessoas/rendicao.gd (rendição e reforço), estado
+  "rendido" em Pessoa, ControleIA (lutar, fugir ou render; pedir antes;
+  reforço; aceitar ou não), tecla Y, escolha com F, luta montada
+  (pernas_montado.gd), aparo perfeito e contra-ataque, 5 gatilhos,
+  dados/combate e Regras da luta no editor. Testes: teste_combate (10).
+  Fotos: roteiro combate.

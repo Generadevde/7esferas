@@ -4,6 +4,9 @@ extends TelaJogo
 ## um botão por opção. Fechar sem escolher segue a primeira opção.
 
 var pedido: Dictionary
+## Quando vem de fora de um evento (decidir sobre quem se rendeu): recebe o
+## índice da opção. Fechar sem escolher não faz nada.
+var ao_escolher: Callable
 var _escolheu := false
 
 
@@ -32,12 +35,15 @@ func montar() -> void:
 		b.pressed.connect(func() -> void:
 			_escolheu = true
 			fechar()
-			Eventos.escolheu(pedido, idx))
+			if ao_escolher.is_valid():
+				ao_escolher.call(idx)
+			else:
+				Eventos.escolheu(pedido, idx))
 		v.add_child(b)
 
 
 func fechar() -> void:
 	var sem := not _escolheu and not _fechando
 	super.fechar()
-	if sem:
+	if sem and not ao_escolher.is_valid():
 		Eventos.escolheu(pedido, 0)

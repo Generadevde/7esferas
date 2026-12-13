@@ -21,6 +21,10 @@ var _lado := 1.0
 var _decidiu_sobre: Dictionary = {}   # derrotados já decididos
 var _t_magia := 1.0
 var _rng := RandomNumberGenerator.new()
+var _fim := ""                        # o que decidiu quando está muito ferido: lutar, fugir ou render
+var _t_fim := 0.0
+var _t_reforco := 2.0
+var _pediu_a: Dictionary = {}         # a quem já pediu rendição nesta luta
 var mente: Mente
 var mente_bicho: Node                 # MenteBicho, quando é um bicho
 
@@ -42,6 +46,9 @@ var _lod_k := 0
 
 func _physics_process(delta: float) -> void:
 	if not ativo or pessoa == null or not pessoa.de_pe():
+		return
+	if pessoa.estado == "rendido":
+		alvo = null
 		return
 	# sem alvo e longe do jogador: olha em volta menos vezes
 	if pessoa.detalhe > 0 and (alvo == null or not is_instance_valid(alvo)):
@@ -94,6 +101,11 @@ func _physics_process(delta: float) -> void:
 	if alvo.estado == "caido":
 		_decidir_derrotado(dist, dir)
 		return
+	# alvo se rendeu: aceitar (prender, levar o ouro, poupar) ou, se é cruel, continuar
+	if alvo.estado == "rendido":
+		_decidir_rendido(dist, dir)
+		return
+	_decidiu_sobre.erase("r:" + str(alvo.get_instance_id()))
 	if alvo.estado == "morto":
 		alvo = null
 		_parado()
@@ -105,11 +117,25 @@ func _physics_process(delta: float) -> void:
 		var cura := Consumo.rapido(pessoa, 0)
 		if cura != "" and _rng.randf() < 0.05:
 			Consumo.comecar(pessoa, cura)
-	if vida_rel < 0.22 and _rng.randf() < 1.0 - personalidade("coragem", 0.5):
+	# muito ferido: decide (de tempos em tempos) se continua, foge ou se rende
+	_t_fim -= delta
+	if vida_rel < Rendicao.n("render_vida") and _t_fim <= 0.0:
+		_t_fim = 5.0
+		_fim = _decidir_fim()
+		if _fim == "render" and Rendicao.render(pessoa, alvo):
+			return
+	elif vida_rel >= Rendicao.n("render_vida") + 0.1:
+		_fim = ""
+	if _fim == "fugir":
 		pessoa.querer_dir = -dir
 		pessoa.querer_correr = true
 		pessoa.luta.parar_defesa()
 		return
+	# chamar reforço quando a coisa aperta (guarda chama sempre)
+	_t_reforco -= delta
+	if _t_reforco <= 0.0:
+		_t_reforco = 2.0
+		_talvez_reforco(vida_rel)
 	pessoa.querer_correr = dist > 7.0
 	# magia: enquanto conjura, fica virado para o alvo e espera
 	if pessoa.conjurador.conjurando():
@@ -335,6 +361,77 @@ func _decidir_derrotado(dist: float, dir: Vector3) -> void:
 		_parado()
 
 
+## Muito ferido: "lutar", "fugir" ou "render". Bicho não aceita rendição;
+## quem tem coragem e orgulho continua.
+func _decidir_fim() -> String:
+	if mente_bicho != null or pessoa.eh_bicho():
+		return "fugir" if _rng.randf() < 1.0 - personalidade("coragem", 0.5) else "lutar"
+	if alvo.eh_bicho():
+		return "fugir" if _rng.randf() < 1.0 - personalidade("coragem", 0.5) else "lutar"
+	var c_render := Rendicao.chance(pessoa, alvo)
+	var c_fugir := (1.0 - personalidade("coragem", 0.5)) * 0.8
+	# não dá para correr mais que o outro: render faz mais sentido
+	if alvo.atributos.valor("velocidade") >= pessoa.atributos.valor("velocidade"):
+		c_render *= 1.4
+		c_fugir *= 0.7
+	var sorte := _rng.randf()
+	if sorte < c_render:
+		return "render"
+	if sorte < c_render + c_fugir:
+		return "fugir"
+	return "lutar"
+
+
+func _talvez_reforco(vida_rel: float) -> void:
+	if pessoa.eh_bicho() or alvo == null or alvo.estado == "rendido":
+		return
+	if pessoa.has_meta("reforco_em") and Time.get_ticks_msec() - int(pessoa.get_meta("reforco_em")) < int(Rendicao.n("reforco_espera") * 1000.0):
+		return
+	var guarda := str(pessoa.ficha.get("profissao", "")) in ["guarda", "soldado"]
+	var rel := Mente.pontos_combate(alvo) / maxf(Mente.pontos_combate(pessoa), 1.0)
+	var aperto := vida_rel < 0.6 or rel > 1.3
+	if not guarda and not aperto:
+		return
+	# o orgulhoso demora a pedir ajuda; o prudente pede logo
+	var c := 0.35 + personalidade("prudencia", 0.5) * 0.4 - personalidade("orgulho", 0.5) * 0.35
+	if guarda or _rng.randf() < c:
+		Rendicao.chamar_reforco(pessoa, alvo)
+
+
+## Quem pede rendição antes de lutar: guarda, soldado e caçador de recompensas
+## diante de quem é procurado ou fora da lei.
+func _pedir_antes(o: Pessoa) -> void:
+	if o == null or o.eh_bicho() or _pediu_a.has(o.get_instance_id()):
+		return
+	var justica := str(pessoa.ficha.get("profissao", "")) in ["guarda", "soldado"] or bool(pessoa.ficha.get("cacador", false))
+	if not justica:
+		return
+	var crim := bool(o.ficha.get("fora_da_lei", false)) or (Sociedade.atual != null and not Sociedade.atual.procurado(o).is_empty())
+	if not crim:
+		return
+	_pediu_a[o.get_instance_id()] = true
+	Rendicao.pedir(pessoa, o, _rng)
+
+
+func _decidir_rendido(dist: float, dir: Vector3) -> void:
+	var id := "r:" + str(alvo.get_instance_id())
+	if not _decidiu_sobre.has(id):
+		var cruel := _rng.randf() < personalidade("crueldade", 0.3) * 0.6 and str(pessoa.ficha.get("duelo_com", "")) != str(alvo.ficha.get("id", ""))
+		_decidiu_sobre[id] = cruel
+		Barramento.emitir("decidiu_rendido", {"origem": pessoa.ficha.get("id", ""), "alvo": Relacoes._id_de(alvo), "cruel": cruel, "posicao": pessoa.global_position})
+		if not cruel:
+			Rendicao.aceitar(pessoa, alvo)
+	if _decidiu_sobre[id]:
+		if dist > 1.2:
+			pessoa.querer_dir = dir
+		elif pessoa.pode_agir() and not pessoa.luta.atacando():
+			pessoa.querer_dir = Vector3.ZERO
+			pessoa.luta.pedir("soco")
+	else:
+		alvo = null
+		_parado()
+
+
 func _parado() -> void:
 	pessoa.querer_dir = Vector3.ZERO
 	pessoa.querer_correr = false
@@ -371,6 +468,8 @@ func _procurar_alvo() -> void:
 		if dd < melhor:
 			melhor = dd
 			alvo = o
+	if alvo != null:
+		_pedir_antes(alvo)
 
 
 func ideal_ataque() -> float:

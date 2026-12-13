@@ -1,0 +1,26 @@
+{
+ "lista": [
+  {
+   "id": "padrao",
+   "nome": "Regras da luta",
+   "render_vida": 0.25,
+   "rendido_seg": 90.0,
+   "raio_rendido": 15.0,
+   "pedir_alcance": 12.0,
+   "pedir_espera": 20.0,
+   "segurar_render": 0.8,
+   "bandido_leva": 0.5,
+   "reforco_raio": 35.0,
+   "reforco_espera": 30.0,
+   "aparo_perfeito": 0.08,
+   "aparo_perfeito_atordoa": 1.5,
+   "aparo_perfeito_estamina": 20.0,
+   "contra_ataque": 1.5,
+   "montado_alcance": 0.6,
+   "montado_carga": 0.06,
+   "montado_carga_max": 1.6,
+   "montado_divide": 0.25,
+   "montado_queda": 7.0
+  }
+ ]
+}

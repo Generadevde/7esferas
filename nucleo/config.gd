@@ -37,6 +37,7 @@ const TECLAS_PADRAO := {
 	"diario": ["tecla:J"],
 	"grimorio": ["tecla:K"],
 	"meditar": ["tecla:T"],
+	"rendicao": ["tecla:Y"],
 	"companheiros": ["tecla:H"],
 	"pausa": ["tecla:Escape"],
 	"salvar_rapido": ["tecla:F5"],
@@ -54,7 +55,7 @@ const NOMES_ACOES := {
 	"pocao_1": "Poção 1", "pocao_2": "Poção 2", "interagir": "Interagir / conversar",
 	"camera": "1ª / 3ª pessoa", "mapa": "Mapa", "personagem": "Personagem", "inventario": "Inventário",
 	"diario": "Diário (missões)", "grimorio": "Magias",
-	"meditar": "Meditar", "companheiros": "Companheiros", "pausa": "Pausa", "salvar_rapido": "Salvar rápido",
+	"meditar": "Meditar", "rendicao": "Pedir rendição (tocar) / render-se (segurar)", "companheiros": "Companheiros", "pausa": "Pausa", "salvar_rapido": "Salvar rápido",
 	"carregar_rapido": "Carregar rápido", "editor": "Abrir os editores",
 }
 

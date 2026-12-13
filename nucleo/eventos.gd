@@ -47,6 +47,11 @@ const GATILHOS := {
 	"derrota": ["Alguém ser derrotado", "derrota", []],
 	"dano": ["Receber dano", "dano", []],
 	"atacar": ["Atacar", "golpe_comecou", []],
+	"aparar": ["Aparar um golpe", "aparou", [["perfeito", "Só aparo perfeito (1 = sim)", "numero", 0.0]]],
+	"render": ["Alguém se render", "rendeu", []],
+	"rendicao_aceita": ["Rendição aceita", "rendicao_aceita", []],
+	"reforco": ["Pedir reforço", "pediu_reforco", []],
+	"cair_montaria": ["Cair da montaria", "caiu_da_montaria", []],
 	"aprender_magia": ["Aprender uma magia", "magia_aprendida", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"usar_magia": ["Lançar uma magia", "magia_lancada", [["magia", "Magia (vazio = qualquer)", "magia", ""]]],
 	"conversar": ["Conversar", "conversa", []],
@@ -287,7 +292,7 @@ func _ao_barramento(d: Dictionary) -> void:
 
 func _sujeito(gat: String, d: Dictionary) -> String:
 	match gat:
-		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante":
+		"morte", "derrota", "dano", "coletar", "aprender_magia", "domesticar", "nascer", "descobrir", "profissao", "mestre", "titulo", "migrar", "rivalidade", "vinganca", "amizade", "morte_importante", "aparar", "render", "rendicao_aceita", "cair_montaria":
 			return str(d.get("alvo", d.get("origem", "")))
 		"recompensa":
 			return str(d.get("quem", ""))
@@ -306,6 +311,8 @@ func _filtro_gatilho(gat: String, g: Dictionary, d: Dictionary) -> bool:
 			return str(g.get("magia", "")) == "" or str(g.get("magia", "")) == str(d.get("magia", ""))
 		"missao":
 			return str(g.get("missao", "")) == "" or str(g.get("missao", "")) == str(d.get("modelo", d.get("id", "")))
+		"aparar":
+			return float(g.get("perfeito", 0.0)) < 1.0 or bool(d.get("perfeito", false))
 	return true
 
 

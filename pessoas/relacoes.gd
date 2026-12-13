@@ -7,6 +7,9 @@ extends RefCounted
 static func hostil(a: Pessoa, b: Pessoa) -> bool:
 	if a == b:
 		return false
+	# quem se rendeu não é inimigo de ninguém enquanto está rendido
+	if a.estado == "rendido" or b.estado == "rendido":
+		return false
 	# invocados e controlados lutam do lado de quem os chamou
 	var la := lider(a)
 	var lb := lider(b)
@@ -45,6 +48,11 @@ static func lider(p: Pessoa) -> Pessoa:
 static func _hostil_base(a: Pessoa, b: Pessoa) -> bool:
 	if a == b:
 		return false
+	# rendição aceita hoje: os dois se deixam em paz até amanhã (a procura não para)
+	if Rendicao.poupou(a, b) and not (a.ultimo_agressor == b and b.em_combate > 0.0):
+		var justica := str(a.ficha.get("profissao", "")) in ["guarda", "soldado"] or bool(a.ficha.get("cacador", false))
+		if not (justica and Sociedade.atual and not Sociedade.atual.procurado(b).is_empty()):
+			return false
 	var hs: Array = a.ficha.get("hostis", [])
 	var id_b := str(b.ficha.get("id", ""))
 	if hs.has(id_b) or hs.has("todos"):

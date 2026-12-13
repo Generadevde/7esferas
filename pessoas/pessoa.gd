@@ -44,6 +44,7 @@ var mira_ponto := Vector3.INF
 ## Usando um consumível agora (tempo de uso; golpe interrompe). Ver Consumo.
 var uso_atual := {}
 var montaria: Pessoa = null        # bicho em que está montado
+var rendido_a: Pessoa = null       # para quem se rendeu (estado "rendido")
 
 # intenções (o controle preenche)
 var querer_dir := Vector3.ZERO     # direção no mundo, tamanho 0..1
@@ -54,7 +55,7 @@ var mirando := false
 var direcao_mira := Vector3.ZERO   # para onde o controle está olhando (câmera do jogador, alvo da IA)
 
 # estado
-var estado := "normal"             # normal | ar | esquiva | acao | atordoado | caido | nadando | meditando | morto
+var estado := "normal"             # normal | ar | esquiva | acao | atordoado | caido | nadando | meditando | montado | rendido | morto
 var invencivel := false
 var no_chao_antes := true
 var ultimo_agressor: Node = null
@@ -163,6 +164,13 @@ func montar(b: Pessoa) -> void:
 	if luta:
 		luta.cancelar()
 	_mudar("montado")
+	# as pernas ficam no assento mesmo batendo de cima
+	var cp := corpo as Corpo
+	if cp and cp.esqueleto and cp.esqueleto.get_node_or_null("PernasMontado") == null:
+		var pm := PernasMontado.new()
+		pm.name = "PernasMontado"
+		pm.pessoa = self
+		cp.esqueleto.add_child(pm)
 	set_meta("camadas", [collision_layer, collision_mask])
 	collision_layer = 0
 	collision_mask = 0
@@ -186,6 +194,9 @@ func desmontar() -> void:
 		collision_mask = int(cm[1])
 	if estado == "montado":
 		_mudar("normal")
+	var cp := corpo as Corpo
+	if cp and cp.esqueleto and cp.esqueleto.get_node_or_null("PernasMontado"):
+		cp.esqueleto.get_node("PernasMontado").queue_free()
 	corpo.tocar("parado", 0.2)
 
 
@@ -196,8 +207,12 @@ func _mover_montado(_dt: float) -> void:
 		return
 	var cb := b.corpo as CorpoBicho
 	global_position = cb.assento() + Vector3(0, -0.98 * escala(), 0) if cb else b.global_position + Vector3(0, 1.0, 0)
-	rotation.y = b.rotation.y
 	velocity = Vector3.ZERO
+	_desloc = Vector3.ZERO
+	# batendo ou mirando de cima da montaria: vira para o alvo e a animação é a do golpe
+	if luta and (luta.atacando() or luta.mirando_arco):
+		return
+	rotation.y = b.rotation.y
 	corpo.tocar("montado", 0.25)
 
 
@@ -244,7 +259,7 @@ func de_pe() -> bool:
 
 
 func pode_agir() -> bool:
-	return estado in ["normal", "ar"]
+	return estado in ["normal", "ar", "montado"]
 
 
 func pedir_pulo() -> void:
@@ -306,6 +321,8 @@ func _physics_process(delta: float) -> void:
 			_mover_parado(dt)
 		"montado":
 			_mover_montado(dt)
+		"rendido":
+			_mover_rendido(dt)
 		_:
 			if detalhe >= 2 and estado == "normal":
 				_mover_simples(dt)
@@ -827,6 +844,8 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		VFX.quebrar_imagem(self)
 		Barramento.emitir("esquivou", {"alvo": ficha.get("id", ""), "posicao": global_position, "imagem": true})
 		return {"resultado": "imagem", "dano": 0.0}
+	if estado == "rendido" and de is Pessoa:
+		sair_rendicao("atacado")
 	em_combate = 6.0
 	if de is Pessoa:
 		(de as Pessoa).em_combate = 6.0
@@ -863,15 +882,23 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	var r := luta.defender_golpe(info) if luta else {"dano": info["dano"], "resultado": "acerto"}
 	var res := str(r["resultado"])
 	if res == "aparado":
-		Sons.tocar_3d("aparar", ponto, 0.0)
+		var perfeito := bool(r.get("perfeito", false))
+		Sons.tocar_3d("aparo_perfeito" if perfeito else "aparar", ponto, 0.0)
 		VFX.impacto("aparar", ponto, dir)
-		Evolucao.treinar(self, "percepcao", 1.5)
+		Evolucao.treinar(self, "percepcao", 2.5 if perfeito else 1.5)
 		Evolucao.treinar(self, "agilidade", 0.5)
-		congelar(0.12)
+		congelar(0.12 if not perfeito else 0.2)
 		if de is Pessoa:
-			(de as Pessoa).congelar(0.12)
-		Barramento.emitir("aparou", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": ponto})
-		return {"resultado": "aparado", "dano": 0.0}
+			(de as Pessoa).congelar(0.12 if not perfeito else 0.2)
+		if perfeito:
+			# aparo perfeito: brilho, fôlego de volta e o evento próprio
+			atributos.estamina = minf(atributos.valor("estamina_max"), atributos.estamina + Rendicao.n("aparo_perfeito_estamina"))
+			VFX.anel(ponto, dir if dir.length() > 0.1 else Vector3.FORWARD, Color(1.0, 0.85, 0.35), 0.9, 0.25)
+			VFX.faiscas(ponto, -dir if dir.length() > 0.1 else Vector3.UP, Color(1.0, 0.9, 0.5), 18, 0.9)
+		Barramento.emitir("aparou", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": ponto, "perfeito": perfeito})
+		if perfeito:
+			Barramento.emitir("aparo_perfeito", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "posicao": ponto, "jogador": eh_jogador})
+		return {"resultado": "aparado", "dano": 0.0, "perfeito": perfeito}
 	var dano := float(r["dano"])
 	# postura (ITENS 03): golpe enche; cheia, cambaleia
 	if luta and float(info.get("postura", 0.0)) > 0.0 and res != "aparado":
@@ -885,6 +912,12 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 	dano = lerpf(Equipamento.reduzir(self, dano, tipo_dano), dano, rompe)
 	if not bool(info.get("leve", false)):
 		Equipamento.desgastar(self, dano)
+	# montado: a montaria leva parte do golpe (ITENS: dano compartilhado)
+	if montaria != null and is_instance_valid(montaria) and montaria.viva() and not bool(info.get("leve", false)):
+		var parte := dano * Rendicao.n("montado_divide")
+		if parte > 0.0:
+			montaria.receber_dano(parte, de, "golpe")
+			dano -= parte
 	var dano_real := minf(dano, maxf(atributos.vida, 0.0))
 	atributos.vida -= dano
 	levou_golpe.emit(self, dano, de)
@@ -905,16 +938,28 @@ func receber_golpe(info: Dictionary) -> Dictionary:
 		VFX.impacto(str(info.get("efeito", "faisca")), ponto, dir)
 		var emp := float(info.get("empurrao", 1.0)) / clampf(atributos.valor("resistencia") / 10.0, 0.6, 3.0)
 		emp *= 1.0 - float(Equipamento.calc(self).get("impacto", 0.0)) / 100.0
-		_empurrao += dir * emp
 		if luta:
 			luta.cancelar()
-		if res == "guarda_quebrada":
+		if montaria != null and is_instance_valid(montaria):
+			# em cima da montaria: só cai com empurrão forte ou guarda quebrada
+			if emp > Rendicao.n("montado_queda") or res == "guarda_quebrada":
+				var b := montaria
+				desmontar()
+				_empurrao += dir * emp
+				corpo.tocar("arremessado", 0.05, 1.2, true)
+				_mudar("atordoado", 0.9)
+				Barramento.emitir("caiu_da_montaria", {"alvo": ficha.get("id", ""), "origem": _id_de(de), "montaria": b.ficha.get("id", ""), "posicao": global_position})
+			congelar(0.07)
+		elif res == "guarda_quebrada":
+			_empurrao += dir * emp
 			corpo.tocar("arremessado", 0.05, 1.3, true)
 			_mudar("atordoado", 0.9)
 		elif emp > 4.5:
+			_empurrao += dir * emp
 			corpo.tocar("arremessado", 0.05, 1.2, true)
 			_mudar("atordoado", 0.85)
 		else:
+			_empurrao += dir * emp
 			_t_golpe_cabeca = not _t_golpe_cabeca
 			corpo.tocar("golpe_cabeca" if _t_golpe_cabeca else "golpe_peito", 0.04, 1.5, true)
 			_mudar("atordoado", 0.32 if not forte else 0.5)
@@ -1042,6 +1087,84 @@ func comecar_meditacao() -> void:
 func parar_meditacao() -> void:
 	if estado == "meditando":
 		_mudar("normal")
+
+
+## Rende-se (ver Rendicao): ajoelha e espera quem venceu decidir.
+func render_se(para: Pessoa) -> void:
+	if montaria:
+		desmontar()
+	if luta:
+		luta.cancelar()
+		luta.parar_defesa()
+	if conjurador and conjurador.conjurando():
+		conjurador.cancelar()
+	uso_atual = {}
+	rendido_a = para
+	if has_meta("rendicao_aceita"):
+		remove_meta("rendicao_aceita")
+	_mudar("rendido")
+	querer_dir = Vector3.ZERO
+	corpo.tocar("agachado", 0.3)
+	_rotulo_rendido(true)
+
+
+## Sai da rendição (o vencedor foi embora, o tempo passou, apanhou ou o jogador levantou).
+func sair_rendicao(motivo := "") -> void:
+	if estado != "rendido":
+		return
+	var quem := rendido_a
+	rendido_a = null
+	_mudar("normal")
+	corpo.tocar("parado", 0.3)
+	_rotulo_rendido(false)
+	# NPC solto foge um pouco de quem venceu (menos quando foi atacado: aí briga)
+	if motivo != "atacado" and quem != null and is_instance_valid(quem) and not eh_jogador and estados:
+		estados.por("medo", null, 6.0)
+		if estados.tem("medo"):
+			estados.ativos["medo"]["de"] = quem
+	Barramento.emitir("saiu_rendicao", {"alvo": ficha.get("id", ""), "motivo": motivo, "posicao": global_position})
+
+
+func _mover_rendido(dt: float) -> void:
+	_mover_parado(dt)
+	corpo.tocar("agachado", 0.3)
+	var q := rendido_a
+	if q == null or not is_instance_valid(q) or not q.viva():
+		sair_rendicao("livre")
+		return
+	var longe := q.global_position.distance_to(global_position) > Rendicao.n("raio_rendido")
+	# quem venceu foi embora: aceitou (prende, leva o ouro ou só poupa)
+	if longe and not has_meta("rendicao_aceita"):
+		Rendicao.aceitar(q, self, q.eh_jogador)
+	if longe or _t_estado > Rendicao.n("rendido_seg"):
+		sair_rendicao("livre")
+		return
+	# o jogador levanta andando, depois que decidiram (ou de 5 s)
+	if eh_jogador and (has_meta("rendicao_aceita") or _t_estado > 5.0) and _t_estado > 1.5 and querer_dir.length() > 0.3:
+		sair_rendicao("levantou")
+
+
+func _rotulo_rendido(mostrar: bool) -> void:
+	var l := get_node_or_null("RotuloRendido") as Label3D
+	if not mostrar:
+		if l:
+			l.queue_free()
+		return
+	if eh_jogador:
+		return
+	if l == null:
+		l = Label3D.new()
+		l.name = "RotuloRendido"
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.font_size = 22
+		l.pixel_size = 0.004
+		l.outline_size = 6
+		l.modulate = Color(0.95, 0.95, 0.9)
+		l.no_depth_test = true
+		l.visibility_range_end = 25.0
+		add_child(l)
+	l.text = "rendido"
+	l.position = Vector3(0, 1.75 * escala(), 0)
 
 
 ## Posição da cabeça (para a câmera de 1ª pessoa e para mirar dos olhos).

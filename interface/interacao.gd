@@ -161,7 +161,10 @@ func _process(delta: float) -> void:
 		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _bicho.ficha.get("nome", ""), _bicho.dom().get("estado", "")]
 	elif _pessoa and (_alvo == null or mp < melhor):
 		_alvo = null
-		_texto.text = "%s — Conversar (%s)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]
+		if _pessoa.estado == "rendido":
+			_texto.text = ("%s — Decidir (%s se rendeu)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]) if _pessoa.rendido_a == j else ""
+		else:
+			_texto.text = "%s — Conversar (%s)" % [Config.nome_tecla("interagir"), _pessoa.ficha.get("nome", "")]
 	elif _alvo:
 		_pessoa = null
 		_texto.text = "%s — %s (%s)" % [Config.nome_tecla("interagir"), _alvo.acao_texto(), _alvo.nome()]
@@ -328,6 +331,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if e.is_action_pressed("interagir") and _pessoa != null and is_instance_valid(_pessoa) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if _pessoa.estado == "rendido":
+			if _pessoa.rendido_a == _jogador() and jogo.has_method("decidir_rendido"):
+				jogo.decidir_rendido(_pessoa)
+			get_viewport().set_input_as_handled()
+			return
 		if jogo.has_method("abrir_conversa"):
 			jogo.abrir_conversa(_pessoa)
 			get_viewport().set_input_as_handled()

@@ -44,6 +44,14 @@ func _unhandled_input(e: InputEvent) -> void:
 		acao_pedida.emit(a)
 	elif e.is_action_released("soco"):
 		pessoa.luta.soltar_ataque(camera.ponto_mira())
+	elif e.is_action_pressed("rendicao"):
+		_t_rendicao = 0.0
+		_segurando_rendicao = true
+	elif e.is_action_released("rendicao"):
+		# tocar: pede que o inimigo da frente se renda (segurar: se rende, ver _physics_process)
+		if _segurando_rendicao and _t_rendicao < Rendicao.n("segurar_render"):
+			pedir_rendicao()
+		_segurando_rendicao = false
 	else:
 		for i in SLOTS_MAGIA.size():
 			var am: String = SLOTS_MAGIA[i]
@@ -84,9 +92,71 @@ func _usar_magia(slot: int) -> void:
 	c.usar(id, cam.ponto_mira(), cam.alvo_na_mira(), func() -> Vector3: return cam.ponto_mira())
 
 
+var _t_rendicao := 0.0
+var _segurando_rendicao := false
+
+
+## Pede rendição ao inimigo mais perto na frente. Devolve o que aconteceu.
+func pedir_rendicao() -> String:
+	var alvo := inimigo_perto(true)
+	if alvo == null:
+		Barramento.emitir("aviso_jogador", {"texto": "Ninguém para pedir rendição."})
+		return ""
+	var r := Rendicao.pedir(pessoa, alvo)
+	var nome := str(alvo.ficha.get("nome", ""))
+	match r:
+		"aceitou":
+			Barramento.emitir("aviso_jogador", {"texto": "%s se rendeu. %s para decidir." % [nome, Config.nome_tecla("interagir")]})
+		"recusou":
+			Barramento.emitir("aviso_jogador", {"texto": "%s não aceita se render." % nome})
+		"espera":
+			Barramento.emitir("aviso_jogador", {"texto": "%s acabou de recusar." % nome})
+		_:
+			Barramento.emitir("aviso_jogador", {"texto": "%s está longe demais." % nome})
+	return r
+
+
+## Segurou a tecla: o jogador se rende para quem está brigando com ele.
+func render_se() -> bool:
+	var quem := inimigo_perto(false)
+	if quem == null:
+		Barramento.emitir("aviso_jogador", {"texto": "Ninguém para quem se render."})
+		return false
+	if Rendicao.render(pessoa, quem):
+		Barramento.emitir("aviso_jogador", {"texto": "Você se rendeu a %s. Ande para levantar depois que decidirem." % str(quem.ficha.get("nome", ""))})
+		return true
+	return false
+
+
+## O inimigo mais perto (na frente, se `frente`), que não seja bicho.
+func inimigo_perto(frente: bool) -> Pessoa:
+	var melhor: Pessoa = null
+	var md := 20.0
+	var f := camera.frente_plana() if camera else pessoa.frente()
+	for nd: Node in Vizinhanca.perto(pessoa, pessoa.global_position, 20.0):
+		var o := nd as Pessoa
+		if o == null or o == pessoa or o.eh_bicho() or not o.de_pe() or o.estado == "rendido":
+			continue
+		if not Relacoes.hostil(o, pessoa) and not Relacoes.hostil(pessoa, o):
+			continue
+		var d := o.global_position - pessoa.global_position
+		d.y = 0
+		if frente and d.length() > 1.0 and f.angle_to(d) > deg_to_rad(60):
+			continue
+		if d.length() < md:
+			md = d.length()
+			melhor = o
+	return melhor
+
+
 func _physics_process(_d: float) -> void:
 	if pessoa == null:
 		return
+	if _segurando_rendicao:
+		_t_rendicao += _d
+		if _t_rendicao >= Rendicao.n("segurar_render"):
+			_segurando_rendicao = false
+			render_se()
 	if not ativo:
 		pessoa.querer_dir = Vector3.ZERO
 		pessoa.querer_correr = false

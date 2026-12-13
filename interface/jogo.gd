@@ -119,6 +119,7 @@ func _ready() -> void:
 	Barramento.ouvir("aviso_jogador", func(d: Dictionary) -> void:
 		if hud and str(d.get("texto", "")) != "":
 			hud.avisar(str(d["texto"]), 2.0))
+	_ouvir_luta()
 	for ev: String in ["uso_interrompido", "intoxicado", "abstinencia"]:
 		var nome_ev := ev
 		Barramento.ouvir(ev, func(d: Dictionary) -> void:
@@ -280,6 +281,44 @@ func _aviso_item_raro(d: Dictionary) -> void:
 		hud.avisar("[%s] %s" % [Raridade.nome(it), it.get("nome", "")], 3.0)
 
 
+## Avisos da luta (rendição, reforço, aparo perfeito, queda da montaria).
+func _ouvir_luta() -> void:
+	var nome := func(id: String) -> String:
+		var q := MarcasPessoa.achar_pessoa(id)
+		return str(q.ficha.get("nome", "")) if q else "Alguém"
+	var perto := func(d: Dictionary, raio: float) -> bool:
+		return jogador != null and d.get("posicao") is Vector3 and (d["posicao"] as Vector3).distance_to(jogador.global_position) < raio
+	Barramento.ouvir("pediu_rendicao", func(d: Dictionary) -> void:
+		if hud and str(d.get("alvo", "")) == "jogador":
+			hud.avisar("%s manda você se render. Segure %s para se render." % [nome.call(str(d.get("origem", ""))), Config.nome_tecla("rendicao")], 3.5))
+	Barramento.ouvir("rendeu", func(d: Dictionary) -> void:
+		# NPC que se rendeu sozinho para o jogador (o pedido do jogador já avisou)
+		if hud and str(d.get("origem", "")) == "jogador" and not bool(d.get("jogador", false)) and str(d.get("pedido", "")) == "":
+			hud.avisar("%s se rendeu. %s para decidir." % [nome.call(str(d.get("alvo", ""))), Config.nome_tecla("interagir")], 3.0))
+	Barramento.ouvir("rendicao_aceita", func(d: Dictionary) -> void:
+		if hud == null or str(d.get("alvo", "")) != "jogador":
+			return
+		var r := str(d.get("resultado", ""))
+		var quem: String = nome.call(str(d.get("origem", "")))
+		var t := "%s aceitou a sua rendição." % quem
+		if r.begins_with("pagou"):
+			t = "Você pagou a multa (%s de ouro) e não é mais procurado." % r.get_slice(" ", 1)
+		elif r.begins_with("levaram"):
+			t = "Sem ouro para a multa: os guardas levaram o que você tinha (%s). Você não é mais procurado." % r.get_slice(" ", 1)
+		elif r.begins_with("levou"):
+			t = "%s levou %s de ouro e deixou você ir." % [quem, r.get_slice(" ", 1)]
+		hud.avisar(t, 4.0))
+	Barramento.ouvir("pediu_reforco", func(d: Dictionary) -> void:
+		if hud and perto.call(d, 40.0) and int(d.get("quantos", 0)) > 0:
+			hud.avisar("%s chamou ajuda (%d vieram)." % [nome.call(str(d.get("origem", ""))), int(d.get("quantos", 0))], 2.5))
+	Barramento.ouvir("aparo_perfeito", func(d: Dictionary) -> void:
+		if hud and bool(d.get("jogador", false)):
+			hud.avisar("Aparo perfeito!", 1.2))
+	Barramento.ouvir("caiu_da_montaria", func(d: Dictionary) -> void:
+		if hud and jogador and str(d.get("alvo", "")) == str(jogador.ficha.get("id", "-")):
+			hud.avisar("Você caiu da montaria!", 2.0))
+
+
 func _aviso_maestria(d: Dictionary) -> void:
 	if hud and bool(d.get("jogador", false)):
 		var def := Registro.obter("magias", str(d.get("magia", "")))
@@ -391,6 +430,42 @@ func _escolha_evento(pedido: Dictionary) -> void:
 	t.pedido = pedido
 	tela_aberta = t
 	interface.add_child.call_deferred(t)
+
+
+## Escolha simples (sem evento): pergunta, opções e o que fazer com a escolha.
+func abrir_escolha(titulo_t: String, pergunta: String, opcoes: Array, ao_escolher: Callable) -> void:
+	if not pronto or (tela_aberta and is_instance_valid(tela_aberta) and not tela_aberta.is_queued_for_deletion()):
+		return
+	var t := TelaEscolha.new()
+	t.pedido = {"evento": {"nome": titulo_t}, "acao": {"pergunta": pergunta, "opcoes": opcoes}}
+	t.ao_escolher = ao_escolher
+	tela_aberta = t
+	interface.add_child.call_deferred(t)
+
+
+## Quem se rendeu ao jogador: deixar ir, exigir o ouro ou levar à justiça.
+func decidir_rendido(p: Pessoa) -> void:
+	if p == null or p.estado != "rendido":
+		return
+	var procurado := Sociedade.atual != null and not Sociedade.atual.procurado(p).is_empty()
+	var ops: Array = ["Deixar ir", "Exigir o ouro"]
+	if procurado:
+		ops.append("Levar à justiça (recompensa)")
+	var r: Dictionary = p.ficha.get("rendicao", {})
+	var aviso := "" if bool(r.get("agressor", false)) or procurado or bool(p.ficha.get("fora_da_lei", false)) else "\nFoi você quem começou: tomar o ouro é roubo."
+	abrir_escolha("Rendição", "%s se rendeu a você.%s" % [str(p.ficha.get("nome", "")), aviso], ops, func(i: int) -> void:
+		if not is_instance_valid(p) or p.estado != "rendido":
+			return
+		if i == 0:
+			Rendicao.aceitar(jogador, p, true)
+			hud.avisar("Você deixou %s ir." % str(p.ficha.get("nome", "")), 2.0)
+		elif i == 1:
+			var ouro := Rendicao.exigir_ouro(jogador, p)
+			hud.avisar("Pegou %d de ouro." % ouro if ouro > 0 else "Não tinha ouro.", 2.0)
+		elif i == 2:
+			var antes := Inventario.ouro(jogador.ficha)
+			Rendicao.aceitar(jogador, p)
+			hud.avisar("Levou %s à justiça: %d de ouro de recompensa." % [str(p.ficha.get("nome", "")), Inventario.ouro(jogador.ficha) - antes], 3.0))
 
 
 func abrir_bicho(b: Bicho) -> void:

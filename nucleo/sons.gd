@@ -138,6 +138,8 @@ func _sintetizar(nome: String) -> AudioStream:
 		"acerto_forte": return _baque(0.28, 75.0, 1.0, 0.7)
 		"defesa": return _metal(0.25, 520.0)
 		"aparar": return _metal(0.45, 880.0)
+		"aparo_perfeito": return _metal(0.7, 1320.0)
+		"chamado": return _zumbido(0.8, 300.0, 340.0)
 		"magia_carga": return _zumbido(0.9, 220.0, 440.0)
 		"magia_lancar": return _zumbido(0.35, 520.0, 260.0)
 		"magia_explosao": return _explosao(1.2)

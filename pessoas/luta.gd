@@ -105,7 +105,7 @@ func processar(dt: float) -> void:
 		var fam := Armas.familia(pessoa)
 		var tt := float(fam.get("tensao", 1.0))
 		tensao = 1.0 if tt <= 0.0 else minf(1.0, tensao + dt / tt)
-		if pessoa.estado != "acao":
+		if pessoa.estado not in ["acao", "montado"]:
 			mirando_arco = false
 	# fora da luta a arma vai para as costas ou a cintura
 	if golpe.is_empty() and not defendendo and not mirando_arco and pessoa.em_combate <= 0.0 and pessoa.estado == "normal":
@@ -127,7 +127,7 @@ func processar(dt: float) -> void:
 		if _t_pedido <= 0.0:
 			_pedido = ""
 	if golpe.is_empty():
-		if _pedido != "" and pessoa.estado in ["normal"] and pessoa.is_on_floor() and aberto <= 0.0:
+		if _pedido != "" and (pessoa.estado == "normal" and pessoa.is_on_floor() or pessoa.estado == "montado") and aberto <= 0.0:
 			var id := _primeiro(_pedido)
 			_pedido = ""
 			_comecar(id)
@@ -234,9 +234,9 @@ func _virar_para_alvo() -> void:
 	var melhor_d := 3.2
 	var frente := pessoa.direcao_mira if pessoa.direcao_mira.length() > 0.1 else pessoa.frente()
 	for n: Node in pessoa.get_tree().get_nodes_in_group("alvos"):
-		if n == pessoa or not n is Node3D:
+		if n == pessoa or n == pessoa.montaria or not n is Node3D:
 			continue
-		if n is Pessoa and not (n as Pessoa).viva():
+		if n is Pessoa and (not (n as Pessoa).viva() or (n as Pessoa).estado == "rendido"):
 			continue
 		var d := (n as Node3D).global_position - pessoa.global_position
 		d.y = 0
@@ -275,6 +275,9 @@ func _tentar_acertar() -> void:
 		alcance = float((arma.get("ataque", {}) as Dictionary).get("alcance", 1.3)) * float(golpe.get("alcance", 1.0)) * pessoa.escala()
 	elif not arma.is_empty() and str(golpe.get("tipo", "")) == "soco":
 		alcance = maxf(alcance, float((arma.get("ataque", {}) as Dictionary).get("alcance", 1.3)) * pessoa.escala())
+	# de cima da montaria alcança mais longe
+	if pessoa.montaria != null:
+		alcance += Rendicao.n("montado_alcance")
 	# a arma pode atravessar mais gente (Lança estelar)
 	if int(arma.get("perfura_alvos", 0)) > int(golpe.get("perfura", 0)) and str(golpe.get("familia", "")) == "lanca":
 		golpe["perfura"] = int(arma["perfura_alvos"])
@@ -286,7 +289,7 @@ func _tentar_acertar() -> void:
 	var melhor: Node3D = null
 	var melhor_d := 999.0
 	for n: Node in pessoa.get_tree().get_nodes_in_group("alvos"):
-		if n == pessoa or not n is Node3D or not n.has_method("receber_golpe"):
+		if n == pessoa or n == pessoa.montaria or not n is Node3D or not n.has_method("receber_golpe"):
 			continue
 		if n is Pessoa and (n as Pessoa).estado == "morto":
 			continue
@@ -319,9 +322,11 @@ func _tentar_acertar() -> void:
 				dd.y = 0
 				o.impulso(dd.normalized() * 9.0 + Vector3(0, 3, 0))
 	if str(resultado.get("resultado", "")) == "aparado":
-		aberto = 0.9
+		# aparo perfeito: fica aberto mais tempo
+		var abre := Rendicao.n("aparo_perfeito_atordoa") if bool(resultado.get("perfeito", false)) else 0.9
+		aberto = abre
 		_terminar(false)
-		pessoa.atordoar(0.9, "aparado")
+		pessoa.atordoar(abre, "aparado")
 
 
 ## Monta o golpe (dano já com força, nível e variação).
@@ -356,12 +361,20 @@ func calcular(alvo: Node3D) -> Dictionary:
 	for k: String in contra:
 		if _condicao_contra(k, alvo, dir):
 			dano *= float(contra[k])
+	# contra-ataque: quem está de guarda aberta (foi aparado, errou) apanha mais
+	var contra_ataque := alvo is Pessoa and (alvo as Pessoa).luta != null and (alvo as Pessoa).luta.aberto > 0.0
+	if contra_ataque:
+		dano *= Rendicao.n("contra_ataque")
+	# carga montada: a velocidade da montaria entra no golpe
+	if pessoa.montaria != null and is_instance_valid(pessoa.montaria):
+		var vm := Vector2(pessoa.montaria.velocity.x, pessoa.montaria.velocity.z).length()
+		dano *= clampf(1.0 + vm * Rendicao.n("montado_carga"), 1.0, Rendicao.n("montado_carga_max"))
 	var info := {
 		"dano": dano, "de": pessoa, "dir": dir, "empurrao": float(golpe.get("empurrao", 1.0)) * (0.7 + forca / 33.0),
 		"tipo": str(golpe.get("tipo", "soco")), "golpe": str(golpe.get("id", "")), "forte": bool(golpe.get("forte", false)) or critico,
 		"quebra_guarda": bool(golpe.get("quebra_guarda", false)) or bool(at.get("quebra_guarda", false)), "efeito": ("faisca_forte" if critico else str(golpe.get("efeito", "faisca"))),
 		"ponto": pessoa.global_position + Vector3(0, 1.25 * pessoa.escala(), 0) + dir * 0.6,
-		"critico": critico, "postura": float(golpe.get("postura", 6.0)) * (0.6 + forca / 25.0),
+		"critico": critico, "contra_ataque": contra_ataque, "postura": float(golpe.get("postura", 6.0)) * (0.6 + forca / 25.0),
 		"perfura_armadura": float(golpe.get("perfura_armadura", 0.0)) + float(arma.get("perfura_armadura", 0.0)),
 	}
 	if de_familia and not at.is_empty():
@@ -400,7 +413,7 @@ func defender_golpe(info: Dictionary) -> Dictionary:
 			return {"dano": info["dano"], "resultado": "acerto"}   # pelas costas
 	if _t_defesa <= JANELA_APARAR and not info.get("quebra_guarda", false) and not info.get("magia", false):
 		aparou.emit(de)
-		return {"dano": 0.0, "resultado": "aparado"}
+		return {"dano": 0.0, "resultado": "aparado", "perfeito": _t_defesa <= Rendicao.n("aparo_perfeito")}
 	if info.get("quebra_guarda", false):
 		defendendo = false
 		return {"dano": float(info["dano"]) * 0.6, "resultado": "guarda_quebrada"}
@@ -472,7 +485,7 @@ func _acertar_varios(alcance: float) -> void:
 	var centro := pessoa.global_position + frente * alcance * 0.6
 	var lista: Array = []
 	for n: Node in pessoa.get_tree().get_nodes_in_group("alvos"):
-		if n == pessoa or not n is Node3D or not n.has_method("receber_golpe"):
+		if n == pessoa or n == pessoa.montaria or not n is Node3D or not n.has_method("receber_golpe"):
 			continue
 		if n is Pessoa and ((n as Pessoa).estado == "morto" or (n as Pessoa).ficha.get("aliado_de", "") == str(pessoa.ficha.get("id", "x"))):
 			continue
@@ -571,7 +584,7 @@ func comecar_mira() -> bool:
 	if bool(fam.get("arremesso", false)):
 		pedir("soco")
 		return true
-	if recarga_besta > 0.0 or not pessoa.estado in ["normal"]:
+	if recarga_besta > 0.0 or not pessoa.estado in ["normal", "montado"]:
 		return false
 	if not Armas.tem_municao(pessoa):
 		Barramento.emitir("sem_municao", {"alvo": str(pessoa.ficha.get("id", "")), "municao": Armas.municao(pessoa)})

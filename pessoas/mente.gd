@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 		delta = _lod_acc
 		_lod_acc = 0.0
 	_necessidades()
-	if pessoa.estado == "caido":
+	if pessoa.estado in ["caido", "rendido"]:
 		return
 	var ia := pessoa.get_node_or_null("ControleIA") as ControleIA
 	var lutando := ia != null and ((ia.alvo != null and is_instance_valid(ia.alvo)) or (ia.torre_alvo != null and is_instance_valid(ia.torre_alvo)))

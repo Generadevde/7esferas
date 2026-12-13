@@ -8,7 +8,7 @@ extends Control
 ## Equipamentos, Marcas, Rotina e Renome e legado (com a crônica da pessoa).
 
 const SECOES := [["pessoas", "Pessoas"], ["culturas", "Culturas"], ["personalidade", "Personalidade"], ["falas", "Falas"],
-	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"]]
+	["profissoes", "Profissões"], ["especies", "Espécies"], ["bichos", "Bichos"], ["reinos", "Reinos"], ["leis", "Leis e crimes"], ["luta", "Regras da luta"]]
 
 var secao := "pessoas"
 var atual := ""             # id do habitante sendo editado
@@ -86,6 +86,8 @@ func _montar() -> void:
 				["oferta_demanda", "Oferta e demanda (preço muda com a falta)", "bool"]])
 		"leis":
 			_montar_leis()
+		"luta":
+			_montar_luta()
 		"especies":
 			_montar_simples("especies", [["nome", "Nome", "texto"], ["descricao", "Descrição", "texto"], ["necessidades", "Necessidades (vírgula)", "lista"],
 				["locomocao", "Locomoção (vírgula)", "lista"], ["maioridade", "Maioridade (anos)", "numero"], ["escala", "Tamanho", "numero"], ["vida_anos", "Vive (de, até anos)", "faixa"]])
@@ -892,6 +894,79 @@ func _montar_simples(tipo: String, campos: Array, dentro: VBoxContainer = null) 
 
 ## Leis: em cada reino, o que é crime (marcado) e, embaixo, cada crime com
 ## gravidade, multa e recompensa por quem fez.
+## Os números da luta que valem para todo mundo (Rendicao.PADRAO):
+## rendição, reforço, aparo perfeito, contra-ataque e luta montada.
+const CAMPOS_LUTA := [
+	["Rendição", ""],
+	["render_vida", "Vida (parte, 0 a 1) em que pensa em se render ou fugir", 0.0, 1.0, 0.05],
+	["rendido_seg", "Quanto tempo fica rendido se ninguém decide (s)", 5.0, 600.0, 5.0],
+	["raio_rendido", "Se quem venceu se afasta disto, fica livre (m)", 3.0, 60.0, 1.0],
+	["pedir_alcance", "Até onde dá para pedir rendição (m)", 2.0, 40.0, 1.0],
+	["pedir_espera", "Depois de recusar, espera para ouvir de novo (s)", 0.0, 120.0, 1.0],
+	["segurar_render", "Segurar a tecla para o jogador se render (s)", 0.2, 3.0, 0.1],
+	["bandido_leva", "Parte do ouro que o bandido leva de quem se rende (0 a 1)", 0.0, 1.0, 0.05],
+	["Reforço", ""],
+	["reforco_raio", "Até onde o pedido de ajuda é ouvido (m)", 5.0, 120.0, 1.0],
+	["reforco_espera", "Tempo entre um pedido e outro (s)", 0.0, 300.0, 5.0],
+	["Aparar", ""],
+	["aparo_perfeito", "Janela do aparo perfeito (s)", 0.0, 0.22, 0.01],
+	["aparo_perfeito_atordoa", "Quem foi aparado em cheio fica aberto (s)", 0.2, 4.0, 0.1],
+	["aparo_perfeito_estamina", "Estamina que volta no aparo perfeito", 0.0, 100.0, 1.0],
+	["contra_ataque", "Dano em quem está de guarda aberta (vezes)", 1.0, 4.0, 0.05],
+	["Luta montada", ""],
+	["montado_alcance", "Alcance a mais de quem bate montado (m)", 0.0, 3.0, 0.1],
+	["montado_carga", "Dano a mais por m/s da montaria (parte)", 0.0, 0.3, 0.01],
+	["montado_carga_max", "Máximo da carga (vezes)", 1.0, 4.0, 0.05],
+	["montado_divide", "Parte do golpe que a montaria leva (0 a 1)", 0.0, 1.0, 0.05],
+	["montado_queda", "Empurrão que derruba da montaria", 1.0, 30.0, 0.5],
+]
+
+
+func _montar_luta() -> void:
+	var rol := ScrollContainer.new()
+	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_secao_box.add_child(rol)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.add_child(v)
+	v.add_child(Config.titulo("Regras da luta (valem para o jogador e para todos os NPCs)", 17))
+	var regras := Rendicao.regras()
+	for c: Array in CAMPOS_LUTA:
+		if str(c[1]) == "":
+			v.add_child(Config.titulo(str(c[0]), 15))
+			continue
+		var h := HBoxContainer.new()
+		var l := Label.new()
+		l.text = str(c[1])
+		l.custom_minimum_size = Vector2(460, 0)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		h.add_child(l)
+		var sp := SpinBox.new()
+		sp.min_value = float(c[2])
+		sp.max_value = float(c[3])
+		sp.step = float(c[4])
+		sp.value = float(regras.get(str(c[0]), 0.0))
+		var chave := str(c[0])
+		var desc := str(c[1])
+		sp.value_changed.connect(func(val: float) -> void:
+			var antes := Registro.obter("combate", "padrao").duplicate(true)
+			var depois := Rendicao.regras().duplicate(true)
+			depois["id"] = "padrao"
+			depois["nome"] = "Regras da luta"
+			depois[chave] = val
+			Comandos.executar(desc, func() -> void:
+				Registro.registrar("combate", depois.duplicate(true), true)
+				Rendicao.esquecer_cache(), func() -> void:
+				if antes.is_empty():
+					Registro.remover("combate", "padrao")
+				else:
+					Registro.registrar("combate", antes, true)
+				Rendicao.esquecer_cache()))
+		h.add_child(sp)
+		v.add_child(h)
+
+
 func _montar_leis() -> void:
 	var rol := ScrollContainer.new()
 	rol.set_anchors_preset(Control.PRESET_FULL_RECT)
